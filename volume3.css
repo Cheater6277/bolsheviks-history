@@ -1,0 +1,51 @@
+/* 井下合影与厂区是两张原片。圆盘、剪影和渐隐只用于封面。 */
+.thirdHero .art{--width:min(63vw,calc(846 * var(--size)));--axis:var(--middle);background:linear-gradient(112deg,#151513 20%,#55514b 76%,#24211d)}
+.thirdHero .sky{background:url(assets/v3/archive/giant.jpg) no-repeat right 46%/67% auto;filter:grayscale(1) sepia(.25) contrast(1.15);mask-image:linear-gradient(90deg,transparent 33%,#000 62%);opacity:.46}
+.thirdHero .miners{position:absolute;width:var(--width);max-width:none;height:auto;top:14%;left:var(--axis);transform:translate(-39%,-14%);clip-path:url(#miners);filter:grayscale(1) contrast(1.04) sepia(.26) brightness(1.12);mask-image:linear-gradient(90deg,transparent 0%,#000 14%)}
+.thirdHero .sun{height:87%;left:var(--axis);top:7%}
+.thirdHero .fade{background:linear-gradient(90deg,#151513 4%,#151513f2 24%,#15151396 43%,transparent 59%,transparent 90%,#15151344),linear-gradient(0deg,var(--ink),#141412b8 7%,transparent 34%)}
+.cover img[src$="miner.jpg"],.readHead img[src$="miner.jpg"]{object-position:50% 29%}
+.readHead img[src$="order.jpg"],.cover img[src$="order.jpg"]{object-position:50% 16%}
+.readPair{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:28px 0}
+.readPair p{font:550 clamp(18px,1.42vw,24px)/1.85 var(--song);margin:0;color:var(--paper);align-self:center}
+.readPair p[lang]{font:italic clamp(19px,1.52vw,26px)/1.6 var(--roman);color:#c2bcb1;border-left:2px solid var(--red);padding:5px 0 5px 23px;overflow-wrap:anywhere}
+.ruling>div{display:flex;gap:24px;flex-shrink:0}
+.ruling>div a{white-space:nowrap}
+.record .track{padding-right:65px}
+.record .track:only-child i{background:#dc5741}
+.recordNote{border-left:2px solid var(--red);padding-left:24px;margin:26px 0 0}
+.recordNote h3{font:650 clamp(20px,2vw,28px)/1.4 var(--song);margin:0 0 8px}
+.recordNote small{font-size:14px;color:var(--soft)}
+.recordNote .remark{margin-top:14px}
+@media(min-width:1500px){.thirdHero .art{--axis:calc(50% + min(21vw,360px))}}
+@media(max-width:1080px){
+ .thirdHero .art{--width:69vw;--axis:74%}
+ .thirdHero .sky{background-size:cover;background-position:center}
+ .thirdHero .miners{top:19%}
+ .thirdHero .sun{height:74%;top:9%}
+ .ruling{display:block}
+ .ruling a{margin-top:14px}
+}
+@media(max-width:800px){
+ .thirdHero .sun{height:63%;top:12%}
+ .thirdHero .miners{top:21%}
+ .readPair{grid-template-columns:1fr;gap:16px;margin:20px 0}
+}
+@media(max-width:640px){
+ .thirdHero .art{--width:min(118vw,605px);--axis:53%}
+ .thirdHero .sun{top:5%;height:78%}
+ .thirdHero .miners{top:10%}
+ .thirdHero .sky{background-position:center;opacity:.41;mask-image:none}
+ .thirdHero .fade{background:linear-gradient(0deg,#141412 0%,#141412ed 10%,#14141288 31%,transparent 55%),linear-gradient(90deg,#15151399,transparent 26%,transparent 92%,#15151344)}
+ .readPair p[lang]{font-size:17px;padding-left:14px}
+ .readPair p{font-size:17px}
+ .record .track{padding-right:54px}
+ .record .paired>div{grid-template-columns:5.5em minmax(0,1fr)}
+ .recordNote{padding-left:14px}
+ .record .filters button,.debate .filters button{padding:7px 10px;font-size:13px}
+ .debate .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .ruling>div{gap:16px}
+}
+.thirdHero .miners{mask-image:linear-gradient(90deg,transparent,#000 14%),linear-gradient(0deg,transparent,black 12%);mask-composite:intersect}
+@media(min-width:641px) and (max-width:780px){.thirdHero .sun{height:52%;top:15%}.thirdHero .miners{top:22%}}
+@media(max-width:640px){.thirdHero .fade{background:linear-gradient(0deg,var(--ink) 0%,#141412fb 12%,#141412b0 31%,transparent 55%),linear-gradient(90deg,#15151399,transparent 26%,transparent 92%,#15151344)}}
