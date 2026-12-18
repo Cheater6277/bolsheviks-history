@@ -1,0 +1,38 @@
+// 从各卷实际加载的数据生成小型检索目录。正文、译文和注释仍各自只有一个底本。
+const fs=require('node:fs'), vm=require('node:vm')
+const pages=['index.html','volume-2.html','volume-3.html','volume-4.html']
+function loadVolume(page){
+ const ctx=vm.createContext({})
+ ctx.window=ctx
+ const html=fs.readFileSync(page,'utf8')
+ for(const [,file] of html.matchAll(/<script src="(data\/(?:v\d+\/)?\w+\.js)"/g)){
+  if(!['data/trails.js','data/guide.js','data/directory.js'].includes(file))vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file})
+ }
+ return ctx
+}
+function directory(){
+ const items=[]
+ for(const [index,page] of pages.entries()){
+  const data=loadVolume(page)
+  for(const [type,group] of Object.entries({chapter:'CHAPTERS',event:'EVENTS',person:'PEOPLE',essay:'ESSAYS',doc:'DOCS',photo:'PHOTOS'})){
+   for(const t of data[group]){
+    const {id}=t
+    const item={vol:index+1,type,id,title:t.name||t.title}
+    if(t.date||t.years)item.date=t.date||t.years
+    if(type==='photo')item.src=t.src
+    if(type==='person')Object.assign(item,{src:t.src,ru:t.ru,question:t.question,role:t.role})
+    if(type==='chapter')Object.assign(item,{src:data.PHOTOS.find(p=>p.id===t.photo).src,question:t.question})
+    if(type==='event')Object.assign(item,{place:t.place,chapter:t.chapter})
+    if(type==='doc')Object.assign(item,{author:t.author})
+    items.push(item)
+   }
+  }
+ }
+ return items
+}
+module.exports={loadVolume,pages,directory}
+if(require.main===module){
+ const items=directory()
+ fs.writeFileSync('data/directory.js','// 生成方式见 tests/build-index.cjs\nwindow.HISTORY_DIRECTORY=[\n'+items.map(t=>JSON.stringify(t)).join(',\n')+'\n]\n')
+ console.log('跨卷目录共',items.length,'条')
+}

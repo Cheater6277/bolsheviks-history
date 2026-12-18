@@ -1,0 +1,75 @@
+/* 前景使用莫斯科女工合影的原比例剪影，背景和前景分别在图录中展示。 */
+.fourthHero .art{--axis:var(--middle);--portrait:min(82.5vw,calc(1035 * var(--size)));background:linear-gradient(105deg,#151513 18%,#514e48 78%,#2d2b27)}
+.fourthHero .sky{background:url(assets/v4/archive/march.jpg) no-repeat right 48%/69% auto;filter:grayscale(1) sepia(.27) contrast(1.15);mask-image:linear-gradient(90deg,transparent 29%,#000 67%);opacity:.48}
+.fourthHero .workers{position:absolute;top:13%;left:var(--axis);width:var(--portrait);height:auto;max-width:none;transform:translate(-65%,-13.4%);clip-path:url(#workers);filter:grayscale(1) sepia(.28) contrast(1.04) brightness(1.13);mask-image:linear-gradient(90deg,transparent 17%,#000 43%,#000 96%,transparent)}
+.fourthHero .sun{height:85%;left:var(--axis);top:6%}
+.fourthHero .fade{background:linear-gradient(90deg,#151513 7%,#151513f5 25%,#151513a8 41%,transparent 56%,transparent 89%,#15151340),linear-gradient(0deg,var(--ink),#141412b5 8%,transparent 36%)}
+.fourthHero .heroText p{max-width:29em}
+.cover img[src$="pact.jpg"],.readHead img[src$="pact.jpg"]{object-position:50% 20%}
+.fourthHero .workers{mask-image:linear-gradient(90deg,transparent 20%,#000 43%,#000 96%,transparent),linear-gradient(0deg,transparent,black 12%);mask-composite:intersect}
+.readHead img[src$="factory.jpg"],.cover img[src$="factory.jpg"]{object-position:73% 20%}
+.readHead img[src$="radio.jpg"],.cover img[src$="radio.jpg"]{object-position:center 28%}
+.cover img[src$="nurse.jpg"],.readHead img[src$="nurse.jpg"]{object-position:center 32%}
+.readPair{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:28px 0}
+.readPair p{font:550 clamp(18px,1.42vw,24px)/1.85 var(--song);margin:0;color:var(--paper);align-self:center}
+.readPair p[lang]{font:italic clamp(19px,1.52vw,26px)/1.6 var(--roman);color:#c2bcb1;border-left:2px solid var(--red);padding:5px 0 5px 23px;overflow-wrap:anywhere}
+.ruling>div{display:flex;gap:24px;flex-shrink:0}
+.ruling>div a{white-space:nowrap}
+.record .track{padding-right:65px}
+.record .track:only-child i{background:#dc5741}
+.recordNote{border-left:2px solid var(--red);padding-left:24px;margin:26px 0 0}
+.recordNote h3{font:650 clamp(20px,2vw,28px)/1.4 var(--song);margin:0 0 8px}
+.recordNote small{font-size:14px;color:var(--soft)}
+.recordNote .remark{margin-top:14px}
+
+.field .recordNote h3{margin:6px 0 0}
+.field .seeMore{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:baseline}
+.field .seeMore a{font-size:15px}
+.field .units{margin:24px 0 17px;display:grid;grid-template-columns:repeat(9,1fr);gap:6px;width:min(100%,345px)}
+.field .units i{height:15px;background:#8d8578}
+.field .units i:nth-child(-n+8){background:#e1543c}
+.dated>div,.scaleTitle,.lossTable>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--stroke);font-size:15px}
+.dated strong,.dated em{font:16px/1.5 var(--roman);font-variant-numeric:tabular-nums;flex:0 0 60px;color:var(--text)}
+.dated em{text-align:right}
+.scaleTitle{color:var(--soft);font-size:14px;padding-top:0}
+.scaleTitle span+span{text-align:right}
+.dated .track{flex:1;min-width:0}
+.dated .track i{background:#d84e39}
+.dated .track b{font-size:16px}
+.lossTable{padding:0;margin:0 0 10px}
+.lossTable dt{color:var(--text)}
+.lossTable dd{font:20px/1.4 var(--roman);font-variant-numeric:tabular-nums;margin:0}
+.lossTable>div:last-child>*{color:#ff826b}
+@media(min-width:1500px){.fourthHero .art{--axis:calc(50% + min(21vw,360px))}}
+@media(max-width:1080px){
+ .fourthHero .art{--axis:73%;--portrait:86vw}
+ .fourthHero .sun{height:75%;top:8%}
+ .fourthHero .workers{top:16%}
+ .fourthHero .sky{background-size:cover}
+ .ruling{display:block}.ruling a{margin-top:14px}
+}
+@media(max-width:810px){
+ .fourthHero .sun{height:59%;top:12%}
+ .fourthHero .workers{top:21%}
+ .readPair{grid-template-columns:1fr;gap:16px;margin:20px 0}
+}
+@media(max-width:640px){
+ .fourthHero .art{--axis:52%;--portrait:min(162vw,845px)}
+ .fourthHero .workers{top:9%}
+ .fourthHero .sun{top:4%;height:78%}
+ .fourthHero .sky{mask-image:none;opacity:.38}
+ .fourthHero .fade{background:linear-gradient(0deg,var(--ink) 0%,#141412f3 12%,#1414129e 32%,transparent 56%),linear-gradient(90deg,#1515135c,transparent 22%,transparent 91%,#1515134d)}
+ .readPair p[lang]{font-size:17px;padding-left:14px}
+ .readPair p{font-size:17px}
+ .dated>div,.scaleTitle{gap:7px;font-size:13px}
+ .dated .track{padding-right:48px}
+ .dated .track b{font-size:14px}
+ .dated strong,.dated em{flex-basis:43px;font-size:14px}
+ .recordNote{padding-left:14px}
+ .record .filters button,.debate .filters button{padding:7px 10px;font-size:13px}
+ .debate .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .ruling>div{gap:16px}
+}
+.ref .localText{font-size:14px;color:#ec715c;display:flex;align-items:center;gap:6px;margin-top:11px}
+.ref .localText:hover{color:var(--paper)}
+.ref .caution,.references .caution,.pairGrid .caution{color:#d2b293;font-size:14px;line-height:1.8;margin:12px 0 14px}

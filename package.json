@@ -1,0 +1,16 @@
+{
+  "name": "bolsheviks-history",
+  "version": "1.0.0",
+  "private": true,
+  "description": "布尔什维克 · 第一至四卷交互历史读本",
+  "scripts": {
+    "test": "node tests/content.cjs && node tests/content.cjs --second && node tests/content.cjs --third && node tests/content.cjs --fourth && node tests/discovery.cjs",
+    "test:ui": "node tests/browser.cjs && node tests/browser.cjs --second && node tests/browser.cjs --third && node tests/browser.cjs --fourth",
+    "index": "node tests/build-index.cjs",
+    "test:mobile": "node tests/walk.cjs",
+    "publish:pages": "node tests/pages.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

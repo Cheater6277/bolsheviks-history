@@ -1,0 +1,98 @@
+/* 唱片与曲目札记。播放器独立于每一章的内容区。 */
+.gram,.gramMini{--gram-accent:#f28168;--gram-dim:#bfbab1;--gram-rule:#ffffff22;--gram-bg:#1c1b18;color:#f2eee5}
+dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px #0007;background:var(--gram-bg);scrollbar-color:#615b52 transparent;overflow:auto}
+.gramInside{padding:0 28px 16px}
+.gramHead,.gramHead button,.gramNow,.gramSettings,.gramTransport,.gramSettings button,.gramTransport button,.gramVolume,.gramStory summary,.gramStory a,.gramMini,.gramMini button{display:flex;align-items:center}
+.gramHead,.gramSettings,.gramStory summary{justify-content:space-between}
+.gramHead{position:sticky;z-index:1;top:0;padding:10px 0 6px;background:var(--gram-bg);border-bottom:1px solid var(--gram-rule)}
+.gramHead h2{font:600 15px/1.5 var(--song);letter-spacing:.14em}
+.gramHead button,.gramSettings button{font-size:14px;color:var(--gram-dim);gap:7px;min-height:44px}
+.gram button:focus-visible,.gram input:focus-visible,.gram summary:focus-visible,.gramMini button:focus-visible{outline:2px solid var(--gram-accent);outline-offset:1px}
+.gramNow{gap:20px;padding:22px 0 11px}
+.gramNow>div:last-child{min-width:0}
+.gramNow h3{font:700 24px/1.45 var(--song)}
+.gramNow p[lang]{font:italic 17px/1.45 var(--roman);color:#dec5ab;margin-top:2px}
+.gramCredit{font-size:13px;line-height:1.55;color:var(--gram-dim);margin-top:6px;overflow-wrap:anywhere}
+.gramDisc{flex:none;position:relative;display:grid;place-items:center;width:103px;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff25,inset 0 0 0 6px #0e0d0d,0 4px 8px #0006;background:conic-gradient(from 4deg,#09090955,#9993 12%,#0000 22% 47%,#ffffff29 61%,transparent 74%),repeating-radial-gradient(circle at center,#151411 0 1px,#302c29 1.5px,#10100e 3px);font:700 21px var(--roman);isolation:isolate}
+.gramDisc::before{content:'';position:absolute;inset:27%;border-radius:50%;background:#ab3426;box-shadow:inset 0 0 0 1px #e48566,inset 0 0 0 4px #ab3426,inset 0 0 0 5px #dc6b54;z-index:-1}
+.gramDisc::after{content:'';position:absolute;inset:9%;border-radius:50%;border:1px dashed #ffffff26;border-top-color:#fff6;animation:gramSpin 4s linear infinite paused}
+.isPlaying .gramDisc::after{animation-play-state:running}
+.gramSeek,.gramList button{display:grid;align-items:center;grid-template-columns:36px 1fr 36px;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--gram-dim)}
+.gramSeek span:last-child,.gramList button span:last-child{text-align:right}
+.gram input[type=range]{display:block;min-width:0;appearance:none;width:100%;height:38px;margin:0;background:linear-gradient(to right,var(--gram-accent) var(--gram-fill,0%),#57534d var(--gram-fill,0%)) no-repeat center/100% 3px;cursor:pointer;accent-color:var(--gram-accent)}
+.gram input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#f2eee5}
+.gram input[type=range]::-moz-range-thumb{width:13px;height:13px;background:#f2eee5;border:0;border-radius:50%}
+.gram input[type=range][hidden]{display:none}
+.gramTransport{justify-content:center;gap:26px;margin-block:5px 4px}
+.gramTransport button,.gramMini button{justify-content:center;min-width:44px;min-height:44px}
+.gramTransport [data-tune=play]{box-shadow:0 0 0 1px #f5896d60 inset;width:56px;height:56px;background:#b93c2b;border-radius:50%;color:white}
+.gramTransport [data-tune=play]:hover{background:#d54a36;color:white}
+.gramSettings{padding:1px 0 11px;gap:8px}
+.gramVolume{gap:3px;color:var(--gram-dim);font-size:13px}
+.gramVolume [data-tune=speaker]{min-width:44px;justify-content:center}
+.gramVolume input[type=range]{width:92px}
+.gramError:not(:empty){color:var(--gram-accent);padding:0 0 10px;font-size:14px}
+.gramList button{width:100%;min-height:47px;text-align:left;border-top:1px solid var(--gram-rule)}
+.gramList button span:first-child{font:italic 16px var(--roman)}
+.gramList button span:nth-child(2){font-size:15px;color:#e2ddd4}
+.gramList button[aria-pressed=true],.gramList button[aria-pressed=true] span,.gramList button:hover span{color:var(--gram-accent)}
+.gramStory{border-top:1px solid var(--gram-rule);margin-top:9px;padding-top:5px;overflow-wrap:anywhere}
+.gramStory summary{min-height:52px;list-style:none;color:#e9c8a8;font:600 16px/1.5 var(--song);gap:10px}
+.gramStory summary::-webkit-details-marker{display:none}
+.gramStory summary:after{content:'＋';font:400 18px/1 system-ui}
+.gramStory[open] summary:after{content:'−'}
+.gramStory p{color:#e2ddd4;font-size:16px;line-height:1.8}
+.gramStory p:last-of-type{color:var(--gram-dim);font-size:14px;line-height:1.8;margin-top:9px}
+.gramStory div{display:flex;flex-wrap:wrap;gap:0 16px}
+.gramStory a{gap:3px;font-size:14px;color:var(--gram-accent);min-height:44px}
+.gramStory a:hover{text-decoration:underline;text-underline-offset:4px}
+.gramMini{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--dock-height,0px) + 14px);background:#211f1af7;box-shadow:0 4px 20px #0006;border:1px solid var(--gram-rule);border-radius:24px;z-index:10;padding:0 2px 0 7px}
+.gramMini[hidden]{display:none}
+.gramMini button{border-radius:22px}
+.gramMini [data-tune=close]{color:var(--gram-dim)}
+.gramMini [data-tune=expand]{gap:10px;padding:0 6px}
+.gramMini span{font-size:13px;max-width:138px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gramMini i{display:flex;gap:3px;align-items:center;height:20px}
+.gramMini b{display:block;height:13px;width:2px;background:var(--gram-accent);animation:gramBeat .62s ease-in-out infinite alternate}
+.gramMini b:nth-child(2){height:19px;animation-delay:-.36s}
+.gramMini b:nth-child(3){height:14px;animation-delay:-.16s}
+@keyframes gramSpin{to{transform:rotate(1turn)}}
+@keyframes gramBeat{to{transform:scaleY(.33)}}
+@media(max-width:540px){
+ dialog.gram{width:100%;max-width:100%;margin:auto 0 0;max-height:calc(100dvh - max(14px,env(safe-area-inset-top,0px)));border:0;border-top:1px solid var(--gram-rule);border-radius:18px 18px 0 0}
+ .gramInside{padding-inline:20px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+ .gramNow{gap:14px;padding:17px 0 6px}
+ .gramDisc{width:clamp(70px,21vw,96px);font-size:17px}
+ .gramNow h3{font-size:clamp(19px,5.3vw,23px)}
+ .gramNow p[lang]{font-size:16px}
+ .gramCredit{margin-top:4px}
+ .gramTransport{gap:23px}
+ .gramSettings{padding:3px 0 6px}
+ .gramList button{grid-template-columns:25px 1fr 36px}
+ .gramMini{right:10px;bottom:calc(var(--dock-height,0px) + 9px);padding:0 1px}
+ .gramMini [data-tune=expand]{padding:0}
+ .gramMini span{display:none}
+}
+@media(max-width:350px),(max-height:640px){
+ .gramInside{padding-inline:15px}
+ .gramHead{padding-block:4px 1px}
+ .gramDisc{width:67px}
+ .gramNow{padding-top:12px;gap:11px}
+ .gramTransport{margin-block:0}
+ .gramVolume input[type=range]{width:78px}
+ .gramStory{margin-top:2px}
+ .gramSettings{padding-bottom:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .gram[open]{animation:gramReveal .24s ease-out}
+ @keyframes gramReveal{from{opacity:.2;transform:translateY(15px)}}
+}
+@media(prefers-reduced-motion:reduce){.gramDisc::after,.gramMini b{animation:none}}
+.gram .gramCues{gap:6px 12px;margin-top:10px}
+.gramCues button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding-inline:10px;border:1px solid var(--gram-rule);color:#e6cfb7;font-size:13px;font-variant-numeric:tabular-nums}
+.gramCues button:hover{border-color:var(--gram-accent)}
+.gramCues button svg{color:var(--gram-accent)}
+@media(max-width:365px){.gram .gramCues{gap:6px}.gramCues button{padding-inline:7px}}
+
+body:has(dialog[open]) .gramMini{display:none}
+
