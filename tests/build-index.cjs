@@ -30,9 +30,23 @@ function directory(){
  }
  return items
 }
-module.exports={loadVolume,pages,directory}
+function atlas(){
+ const ctx=vm.createContext({ATLAS:[]})
+ ctx.window=ctx
+ for(const [,file] of fs.readFileSync('world.html','utf8').matchAll(/<script src="(data\/atlas-[a-z]+\.js)"/g)){
+  vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file})
+ }
+ return JSON.parse(JSON.stringify(ctx.ATLAS))
+}
+function worldDirectory(){
+ return atlas().map(({id,title,region,period,chapters,question,sections},i)=>({
+  id,title,region,date:period,chapters,question,order:i+1,topic:region,headings:sections.map(s=>s.title)
+ }))
+}
+module.exports={loadVolume,pages,directory,atlas,worldDirectory}
 if(require.main===module){
  const items=directory()
- fs.writeFileSync('data/directory.js','// 生成方式见 tests/build-index.cjs\nwindow.HISTORY_DIRECTORY=[\n'+items.map(t=>JSON.stringify(t)).join(',\n')+'\n]\n')
+ const exportList=(name,rows)=>'window.'+name+'=[\n'+rows.map(t=>JSON.stringify(t)).join(',\n')+'\n]\n'
+ fs.writeFileSync('data/directory.js','// 生成方式见 tests/build-index.cjs\n'+exportList('HISTORY_DIRECTORY',items)+exportList('WORLD_DOSSIERS',worldDirectory()))
  console.log('跨卷目录共',items.length,'条')
 }

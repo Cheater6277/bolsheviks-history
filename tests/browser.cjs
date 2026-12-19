@@ -291,9 +291,14 @@ async function check(browser,width) {
  assert.ok(Math.abs(restored-pos)<20,'阅读位置未恢复')
  const issues=await p.evaluate(async()=>{
   const issues=[]
-  const set=new Set(['guide','world','sound','explore','home','people','archive','events','essays','archive/photos','archive/refs',...available.map(t=>t.key),...[...PAIRS,...bridges].map(p=>'archive/compare/'+p.slice(0,2).join('/'))])
+  const set=new Set(['guide','sound','explore','home','people','archive','events','essays','archive/photos','archive/refs',...available.filter(t=>t.type!=='world').map(t=>t.key),...[...PAIRS,...bridges].map(p=>'archive/compare/'+p.slice(0,2).join('/'))])
   for(const href of set){
    history.replaceState(null,'','#'+href);route()
+   if(!document.querySelector('#header a[href="world.html"]'))issues.push('missing companion link '+href)
+   if(href.startsWith('chapter/')){
+    const expected=WORLD_DOSSIERS.filter(t=>t.chapters.includes(Number(href.split('/')[1])))
+    for(const c of expected)if(!document.querySelector('main a[href="world.html#'+c.id+'"]'))issues.push('missing '+c.id+' '+href)
+   }
    if(href.startsWith('event/')||href.startsWith('person/')){
      if(!document.querySelector('.tree .branch:nth-child(3)')||!document.querySelector('.clue blockquote'))issues.push('线索不足 '+href)
    }
