@@ -71,7 +71,7 @@ const db={
 let favorites=db.read('saved',[]),last=db.read('last',null),timer,rail=0,activePage,filter='',searchTerm=''
 const available=Object.entries(groups).flatMap(([type,items])=>items.map(item=>({type,item,key:type+'/'+item.id})))
 prepareExperience()
-const headNav=active=>join(Object.entries(nav),([key,label])=>`<a href="#${key}" ${active===key?'class="active" aria-current="page"':''}>${label}</a>`)
+const headNav=active=>join(Object.entries(nav),([key,label])=>`<a href="${key==='world'?'world.html':'#'+key}" ${active===key?'class="active" aria-current="page"':''}>${label}</a>`)
 function refreshHeader(active){
   $('#header').innerHTML=`<div class="wrap top"><div class="series">${brand}${otherVolume}</div><nav aria-label="主导航">${headNav(active)}</nav><div class="tools"><button data-action="music" aria-label="听歌" title="俄罗斯民歌">${icon("music",21)}</button><button data-action="search" aria-label="搜索" title="搜索 ( / )">${icon('search',22)}</button><i></i><button data-action="saved" title="我的收藏" aria-label="我的收藏">${icon('bookmark',21)}<span>我的收藏</span></button><button class="mobile" data-action="menu" aria-label="菜单">${icon('menu',23)}</button></div></div>`
 }
@@ -192,6 +192,7 @@ function reading(c,isCh){
  ${isCh?`<section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(id=>get('person',id)),p=>`<a href="#person/${p.id}"><img src="${p.src}" alt="">${p.name}</a>`)}</div></section>
  <section class="related">${headLine('本章事件')}${join(related,eventRow)}</section>
  <section class="related">${headLine('相关专题')}${join(ESSAYS.filter(e=>e.chapters.includes(c.id)),e=>`<a class="inlineLink" href="#essay/${e.id}"><span>${e.tag}</span>${e.title}${icon('next',17)}</a>`)}</section>
+ ${worldLinks(c.id)}
  <nav class="endNav">${c.id>offset+1?`<a href="#chapter/${c.id-1}">${icon('prev',18)}上一章</a>`:previousVol?`<a href="${previousVol.file}#chapter/${offset}">${icon('prev',18)}第${numeral[previousVol.no]}卷末章</a>`:'<a href="#home">回到首页</a>'}<a href="${next?'#chapter/'+next.id:followingVol?followingVol.file+'#chapter/'+followingVol.first:'#essays'}">${next?'下一章 · '+next.title:followingVol?'进入第'+numeral[followingVol.no]+'卷 · '+followingVol.title:'延伸阅读 · 思想专题'} ${icon('next',18)}</a></nav>`:`<section class="related">${headLine('回到主线')}${links(c.chapters)}</section>`}
  </div></article><div id="progress"></div>`
 }
@@ -254,7 +255,7 @@ function results(mode){
  if(mode==='search'&&$('[data-scope=all][aria-pressed=true]',panel))return searchOutside()
  const saved=mode==='saved',q=searchTerm.toLocaleLowerCase().trim()
  const records=saved?favorites.map(k=>available.find(r=>r.key===k)).filter(Boolean):available.filter(({item})=>q.split(/\s+/).every(w=>Object.values(item).flat(3).join(' ').toLocaleLowerCase().includes(w)))
- $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length}</small>`+join(records,({type,item:t,key})=>`<div class="result"><a href="#${key}"><span>${labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
+ $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length}</small>`+join(records,({type,item:t,key})=>`<div class="result"><a href="${type==='world'?'world.html#'+t.id:'#'+key}"><span>${labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
 }
 function show(name){
  switch(name){
@@ -307,9 +308,13 @@ function route(){
  let [page,detail,a,b]=location.hash.slice(1).split('/')
  let t=Object.hasOwn(groups,page)?get(page,detail):null
  if(!t&&!validPages.has(page))page='home'
+ if(page==='world'){
+   location.replace('world.html'+(t?'#'+t.id:''))
+   return
+ }
  activePage=(paths[page]||page).split('/')[0]
  refreshHeader(activePage)
- document.title=(t?.title||t?.name||(page==='home'?volumeTitle:nav[page]))+' · 布尔什维克 1914—1949'
+ document.title=(t?.title||t?.name||(page==='home'?volumeTitle:pageNames[page]||'生活与支线'))+' · 布尔什维克 1914—1949'
  if(page==='archive'&&detail==='compare')document.title='文献对读 · '+document.title
  if(page==='chapter'){
    last=t.id

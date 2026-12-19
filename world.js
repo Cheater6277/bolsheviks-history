@@ -1,0 +1,282 @@
+'use strict'
+const $ = q => document.querySelector(q)
+const list = (items,fn) => items.map(fn).join('')
+const pad = n => String(n).padStart(2,'0')
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
+const original = (type,id) => HISTORY_DIRECTORY.find(e=>e.type===type && e.id===id)
+const href = e => (e.vol===1?'index':'volume-'+e.vol)+'.html#'+e.type+'/'+e.id
+const external = (link,label) => `<a target="_blank" rel="noopener noreferrer" href="${esc(link)}">${esc(label)} ↗</a>`
+const imageArchive = 'https://commons.wikimedia.org/wiki/File:'
+const images = {
+ rapallo:{src:'assets/world/rapallo.jpg',title:'德国总理维尔特与苏俄代表团',date:'1922.04',credit:'Bundesarchiv, Bild 183-R14433',license:'CC BY-SA 3.0 DE',terms:'https://creativecommons.org/licenses/by-sa/3.0/de/',url:imageArchive+'Bundesarchiv_Bild_183-R14433,_Vertrag_von_Rapallo.jpg'},
+ 'east-europe':'v4-winter',
+ 'hungary-balkans':{src:'assets/world/budapest.jpg',title:'布达佩斯，拉科齐大街上的五一游行',date:'1919.05.01',credit:'FOTO:FORTEPAN / Péchy László · 75873',license:'CC BY-SA 3.0',terms:'https://creativecommons.org/licenses/by-sa/3.0/',url:imageArchive+'Rákóczi_út,_1919._május_1-i_felvonulás._Fortepan_75873.jpg'},
+ 'fascism-spain':{src:'assets/world/madrid.jpg',title:'马德里郊区的国民军士兵',date:'1937.03（据图录）',credit:'波兰国家数字档案馆 · Concern Illustrated Daily Courier',license:'公共领域',url:imageArchive+'Nationalist_soldiers_raiding_Madrid,_March_1937.jpg'},
+ 'collective-security':'v4-pact','united-states':'ration','china-japan':'v2-canton',
+ 'central-asia':'v3-turk','iran-middle-east':'v4-convoy','culture-everyday':'v4-radio'
+}
+function picture(c){
+ const img=images[c.id]
+ return typeof img==='string'?original('photo',img):img
+}
+const books=window.ATLAS
+const read = (label,d) => {
+ try{return JSON.parse(localStorage.getItem('history-atlas-'+label))??d}catch{return d}
+}
+function save(label,data){
+ try{localStorage.setItem('history-atlas-'+label,JSON.stringify(data))}catch{}
+}
+const panel=$('#panel')
+const sizes=[16,18,20,22,24]
+let size=read('size',1),night=read('night',false),active=null
+function typography(){
+ document.documentElement.style.setProperty('--body-size',(sizes[size]||18)+'px')
+ document.documentElement.classList.toggle('night',night)
+}
+typography()
+const row=(c,i)=>`<li><a href="#${c.id}">
+ <span class="ordinal">${pad(i+1)}</span>
+ <img src="${picture(c).src}" loading="lazy" alt="">
+ <div class="rowText"><small>${c.period}　/　${esc(c.region)}</small><h3>${esc(c.title)}</h3><p>${esc(c.question)}</p></div>
+ <span aria-hidden="true" class="arrow">↗</span></a></li>`
+$('#chapters').innerHTML=list(books,row)
+
+function photoLine(c,img){
+ const credit=img.credit?external(img.url,img.credit)+' · '+(img.terms?external(img.terms,img.license):img.license):`<a href="${href(img)}">原图与出处 ↗</a>`
+ return `<figure class="plate"><button data-action="photo" aria-label="查看整幅照片"><img src="${img.src}" alt="${esc(img.title)}"></button><figcaption>${esc(img.date)}　${esc(img.title)}<br>${credit}</figcaption></figure>`
+}
+function sourceList(c,ids){
+ return list(ids,n=>{
+   const [label,url,note]=c.sources[n-1]
+   return `<div class="reference"><span>${pad(n)}</span><div>${external(url,label)}<p>${esc(note)}</p></div></div>`
+ })
+}
+const localLink=(c,id,title)=>`<a href="#${c.id}/${id}">${esc(title)}</a>`
+function sectionsNav(c){
+ return `<nav class="localNav" aria-label="本章小节">${list(c.sections,(s,i)=>localLink(c,i+1,s.title))}${localLink(c,'voices','两份材料对读')}${localLink(c,'sources','出处与延伸阅读')}</nav>`
+}
+function related(c){
+ return list(c.chapters,id=>{
+  const ch=original('chapter',id)
+  return `<a href="${href(ch)}"><span>第 ${pad(id)} 章</span>${esc(ch.title)} ↗</a>`
+ })
+}
+function article(c){
+ const i=books.indexOf(c),next=books[i+1],prev=books[i-1]
+ const length=[c.lead,...c.sections.flatMap(s=>s.paragraphs),c.closing].join('').length
+ return `<article class="reader frame">
+  <div class="opener">
+   <div><a class="crumb" href="#contents">← 全册目录</a>
+   <div class="folio">第 ${pad(i+1)} 章 <em>/</em> ${c.period}</div>
+   <h1>${esc(c.title)}</h1><p>${esc(c.question)}</p>
+   <small>${esc(c.region)}　·　约 ${Math.ceil(length/280)} 分钟</small></div>
+   ${photoLine(c,picture(c))}
+  </div>
+  <div class="layout">
+   <aside><div class="margin"><b>本章目录</b>${sectionsNav(c)}</div></aside>
+   <div class="copy">
+    <p class="lede">${esc(c.lead)}</p>
+    ${list(c.sections,(s,j)=>`<section data-part="${j+1}">
+     <h2><small>${pad(j+1)}</small>${esc(s.title)}</h2>
+     ${list(s.paragraphs,t=>`<p>${esc(t)}</p>`)}
+     <details class="refs"><summary>本节依据 · ${s.refs.length}</summary>${sourceList(c,s.refs)}</details>
+    </section>`)}
+    <p class="closing">${esc(c.closing)}</p>
+    <section data-part="voices" class="voices">
+     <div class="folio">史料对读 <em>/</em> 中文转述</div>
+     <h2>两份材料，两个立场</h2>
+     ${list(c.voices,v=>`<div><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p>${external(c.sources[v.ref-1][1],'查看出处 '+pad(v.ref))}</div>`)}
+    </section>
+    <section data-part="sources" class="more">
+     <details class="refs"><summary>全章出处与说明 · ${c.sources.length}</summary>${sourceList(c,c.sources.map((_,n)=>n+1))}</details>
+     <details><summary>对照四卷主线 · ${c.chapters.length}</summary>${related(c)}</details>
+    </section>
+    <nav class="turn"><a href="${prev?'#'+prev.id:'#contents'}">← ${prev?'上一章':'目录'}</a>
+     <a href="${next?'#'+next.id:'#book'}">${next?'下一章 · '+esc(next.title):'返回别册首页'} →</a>
+    </nav>
+   </div>
+  </div></article>`
+}
+function openPanel(title,html){
+ $('#panelTitle').textContent=title
+ $('#body').innerHTML=html
+ panel.showModal()
+ panel.scrollTop=0
+}
+function search(value){
+ const term=value.toLowerCase().trim()
+ const hits=[]
+ for(const [i,c] of books.entries()){
+  const places=[['',c.title,[c.title,c.region,c.period,c.question,c.lead]],
+   ...c.sections.map((s,n)=>[n+1,s.title,[s.title,...s.paragraphs]]),
+   ['voices','结语与史料对读',[c.closing,...c.voices.flatMap(v=>[v.name,v.text])]],
+   ['sources','出处与说明',c.sources.flatMap(([t,,note])=>[t,note])]]
+  for(const [part,name,lines] of places){
+   const line=lines.find(t=>t.toLowerCase().includes(term))
+   if(line===undefined)continue
+   const at=line.toLowerCase().indexOf(term),lo=Math.max(0,at-24),hi=at+term.length+44
+   const context=term?`<p>${lo?'…':''}${esc(line.slice(lo,at))}<mark>${esc(line.slice(at,at+term.length))}</mark>${esc(line.slice(at+term.length,hi))}${line.length>hi?'…':''}</p>`:''
+   hits.push(`<a href="#${c.id}${part?'/'+part:''}"><small>${pad(i+1)}　${esc(c.region)}</small><strong>${esc(name)}</strong>${context}</a>`)
+   if(!term)break
+  }
+ }
+ $('#count').textContent=term?'找到 '+hits.length+' 处相关内容':'按章浏览'
+ $('#results').innerHTML=hits.join('')
+}
+function settings(){
+ const selected=(v,current)=>`aria-pressed="${v===current}"`
+ $('#body').innerHTML=`<div class="option"><h3>正文字号</h3>${list(sizes,(s,i)=>`<button data-size="${i}" ${selected(i,size)}>${s}</button>`)}</div>
+ <div class="option"><h3>纸张</h3><button data-theme="day" ${selected(false,night)}>浅色</button><button data-theme="night" ${selected(true,night)}>夜读</button></div>
+ <p class="sample">一个要改变世界的政权，怎样被世界改变？</p>`
+}
+function menu(){
+ openPanel('阅读目录',`${active?`<h3>${esc(active.title)}</h3>${sectionsNav(active)}`:''}
+ <div class="menuList"><a href="#contents">全册目录</a>
+ ${list(books,(c,i)=>`<a href="#${c.id}" ${c===active?'aria-current="page"':''}>${pad(i+1)}　${esc(c.title)}</a>`)}
+ <a href="index.html#guide">返回四卷主线 ↗</a></div>`)
+}
+function explainPhoto(){
+ const img=picture(active)
+ openPanel('完整图像',`<figure><a href="${img.src}" target="_blank" rel="noopener"><img src="${img.src}" alt="${esc(img.title)}"></a><figcaption>${esc(img.title)} · ${esc(img.date)}　点图查看原尺寸 ↗</figcaption></figure>`)
+}
+const actions={
+ contents:menu,photo:explainPhoto,close:()=>panel.close(),
+ music:()=>window.historyMusic.open(),
+ foreword(){
+  openPanel('序言 · 盟友能说不吗？',`<div class="preface">
+   <p>一边是德国工兵代表投下的选票，另一边是哈尔滨铁路工人等了四五年也没分到的公房。两件事相隔万里，却都让莫斯科碰到一个难题。革命希望全世界的工人有能力决定自己的命运。等到他们真能自己作决定，还愿不愿意听从莫斯科？</p>
+   <p>在<a href="#rapallo/1">柏林</a>，许多工兵代表决定把权力交给普选产生的议会。他们认为自己正在保卫多年争得的权利。布尔什维克期待的德国革命，就这样在革命者自己的会场里改变了方向。在<a href="#china-japan/4">哈尔滨</a>，中国共产党人希望苏联管理的铁路能给工人运动带来便利。要让工人相信国际主义，得先回答为什么俄籍同事能比自己早几年住进公房。</p>
+   <p>从这两处往下读，便能看出俄国革命的处境如何改变了它自己的目标。为了等到国外的革命，它必须先把工厂开下去。要让工厂开下去，它开始依靠国外现存的政府、银行和工程师。原来要改变的那套国际秩序，也成了维持它生存的条件。对方什么时候罢工，突然有了两种意义。</p>
+   <p>这种矛盾值得用黑格尔的承认问题来追问。要得到一个自由伙伴的支持，就得承认对方有拒绝的能力。若预先用驻军、撤换领导人或控制选举排除拒绝，剩下的服从还能让人相信这段同盟安全吗？<a href="#hungary-balkans/6">铁托的答复</a>和<a href="#collective-security/3">波兰的过境难题</a>可以放在一起读。</p>
+   <p>最后一章回到苏联的工厂。前九章里要求自己作决定的人，有时是一整个国家，有时是一座城。到了<a href="#culture-everyday/4">维丘加</a>，他们只想开一次全厂大会。</p>
+   <a href="#rapallo">进入第一章　等来的德国人 →</a>
+  </div>`)
+ },
+ search(){
+  openPanel('搜索全册','<input type="search" placeholder="试试「孙中山」或「铁幕」" aria-label="输入关键词" maxlength="100"><p id="count" role="status"></p><div id="results"></div>')
+  const field=$('#panel input')
+  field.oninput=()=>search(field.value)
+  field.focus()
+  search('')
+ },
+ type(){openPanel('阅读设置','');settings()}
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(a){
+  if(panel.open)panel.close()
+  if(a.hash && a.href===location.href){e.preventDefault();locate(a.hash)}
+  return
+ }
+ if(e.target===panel){panel.close();return}
+ const button=e.target.closest('button')
+ if(!button)return
+ const d=button.dataset
+ if(d.action)actions[d.action]?.()
+ if(d.size!==undefined||d.theme){
+  const landmark=[...document.querySelectorAll('.copy p')].find(el=>el.getBoundingClientRect().bottom>80)
+  const before=landmark?.getBoundingClientRect().top
+  if(d.theme)night=d.theme==='night'
+  else size=Number(d.size)
+  save('size',size);save('night',night)
+  typography();settings()
+  if(landmark)window.scrollBy(0,landmark.getBoundingClientRect().top-before)
+  $('#body button['+(d.theme?'data-theme="'+d.theme:'data-size="'+size)+'"]').focus()
+ }
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!$('dialog[open]')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  e.preventDefault()
+  actions.search()
+ }
+})
+history.scrollRestoration='manual'
+let currentKey,parts=[],busy=false
+const positions=new Map()
+function locate(hash){
+ const [,part]=hash.split('/')
+ let target=null
+ if(active){
+  if(part==='resume'){
+   const saved=read('resume',{})
+   if(saved.id===active.id){
+    const landmark=parts[saved.n]
+    if(landmark){
+     const box=landmark.getBoundingClientRect()
+     scrollBy(0,box.top+box.height*saved.p-85)
+     return
+    }
+   }
+  }
+  if(part)target=parts.find(el=>el.dataset.part===part)
+  if(target&&part==='sources')target.querySelector('details').open=true
+ }else if(hash==='#contents')target=$('#contents')
+ if(target)target.scrollIntoView()
+ else scrollTo(0,0)
+}
+function remember(){
+ if(currentKey)positions.set(currentKey,scrollY)
+ if(!active||busy||!parts.length)return
+ let n=parts.findLastIndex(el=>el.getBoundingClientRect().top<=85)
+ const box=parts[n]?.getBoundingClientRect()
+ save('resume',{id:active.id,n,p:box?(85-box.top)/box.height:0})
+}
+function progress(){
+ const max=document.documentElement.scrollHeight-innerHeight
+ $('#line').style.width=(active&&max?Math.max(0,Math.min(100,100*scrollY/max)):0)+'%'
+ if(active){
+  const current=parts.filter(el=>el.dataset.part&&el.getBoundingClientRect().top<innerHeight*.38).at(-1)
+  document.querySelectorAll('.margin a').forEach(a=>a.classList.toggle('here',a.hash==='#'+active.id+'/'+current?.dataset.part))
+ }
+}
+function render(){
+ remember()
+ busy=true
+ if(panel.open)panel.close()
+ const hash=location.hash
+ const id=hash.slice(1).split('/')[0]
+ const chapter=books.find(c=>c.id===id)
+ if(!history.state?.worldKey)history.replaceState({worldKey:Math.random().toString(36).slice(2)},'')
+ currentKey=history.state.worldKey
+ const key=currentKey
+ if(chapter!==active){
+  $('#reading').innerHTML=chapter?article(chapter):''
+  parts=Array.from(document.querySelectorAll('.copy>.lede,.copy>section,.copy>.closing'))
+ }
+ active=chapter
+ $('#book').hidden=!!active
+ $('#reading').hidden=!active
+ document.querySelector('.skip').href=active?'#'+active.id+'/1':'#contents'
+ document.title=active?active.title+' · 世界与苏联':'世界与苏联 · 布尔什维克国际史别册'
+ if(!active){
+  const last=read('resume',{})
+  const recent=books.find(b=>b.id===last.id)
+  const link=$('#start')
+  if(recent){
+   link.href='#'+recent.id+'/resume'
+   link.innerHTML='续读第 '+pad(books.indexOf(recent)+1)+' 章 <span>→</span>'
+  }
+ }
+ $('#main').focus({preventScroll:true})
+ const restored=positions.get(key)
+ const anchor=()=>{if(restored!=null)scrollTo(0,restored);else locate(hash)}
+ anchor()
+ progress()
+ const start=scrollY
+ document.fonts.ready.then(()=>{
+  if(key!==currentKey)return
+  if(Math.abs(scrollY-start)<4)anchor()
+  busy=false
+  progress()
+  remember()
+ })
+}
+let task=0
+addEventListener('scroll',()=>{
+ if(task)return
+ task=requestAnimationFrame(()=>{task=0;progress();remember()})
+},{passive:true})
+addEventListener('resize',progress)
+addEventListener('pagehide',remember)
+addEventListener('hashchange',render)
+render()
