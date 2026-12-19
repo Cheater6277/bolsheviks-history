@@ -24,6 +24,30 @@ const signatures={
  letter:'<path d="M5 15H63V54H5Z M5 15 34 38 63 15 M5 54 25 31 M63 54 43 31 M32 48H47 M40 44H47M10 22V30"/>'
 }
 const motif=m=>`<svg class="motif" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${signatures[m]}</svg>`
+function argumentHome(){
+ const a=window.CORE_ARGUMENT,v=window.VOLUME_ARGUMENTS[current.no]
+ return `<section class="wrap coreArgument"><div class="coreEyebrow">本卷论题 · ${years}</div><h2>${v.title}</h2><p class="coreThesis">${v.thesis}</p><p>${v.turn}</p><div class="coreActions"><a href="#guide">先读四卷总论 ${icon('next',17)}</a><a href="#chapter/${last||current.first}">进入本卷第一章 ${icon('next',17)}</a></div></section>`
+}
+function secondaryGateways(){
+ return `<section class="wrap secondaryGateways"><div><small>主线之外</small><h2>需要时，再把地图展开</h2><p>国际关系、生活文化、人物与轶闻不再插入正文。它们各自成为独立专题，并从相关章节反向连接。</p></div><nav><a href="#world">世界与苏联 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#people">人物专题 ${icon('people',17)}</a></nav></section>`
+}
+function coreGuide(){
+ const a=window.CORE_ARGUMENT
+ return `<article class="wrap coreGuide">${introTop('四卷总论')}<h1>${a.title}</h1><p class="coreDek">${a.dek}</p><p class="coreLead">${a.lead}</p><div class="propositionList">${join(a.propositions,([title,text],i)=>`<section><span>${pad(i+1)}</span><div><h2>${title}</h2><p>${text}</p></div></section>`)}</div><aside class="methodNote"><small>阅读方法</small><p>${a.method}</p></aside><div class="volumeArguments">${join(volumes,v=>{const x=window.VOLUME_ARGUMENTS[v.no];return `<a href="${dest(v.no)}"><small>第${numeral[v.no]}卷 · ${v.period}</small><h2>${x.title}</h2><p>${x.thesis}</p><strong>进入本卷 ${icon('open',16)}</strong></a>`})}</div></article>`
+}
+function worldCard(t){
+ return `<a class="worldCard" href="#world/${t.id}"><small>${t.region} · ${t.period}</small><h2>${t.title}</h2><p>${t.question}</p>${icon('next',17)}</a>`
+}
+function worldIndex(){
+ return `<article class="wrap worldIndex">${introTop('独立专题')}<h1>世界与苏联</h1><p class="atlasSub">这些内容解释外部世界怎样改变苏联的可行动范围。它们不再打断主线；想追问边界、外交、革命输出或日常文化时，再从这里进入。</p><div class="worldGrid">${join(window.WORLD_DOSSIERS,worldCard)}</div></article>`
+}
+function worldScreen(t){
+ return `<article class="wrap worldScreen"><div class="actions"><a href="#world">${icon('back',16)}全部国际专题</a></div><header><small>${t.region} · ${t.period}</small><h1>${t.title}</h1><p>${t.question}</p></header><p class="lead">${t.lead}</p>${join(t.sections,([title,text])=>`<section class="prose"><h2>${title}</h2><p>${text}</p></section>`)}<section class="worldLinks"><h2>回到相关主线</h2>${links(t.chapters.filter(id=>get('chapter',id)))}</section><details class="sources" open><summary>专题来源 ${icon('down',16)}</summary>${join(t.refs,([label,url,note])=>`<div class="ref">${ext(url,label)}<p>${note}</p></div>`)}</details></article><div id="progress"></div>`
+}
+function soundArchive(){
+ const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
+ return `<article class="wrap soundArchive">${introTop('独立专题')}<h1>声音档案</h1><p class="coreLead">音乐从首页退到这里。阅读时不自动播放；你可以主动打开本站四首有明确授权或自行编配的录音。红旗歌舞团的商业录音不复制进仓库，以下曲目作为导听，链接到演出团体或文化机构页面。</p><button class="soundOpen" data-action="music">${icon('music',22)} 打开本站唱片机</button><div class="soundList">${join(classics,([cn,ru,note],i)=>`<article><span>${pad(i+1)}</span><div><h2>${cn}</h2><p lang="ru">${ru}</p><p>${note}</p></div></article>`)}</div><aside class="methodNote"><small>版权说明</small><p>曲谱进入公版，不等于具体录音进入公版。本站只把具有明确许可或自行制作的音频作为背景音乐；亚历山德罗夫红旗歌舞团的经典演绎保留为外部导听，避免未经许可重新分发。</p><a class="ext" href="https://redarmychorus.mil.ru/" target="_blank" rel="noopener noreferrer">亚历山德罗夫歌舞团官方网站 ${icon('open',15)}</a></aside></article>`
+}
 function pathCard(t){
  return `<a class="pathCard" href="#path/${t.id}"><span class="stampArt">${motif(t.motif)}</span><div><small>${t.tag}　 /　跨越四卷</small><h3>${t.title}</h3></div>${icon('next',18)}</a>`
 }
@@ -380,7 +404,9 @@ function recallScreen(key){
  try{return JSON.parse(sessionStorage.getItem(prefix+'resume-'+key))}catch{return null}
 }
 function originBody(page,t,detail,a,b){
- if(page==='guide')return guide()
+ if(page==='guide')return coreGuide()
+ if(page==='world')return t?worldScreen(t):worldIndex()
+ if(page==='sound')return soundArchive()
  if(page==='explore')return explore()
  if(page==='path')return pathScreen(t)
  if(page==='trail')return storyScreen(t)

@@ -51,10 +51,11 @@ function partner(t){
  const chapter=CHAPTERS.find(c=>c.docs.includes(t.id))
  return chapter?.docs.find(d=>d!==t.id)||DOCS.find(d=>d.id!==t.id).id
 }
-const groups={chapter:CHAPTERS,person:PEOPLE,event:EVENTS,doc:DOCS,photo:PHOTOS,essay:ESSAYS,path:trips,trail:stories.filter(t=>t.vol===current.no)}
-const labels={chapter:'历史主线',person:'历史人物',event:'关键事件',doc:'原始文献',photo:'图像档案',essay:'思想专题',trail:'时代侧面',path:'跨卷路线'}
-const paths={chapter:'home',person:'people',event:'events',doc:'archive',photo:'archive/photos',essay:'essays',trail:'explore',path:'explore'}
-const nav={home:'本卷',guide:'四卷导读',explore:'探索支线',people:'人物',events:'事件',essays:'专题',archive:'档案'}
+const groups={chapter:CHAPTERS,person:PEOPLE,event:EVENTS,doc:DOCS,photo:PHOTOS,essay:ESSAYS,path:trips,trail:stories.filter(t=>t.vol===current.no),world:window.WORLD_DOSSIERS||[]}
+const labels={chapter:'历史主线',person:'历史人物',event:'关键事件',doc:'原始文献',photo:'图像档案',essay:'思想专题',trail:'时代侧面',path:'跨卷路线',world:'国际专题'}
+const paths={chapter:'home',person:'people',event:'events',doc:'archive',photo:'archive/photos',essay:'essays',trail:'explore',path:'explore',world:'world'}
+const nav={home:'主线',guide:'总论',world:'世界与苏联',sound:'声音',people:'人物',archive:'档案'}
+const validPages=new Set([...Object.keys(nav),'explore','events','essays'])
 const pageNames={...nav,people:'历史人物',events:'关键事件',essays:'思想专题',archive:'史料档案'}
 const get=(type,id)=>groups[type]?.find(i=>i.id==id)
 const pic=id=>get('photo',id)
@@ -95,7 +96,7 @@ function home(){
       </div>
       <a class="credit" href="#photo/speech" aria-label="查看封面拼贴的原始照片及说明" title="查看封面拼贴的原始照片及说明">${icon('photo',16)}封面原图 · 莫斯科，1920 年 5 月${icon('open',13)}</a>
     </div></section>`) + `
-    ${tripHome()}
+    ${argumentHome()}
     <section class="wrap timeline">
       ${headLine('历史主线',`<button data-action="toc" class="toc">${icon('list',17)}全部章节</button><div class="transit"><button data-action="earlier" aria-label="上一组章节">${icon('prev')}</button><button data-action="later" aria-label="下一组章节">${icon('next')}</button></div>`)}
       <div class="rail">${join(CHAPTERS,c=>`<a class="chapterTile" href="#chapter/${c.id}">
@@ -103,8 +104,7 @@ function home(){
         <div class="tileIn"><small>第${numeral[c.id]}章</small><h3>${c.title}</h3></div></div>
       </a>`)}</div>
     </section>
-    ${tripPreview()}
-    ${listenShelf()}
+    ${secondaryGateways()}
     ${extended?debate():''}
     <section class="wrap more">${headLine('思想专题','<a class="moreLink" href="#essays">全部专题 '+icon('next',18)+'</a>')}<div class="essayGrid">${join(ESSAYS.slice(0,2),essayCard)}</div></section>
     <section class="wrap more">${headLine('历史人物','<a class="moreLink" href="#people">全部人物 '+icon('next',18)+'</a>')}<div class="peopleGrid">${join(PEOPLE.slice(0,5),personCard)}</div></section>
@@ -186,13 +186,13 @@ function reading(c,isCh){
  <div class="readHead">${poster(c.photo,'',false)}<div><small>${isCh?'第'+pad(c.id)+'章　/　'+c.range:'思想专题　/　'+c.tag}</small><h1>${c.title}</h1><p>${c.question||c.sub}</p></div></div>
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
  <div class="measure"><p class="lead">${c.lead}</p>
- ${join(c.sections||c.body,(part,i)=>textSections(part)+(extended&&isCh?chapterTool(c.id,i):'')+(i===0&&isCh?chapterFork(c):'')+(i===0?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):''):i===1?(isCh?lens(c):docExcerpt(c.docs[0])):''))}
+ ${join(c.sections||c.body,(part,i)=>textSections(part)+(extended&&isCh?chapterTool(c.id,i):'')+(i===0?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):''):i===1?(isCh?lens(c):docExcerpt(c.docs[0])):''))}
  ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2><p>${words}</p>${sources(refs)}</section>`:''}
  <section class="related">${headLine('文献对读', '<a class="moreLink" href="#archive/compare/'+(isCh?PAIRS[c.id-1-offset]:c.docs).slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}${join(c.docs.map(id=>get('doc',id)),docRow)}${join(bridges.filter(b=>b[4]===c.id),([a,b,q])=>`<a class="inlineLink across" href="#archive/compare/${a}/${b}"><span>跨卷对读</span>${q}${icon('next',17)}</a>`)}</section>
  ${isCh?`<section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(id=>get('person',id)),p=>`<a href="#person/${p.id}"><img src="${p.src}" alt="">${p.name}</a>`)}</div></section>
  <section class="related">${headLine('本章事件')}${join(related,eventRow)}</section>
  <section class="related">${headLine('相关专题')}${join(ESSAYS.filter(e=>e.chapters.includes(c.id)),e=>`<a class="inlineLink" href="#essay/${e.id}"><span>${e.tag}</span>${e.title}${icon('next',17)}</a>`)}</section>
- ${relatedTrails(c)}<nav class="endNav">${c.id>offset+1?`<a href="#chapter/${c.id-1}">${icon('prev',18)}上一章</a>`:previousVol?`<a href="${previousVol.file}#chapter/${offset}">${icon('prev',18)}第${numeral[previousVol.no]}卷末章</a>`:'<a href="#home">回到首页</a>'}<a href="${next?'#chapter/'+next.id:followingVol?followingVol.file+'#chapter/'+followingVol.first:'#essays'}">${next?'下一章 · '+next.title:followingVol?'进入第'+numeral[followingVol.no]+'卷 · '+followingVol.title:'延伸阅读 · 思想专题'} ${icon('next',18)}</a></nav>`:`<section class="related">${headLine('回到主线')}${links(c.chapters)}</section>`}
+ <nav class="endNav">${c.id>offset+1?`<a href="#chapter/${c.id-1}">${icon('prev',18)}上一章</a>`:previousVol?`<a href="${previousVol.file}#chapter/${offset}">${icon('prev',18)}第${numeral[previousVol.no]}卷末章</a>`:'<a href="#home">回到首页</a>'}<a href="${next?'#chapter/'+next.id:followingVol?followingVol.file+'#chapter/'+followingVol.first:'#essays'}">${next?'下一章 · '+next.title:followingVol?'进入第'+numeral[followingVol.no]+'卷 · '+followingVol.title:'延伸阅读 · 思想专题'} ${icon('next',18)}</a></nav>`:`<section class="related">${headLine('回到主线')}${links(c.chapters)}</section>`}
  </div></article><div id="progress"></div>`
 }
 const references=refs=>'<div class="references"><h3>资料来源</h3>'+join(refs,r=>ext(r.url,r.title))+'</div>'
@@ -306,7 +306,7 @@ function route(){
  filter=restore?.filter||''
  let [page,detail,a,b]=location.hash.slice(1).split('/')
  let t=Object.hasOwn(groups,page)?get(page,detail):null
- if(!t&&!Object.hasOwn(nav,page))page='home'
+ if(!t&&!validPages.has(page))page='home'
  activePage=(paths[page]||page).split('/')[0]
  refreshHeader(activePage)
  document.title=(t?.title||t?.name||(page==='home'?volumeTitle:nav[page]))+' · 布尔什维克 1914—1949'
