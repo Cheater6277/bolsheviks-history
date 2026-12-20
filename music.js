@@ -376,7 +376,7 @@
         const part=await caches.has(bucket)
         const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
         const old=done&&done.headers.get('X-Reader-Mix')!=='5'
-        const missingMaps=done&&!(await caches.match(base+'data/campaign-reader.js',{cacheName:bucket}))
+        const missingMaps=done&&!(await caches.match(base+'data/operations-view.js',{cacheName:bucket}))
         if(!saveLocal.disabled){
           status(!!done,part)
           if(old){
@@ -384,7 +384,7 @@
             msg.textContent='此设备仍保存着旧版录音。联网更新后即可离线收听手风琴版。'
           }else if(missingMaps){
             label.textContent='更新离线版'
-            msg.textContent='当前离线版还没有战役地图。请联网更新一次，之后即可断网查阅。'
+            msg.textContent='战役地图已增加分日战线和部队档案。请联网更新一次，之后即可断网查阅。'
           }
         }
       }catch{msg.textContent='无法读取浏览器存储，可下载 ZIP。'}

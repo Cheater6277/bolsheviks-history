@@ -44,6 +44,17 @@
 
 ## 主线战役地图
 
+### 莫斯科与斯大林格勒详图
+
+打开[维亚济马合围前夕](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/30/map/moscow/1/19411006)或[天王星行动](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/34/map/stalingrad/3)。拖动时间轴，上方按钮切换大阶段，下方深绿色栏的左右箭头逐幅前进或后退，点日期可直接选一幅战图。定位到具体日期后可复制地址分享。用键盘聚焦时间轴后按方向键也能逐幅阅读。
+
+- 点「图层」可分别开关铁路、水系、工事、地标、进攻方向、部队及人物。放大看小站和街区，点地名读说明，也可在「战场地理」按名定位。
+- 点红蓝番号查看指挥官、兵员、装备、伤亡、作战命令与亲历记录。档案覆盖该部在战役中不同时间的记录，适用日期与统计口径见各条正文。方括号中的序号可查出处。
+- 各阶段及其内部战图按图幅等分时间轴。黑色虚线概括接触地带，斜纹表示闭合区域。相邻战图间的线位和部队移动为插值，战场范围或阵线结构剧变时使用交叠过渡。箭头演示阶段内的行动方向。缩放不会提高史料精度。
+- 地理与战况数据分别在 `data/operations-terrain.js`、`data/operations-moscow.js` 和 `data/operations-stalingrad.js`。每一组数据的参考资料独立编号。下载后的正文、图件与档案可断网查阅，外部原件链接需要联网。
+
+### 全部战场
+
 从[伏尔加河与内战东线](https://cheater6277.github.io/bolsheviks-history/index.html#chapter/5/map/east/1)、[列宁格勒冰上运输](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/32/map/leningrad/3)或[斯大林格勒合围](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/34/map/stalingrad/3)进入。第一、四卷的 12 章设有入口。战场列表共 16 组，68 个阶段、257 个点读故事、222 条行动方向，均随站点离线保存。
 
 - 拖动时间轴，或按日期直接选择阶段。播放会按阶段自动前进，点标记时暂停。锁形按钮将视野固定在同一战场，便于比较推进距离。

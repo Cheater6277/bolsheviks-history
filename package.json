@@ -14,7 +14,7 @@
     "test:people": "node tests/people.cjs",
     "test:international": "node tests/international.cjs",
     "test:encounters": "node tests/encounters.cjs",
-    "test:campaigns": "node tests/campaigns.cjs",
+    "test:campaigns": "node tests/campaigns.cjs && node tests/operations.cjs",
     "test:map": "node tests/map.cjs",
     "test:accordion": "node tests/accordion.cjs",
     "test:world": "node tests/world.cjs",

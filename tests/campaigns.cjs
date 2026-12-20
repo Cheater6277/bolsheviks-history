@@ -125,7 +125,13 @@ async function run(browser,width,height){
     range.value=i
     range.dispatchEvent(new Event('input'))
     const ref=c.id+'/'+(i+1),pins=[...root.querySelectorAll('.btPin')]
-    if(!location.hash.endsWith('/map/'+ref)||root.querySelector('h2').textContent!==f.title||pins.length!==f.spots.length)issues.push(ref+' route')
+    const extra=window.OPERATIONS?.[c.id]
+    const names=f.spots.map(s=>s[1].replace(/\s/g,''))
+    if(extra)for(const id of Object.keys(extra.stages[i][0].units)){
+     const u=operationAtlas.nameAt(c,id,extra.stages[i][0].date).replace(/\s/g,'')
+     if(!names.includes(u))names.push(u)
+    }
+    if(!location.hash.endsWith('/map/'+ref)||root.querySelector('h2').textContent!==f.title||pins.length!==names.length||pins.some((p,j)=>!p.getAttribute('aria-label').replace(/\s/g,'').endsWith(names[j])))issues.push(ref+' route')
     if(root.scrollWidth>root.clientWidth+1||root.querySelector('.battleClock').scrollWidth>root.querySelector('.battleClock').clientWidth+2)issues.push(ref+' overflow')
     const boxes=pins.map(p=>p.getBoundingClientRect())
     for(const [j,pin] of pins.entries()){
