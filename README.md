@@ -10,7 +10,9 @@
 
 ## [人间苏联 · 社会生活史](https://cheater6277.github.io/bolsheviks-history/index.html#society)
 
-在四卷 36 章中沿「民间记录」进入相关小节，也可以从 22 篇专题中独立选读。每节注明史料、转述与解释的依据。战时回忆可能由亲人转述，报刊中的模范事迹也有选择和加工，查阅时请留意「本节依据」中的说明。
+从四卷 36 章中的「民间记录」进入相关章节，或从书架选读 22 册、103 章。每章有独立链接。在「本章依据」中可以对照政策原文、研究和亲历者的回忆。部分战时记忆由亲人转述，报刊中的模范事迹也经过选择和加工。
+
+运行 `python tools/social-epub.py` 可在根目录生成 `人间苏联-22册电子书.zip`。解压后每册为独立的 EPUB 3 文字版，含目录、正文与分章出处。互动图、配图和原文对照保留在网页中。
 
 - [谁住进了我家的房间](https://cheater6277.github.io/bolsheviks-history/index.html#society/housing)　以战后住房纠纷接续围城日记。
 - [女工下班以后](https://cheater6277.github.io/bolsheviks-history/index.html#society/women/2)　切换 1924 年城市工人时间表的七种统计项目。

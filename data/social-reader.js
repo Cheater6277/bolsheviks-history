@@ -13,15 +13,23 @@
  const forChapter=n=>traces.filter(t=>t.chapter===n)
  const url=(b,i)=>'#society/'+b.id+(i?'/'+i:'')
  const photo=b=>findEntry('photo',images[b.id])
- const results=q=>!q.trim()?[]:books.filter(b=>{
+ const results=q=>!q.trim()?[]:books.map(b=>{
+  const words=q.trim().toLowerCase().split(/\s+/)
+  const found=b.sections.findIndex(s=>{
+   const text=[s.date,s.title,...s.body,...s.refs.map(i=>b.sources[i-1][0])].join(' ').toLowerCase()
+   return words.every(w=>text.includes(w))
+  })
+  return {...b,found}
+ }).filter(b=>{
+  if(b.found>=0)return true
   const text=[b.name,b.title,b.lead,...b.sections.flatMap(s=>[s.date,s.title,...s.body]),...b.traces.flatMap(t=>[t.title,t.body])].join(' ').toLowerCase()
   return q.trim().toLowerCase().split(/\s+/).every(w=>text.includes(w))
  })
- const hits=list=>list.map(b=>`<div class="result"><a href="${url(b)}"><span>民间史</span><div><b>${esc(b.title)}</b><p>${esc(b.name)}</p></div>↗</a></div>`).join('')
+ const hits=list=>list.map(b=>`<div class="result"><a href="${url(b)}"><span>民间史</span><div><b>${esc(b.title)}</b><p>${esc(b.name)}</p></div>↗</a>${b.found>=0?`<a class="streetHit" href="${url(b,b.sections[b.found].anchor||b.found+1)}"><span>第 ${pad(b.found+1)} 章</span><div>${esc(b.sections[b.found].title)}</div>→</a>`:''}</div>`).join('')
  function invite(){
   const show=['school','tax','industry','housing'][current.no-1],b=lookup.get(show)
   return `<div class="wrap streetGate">
-    <a href="#society"><span>跨卷专题　/　${books.length} 篇</span><h2>人间苏联　↗</h2><p>日记、家书、口述与地方档案</p></a>
+    <a href="#society"><span>跨卷专题　/　${books.length} 册</span><h2>人间苏联　↗</h2><p>日记、家书、口述与地方档案</p></a>
     <a href="${url(b)}"><img src="${photo(b).src}" alt="" loading="lazy"><div><span>本卷选读　/　${b.name}</span><h3>${esc(b.title)}</h3></div></a>
    </div>`
  }
@@ -30,14 +38,14 @@
   const cover=findEntry('photo','v4-water')
   return `<div class="streetIndex wrap">
    <a href="#home" class="streetUp">← 回到本卷主线</a>
-   <header><div><span>社会生活史　/　1914 — 1949</span><h1>人间苏联</h1>
+   <header><div><span>社会生活史　/　${books.length} 册 · ${books.reduce((n,b)=>n+b.sections.length,0)} 章</span><h1>人间苏联</h1>
     <p>列宁格勒解围以后，妮娜回到家门前。房里已经住进了别人。她的妹妹塔尼娅留下过一本日记，市里还留着一本住户登记簿。两本册子记下了这个家不同的结局。</p>
     <a href="#society/housing">从这间房读起　→</a></div>
     <a href="${nodeUrl(cover)}"><img src="${cover.src}" alt="${esc(cover.title)}"><small>${esc(cover.title)}　·　${esc(cover.date)} ↗</small></a></header>
    <nav aria-label="按题材选择">${['全部',...shelves.map(s=>s[0])].map((s,j)=>`<a ${(shelves[i]?i+1:0)===j?'aria-current="page"':''} href="#society${j?'/shelf/'+j:''}">${s}</a>`).join('')}</nav>
-   <div class="streetList">${selection.map(b=>`<a href="${url(b)}"><img alt="" loading="lazy" src="${photo(b).src}"><div><span>${pad(books.indexOf(b)+1)}　/　${b.name}</span><h2>${esc(b.title)}</h2><p>${esc(b.lead)}</p></div></a>`).join('')}</div></div>`
+   <div class="streetList">${selection.map(b=>`<a href="${url(b)}"><img alt="" loading="lazy" src="${photo(b).src}"><div><span>${pad(books.indexOf(b)+1)}　/　${b.name}　·　${b.sections.length} 章</span><h2>${esc(b.title)}</h2><p>${esc(b.lead)}</p></div></a>`).join('')}</div></div>`
  }
- const sources=(b,s)=>`<details class="streetDocs"><summary>本节依据　${s.refs.length} 项</summary>${s.refs.map(i=>{
+ const sources=(b,s)=>`<details class="streetDocs"><summary>本章依据　${s.refs.length} 项</summary>${s.refs.map(i=>{
   const [title,href,why]=b.sources[i-1]
   return `<div><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a><p>${esc(why)}</p></div>`
  }).join('')}</details>`
@@ -73,15 +81,24 @@
   if(!b)return index(id==='shelf'?part:0)
   const i=books.indexOf(b),other=lookup.get(partner[b.id]),pic=photo(b)
   const next=books[(i+1)%books.length]
+  const link=j=>url(b,b.sections[j].anchor||j+1)
+  const toc=b.sections.map((s,j)=>`<a href="${link(j)}"><span>${pad(j+1)}</span><div>${esc(s.title)}<small>${esc(s.date)}　·　约 ${Math.ceil(s.body.join('').length/280)} 分钟</small></div>↘</a>`).join('')
+  const chapter=(s,j)=>`<section class="prose" data-street-part="${s.anchor||j+1}">
+    <span><a href="${link(j)}" aria-label="第 ${j+1} 章链接">第 ${pad(j+1)} 章</a>　/　${esc(s.date)}</span>
+    <h2>${esc(s.title)}</h2>${s.body.map(p=>p.startsWith('## ')?'<h3>'+esc(p.slice(3))+'</h3>':'<p>'+esc(p)+'</p>').join('')}
+    ${extra(b,s.anchor||j+1)}${sources(b,s)}
+    <nav class="streetTurn">${j?`<a href="${link(j-1)}">← 上章</a>`:'<a href="#society">← 书架</a>'}<button data-action="sections">本册目录</button>${j+1<b.sections.length?`<a href="${link(j+1)}">下章 →</a>`:`<a href="${url(next)}">下册 →</a>`}</nav>
+   </section>`
   return `<article class="wrap streetArticle">
    <div class="measure">
-    <nav class="streetTop"><a href="#society">← 人间苏联</a><button data-action="sections">小节目录</button><button data-annotations hidden>随文注解</button></nav>
-    <header><span>${pad(i+1)}　/　${b.name}　　 约 ${Math.ceil(b.sections.flatMap(s=>s.body).join('').length/280)} 分钟</span><h1>${esc(b.title)}</h1></header>
+    <nav class="streetTop"><a href="#society">← 人间苏联</a><button data-action="sections">分章目录</button><button data-annotations hidden>随文注解</button></nav>
+    <header><span>${pad(i+1)}　/　${b.name}　·　${b.sections.length} 章　·　约 ${Math.ceil(b.sections.flatMap(s=>s.body).join('').length/280)} 分钟</span><h1>${esc(b.title)}</h1></header>
     <p class="lead">${esc(b.lead)}</p>
     <figure><a href="${nodeUrl(pic)}"><img src="${pic.src}" alt="${esc(pic.title)}"><figcaption>资料图　/　${esc(pic.title)}　${esc(pic.date)}　↗</figcaption></a></figure>
-    ${b.sections.map((s,j)=>`<section class="prose" data-street-part="${j+1}"><span>${esc(s.date)}</span><h2>${esc(s.title)}</h2>${s.body.map(p=>'<p>'+esc(p)+'</p>').join('')}${extra(b,j+1)}${sources(b,s)}</section>`).join('')}
+    <nav class="streetContents" aria-label="本册目录"><b>本册目录</b>${toc}</nav>
+    ${b.sections.map(chapter).join('')}
     <section class="streetBack"><h2>回到主线</h2>${b.traces.slice().sort((x,y)=>x.chapter-y.chapter).map(t=>{const c=chapterEntry(t.chapter);return `<a href="${nodeUrl(c)}/street-${id}">第 ${pad(c.id)} 章　${esc(c.title)}　↗</a>`}).join('')}</section>
-    <section class="streetBack"><h2>接着读</h2>${[...new Set([other,next])].filter(Boolean).map(j=>`<a href="${url(j)}"><span>${j===other?'对读':'下一篇'}　/　${j.name}</span>${esc(j.title)} →</a>`).join('')}<a href="#society">全部专题 →</a></section>
+    <section class="streetBack"><h2>接着读</h2>${[...new Set([other,next])].filter(Boolean).map(j=>`<a href="${url(j)}"><span>${j===other?'对读':'下一册'}　/　${j.name}</span>${esc(j.title)} →</a>`).join('')}<a href="#society">全部专题 →</a></section>
    </div></article><div id="progress"></div>`
  }
  // 每个主线段落最多接一份展开的材料，其他材料可按需展开。
@@ -90,7 +107,7 @@
   const items=forChapter(c.id)
   if(!items.length||i!==Math.min(c.sections.length,after[c.id])-1)return ''
   return `<section class="streetNote"><span>民间记录　/　${items.length} 则</span>${items.map((t,j)=>{
-   const story=`<p>${esc(t.body)}</p><a href="${url(t.book,t.section)}">${esc(t.book.name)}　·　阅读全文与出处 ↗</a>`
+   const story=`<p>${esc(t.body)}</p><a href="${url(t.book,t.book.sections[t.section-1].anchor||t.section)}">${esc(t.book.name)}　·　阅读全文与出处 ↗</a>`
    return j?`<details data-street-id="${t.book.id}"><summary>${esc(t.title)}</summary>${story}</details>`:`<div data-street-id="${t.book.id}"><h2>${esc(t.title)}</h2>${story}</div>`
   }).join('')}</section>`
  }
@@ -102,5 +119,5 @@
   const y=scrollY
   document.fonts.ready.then(()=>{if(target.isConnected&&Math.abs(scrollY-y)<5)target.scrollIntoView()})
  }
- window.streetBook={invite,article,insert,locate,forChapter,results,hits}
+ window.streetBook={books,invite,article,insert,locate,forChapter,results,hits}
 })()

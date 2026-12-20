@@ -10,11 +10,12 @@ const sections=SOCIAL_BOOK.flatMap(b=>b.sections)
 assert.equal(new Set(SOCIAL_BOOK.map(b=>b.id)).size,SOCIAL_BOOK.length)
 for(let n=1;n<=36;n++)assert.ok(stories.some(t=>t.chapter===n),'缺失章节 '+n)
 for(const b of SOCIAL_BOOK){
+ assert.equal(new Set(b.sections.map((s,i)=>String(s.anchor||i+1))).size,b.sections.length)
  for(const t of b.traces)assert.ok(b.sections[t.section-1]&&t.title&&t.body.length>70,b.id)
  for(const s of b.sections)assert.ok(s.title&&s.date&&s.body.length&&s.refs.length&&s.refs.every(n=>b.sources[n-1]),b.id)
  for(const [label,url,desc] of b.sources)assert.ok(label&&desc&&/^https?:$/.test(new URL(url).protocol),label)
 }
-console.log(SOCIAL_BOOK.length,'篇',sections.length,'节',stories.length,'则主线材料',SOCIAL_BOOK.flatMap(b=>b.sources).length,'条出处',sections.flatMap(s=>s.body).join('').length,'正文字符')
+console.log(SOCIAL_BOOK.length,'册',sections.length,'章',stories.length,'则主线材料',SOCIAL_BOOK.flatMap(b=>b.sources).length,'条出处',sections.flatMap(s=>s.body).join('').length,'正文字符')
 async function test(b,w){
  const page=await b.newPage({viewport:{width:w,height:820},isMobile:w<600,hasTouch:true,reducedMotion:'reduce'})
  const issues=[]
@@ -42,6 +43,12 @@ async function test(b,w){
  await tap('.streetTop [data-action="sections"]')
  await tap('.jumpList button')
  await fit()
+ await go('index.html#society/diplomacy','.streetContents')
+ await tap('.streetContents [href="#society/diplomacy/part-2"]')
+ await page.waitForFunction(()=>Math.abs(document.querySelector('[data-street-part="part-2"]').getBoundingClientRect().top)<155)
+ await tap('[data-street-part="part-2"] .streetTurn button')
+ await page.waitForSelector('.jumpList button')
+ await tap('.jumpList button')
  await go('volume-4.html#chapter/32/street-science','.streetNote')
  await page.waitForSelector('[data-street-id=science][open]')
  await tap('[data-street-id=science] a')
@@ -58,11 +65,14 @@ async function test(b,w){
  await tap('#header [data-action="search"]')
  await page.fill('#panel input','克鲁特')
  assert.ok(await page.locator('#results [href="#society/housing"]').count())
+ assert.ok(await page.locator('#results .streetHit[href^="#society/housing/"]').count())
  await tap('#results [href="#society/housing"]')
  await page.waitForSelector('.streetArticle')
  for(const entry of SOCIAL_BOOK){
   await page.evaluate(id=>{location.hash='society/'+id},entry.id)
   await page.waitForFunction(title=>document.querySelector('.streetArticle h1')?.textContent===title,entry.title)
+  assert.equal(await page.locator('.streetContents a').count(),entry.sections.length)
+  assert.equal(await page.locator('.streetArticle p').filter({hasText:/^## /}).count(),0)
   const count=await page.evaluate(async()=>{
    await document.querySelector('.streetArticle img').decode()
    document.querySelectorAll('.streetArticle details').forEach(d=>d.open=true)

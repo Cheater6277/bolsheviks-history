@@ -296,8 +296,8 @@ async function check(browser,width) {
   for(let n=1;n<=4;n++)set.add('society/shelf/'+n)
   for(const b of SOCIAL_BOOK){
    set.add('society/'+b.id)
+   b.sections.forEach((s,i)=>set.add('society/'+b.id+'/'+(s.anchor||i+1)))
    for(const t of b.traces){
-    set.add('society/'+b.id+'/'+t.section)
     if(CHAPTERS.some(c=>c.id===t.chapter))set.add('chapter/'+t.chapter+'/street-'+b.id)
    }
   }
