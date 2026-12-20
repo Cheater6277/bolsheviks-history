@@ -140,7 +140,7 @@
   volume=vol
   activeId=id
   currentNotes=[]
-  const paragraphs=root.querySelectorAll('.reading .lead,.caseInsert .caseCopy>p,.prose>p,.analysis>p,.coreGuide>.coreLead,.propositionList p,.copy>.lede,.copy>.closing,.copy>section[data-part]:not(.voices,.more)>p')
+  const paragraphs=root.querySelectorAll('.reading .lead,.streetArticle .lead,.streetNote>div>p,.caseInsert .caseCopy>p,.prose>p,.analysis>p,.coreGuide>.coreLead,.propositionList p,.copy>.lede,.copy>.closing,.copy>section[data-part]:not(.voices,.more)>p')
   if(!paragraphs.length)return
   const {pattern,map}=terms(vol)
   const mentioned=new Set()

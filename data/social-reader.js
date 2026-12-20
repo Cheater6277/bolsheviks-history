@@ -1,0 +1,106 @@
+// 四卷共用同一组专题。章节插页的 section 指向母文章的证据段。
+;(()=>{
+ const shelves=[
+  ['家与街坊','housing women school food civil refugees'],
+  ['田地与车间','agriculture tax industry science'],
+  ['权力与信念','party justice intel language ideology cinema'],
+  ['战线与国界','army navy air mobilization diplomacy comintern']
+ ]
+ const images={housing:'v4-water',women:'v3-weaver',school:'v2-books',food:'v2-market',civil:'v2-union',refugees:'famine',agriculture:'v3-wagon',tax:'v2-grain',industry:'v3-tractor',science:'v2-exhibition',party:'v2-protest',justice:'v3-troika',intel:'v4-radio',language:'v4-exile',ideology:'v3-tent',cinema:'red',army:'soldiers',navy:'v4-lake',air:'v4-minsk',mobilization:'v4-nurse',diplomacy:'v4-convoy',comintern:'v2-trotsky'}
+ const lookup=new Map(window.SOCIAL_BOOK.map(t=>[t.id,t]))
+ const books=shelves.flatMap(([,ids],i)=>ids.split(' ').map(k=>lookup.get(k)).filter(Boolean).map(b=>({...b,shelf:i})))
+ const traces=books.flatMap(book=>book.traces.map(t=>({...t,book})))
+ const forChapter=n=>traces.filter(t=>t.chapter===n)
+ const url=(b,i)=>'#society/'+b.id+(i?'/'+i:'')
+ const photo=b=>findEntry('photo',images[b.id])
+ const results=q=>!q.trim()?[]:books.filter(b=>{
+  const text=[b.name,b.title,b.lead,...b.sections.flatMap(s=>[s.date,s.title,...s.body]),...b.traces.flatMap(t=>[t.title,t.body])].join(' ').toLowerCase()
+  return q.trim().toLowerCase().split(/\s+/).every(w=>text.includes(w))
+ })
+ const hits=list=>list.map(b=>`<div class="result"><a href="${url(b)}"><span>民间史</span><div><b>${esc(b.title)}</b><p>${esc(b.name)}</p></div>↗</a></div>`).join('')
+ function invite(){
+  const show=['school','tax','industry','housing'][current.no-1],b=lookup.get(show)
+  return `<div class="wrap streetGate">
+    <a href="#society"><span>跨卷专题　/　${books.length} 篇</span><h2>人间苏联　↗</h2><p>日记、家书、口述与地方档案</p></a>
+    <a href="${url(b)}"><img src="${photo(b).src}" alt="" loading="lazy"><div><span>本卷选读　/　${b.name}</span><h3>${esc(b.title)}</h3></div></a>
+   </div>`
+ }
+ function index(group){
+  const i=Number(group)-1, selection=shelves[i]?books.filter(b=>b.shelf===i):books
+  const cover=findEntry('photo','v4-water')
+  return `<div class="streetIndex wrap">
+   <a href="#home" class="streetUp">← 回到本卷主线</a>
+   <header><div><span>社会生活史　/　1914 — 1949</span><h1>人间苏联</h1>
+    <p>列宁格勒解围以后，妮娜回到家门前。房里已经住进了别人。她的妹妹塔尼娅留下过一本日记，市里还留着一本住户登记簿。两本册子记下了这个家不同的结局。</p>
+    <a href="#society/housing">从这间房读起　→</a></div>
+    <a href="${nodeUrl(cover)}"><img src="${cover.src}" alt="${esc(cover.title)}"><small>${esc(cover.title)}　·　${esc(cover.date)} ↗</small></a></header>
+   <nav aria-label="按题材选择">${['全部',...shelves.map(s=>s[0])].map((s,j)=>`<a ${(shelves[i]?i+1:0)===j?'aria-current="page"':''} href="#society${j?'/shelf/'+j:''}">${s}</a>`).join('')}</nav>
+   <div class="streetList">${selection.map(b=>`<a href="${url(b)}"><img alt="" loading="lazy" src="${photo(b).src}"><div><span>${pad(books.indexOf(b)+1)}　/　${b.name}</span><h2>${esc(b.title)}</h2><p>${esc(b.lead)}</p></div></a>`).join('')}</div></div>`
+ }
+ const sources=(b,s)=>`<details class="streetDocs"><summary>本节依据　${s.refs.length} 项</summary>${s.refs.map(i=>{
+  const [title,href,why]=b.sources[i-1]
+  return `<div><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a><p>${esc(why)}</p></div>`
+ }).join('')}</details>`
+ const fragments={
+  housing:[3,3,'亚历山大·克鲁特回忆返城','Бабушка и дядя уговаривали его съехать. Но он отказывался.','奶奶和叔叔都劝他搬走，可他不肯。','亲属称谓为便译，俄文未区分父系、母系。拒绝搬走的是孩子父母的朋友。仅凭回忆，无法知道他当初怎样得到钥匙。'],
+  diplomacy:[3,5,'瓦莲京娜·К.口述','Все мы рассказывали все тоже самое несколько раз.','同样的事，我们每个人都讲了好几遍。','保留俄文转写的拼写。她记得反复讲述，至于审查员有没有另找证人核实，她用的是推测语气。'],
+  cinema:[1,1,'民间笑话，阿普捷卡尔转述','Ждем, когда выплывет.','等着看他游上来。','传记引述的是流传的笑话，没有给第一位说话者安上姓名。'],
+  comintern:[2,3,'海伍德回忆国际列宁学校','These discussions brought out our lack of knowledge of our own U.S. history','讨论暴露了我们对自己国家美国的历史了解得多么少。','这里的“我们”指当时参加讨论的学员。自传作者多年以后写下这句话。','en'],
+  ideology:[1,3,'斯捷潘·波德卢勃内的日记，访谈转引','Правда, они мелкие, для постороннего человека незаметны','诚然，这些毛病很小，旁人根本看不出来。','“毛病”是按上文补出的指代。他评判自己的尺度比想象中的旁观者更苛刻。'],
+  school:[3,5,'伊万写于 1940 年十二月，研究者英译','the quill scratches the paper like a good plough','笔尖刮着纸，像一把好犁。','译自剑桥大学刊出的英文节选。这里可看见乡村劳动如何进入少年的写作。','en']
+ }
+ function extra(b,n){
+  if(b.id==='women'&&n===2)return '<div class="timeUse"><b>1924 年　/　城市工人的工作日</b><div>'+['家务合计','备餐','照料儿童','其他家务','生产劳动','可支配时间','学习与文化'].map((s,i)=>'<button type="button" data-labour="'+i+'" aria-pressed="'+(i===0)+'">'+s+'</button>').join('')+'</div><div aria-live="polite">'+timeRows(0)+'</div><small>满格为 9 小时，差值四舍五入到分钟。备餐和照料儿童已计入家务，学习与文化属于可支配时间，购物与排队另计。见本节联合国统计表 3.5。</small></div>'
+  const e=fragments[b.id]
+  if(!e||e[0]!==n)return ''
+  const [,ref,speaker,words,translation,note,lang='ru']=e
+  return '<details class="streetQuote"><summary>对照'+(lang==='ru'?'俄文':'英文')+'　/　'+speaker+'</summary><blockquote lang="'+lang+'">'+words+'</blockquote><p>'+translation+'</p><small>'+note+'</small><a target="_blank" rel="noopener noreferrer" href="'+esc(b.sources[ref-1][1])+'">查阅底本 ↗</a></details>'
+ }
+ function timeRows(i){
+  const values=[[4.8,1.72],[2.56,.48],[.53,.16],[1.71,1.08],[8.21,8.28],[1.83,3.54],[.68,1.86]][i]
+  return values.map((v,j)=>'<div class="timeRow">'+(j?'男':'女')+'<div><i style="width:'+v/9*100+'%"></i></div><b>'+v.toFixed(2)+' 小时</b></div>').join('')+'<strong>两组平均相差约 '+Math.round(Math.abs(values[0]-values[1])*60)+' 分钟</strong>'
+ }
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-labour]')
+  if(!btn)return
+  const el=btn.closest('.timeUse')
+  el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+  el.querySelector('[aria-live]').innerHTML=timeRows(+btn.dataset.labour)
+ })
+ const partner={party:'ideology',ideology:'party',school:'ideology',housing:'civil',civil:'housing',industry:'women',women:'industry',air:'army',army:'air',navy:'science',science:'navy',tax:'agriculture',agriculture:'food',food:'tax',diplomacy:'refugees',refugees:'diplomacy',language:'school',mobilization:'housing',justice:'party',cinema:'army',comintern:'language',intel:'diplomacy'}
+ function article(id,part){
+  const b=books.find(x=>x.id===id)
+  if(!b)return index(id==='shelf'?part:0)
+  const i=books.indexOf(b),other=lookup.get(partner[b.id]),pic=photo(b)
+  const next=books[(i+1)%books.length]
+  return `<article class="wrap streetArticle">
+   <div class="measure">
+    <nav class="streetTop"><a href="#society">← 人间苏联</a><button data-action="sections">小节目录</button><button data-annotations hidden>随文注解</button></nav>
+    <header><span>${pad(i+1)}　/　${b.name}　　 约 ${Math.ceil(b.sections.flatMap(s=>s.body).join('').length/280)} 分钟</span><h1>${esc(b.title)}</h1></header>
+    <p class="lead">${esc(b.lead)}</p>
+    <figure><a href="${nodeUrl(pic)}"><img src="${pic.src}" alt="${esc(pic.title)}"><figcaption>资料图　/　${esc(pic.title)}　${esc(pic.date)}　↗</figcaption></a></figure>
+    ${b.sections.map((s,j)=>`<section class="prose" data-street-part="${j+1}"><span>${esc(s.date)}</span><h2>${esc(s.title)}</h2>${s.body.map(p=>'<p>'+esc(p)+'</p>').join('')}${extra(b,j+1)}${sources(b,s)}</section>`).join('')}
+    <section class="streetBack"><h2>回到主线</h2>${b.traces.slice().sort((x,y)=>x.chapter-y.chapter).map(t=>{const c=chapterEntry(t.chapter);return `<a href="${nodeUrl(c)}/street-${id}">第 ${pad(c.id)} 章　${esc(c.title)}　↗</a>`}).join('')}</section>
+    <section class="streetBack"><h2>接着读</h2>${[...new Set([other,next])].filter(Boolean).map(j=>`<a href="${url(j)}"><span>${j===other?'对读':'下一篇'}　/　${j.name}</span>${esc(j.title)} →</a>`).join('')}<a href="#society">全部专题 →</a></section>
+   </div></article><div id="progress"></div>`
+ }
+ // 每个主线段落最多接一份展开的材料，其他材料可按需展开。
+ const after=[0,1,1,4,4,2,2,4,3,2,1,1,2,1,2,2,2,2,2,2,3,3,2,2,1,3,3,4,1,3,3,3,3,3,3,5]
+ function insert(c,i){
+  const items=forChapter(c.id)
+  if(!items.length||i!==Math.min(c.sections.length,after[c.id])-1)return ''
+  return `<section class="streetNote"><span>民间记录　/　${items.length} 则</span>${items.map((t,j)=>{
+   const story=`<p>${esc(t.body)}</p><a href="${url(t.book,t.section)}">${esc(t.book.name)}　·　阅读全文与出处 ↗</a>`
+   return j?`<details data-street-id="${t.book.id}"><summary>${esc(t.title)}</summary>${story}</details>`:`<div data-street-id="${t.book.id}"><h2>${esc(t.title)}</h2>${story}</div>`
+  }).join('')}</section>`
+ }
+ function locate(page,part){
+  const target=page==='chapter'&&part?.startsWith('street-')?Array.from(document.querySelectorAll('[data-street-id]')).find(el=>el.dataset.streetId===part.slice(7)):page==='society'?Array.from(document.querySelectorAll('[data-street-part]')).find(el=>el.dataset.streetPart===part):null
+  if(!target)return
+  if(target.tagName==='DETAILS')target.open=true
+  target.scrollIntoView()
+  const y=scrollY
+  document.fonts.ready.then(()=>{if(target.isConnected&&Math.abs(scrollY-y)<5)target.scrollIntoView()})
+ }
+ window.streetBook={invite,article,insert,locate,forChapter,results,hits}
+})()

@@ -55,8 +55,8 @@ const groups={chapter:CHAPTERS,person:PEOPLE,event:EVENTS,doc:DOCS,photo:PHOTOS,
 const labels={chapter:'历史主线',person:'历史人物',event:'关键事件',doc:'原始文献',photo:'图像档案',essay:'思想专题',trail:'时代侧面',path:'跨卷路线',world:'国际专题'}
 const paths={chapter:'home',person:'people',event:'events',doc:'archive',photo:'archive/photos',essay:'essays',trail:'explore',path:'explore',world:'world'}
 const nav={home:'主线',guide:'总论',world:'世界与苏联',sound:'声音',people:'人物',archive:'档案'}
-const validPages=new Set([...Object.keys(nav),'explore','events','essays','research'])
-const pageNames={...nav,people:'历史人物',events:'关键事件',essays:'思想专题',archive:'史料档案',research:'史学与文献'}
+const validPages=new Set([...Object.keys(nav),'explore','events','essays','research','society'])
+const pageNames={...nav,society:'人间苏联',people:'历史人物',events:'关键事件',essays:'思想专题',archive:'史料档案',research:'史学与文献'}
 const get=(type,id)=>groups[type]?.find(i=>i.id==id)
 const pic=id=>get('photo',id)
 const poster=(id,cl='',lazy=true)=>`<img class="${cl}" src="${!lazy&&pic(id).fullSrc||pic(id).src}" alt="${esc(pic(id).title)}" ${lazy?'loading="lazy"':''}>`
@@ -104,6 +104,7 @@ function home(){
         <div class="tileIn"><small>第${numeral[c.id]}章</small><h3>${c.title}</h3></div></div>
       </a>`)}</div>
     </section>
+    ${streetBook.invite()}
     ${secondaryGateways()}
     ${extended?debate():''}
     `
@@ -185,7 +186,7 @@ function reading(c,isCh){
  const prevLabel=c.id>offset+1?'上一章':previousVol?'上一卷':'卷首页'
  const nextLabel=next?'下一章':followingVol?'下一卷':'读专题'
  const sections=c.sections||c.body
- const minutes=Math.ceil([c.lead,...sections.flatMap(p=>p.slice(1,3)),words,isCh?window.historyCases.rows.find(r=>r[0]===c.id)?.[4]:''].join('').length/280)
+ const minutes=Math.ceil([c.lead,...(isCh?[streetBook.forChapter(c.id)[0]?.body]:[]),...sections.flatMap(p=>p.slice(1,3)),words,isCh?window.historyCases.rows.find(r=>r[0]===c.id)?.[4]:''].join('').length/280)
  const turn=isCh?`<nav class="endNav" aria-label="接续主线"><a href="${prevUrl}">${icon('prev',18)}${prevLabel}</a><a href="${nextUrl}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'思想专题'}</span>${icon('next',22)}</a></nav>`:''
  return `<article class="reading wrap">
  ${topActions(type,c)}
@@ -194,7 +195,7 @@ function reading(c,isCh){
  <div class="measure">
  ${isCh?`<nav class="pageTurns" aria-label="翻章"><a href="${prevUrl}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="第 ${pad(c.id)} 章小节目录"><span>第 ${pad(c.id)} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextUrl}">${nextLabel}${icon('next',16)}</a></nav>`:''}
  <p class="lead">${c.lead}</p>
- ${join(sections,(part,i)=>textSections(part,i)+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
+ ${join(sections,(part,i)=>textSections(part,i)+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
  ${isCh?window.historyScenes.render('chapter',c.id):''}
  ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2><p>${words}</p>${sources(refs)}</section>`:''}
  ${turn}
@@ -268,8 +269,9 @@ function results(mode){
  if(mode==='search'&&$('[data-scope=all][aria-pressed=true]',panel))return searchOutside()
  const saved=mode==='saved',q=searchTerm.toLocaleLowerCase().trim()
  const records=saved?favorites.map(k=>available.find(r=>r.key===k)).filter(Boolean):available.filter(({item})=>q.split(/\s+/).every(w=>Object.values(item).flat(3).join(' ').toLocaleLowerCase().includes(w)))
+ const social=saved?[]:streetBook.results(q)
  const relatedPeople=saved?[]:window.historyCases.matches(q)
- $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length+relatedPeople.length}</small>`+(relatedPeople.length?portraitHits(q):'')+join(records,({type,item:t,key})=>`<div class="result"><a href="${type==='world'?'world.html#'+t.id:'#'+key}"><span>${labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!relatedPeople.length&&!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
+ $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length+relatedPeople.length+social.length}</small>`+streetBook.hits(social)+(relatedPeople.length?portraitHits(q):'')+join(records,({type,item:t,key})=>`<div class="result"><a href="${type==='world'?'world.html#'+t.id:'#'+key}"><span>${labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!social.length&&!relatedPeople.length&&!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
 }
 function show(name){
  switch(name){
@@ -279,7 +281,7 @@ function show(name){
  case 'sections':dossierJump();break
  case 'typeset':typePanel();break
  case 'searchAll':show('search');$('[data-scope=all]',panel).click();break
- case 'menu':showPanel('探索',`<nav>${headNav(activePage)}<a href="people.html">人物传记</a></nav><button data-action="intro">卷首导言</button><button data-action="saved">我的收藏</button><button data-action="music">唱片机</button>`,'menuPanel');break
+ case 'menu':showPanel('探索',`<nav>${headNav(activePage)}<a href="people.html">人物传记</a><a href="#society">人间苏联</a></nav><button data-action="intro">卷首导言</button><button data-action="saved">我的收藏</button><button data-action="music">唱片机</button>`,'menuPanel');break
  case 'search':
    searchTerm=''
    showPanel('搜索',`<div class="filters scope"><button data-scope="local" aria-pressed="true">本卷全文</button><button data-scope="all" aria-pressed="false">四卷索引</button></div><label class="query">${icon('search')}<input aria-label="输入关键词" placeholder="搜索人物、事件、章节或俄文原句" type="search"></label><div id="results"></div>`);results(name);$('input',panel).focus();break
@@ -349,9 +351,10 @@ function route(){
    db.save('last',last)
  }
  main.innerHTML=originBody(page,t,detail,a,b)
+ if(page==='society'&&$('.streetArticle'))document.title=$('.streetArticle h1').textContent+' · 人间苏联'
  if(page==='sound')renderTracks()
  window.readingNotes.attach(main,current.no,t?.id)
- document.body.classList.toggle('inArticle',!!t||!!$('.comparison,.coreGuide'))
+ document.body.classList.toggle('inArticle',!!t||!!$('.comparison,.coreGuide,.streetArticle'))
  renderBar(page,t)
  if(page==='home'&&last&&get('chapter',last)){
    const resume=resumeTag(last)
@@ -379,6 +382,7 @@ function route(){
   const key=activeKey,y=scrollY
   document.fonts.ready.then(()=>{if(key===activeKey&&Math.abs(scrollY-y)<4)window.historyCases.returnTo(y,marker)})
  }
+ if(!restore&&a)streetBook.locate(page,a)
  if(!restore&&page==='chapter'&&a==='resume'){
   const spot=db.read('progress-'+t.id,null)
   if(spot?.mark)jumpPassage(spot.mark)
