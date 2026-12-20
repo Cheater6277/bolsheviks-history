@@ -7,14 +7,14 @@ function sixthCover(last){
  <h1>解冻与权力</h1><h2>赫鲁晓夫的十年</h2>
  <p>在莫斯科，代表们听到一份揭露大清洗的报告。在布达佩斯，工人选出自己的委员会。承认过去错了以后，谁能决定明天怎么办？</p>
  <div class="heroActions"><a class="primary" href="#chapter/${last||44}">${last?'继续阅读':'开始阅读'}${icon('next',21)}</a><button class="outline" data-action="intro">${icon('book',19)}卷首导言</button></div>
- <a class="postLast" href="#chapter/51">全书终章　谁有权代表劳动者 ${icon('next',17)}</a>
+ <a class="postLast" href="volume-7.html#chapter/58">全书终章　谁有权代表劳动者 ${icon('next',17)}</a>
  </div><a class="credit" href="#photo/v6-plate-50">${icon('photo',16)}莫斯科 · 赫鲁晓夫与航天员，1963 年 ${icon('open',13)}</a></div></section>`
 }
 function sixthIntro(){
  showPanel('卷首导言',`<div class="prose"><small>第六卷　/　1954 — 1964</small><h2>一封可以寄出的信</h2>
  <p>如果你家里有个人在 1937 年被捕，你在 1954 年可以要求复查。先得弄清由谁来证明他无罪。等到 1956 年，你可能第一次听说，当年逼人认罪的办法，是从很高的地方批准下来的。你接下来会问，批准这件事的人还在不在台上？</p>
  <p>这是一个读史的假设。第 44 章从一组有姓名、有批语的复查材料写起。接下来，换几处位置读同一个难题。工人委员会要决定什么时候复工，农庄得为新交到手里的机器付款，古巴也得问谁有权同美国谈妥撤弹。</p>
- <p>七章按问题编排，时间相互重叠。最后回到 1964 年十月，看看更换第一书记的会议程序。第 51 章沿着六卷的史料，把代表权的讨论带到今天。</p>
+ <p>七章按问题编排，时间相互重叠。最后回到 1964 年十月，看看更换第一书记的会议程序。下一卷从这次交班写到干部稳定政策的后果。</p>
  <a class="inlineLink" href="#chapter/44">秘密报告的来历 ${icon('next',17)}</a>
  <a class="inlineLink" href="#chapter/46">经济改革的得失 ${icon('next',17)}</a>
  <a class="inlineLink" href="#chapter/50">领导层的权力交接 ${icon('next',17)}</a></div>`)
@@ -24,9 +24,9 @@ function sixthNotes(){
  <p>章节注号独立起算。点按红色数字查看出处，文献页保留短摘和本站译文，并标明经由英译或出版转录的材料。站外全文需联网。照片按原图题记说明，日历和席位试算是本站编制的阅读辅助。</p><a class="inlineLink" href="#archive">阅读档案与译文 ${icon('next',16)}</a></div>${method()}`)
 }
 function sixthClosing(){
- return `<section class="wrap postTail"><div><small>1914 至今　/　全书终章</small><h2>谁有权代表劳动者</h2>
- <p>矿工退出了工人大会，又在市委门前选出一名共产党员领导罢工。一个人要怎样获得另一份授权，才有可能反对以自己名义作出的决定？</p>
- <a href="#chapter/51">从罢工那天读起 ${icon('next',20)}</a></div>${poster('v6-plate-51')}</section>`
+ return `<section class="wrap postTail"><div><small>1964 — 1982　/　第七卷</small><h2>鼎盛与停滞</h2>
+ <p>赫鲁晓夫下台后，中央重建工业部，又要求厂长自己算利润。下一届领导人怎样同时兑现这两项许诺？</p>
+ <a href="volume-7.html">进入第七卷 ${icon('next',20)}</a></div><img src="assets/v7/57.jpg" alt="勃列日涅夫"></section>`
 }
 const sixthDesks={
  44:[2,'同一人，三种记录','翻阅埃赫的卷宗',[
@@ -81,22 +81,3 @@ document.addEventListener('click',e=>{
  for(const t of box.querySelectorAll('.deskTabs button'))t.setAttribute('aria-pressed',String(t===b))
  box.querySelector('.deskResult').innerHTML=b.dataset.vote?voteCount(Number(b.dataset.vote)):deskText(get('chapter',id),sixthDesks[id][3][Number(b.dataset.stepdesk)])
 })
-
-function closingGuide(){
- const paths=[[1,'工人怎样成为一个阶级'],[5,'党怎样成为工人的监护人'],[10,'从举手表决到苏联解体'],[14,'自动化以后，劳动者如何联合']]
- return `<aside class="closingGuide" aria-label="终章阅读路径">
- <details><summary>从哪一节读起</summary>
- <div>${join(paths,([i,name])=>`<button data-hop="[data-endpart='${i}']"><span>${pad(i)}</span>${name}${icon('down',15)}</button>`)}</div>
- </details>
- <p>本章借黑格尔、梅洛-庞蒂、拉康和齐泽克的著作重读六卷。文中附原文与译注。把他们的思想用到今天的工厂与平台，是本书的推论。</p></aside>`
-}
-function closingTexts(c,i){
- const docs=c.documents.map((d,j)=>({...d,key:c.docs[j]})).filter(d=>d.part===i+1)
- const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','德文':'de','英译本':'en','英文':'en','英文访谈转述':'en'}
- return docs.length?`<div class="closingTexts">${join(docs,(d,j)=>`
- <details class="closeReading"><summary><b>原文</b><span>${esc(d.name)}</span>${icon('down',16)}</summary>
- <div><small>${esc(d.lang)}</small><blockquote lang="${lang[d.lang]||'und'}">${esc(d.text)}</blockquote>
- <small>中文摘译</small><blockquote>${esc(d.zh)}</blockquote><p>${esc(d.note)}</p>
- <a href="#doc/${d.key}">查阅文献与出处 ${icon('open',14)}</a></div>
- </details>`)}</div>`:''
-}

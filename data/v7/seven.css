@@ -1,0 +1,36 @@
+.sevenHero .art{inset:0 0 0 34%;background:#231e1b;overflow:hidden;isolation:isolate}
+.sevenHero .art .sevenFace{width:60%;left:40%;position:absolute;top:0;object-position:center 30%;filter:saturate(.72) sepia(.1)}
+.sevenHero .art:after{z-index:3;background:linear-gradient(90deg,#171614 0%,#171614c9 12%,transparent 50%),linear-gradient(0deg,#171614b8 0%,transparent 25%)}
+.sevenHero .art i{position:absolute;left:40%;top:0;width:5px;bottom:0;background:#ba4029;z-index:2}
+.sevenHero .sevenStrip{position:absolute;inset:0 60% 0 0;display:grid;grid-template-rows:40% 60%;filter:sepia(.25) brightness(.75)}
+.sevenHero .sevenStrip img{position:static;object-position:center 52%;min-height:0}
+.sevenHero .sevenStrip img:first-child{border-bottom:5px solid #171614;object-position:25% 55%}
+.sevenHero h1{font-size:clamp(60px,6vw,110px);letter-spacing:.04em}
+.sevenHero .heroText p{max-width:23em}
+.seventh .readHead img:is([src$="/51.jpg"],[src$="/57.jpg"],[src$="/56.jpg"]){object-position:50% 25%}
+.seventh .readHead img[src$="/54.png"]{object-fit:contain;background:#1d221a}
+.sevenDesk{border-color:#d86945;background:linear-gradient(120deg,#292521,#20201d)}
+.sevenDesk label{display:block;color:#ffe6ca;font-size:17px;margin-top:1em}
+.sevenDesk label output{float:right;font-weight:bold}
+.sevenDesk input{display:block;width:100%;height:44px;margin:0;accent-color:#e66b47;cursor:pointer}
+.sevenDesk>p,.sevenDesk .inlineLink{line-height:1.85;font-size:16px}
+.sevenDesk .deskResult strong{color:#f8e8d0}
+.sevenDesk .deskResult p{margin-bottom:0}
+.sevenGauge{height:14px;background:#49443d;margin:.75em 0 1em;display:flex}
+.sevenGauge i,.sevenGauge b{display:block;height:100%;background:#cb5532;transform-origin:left}
+.sevenGauge b{background:repeating-linear-gradient(120deg,#eabb7b,#eabb7b 4px,#996b38 4px,#996b38 6px)}
+@media(prefers-reduced-motion:no-preference){
+ .sevenDesk:not([data-case="51"]) .deskResult strong{animation:leafIn .28s ease-out}
+ .sevenDesk:not([data-case="51"]) .sevenGauge i{animation:barIn .38s ease-out}
+ @keyframes leafIn{from{opacity:.35;transform:translateY(6px)}}
+ @keyframes barIn{from{transform:scaleX(.02)}}
+}
+@media(max-width:900px){.sevenHero .art{left:24%}.sevenHero .art:after{background:linear-gradient(90deg,#171614,rgba(23,22,20,.65) 33%,transparent 80%)}}
+@media(max-width:680px){
+ .sevenHero .art{left:0;height:clamp(270px,78vw,400px)}
+ .sevenHero .art .sevenFace{object-position:center 24%}
+ .sevenHero .art:after{background:linear-gradient(0deg,#171614 0%,#171614cf 24%,transparent 53%)}
+ .sevenHero h1{font-size:clamp(46px,13.2vw,75px)}
+ .sevenHero .credit{left:0;right:auto}
+ .sevenDesk .deskTabs button{font-size:15px;padding-inline:10px}
+}
