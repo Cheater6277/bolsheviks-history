@@ -1799,7 +1799,7 @@ window.SOCIAL_BOOK.push({
         27,
         28,
         29,
-        30
+        8
       ]
     }
   ],
@@ -1840,9 +1840,9 @@ window.SOCIAL_BOOK.push({
       "限额为商店当月销售计划，不能当成全城实际粮食存量。"
     ],
     [
-      "叶·伊·科奇娜《围城日记》1941 年 11 月 23 日",
+      "科奇娜《围城日记》，1941年11月13日至12月4日节录",
       "https://seventeenmoments.web.illinois.edu/1943-2/900-days/900-days-texts/blockade-diary/",
-      "据塞缪尔·雷默英译本转述，三点五盎司折合约一百克。"
+      "对照11月25至28日的小米、12月4日追车和队尾所见。用英译本中的盎司作近似换算，不将一家口述当成店铺库存。"
     ],
     [
       "苏联部长会议与联共（布）中央关于货币改革和取消配给的决议，1947 年十二月",
@@ -1948,11 +1948,6 @@ window.SOCIAL_BOOK.push({
       "《1945—1947年苏联的面包票》，萨马拉地区史论集，第85页",
       "https://repo.ssau.ru/bitstream/SAMARSKII-ZEMSKII-SBORNIK/Hlebnye-kartochki-v-SSSR-1945-1947-gg-plusy-i-minusy-poslevoennogo-snabzheniya-109512/1/%D0%A1%D1%82%D1%80._2010-84-88.pdf#page=2",
       "十月家庭成员失去供应资格的例外及年底补入灾区人口的时间。"
-    ],
-    [
-      "科奇娜《围城日记》，1941年11月13日至12月4日节录",
-      "https://seventeenmoments.web.illinois.edu/1943-2/900-days/900-days-texts/blockade-diary/",
-      "对照11月25至28日的小米、12月4日追车和队尾所见。用英译本中的盎司作近似换算，不将一家口述当成店铺库存。"
     ]
   ],
   "traces": [
