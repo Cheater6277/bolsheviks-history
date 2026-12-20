@@ -522,3 +522,6 @@ body.inArticle :is(.original,.clue,.pairGrid) blockquote[lang=ru]{font-size:calc
 .soundChoices [data-vocal-play]{color:#fff;background:#a53124;border-color:transparent}
 .soundChoices [data-vocal-play]:hover{background:#88261c}
 @media(max-width:420px){.soundChoices button{font-size:15px;padding-inline:10px;flex:auto}}
+.soundChoices [data-vocal-play="MIDI"]{color:inherit;border-color:currentColor;background:transparent}
+.soundChoices [data-vocal-play="MIDI"]:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+@media(max-width:400px){.soundChoices{gap:6px}.soundChoices button{padding-inline:7px;font-size:14px;gap:4px}}

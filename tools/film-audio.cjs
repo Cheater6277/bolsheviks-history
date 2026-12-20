@@ -14,11 +14,6 @@ const recordings={
     filters:'highpass=f=74,afftdn=nr=5:nf=-39:gs=5,equalizer=f=2950:t=q:w=1.25:g=-2.1,afade=in:d=0.07,afade=out:st=88.17:d=0.25',
     title:'Песня о Родине — Цирк (1936)'
   },
-  sacred:{
-    start:0,end:178.688,master:true,
-    filters:'highpass=f=74,equalizer=f=2950:t=q:w=1.25:g=-2.1,afade=in:d=0.07,afade=out:st=178.418:d=0.25',
-    title:'Священная война'
-  },
   eh:{
     start:3768.65,end:3829.11,
     filters:'highpass=f=65,afade=in:d=0.15,afade=out:st=59.40:d=1.06',

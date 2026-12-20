@@ -71,7 +71,7 @@ async function check(browser,width){
  assert.ok(Math.abs(y-actual)<35,'续读 '+y+' / '+actual)
  await tap('[data-action=music]')
  await p.waitForSelector('.gram[open]')
- assert.equal(await p.locator('.gramNow h3').innerText(),'世界民主青年进行曲')
+ assert.equal(await p.locator('.gramNow h3').innerText(),'长城谣')
  await tap('[data-tune=hide]')
  await tap('[data-action=contents]')
  await tap('#panel a[href="#china-japan/sources"]')

@@ -16,25 +16,39 @@
       </div>
     </details>`
   }
+  function songInfo(track){
+    const take=window.VOCAL_EDITIONS[track.id]
+    const s=window.historyMusic?.defaultTrack({...track,...take})||
+      (window.INSTRUMENTAL_FIRST.includes(track.id)?track:{...track,...take})
+    const label=s.vocal||(s.piano?'钢琴':take?'器乐与原声':'')
+    return `<i aria-hidden="true">▶</i><span>${escape(s.title)}<small>${escape(s.year)}${label?' · '+escape(label):''}</small></span><em>${Math.floor(s.length/60)}:${String(s.length%60).padStart(2,'0')}</em>`
+  }
+  function updateTracks(){
+    for(const row of document.querySelectorAll('.chapterRecords button[data-hear]')){
+      const track=window.SONGBOOK.find(s=>s.id===row.dataset.hear)
+      if(track)row.innerHTML=songInfo(track)
+    }
+  }
+  addEventListener('historymusicready',updateTracks)
+  addEventListener('musiceditionchange',updateTracks)
   function render(kind,id){
     const items=filter(kind,id)
     const audio=items.length?`<div class="recordCabinet" data-place="recordings"><div class="reelTitle">历史原声　/　${String(items.length).padStart(2,'0')} 段</div>${items.map(record).join('')}</div>`:''
     if(kind!=='chapter'&&kind!=='world')return audio
-    const listening=kind==='world'?['front','bella','youth']:{
+    const listening=kind==='world'?(id==='china-japan'?['great-wall','front','youth']:
+      id==='fascism-spain'?['front','barricadas','bella']:id==='united-states'?['gdr','front','youth']:['front','bella','youth']):{
       2:['comrades'],3:['comrades','yablochko'],4:['red-army','yablochko'],
       5:['red-army','shchors','horses','tachanka'],6:['river'],7:['comrades','smiths'],8:['valleys','river'],
       10:['pioneer-squads','beautiful-future'],12:['stalin-march','fight-goes-on'],14:['youth'],
       16:['smiths'],17:['enthusiasts','smiths'],19:['smiths','enthusiasts'],22:['enthusiasts','eh'],23:['homeland'],
       25:['stalin-march'],26:['tankers','tomorrow'],27:['front','tankers','tomorrow'],28:['tomorrow'],29:['sacred','moscow'],
-      30:['moscow','legend'],31:['enthusiasts','artillery'],32:['nightingales'],33:['guard','bella'],
-      34:['legend','artillery'],35:['nightingales'],36:['victory','people-army','nightingales']
+      30:['moscow','legend'],31:['enthusiasts','artillery'],32:['nightingales','blue-scarf'],33:['guard','bella'],
+      34:['legend','artillery'],35:['nightingales','anthem'],36:['victory','people-army','nightingales']
     }[id]
 
     if(!listening)return audio
-    const rows=listening.map(k=>window.SONGBOOK.find(s=>s.id===k)).filter(Boolean).map(track=>{
-      const s={...track,...window.VOCAL_EDITIONS[track.id]}
-      return `<button type="button" data-hear="${s.id}"><i aria-hidden="true">▶</i><span>${escape(s.title)}<small>${escape(s.year)}${s.vocal?' · '+escape(s.vocal):''}</small></span><em>${Math.floor(s.length/60)}:${String(s.length%60).padStart(2,'0')}</em></button>`
-    })
+    const rows=listening.map(k=>window.SONGBOOK.find(s=>s.id===k)).filter(Boolean).map(s=>
+      `<button type="button" data-hear="${s.id}">${songInfo(s)}</button>`)
     return audio+`<div class="chapterRecords"><div class="reelTitle">本章选听　/　创作与流传年代</div>${rows.join('')}</div>`
   }
   let current=null,wasPlaying=false

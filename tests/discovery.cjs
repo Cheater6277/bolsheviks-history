@@ -98,10 +98,10 @@ for(const song of SONGBOOK){
  tracks.push(song.id)
 }
 assert.equal(new Set(SONGBOOK.map(s=>s.id)).size,SONGBOOK.length)
-assert.equal(SONGBOOK.length,30)
-assert.equal(tracks.length,44)
+assert.equal(SONGBOOK.length,35)
+assert.equal(tracks.length,49)
 const takes=Object.entries(VOCAL_EDITIONS)
-assert.equal(takes.length,10)
+assert.equal(takes.length,14)
 assert.deepEqual(fs.readdirSync('assets/vocals').filter(f=>f.endsWith('.mp3')).sort(),takes.map(([id])=>id+'.mp3').sort())
 for(const [id,v] of takes){
  assert.ok(tracks.includes(id)&&v.vocal&&v.credit&&v.note&&v.links[0][1].startsWith('https://'),id)

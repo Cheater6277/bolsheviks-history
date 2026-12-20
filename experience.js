@@ -86,8 +86,8 @@ function bibliography(detail){
 }
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
- return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从奥尔洛娃的独唱听起，接着是火车上的三个坦克手、保卫莫斯科的合唱和基辅的《黑眼睛》。18 首演唱录音中有电影里的歌声、留声机唱片，也有街头的合唱。打开曲目简介可查演唱者和录音出处。</p>
- <div class="soundChoices"><button data-vocal-play>${icon('music',22)} 连播原声演唱</button><button class="soundOpen" data-records="演唱">看演唱歌单</button></div>
+ return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从 1942 年银幕上的《蓝色的头巾》，听到红旗歌舞团唱意大利语的《啊，朋友再见》。20 首原声精选收录电影和唱片演唱。想安静阅读，可连播 34 首 MIDI 器乐曲。选中曲目后，在进度条下方切换可用版本。</p>
+ <div class="soundChoices"><button data-vocal-play>${icon('music',22)} 原声精选</button><button data-vocal-play="MIDI">${icon('music',22)} MIDI 器乐</button><button class="soundOpen" data-records="演唱">选曲</button></div>
  <div class="chapterRecords"><div class="reelTitle">按主题选听</div>
  ${join([['内战','苏俄内战与红军'],['建设','社会主义建设'],['卫国战争','卫国战争与胜利纪念'],['国际','国际主义'],['战后','战后传唱的歌曲']],([era,label])=>`<button data-records="${era}"><i aria-hidden="true">♫</i><span>${label}</span><em>选曲 →</em></button>`)}
  </div>
@@ -98,11 +98,12 @@ function soundArchive(){
  <aside class="methodNote"><small>亚历山德罗夫红旗歌舞团</small><p>同一首民歌，独唱和男声合唱的气息、重音、速度常有很大区别。听《伏尔加纤夫歌》时，留意领唱与齐唱如何交接。这六则短文介绍相关作品，本站收录的音频和版本信息见上方曲库。</p><a class="ext" href="https://redarmychorus.mil.ru/" target="_blank" rel="noopener noreferrer">亚历山德罗夫歌舞团官网 ${icon('open',15)}</a></aside></article>`
 }
 function renderTracks(){
- const root=document.querySelector('#soundTracks'),tracks=window.historyMusic?.songs
+ const root=document.querySelector('#soundTracks'),tracks=window.historyMusic?.songs.map(window.historyMusic.defaultTrack)
  if(!root||!tracks)return
- root.innerHTML=`<h2 class="soundHeading">站内曲库　·　${tracks.length} 首</h2>`+join(tracks,(t,i)=>`<button class="soundTrack" data-listen="${i}" aria-label="在唱片机打开${esc(t.title)}"><i>${pad(i+1)}</i><span><b>${esc(t.title)}</b><em lang="${t.lang||'ru'}">${esc(t.ru)}</em><span>${t.vocal?esc(t.vocal)+' · ':''}${esc(t.credit)}</span></span><time>${Math.floor(t.length/60)}:${pad(t.length%60)}</time>${icon('music',19)}</button>`)
+ root.innerHTML=`<h2 class="soundHeading">站内曲库　·　${tracks.length} 首</h2>`+join(tracks,(t,i)=>`<button class="soundTrack" data-listen="${i}" aria-label="在唱片机打开${esc(t.title)}"><i>${pad(i+1)}</i><span><b>${esc(t.title)}</b><em lang="${t.lang||'ru'}">${esc(t.ru)}</em><span>${t.vocal?esc(t.vocal)+' · ':window.VOCAL_EDITIONS[t.id]?'器乐优先 · 可听原声 · ':''}${esc(t.credit)}</span></span><time>${Math.floor(t.length/60)}:${pad(t.length%60)}</time>${icon('music',19)}</button>`)
 }
 window.addEventListener('historymusicready',renderTracks)
+window.addEventListener('musiceditionchange',renderTracks)
 function pathCard(t){
  return `<a class="pathCard" href="#path/${t.id}"><span class="stampArt">${motif(t.motif)}</span><div><small>${t.tag}　 /　跨越四卷</small><h3>${t.title}</h3></div>${icon('next',18)}</a>`
 }
