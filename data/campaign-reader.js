@@ -133,9 +133,11 @@ window.battleReader=(()=>{
     <div class="btRoutes">${f.moves.map(([s,,name],i)=>`<button data-path="${i}" aria-pressed="false"><b class="side-${s}">➝</b>${clean(name)}</button>`).join('')}</div>
     ${op?atlas.gazetteer(op.geo,index):''}`
   q('.btNotes').innerHTML=`<div class="btSides"><b class="side-r">红</b> ${clean(red)}　<b class="side-b">蓝</b> ${clean(blue)}</div>
+   <a class="btRead" href="data/field.html#${book.id}/${op?state.j+1:index+1}">战地地图室 · 兵力与后勤 ↗</a>
    <div class="opSources"></div>
    <details><summary>战况依据与地图说明　·　${indexSet.size}</summary>
     ${Array.from(indexSet,n=>{const [name,url]=book.sources[n-1];return `<a href="${clean(url)}" target="_blank" rel="noopener noreferrer">${two(n)}　${clean(name)} ↗</a>`}).join('')}
+    <p>紫色虚线为起始日期的政治疆界，战时占领另看接触地段。1939 年后波兰仍按战前法理轮廓绘制至 1945 年 5 月。 ${periodMap.credit()}</p>
     <p>拖动时间轴或点日期选择战况。锁形按钮固定同一战场的显示范围，点「标注」可隐藏地名。地图可拖动、双指缩放，点部队行动可单独查看某个方向。</p>
     <p>每一格对应一段战况。箭头标明行军、进攻或退却方向，深色虚线概括已知接触地段。缺少连续战线依据的阶段只画行动方向。对照时，灰色点线保留上期接触线，若上期没有连续战线，则显示上期行动方向。</p>
     <p>人名旗帜指向相关战区。部队标记关联本期行动范围，城市颜色表示当期故事涉及的阵营。距离尺按视图中部估算。河湖仅作辨位，河道与岸线可能已变迁。</p>
@@ -223,6 +225,7 @@ window.battleReader=(()=>{
    const base=chart.prepare(q('.btLand'),width,height)
    chart.terrain(base,width,height,camera,false,!!op)
    if(op)atlas.terrain(base,point,op.geo,index,off)
+   periodMap.paint(base,camera,width,height,state?.a?.date||current().date,true)
    const max=78*111.2/camera.k
    const power=10**Math.floor(Math.log10(max))
    const km=+(power*(max/power>=5?5:max/power>=2?2:1)).toPrecision(3)
