@@ -64,6 +64,12 @@
 
 ## [世界与苏联 · 国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
+[国别史十二章](world.html#countries)按当地政治进程重述与苏俄、苏联的关系。四篇长章分别追问[乌克兰的民族形成与共和国制度](world.html#country-ukraine)、[南共与联共（布）的决裂](world.html#country-yugoslavia)、[共产国际与中国革命](world.html#country-china)和[波兰复国、地下抵抗与战后政权](world.html#country-poland)。其余八章分别写白俄罗斯、爱沙尼亚、拉脱维亚、立陶宛、芬兰、德国、美国、土耳其。时间范围按问题前后延伸，乌克兰章末对读 2021 年文章、2022 年 2 月 21 日电视讲话和 2024 年访谈。
+
+- 章首用左右按钮切换地点，点地图展开可拖动的交互图，点下方标题跳到相应小节。国别地图展示 78 节的地点和叙事时段，筛选按时段起年，地理底图不表示当时疆界。专题史地图仍按原有 46 件外交事件浏览。
+- 选正文方括号中的编号核对出处。编号按章独立，文末有原文片段、译文与语境说明。站点离线包包含正文和地图，查看外站完整档案需要联网。
+- 内容文件为 `data/countries-{dnieper,parties,west,baltic,straits}.js`，国别史目录与阅读器在 `data/countries-reader.js`。运行 `npm run test:countries` 检查正文出处、地图、深链接、夜读与手机显示。
+
 六章新增「国家与人物」小节，讨论[德国革命与军官团](world.html#rapallo/peoples)、[芬兰与波兰的战后选择](world.html#east-europe/peoples)、[反共产国际协定](world.html#fascism-spain/peoples)、[英法的战后结盟](world.html#collective-security/peoples)、[租借援助的终止](world.html#united-states/peoples)与[日军战俘的去向](world.html#china-japan/peoples)。可在正文中查听[罗斯福](people.html#roosevelt/recordings)与[裕仁](people.html#hirohito/recordings)的广播选段和中译。录音来源见[原声档案](notes/原声档案.md)。
 
 十章可单独阅读，时间从 1917 年延伸至 1949 年。打开本地 [world.html](world.html)，可以从德国工兵委员会读到苏联的车间和音乐厅，也可以从 [中国与远东](world.html#china-japan)、[苏维埃中亚](world.html#central-asia) 或 [伊朗、阿拉伯半岛与巴勒斯坦](world.html#iran-middle-east) 进入。各节附资料说明，章末两份材料为中文转述。旧的四卷 `#world/主题名` 链接会进入新册对应章节。

@@ -18,6 +18,7 @@
     "test:map": "node tests/map.cjs",
     "test:accordion": "node tests/accordion.cjs",
     "test:world": "node tests/world.cjs",
+    "test:countries": "node tests/countries.cjs",
     "publish:pages": "node tests/pages.cjs"
   },
   "devDependencies": {

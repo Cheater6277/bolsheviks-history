@@ -34,7 +34,7 @@ function secondaryGateways(){
  <a class="collectionEntry" href="people.html"><div class="faceStrip">${join(faces,p=>`<img src="${p.src}" alt="${p.title}" loading="lazy">`)}</div>
  <small>人物传记 · 书信、日记与回忆</small><h2>时代人物志 ${icon('open',22)}</h2><p>从普列汉诺夫到曼纳海姆，从矿工到守楼的军士。沿着一场争论、一座城市或一次战役，读同时代人的不同经历。</p></a></div><div>
  <a class="collectionEntry" href="world.html"><div class="faceStrip"><img src="assets/world/rapallo.jpg" alt="拉巴洛会议" loading="lazy"></div>
- <small>国际史别册 · 1917 — 1949</small><h2>世界与苏联 ${icon('open',22)}</h2><p>从德国秘密航空学校到苏联援华航线，追寻苏联与邻国的相互影响。</p></a><a class="atlasInvite" href="world.html#routes">外交地图　${icon('open',16)}</a> <a class="atlasInvite" href="${current.no===4?'volume-4.html#chapter/29/map/barbarossa':'index.html#chapter/5/map/east'}">战役地图　${icon('open',16)}</a></div>
+ <small>国际史别册 · 1917 — 1949</small><h2>世界与苏联 ${icon('open',22)}</h2><p>十章专题与十二篇国别史，从基辅、华沙、贝尔格莱德和广州观察革命与国家的选择。</p></a><a class="atlasInvite" href="world.html#countries">国别史　${icon('open',16)}</a> <a class="atlasInvite" href="world.html#routes">外交地图　${icon('open',16)}</a> <a class="atlasInvite" href="${current.no===4?'volume-4.html#chapter/29/map/barbarossa':'index.html#chapter/5/map/east'}">战役地图　${icon('open',16)}</a></div>
  <nav><a href="#society">民间史专题 ↗</a><a href="people.html">人物传记 ${icon('next',17)}</a><a href="world.html">国际史别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a><a href="#people">本卷人物 ${icon('people',17)}</a><a href="#essays">思想专题 ${icon('idea',17)}</a><a href="#archive">原始文献 ${icon('book',17)}</a><a href="#archive/photos">图像档案 ${icon('photo',17)}</a></nav></section>`
 }
 function paperTrail(ch,part){

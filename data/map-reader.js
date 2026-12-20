@@ -1,8 +1,9 @@
 'use strict'
 // The cover and the article overlay share projections and input handling,
 // but keep separate cameras so a return to the cover never loses the view.
-window.historyMap=function({books,esc,sourceList}){
- const stories=window.DIPLOMATIC_STORIES.slice().sort((a,b)=>a.date.localeCompare(b.date))
+window.historyMap=function({books,esc,sourceList,countries=[],places=[]}){
+ const main=window.DIPLOMATIC_STORIES.slice().sort((a,b)=>a.date.localeCompare(b.date))
+ const stories=[...main,...places]
  const byId=new Map(stories.map(e=>[e.id,e]))
  const menu=document.getElementById('mapPanel')
  const pad=n=>String(n).padStart(2,'0')
@@ -12,16 +13,19 @@ window.historyMap=function({books,esc,sourceList}){
  const regions=[
   ['欧洲',17,48,65],['东亚',118,39,64],['中亚',68,42,46],['中东',43,31,48],['北美',-78,41,34],['全图',27,42,258]
  ]
- const periods=[['全部年代',1900,1950],['1917 — 1928',1917,1928],['1929 — 1938',1929,1938],['1939 — 1945',1939,1945],['1946 — 1949',1946,1949]]
- const chapterTitle=c=>pad(books.indexOf(c)+1)+'　'+c.region
+ const mainPeriods=[['全部年代',1900,1950],['1917 — 1928',1917,1928],['1929 — 1938',1929,1938],['1939 — 1945',1939,1945],['1946 — 1949',1946,1949]]
+ const chapterTitle=c=>c.country?'国别史　'+c.name:pad(books.indexOf(c)+1)+'　'+c.region
  const options=arr=>arr.map((s,i)=>`<option value="${i}">${esc(s)}</option>`).join('')
  const compass='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
  const pin='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18S3.7 11.3 3.7 7.6a6.3 6.3 0 0 1 12.6 0C16.3 11.3 10 18 10 18Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="7.8" r="2.4" fill="currentColor"/></svg>'
  function viewer(root,inline){
+  const library=inline?[...books,...countries]:books
+  const stories=inline?[...main,...places].sort((a,b)=>a.year-b.year):main
+  const periods=inline?[[ '全部年代',0,2100 ],['1917 年前',0,1916],...mainPeriods.slice(1),['1950 年起',1950,2100]]:mainPeriods
   const q=s=>root.querySelector(s)
   root.className='geoReader'
   root.innerHTML=`<div class="geoFilters">
-   <select class="geoChapter" aria-label="按章节筛选"><option value="">全部章节</option>${books.map(c=>`<option value="${c.id}">${esc(chapterTitle(c))}</option>`).join('')}</select>
+   <select class="geoChapter" aria-label="按章节筛选"><option value="">全部章节</option>${library.map(c=>`<option value="${c.id}">${esc(chapterTitle(c))}</option>`).join('')}</select>
    <select class="geoPeriod" aria-label="按年代筛选">${options(periods.map(r=>r[0].replace(' — ','–')))}</select>
    <select class="geoRegion" aria-label="地图定位"><option value="" disabled>地区</option>${options(regions.map(r=>r[0]))}</select>
    <small class="geoHint">拖动地图 · 点选地名 · 点击地图后滚轮缩放</small>
@@ -56,15 +60,15 @@ window.historyMap=function({books,esc,sourceList}){
   let camera={x:23,y:47,k:8},more=null
   const minScale=()=>Math.max(1,width/330)
   const scale=k=>limit(k,minScale(),90)
-  const viewport=(x,y,k)=>({x:limit(x,-121,159),y:limit(y,10,71),k:scale(k)})
+  const viewport=(x,y,k)=>({x:limit(x,-155,159),y:limit(y,10,71),k:scale(k)})
   const place=e=>[width/2+(e.lon-camera.x)*camera.k,height/2+(camera.y-e.lat)*camera.k*1.48]
   const focus=(e,wide=false)=>{
    const next=byId.get(e.related)
    if(wide&&events.includes(next)&&Math.abs(next.lon-e.lon)<80){
-    const k=Math.min((width-146)/Math.max(1,Math.abs(next.lon-e.lon)),(height-120)/(1.48*Math.max(1,Math.abs(next.lat-e.lat))),width/32,height/28)
+    const k=Math.min((width-146)/Math.max(1,Math.abs(next.lon-e.lon)),(height-(e.country?156:120))/(1.48*Math.max(1,Math.abs(next.lat-e.lat))),width/(e.country?12:32),height/(e.country?12:28))
     return viewport((e.lon+next.lon)/2,(e.lat+next.lat)/2,k)
    }
-   const k=Math.min(width/(width<500?49:68),height/46)
+   const k=e.country?Math.min(width/16,height/20):Math.min(width/(width<500?49:68),height/46)
    return viewport(e.lon,e.lat,k)
   }
   function resize(){
@@ -212,7 +216,7 @@ window.historyMap=function({books,esc,sourceList}){
    showChart()
    tray.querySelector('strong').textContent=label+'　'+items.length
    const nav=tray.querySelector('nav')
-   nav.innerHTML=items.map(e=>`<button data-story="${e.id}" aria-pressed="${e===current}"><time>${e.date}</time><span><b>${esc(e.city)}</b>　${esc(e.title)}</span></button>`).join('')
+   nav.innerHTML=items.map(e=>`<button data-story="${e.id}" aria-pressed="${e===current}"><time>${esc(e.date)}</time><span><b>${esc(e.city)}</b>　${esc(e.title)}</span></button>`).join('')
    nav.scrollTop=0
    tray.querySelector('[data-geo=list]').focus({preventScroll:true})
   }
@@ -236,7 +240,7 @@ window.historyMap=function({books,esc,sourceList}){
     if(e.year<lo||e.year>hi)period.value='0'
     applyFilters()
    }
-   const c=books.find(b=>b.id===e.chapter),n=events.indexOf(e)
+   const c=library.find(b=>b.id===e.chapter),n=events.indexOf(e)
    current=e
    step.value=n
    step.style.setProperty('--at',(events.length===1?0:n*100/(events.length-1))+'%')
@@ -246,11 +250,11 @@ window.historyMap=function({books,esc,sourceList}){
    q('[data-geo=next]').disabled=n===events.length-1
    more=byId.get(e.related)
    const link='#'+c.id+'/'+e.part
-   story.innerHTML=`<div class="geoPlace"><span>${pin}${esc(e.city)}</span><time>${e.date}</time></div>
+   story.innerHTML=`<div class="geoPlace"><span>${pin}${esc(e.city)}</span><time>${esc(e.date)}</time></div>
     <h3>${esc(e.title)}</h3>
     <p>${esc(e.body)}</p>
-    <div class="geoLinks"><a href="${link}" title="${esc(c.sections[e.part-1].title)}">读正文 · 第 ${pad(books.indexOf(c)+1)} 章第 ${e.part} 节　→</a>${more?`<button data-geo="follow">${more.chapter!==e.chapter?'跨章':'接读'} · ${esc(more.city)} ↗</button>`:''}</div>
-    ${inline?`<a class="geoExpand" href="#routes/${e.id}">在全册地图中看这一地点　↗</a>`:''}
+    <div class="geoLinks"><a href="${link}" title="${esc(c.sections[e.part-1].title)}">读正文 · ${c.country?esc(c.name):`第 ${pad(books.indexOf(c)+1)} 章`}第 ${e.part} 节　→</a>${more?`<button data-geo="follow">${more.chapter!==e.chapter?'跨章':'接读'} · ${esc(more.city)} ↗</button>`:''}</div>
+    ${inline&&!c.country?`<a class="geoExpand" href="#routes/${e.id}">在全册地图中看这一地点　↗</a>`:''}
     <details><summary>史料出处 · ${e.refs.length}</summary>${sourceList(c,e.refs)}</details>`
    root.dataset.event=e.id
    if(center){
@@ -430,7 +434,7 @@ window.historyMap=function({books,esc,sourceList}){
   },
   links(key,part){
    const items=stories.filter(e=>e.chapter===key&&e.part===part)
-   return !items.length?'':`<div class="geoPlaces">${items.map(e=>`<button data-open-atlas="${e.id}">${pin}${esc(e.city)} · ${e.year}</button>`).join('')}</div>`
+   return !items.length?'':`<div class="geoPlaces">${items.map(e=>`<button data-open-atlas="${e.id}">${pin}${esc(e.city)} · ${e.country?esc(e.date):e.year}</button>`).join('')}</div>`
   },
   opening(key){
    const items=stories.filter(e=>e.chapter===key)
@@ -438,7 +442,7 @@ window.historyMap=function({books,esc,sourceList}){
    return `<button class="geoOpen" data-open-atlas="${items[0].id}">${compass}<b>本章地图</b><span>${esc(items[0].city)} — ${esc(items.at(-1).city)}</span><em>${items.length} 件事　↗</em></button>`
   },
   matches(term){
-   return stories.filter(e=>[e.title,e.city,e.body,e.date].join(' ').toLowerCase().includes(term)).map(e=>`<a href="#routes/${e.id}"><small>地图　${esc(e.city)} · ${e.date}</small><strong>${esc(e.title)}</strong></a>`)
+   return main.filter(e=>[e.title,e.city,e.body,e.date].join(' ').toLowerCase().includes(term)).map(e=>`<a href="#routes/${e.id}"><small>地图　${esc(e.city)} · ${e.date}</small><strong>${esc(e.title)}</strong></a>`)
   }
  }
 }
