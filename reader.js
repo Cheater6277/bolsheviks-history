@@ -80,6 +80,12 @@
    for(const id of n.links){
     const ref=window.NOTE_SOURCES[id]
     if(ref){
+     if(ref[1].startsWith('people.html#')){
+      const link=create('a',ref[0]+' →',{href:ref[1],class:'noteSource'})
+      link.onclick=()=>box.close()
+      content.append(link)
+      continue
+     }
      content.append(create('a',ref[0]+' ↗',{href:ref[1],target:'_blank',rel:'noopener noreferrer',class:'noteSource'}))
      continue
     }

@@ -93,11 +93,12 @@
   <div class="caseMeasures">${calculations.map((v,i)=>'<button data-counting="'+i+'" aria-pressed="'+(i===0)+'">'+v[0]+'</button>').join('')}</div>
   <div aria-live="polite" class="caseMath">${math(0)}</div>
   <a href="people.html#petrov/2">核对两份下井名单 ↗</a></div>`
+ const readInternational=(n,title)=>'<a class="readInter" href="people.html#international/'+n+'"><small>第二国际的分裂　/　比较史</small><span>'+title+' →</span></a>'
  function insert(n,part){
-  if(n===1&&part===0)return window.partyDebate?.render()||''
+  if(n===1&&part===0)return (window.partyDebate?.render()||'')+readInternational(4,'战争拨款怎样分裂了欧洲社会主义者')
   const r=byId.get(n)
   if(!r||part!==([22,36].includes(n)?0:1))return ''
-  return '<aside class="caseInsert" aria-label="人物与现场">'+(n===22?mine():'')+content(r,false)+voices(audioIds(n))+'</aside>'
+  return '<aside class="caseInsert" aria-label="人物与现场">'+(n===22?mine():'')+content(r,false)+voices(audioIds(n))+(n===3?readInternational('compare','对照彼得格勒与柏林'):n===12?readInternational(7,'德国革命为何没能走上俄国的道路'):'')+'</aside>'
  }
  const extra=k=>window.BORDER_TEXT?.[k]||window.EMPIRE_TEXT?.[k]
  const worldIds=k=>({'china-japan':['hirohito-1945'],'united-states':['fdr-1941'],'collective-security':['fdr-1944']})[k]||[]
@@ -111,6 +112,7 @@
   const cast={'rapallo':'wilhelm ludendorff ebert luxemburg','east-europe':'pilsudski mannerheim paasikivi sikorski','fascism-spain':'hitler mussolini ribbentrop','collective-security':'clemenceau lloyd-george churchill gaulle','united-states':'wilson roosevelt churchill','china-japan':'matsuoka tojo hirohito'}
   return `<section class="caseExtra" data-part="peoples"><div class="caseRule">国家与人物　/　补叙</div><h2>${esc(data.title)}</h2>
     ${data.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')}
+    ${k==='rapallo'?readInternational(6,'柏林的工兵代表为什么同意普选'):''}
     <div class="casePeople">${people(cast[k]).map(link).join('')}</div>
     <details class="caseRefs"><summary>本节史料与出处</summary>${[data.source,...(data.moreSources||[])].map(([label,url])=>`<a class="caseSource" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`).join('')}</details></section>`
  }
@@ -136,7 +138,8 @@
  function matches(q){
   if(!q.trim())return []
   const terms=q.trim().toLowerCase().split(/\s+/)
-  return window.CROSS_PEOPLE.filter(p=>p.intro&&terms.every(w=>[p.name,p.full,p.ru,p.intro,p.years,p.role,p.group,p.keywords,...p.headings].join(' ').toLowerCase().includes(w)))
+  const essay={id:'international',name:'第二国际的分裂',years:'1889–1923',role:'修正主义论战、战争拨款与德俄革命比较史',intro:'彼得格勒与柏林的两条革命道路',headings:['德国革命 俄国革命 工兵代表会 立宪会议 爱尔福特纲领']}
+  return [essay,...window.CROSS_PEOPLE].filter(p=>p.intro&&terms.every(w=>[p.name,p.full,p.ru,p.intro,p.years,p.role,p.group,p.keywords,...p.headings].join(' ').toLowerCase().includes(w)))
  }
  // 用浏览器历史记录还原对读视角，保留读者跳去查传记前正在比较的选项。
  // 续读入口随阅读记录出现，封面高度会改变。用正在看的插页作定位基准。
