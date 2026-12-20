@@ -143,12 +143,6 @@ mark{background:#f4cc7d;color:#271b14}
 #routes .directoryTitle{margin-top:0;padding-top:38px;border-color:#b3c4b855;border-width:1px}
 #routes button,#routes a{color:#fcdaa5}
 .atlasGrid{display:grid;grid-template-columns:1.9fr 1fr;gap:32px 4%;align-items:center;margin-top:30px}
-.landscape{min-width:0}
-.landscape small{display:block;font:12px/1.6 var(--sans);margin-top:12px;color:#bfd1c6}
-#land{position:relative;isolation:isolate;aspect-ratio:960/380;background:url(assets/world/land.svg) center/100% 100% no-repeat,#102526;box-shadow:inset 0 0 0 1px #f9f0d21a}
-#land:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#c1e6d920 1px,transparent 1px),linear-gradient(90deg,#c1e6d920 1px,transparent 1px);background-size:8.33% 16.66%}
-#land strong,#land .moscow{position:absolute;font:bold clamp(12px,1.12vw,16px) var(--song);padding:2px 6px;white-space:nowrap;transform:translate(-50%,min(1.5vw,16px));background:#a93624;color:#fff3d9}
-#land .moscow{left:59.4%;top:39.7%;background:transparent;transform:translate(-45%,-150%);font-weight:600;text-shadow:0 1px 5px #192625,0 1px 5px #192625}
 #dispatch small{font:500 14px var(--sans);letter-spacing:.09em;color:#f8c486}
 #dispatch h3{font-size:clamp(21px,2vw,29px);margin:12px 0;line-height:1.5}
 #dispatch p{font:500 16px/1.9 var(--song);color:#d9dfd6}
@@ -179,12 +173,7 @@ mark{background:#f4cc7d;color:#271b14}
 .footpaths{display:flex;justify-content:space-between;gap:18px;align-items:center;border-block:1px solid var(--rule);margin:24px 0 36px;padding:15px 0;font:650 15px/1.65 var(--sans)}
 .footpaths a:last-child{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .footpaths img{width:42px;aspect-ratio:1;border-radius:50%;object-fit:cover;filter:grayscale(1)}
-@media(prefers-reduced-motion:no-preference){
- #land circle:last-child{animation:locatePlace .38s ease-out both;transform-origin:center;transform-box:fill-box}
- #land path{stroke-dasharray:800;animation:routeDraw .65s ease-out}
- @keyframes locatePlace{from{transform:scale(2);opacity:.4}}
- @keyframes routeDraw{from{stroke-dashoffset:800}to{stroke-dashoffset:0}}
-}
+
 @media(max-width:930px){
  .atlasGrid{grid-template-columns:1.4fr 1fr;gap:22px 4%}
  #cities{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -198,9 +187,6 @@ mark{background:#f4cc7d;color:#271b14}
  #routes h2{font-size:21px}
  #routes .directoryTitle button{font-size:12px;min-height:34px}
  .atlasGrid{grid-template-columns:1fr;gap:16px;margin-top:16px}
- .landscape small{font-size:10px;margin-top:6px}
- #land .moscow{transform:translate(-28%,-134%)}
- #land strong{transform:translate(-50%,9px)}
  #cities{grid-row:2}
  #routes #cities button{font-size:13px;line-height:1.65}
  #dispatch{grid-row:3}

@@ -24,8 +24,8 @@ async function read(request, path) {
   // 联网时优先读取新版页面。音频和图片优先读取已保存的版本。
   // An older saved edition has MP3s with the same paths. Keep those files
   // available offline, but prefer the new masters online until re-saved.
-  const manifest=(path.startsWith('assets/music/')||path.startsWith('assets/vocals/'))&&await caches.match(base+'offline.json',{cacheName:bucket})
-  if (!path.startsWith('assets/') || (manifest&&manifest.headers.get('X-Reader-Mix')!=='4')) {
+  const manifest=(path.startsWith('assets/music/')||path.startsWith('assets/vocals/')||path.startsWith('assets/accordion/'))&&await caches.match(base+'offline.json',{cacheName:bucket})
+  if (!path.startsWith('assets/') || (manifest&&manifest.headers.get('X-Reader-Mix')!=='5')) {
     try {
       const live = await fetch(request)
       if (live.ok || live.status < 500) return live

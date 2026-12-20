@@ -41,6 +41,7 @@ const row=(c,i)=>`<li><a href="#${c.id}">
  <span aria-hidden="true" class="arrow">↗</span></a></li>`
 $('#chapters').innerHTML=list(books,row)
 const records=window.WORLD_CASES
+const mapReader=window.historyMap({books,esc,sourceList})
 const shelves=[['全册',books],['革命与政党',[0,2,3,6]],['边界与民族',[1,7,8]],['外交与战争',[0,1,3,4,5,6,8]],['劳动与生活',[5,6,7,9]]]
 $('#shelves').innerHTML=list(shelves,([title],i)=>`<button data-shelf="${i}" aria-pressed="${!i}">${title}</button>`)
 function chooseShelf(index){
@@ -50,15 +51,9 @@ function chooseShelf(index){
 $('#cities').innerHTML=list(books,(c,i)=>`<button aria-controls="dispatch" data-point="${i}"><small>${pad(i+1)}</small>${records[c.id].city}</button>`)
 function chooseCity(index){
  const c=books[index],d=records[c.id]
- const [lng,lat]=d.xy,x=Math.round((lng+105)*4),y=Math.round((82-lat)*5.75)
- const local=d.city==='莫斯科'
  document.querySelectorAll('[data-point]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.point===index))
- $('#land').innerHTML=`<svg viewBox="0 0 960 380" aria-hidden="true">
-  ${local?'':`<path d="M570 151 Q${(570+x)/2} ${Math.max(8,Math.min(151,y)-Math.abs(570-x)*.26-52)} ${x} ${y}" stroke="#fed08c" stroke-width="3.5" fill="none"/>
-   <circle cx="570" cy="151" r="7" fill="#fff2d3"/>`}
-  <circle cx="${x}" cy="${y}" r="24" fill="#d84a32" opacity=".44"/>
-  <circle cx="${x}" cy="${y}" r="11" fill="#ed5437" stroke="#fff1cb" stroke-width="3"/>
- </svg>${local?'':'<span class="moscow">莫斯科</span>'}<strong style="left:${x/9.6}%;top:${y/3.8}%">${d.city}</strong>`
+ const img=picture(c)
+ $('#archivePhoto').innerHTML=`<img loading="lazy" src="${img.src}" alt="${esc(img.title)}"><figcaption>${esc(img.date)}　${esc(img.title)}</figcaption>`
  $('#dispatch').innerHTML=`<small>${pad(index+1)}　/　${d.date}　·　${d.city}</small>
   <h3>${esc(d.title)}</h3><p>${esc(d.translation)}</p>
   <div><a href="#${c.id}/document">读史料 →</a><a href="#${c.id}">进入第 ${pad(index+1)} 章 ↗</a></div>`
@@ -116,10 +111,12 @@ function article(c){
    <aside><div class="margin"><b>本章目录</b>${sectionsNav(c)}</div></aside>
    <div class="copy">
     <div class="chapterKeys"><button data-annotations hidden>本章注解</button><a href="${next?'#'+next.id:'#book'}">${next?'下一章':'别册首页'} →</a></div>
+    ${mapReader.opening(c.id)}
     <p class="lede">${esc(c.lead)}</p>
     ${list(c.sections,(s,j)=>`<section data-part="${j+1}">
      <h2><small>${pad(j+1)}</small>${esc(s.title)}</h2>
      ${list(s.paragraphs,t=>`<p>${esc(t)}</p>`)}
+     ${mapReader.links(c.id,j+1)}
      <details class="refs"><summary>本节依据 · ${s.refs.length}</summary>${sourceList(c,s.refs)}</details>
      ${records[c.id].at===j+1?`<a class="footdoc" href="#${c.id}/document"><span>史料细读　↘</span>${esc(records[c.id].title)}</a>`:''}
      ${window.historyCases.worldClip(c.id,j+1)}
@@ -170,6 +167,7 @@ function search(value){
    if(!term)break
   }
  }
+ if(term)hits.push(...mapReader.matches(term))
  $('#count').textContent=term?'找到 '+hits.length+' 处相关内容':'按章浏览'
  $('#results').innerHTML=hits.join('')
 }
@@ -181,7 +179,7 @@ function settings(){
 }
 function menu(){
  openPanel('阅读目录',`${active?`<h3>${esc(active.title)}</h3>${sectionsNav(active)}`:''}
- <div class="menuList"><a href="#routes">地图上的十份史料</a><a href="#contents">全册目录</a>
+ <div class="menuList"><a href="#routes">外交与革命地图</a><a href="#contents">全册目录</a>
  ${list(books,(c,i)=>`<a href="#${c.id}" ${c===active?'aria-current="page"':''}>${pad(i+1)}　${esc(c.title)}</a>`)}
  <a href="people.html">时代人物志 ↗</a><a href="index.html#guide">返回四卷主线 ↗</a></div>`)
  window.readerLayout.markMenu(panel,$('.margin .here'))
@@ -261,7 +259,8 @@ function locate(hash){
   }
   if(part)target=parts.find(el=>el.dataset.part===part)
   if(target&&part==='sources')target.querySelector('details').open=true
- }else if(['#contents','#routes'].includes(hash))target=$(hash)
+ }else if(hash==='#contents')target=$('#contents')
+ else if(hash.split('/')[0]==='#routes')target=$('#routes')
  if(target)target.scrollIntoView()
  else scrollTo(0,0)
 }
@@ -283,6 +282,7 @@ function render(){
  remember()
  busy=true
  if(panel.open)panel.close()
+ mapReader.close()
  const hash=location.hash
  const id=hash.slice(1).split('/')[0]
  const chapter=books.find(c=>c.id===id)
@@ -300,6 +300,7 @@ function render(){
  document.querySelector('.skip').href=active?'#'+active.id+'/1':'#contents'
  document.title=active?active.title+' · 世界与苏联':'世界与苏联 · 布尔什维克国际史别册'
  if(!active){
+  mapReader.load(id==='routes'?hash.split('/')[1]:null)
   const last=read('resume',{})
   const recent=books.find(b=>b.id===last.id)
   const link=$('#start')
