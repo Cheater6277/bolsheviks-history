@@ -8,6 +8,16 @@
 
 下文的章节与资料链接供离线阅读时使用。在 GitHub 源码页可用上方的在线入口，直接进入网页。
 
+## [人间苏联 · 社会生活史](https://cheater6277.github.io/bolsheviks-history/index.html#society)
+
+在四卷 36 章中沿「民间记录」进入相关小节，也可以从 22 篇专题中独立选读。每节注明史料、转述与解释的依据。战时回忆可能由亲人转述，报刊中的模范事迹也有选择和加工，查阅时请留意「本节依据」中的说明。
+
+- [谁住进了我家的房间](https://cheater6277.github.io/bolsheviks-history/index.html#society/housing)　以战后住房纠纷接续围城日记。
+- [女工下班以后](https://cheater6277.github.io/bolsheviks-history/index.html#society/women/2)　切换 1924 年城市工人时间表的七种统计项目。
+- [政治与组织](https://cheater6277.github.io/bolsheviks-history/index.html#society/party)和[日记与意识形态](https://cheater6277.github.io/bolsheviks-history/index.html#society/ideology)引用同一位学徒的日记，分别追问谁能评判他的资格，以及他如何看待自己。
+
+四份 social 数据文件按篇保存正文。各节 refs 对应本篇 sources，主线插页的 section 对应本篇节号，均从 1 开始。用 `node tests/social.cjs` 检查 36 章覆盖、出处、工时换算、跨页导航和手机排版。
+
 ## [时代人物志 · 人物传记](https://cheater6277.github.io/bolsheviks-history/people.html)
 
 人物索引收录 76 人，含十二篇长传。新编的[第二国际与德俄革命比较史](https://cheater6277.github.io/bolsheviks-history/people.html#international)从 1889 年巴黎大会写到 1923 年德国十月行动。可从[德俄两国的战争、生计、代表与军令](https://cheater6277.github.io/bolsheviks-history/people.html#international/compare)出发，或按人选读。

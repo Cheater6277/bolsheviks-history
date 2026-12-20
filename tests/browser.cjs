@@ -292,10 +292,19 @@ async function check(browser,width) {
  const issues=await p.evaluate(async()=>{
   const issues=[]
    const set=new Set(['guide','research',...RESEARCH_READINGS.map((_,i)=>'research/'+(i+1)),'sound','explore','home','people','archive','events','essays','archive/photos','archive/refs',...available.filter(t=>t.type!=='world').map(t=>t.key),...[...PAIRS,...bridges].map(p=>'archive/compare/'+p.slice(0,2).join('/'))])
+  set.add('society')
+  for(let n=1;n<=4;n++)set.add('society/shelf/'+n)
+  for(const b of SOCIAL_BOOK){
+   set.add('society/'+b.id)
+   for(const t of b.traces){
+    set.add('society/'+b.id+'/'+t.section)
+    if(CHAPTERS.some(c=>c.id===t.chapter))set.add('chapter/'+t.chapter+'/street-'+b.id)
+   }
+  }
   for(const href of set){
    history.replaceState(null,'','#'+href);route()
    if(!document.querySelector('#header a[href="world.html"]'))issues.push('missing companion link '+href)
-   if(href.startsWith('chapter/')){
+   if(/^chapter\/\d+$/.test(href)){
     if(!document.querySelector('.analysis + .endNav + .afterword'))issues.push('正文后缺少翻章入口 '+href)
     if(!document.querySelector('.pageTurns [data-annotations]:not([hidden])'))issues.push('正文缺少注解 '+href)
     if(document.querySelector('.pageTurns a:last-child').hash!==document.querySelector('.endNav a:last-child').hash)issues.push('翻章去向不符 '+href)

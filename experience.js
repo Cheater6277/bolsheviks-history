@@ -35,7 +35,7 @@ function secondaryGateways(){
  <small>人物传记 · 书信、日记与回忆</small><h2>时代人物志 ${icon('open',22)}</h2><p>从普列汉诺夫到曼纳海姆，从矿工到守楼的军士。沿着一场争论、一座城市或一次战役，读同时代人的不同经历。</p></a></div><div>
  <a class="collectionEntry" href="world.html"><div class="faceStrip"><img src="assets/world/rapallo.jpg" alt="拉巴洛会议" loading="lazy"></div>
  <small>国际史别册 · 1917 — 1949</small><h2>世界与苏联 ${icon('open',22)}</h2><p>从德国秘密航空学校到苏联援华航线，追寻苏联与邻国的相互影响。</p></a><a class="atlasInvite" href="world.html#routes">打开交互地图　${icon('open',16)}</a></div>
- <nav><a href="people.html">人物传记 ${icon('next',17)}</a><a href="world.html">国际史别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a><a href="#people">本卷人物 ${icon('people',17)}</a><a href="#essays">思想专题 ${icon('idea',17)}</a><a href="#archive">原始文献 ${icon('book',17)}</a><a href="#archive/photos">图像档案 ${icon('photo',17)}</a></nav></section>`
+ <nav><a href="#society">民间史专题 ↗</a><a href="people.html">人物传记 ${icon('next',17)}</a><a href="world.html">国际史别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a><a href="#people">本卷人物 ${icon('people',17)}</a><a href="#essays">思想专题 ${icon('idea',17)}</a><a href="#archive">原始文献 ${icon('book',17)}</a><a href="#archive/photos">图像档案 ${icon('photo',17)}</a></nav></section>`
 }
 function paperTrail(ch,part){
  const t=window.PAPER_TRAILS[ch]
@@ -257,7 +257,7 @@ function relatedTrails(c){
  return `<section class="related">${headLine('沿支线读','<a class="moreLink" href="#explore">全部支线 '+icon('next',17)+'</a>')}<div class="branchCards">${join(near,storyCard)}${join(routes,pathCard)}</div></section>`
 }
 function dossierJump(){
- const targets=$$('.lead,.reading .scn-block,.reading .recordCabinet,.reading .chapterRecords,.reading .measure>section,.reading .measure>details,.dossier>.prose,.dossier .clue,.personThread,.tree,.imageDesk,.trailParts>details,.waypoint,.original,.photoText,.pairGrid article,article>.references,.coreGuide h1,.propositionList section,.reckoning,.coreGuide>.studyLink,.volumeArguments h2')
+ const targets=$$('.lead,.streetArticle section,.reading .scn-block,.reading .recordCabinet,.reading .chapterRecords,.reading .measure>section,.reading .measure>details,.dossier>.prose,.dossier .clue,.personThread,.tree,.imageDesk,.trailParts>details,.waypoint,.original,.photoText,.pairGrid article,article>.references,.coreGuide h1,.propositionList section,.reckoning,.coreGuide>.studyLink,.volumeArguments h2')
  const here=targets.findLastIndex(el=>el.getBoundingClientRect().top<innerHeight*.35)
  const list=targets.map((el,i)=>{
   const title=el.matches('h1,h2,.studyLink')?el.textContent:el.querySelector('h2,h3,strong,.scn-title,.reelTitle')?.textContent||(el.matches('.imageDesk')?'看图中的细节':el.matches('.lead')?'开篇':el.matches('.original')?'原文与译文':el.matches('.personThread')?'跨卷经历':el.matches('.photoText')?'图像说明':'')
@@ -344,7 +344,7 @@ function renderBar(page,t){
  const dock=$('#readDock'),isRead=document.body.classList.contains('inArticle')
  const btn=(key,label,ic,active=false)=>`<button data-action="${key}" class="${active?'on':''}" aria-label="${label}">${icon(ic,21)}${label}</button>`
  const go=(key,label,ic)=>`<a href="#${key}" ${page===key?'aria-current="page"':''}>${icon(ic,21)}${label}</a>`
- const base=t?paths[page]:page==='guide'?'home':page==='research'?'guide':'archive'
+ const base=t?paths[page]:page==='society'?'society':page==='guide'?'home':page==='research'?'guide':'archive'
  dock.dataset.return=base||'home'
  dock.className=isRead?'readerTools':'landingTools'
  dock.innerHTML=isRead?
@@ -373,9 +373,10 @@ function changeClue(i){
  box.textContent=[d.zh,d.ru,d.note][i]
 }
 function customState(){
- return {cases:window.historyCases.remember(),leaf:$('[data-leaf][aria-pressed=true]')?.dataset.leaf,pins:$$('.study [data-pin][aria-pressed=true]').map(b=>+b.dataset.pin),piece:$('.specimen')?.dataset.ink,era:$('[data-era][aria-pressed=true]')?.dataset.era,genre:$('[data-genre][aria-pressed=true]')?.dataset.genre,clue:$('[data-clue][aria-pressed=true]')?.dataset.clue}
+ return {labour:$('[data-labour][aria-pressed=true]')?.dataset.labour,cases:window.historyCases.remember(),leaf:$('[data-leaf][aria-pressed=true]')?.dataset.leaf,pins:$$('.study [data-pin][aria-pressed=true]').map(b=>+b.dataset.pin),piece:$('.specimen')?.dataset.ink,era:$('[data-era][aria-pressed=true]')?.dataset.era,genre:$('[data-genre][aria-pressed=true]')?.dataset.genre,clue:$('[data-clue][aria-pressed=true]')?.dataset.clue}
 }
-function useCustom({era,genre,clue,piece,pins,leaf,cases}){
+function useCustom({era,genre,clue,piece,pins,leaf,cases,labour}){
+ if(labour)$('[data-labour="'+labour+'"]')?.click()
  window.historyCases.restore(cases)
  if(leaf)$('[data-leaf="'+leaf+'"]')?.click()
  if(pins)$$('.study').forEach((el,i)=>showPin(el,pins[i]??-1))
@@ -392,8 +393,9 @@ function searchOutside(){
  const terms=searchTerm.trim().toLowerCase().split(/\s+/)
  const rows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
  const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
- const hits=portraitHits(searchTerm)
- $('#results').innerHTML=`<small>四卷索引与人物册 · ${items.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">四卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
+ const social=streetBook.results(searchTerm)
+ const hits=streetBook.hits(social)+portraitHits(searchTerm)
+ $('#results').innerHTML=`<small>四卷索引与人物册 · ${items.length+social.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">四卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')
@@ -474,6 +476,7 @@ function recallScreen(key){
  try{return JSON.parse(sessionStorage.getItem(prefix+'resume-'+key))}catch{return null}
 }
 function originBody(page,t,detail,a,b){
+ if(page==='society')return streetBook.article(detail,a)
  if(page==='guide')return coreGuide()
  if(page==='research')return bibliography(detail)
  if(page==='sound')return soundArchive()
