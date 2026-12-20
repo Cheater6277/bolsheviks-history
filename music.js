@@ -101,8 +101,36 @@
     }else if(filmIds.includes(s.id))s.vocal='电影原声'
   }
   const hasPiano=s=>(!s.vocal||studio.has(s.id))&&!['kalinka','razin'].includes(s.id)
-  const solo=s=>edition==='piano'&&hasPiano(s)
-  // A song's own edition is remembered separately from the two dedicated queues.
+  // The instrumental arrangements share a timeline. The accordion has its own
+  // listening notes and cue captions, even for songs whose default is a vocal.
+  const instruments={piano:'钢琴',accordion:'手风琴'}
+  const accordion=new Map()
+  function addAccordion(id,captions,note,story){
+    const score=studio.get(id)||songs.find(s=>s.id===id)
+    accordion.set(id,{...score,accordion:true,
+      credit:'手风琴独奏（采样编配） · '+score.credit.split(' · ')[0],
+      cues:score.cues.map(([sec],i)=>[sec,captions[i]]),note,story:story||score.story})
+  }
+  addAccordion('pedlars',['短句起舞','重音加快','风箱托住长音','快板回归'],
+    '开头的短句一句紧接一句。到中段，右手把一个音拖满一小节，左手还在交替按下低音和和弦。听听哪一拍又把舞步带回了快板。')
+  addAccordion('birch',['四个同音起句','低音与和弦交替','舞步加快','双音收尾'],
+    '旋律取自里姆斯基－科萨科夫《俄罗斯民歌一百首》第 39 首。留意左手怎样交替奏出低音和和弦。末段，右手用双音收尾。',
+    '先听连续四个同音，接着旋律一步步往下走。约十六秒后，这四个音又出现了。柴可夫斯基在《第四交响曲》终乐章里也请木管乐器奏出了这支民歌。')
+  addAccordion('eyes',['低音区的半音','旋律升高八度','低八度的簧音加入'],
+    '开头两个音只差半音。第二遍旋律升高八度，第三遍又叠上低八度的簧音，同一支曲调听起来厚了多少？试着打四拍，听下一句怎样赶在重拍前起头。',
+    '格列边卡写下这首俄文情诗是在 1843 年。他用乌克兰语写寓言，也用俄语写诗。数十年后，莫斯科出版的歌集把《黑眼睛》列作吉卜赛浪漫曲，注明采用了赫尔曼的圆舞曲旋律。')
+  addAccordion('yablochko',['两短一长','左手开始追赶','短促的和弦','最快的一遍'],
+    '开头两个短音接一个长音，每一遍都稍快一点。试着跟左手的低音打拍子，听两拍之间的和弦怎样越收越短。')
+  addAccordion('river',['三拍子的弱起','一低两轻的舞步','双音唱回主题'],
+    '先等两个弱起的同音过去，再跟左手数三拍。右手把句末的长音拖过小节线，低音和两下轻和弦仍在往前走。')
+  addAccordion('red-army',['低音踏步','三个短音带入副歌','主歌转轻','八度齐奏'],
+    '先跟着低音数行进的步子。三个短音一起，副歌就到了。再听末段，同一条旋律从高低两个八度同时响起。')
+  addAccordion('bella',['三个音弱起','两个相近的句尾','第二遍加快','放慢回到低音'],
+    '开头的三个短音反复出现，第三次却转向了另一句。后半段有两个只差半音的句尾，听听手风琴怎样把第二句收得更低。')
+  addAccordion('nightingales',['两次呼唤','高处应答','旋律转低'],
+    '这段谱例只取歌曲开头。两个短音接一个长音，像在轻声呼唤。第二次呼唤落得更低。再听高处的应答怎样渐渐回落。')
+  const accordionIds=[...accordion.keys()]
+  // Each song remembers its own edition independently of the dedicated queues.
   const settingsKey='reader.music.editions.1'
   let preferences={},edition='vocal'
   try{
@@ -113,20 +141,27 @@
   const instrumentalFirst=new Set(window.INSTRUMENTAL_FIRST)
   // These two film/record transfers have no instrumental counterpart. Leave them in the catalogue for direct selection.
   const skipInBackground=new Set(['horses','barricadas'])
-  const supported=(s,v)=>v==='vocal'?!!s.vocal:v==='mix'?(!s.vocal||studio.has(s.id)):v==='piano'&&hasPiano(s)
+  function supported(s,v){
+    if(v==='vocal')return !!s.vocal
+    if(v==='mix')return !s.vocal||studio.has(s.id)
+    if(v==='piano')return hasPiano(s)
+    return v==='accordion'&&accordion.has(s.id)
+  }
   function preferred(s,group){
+    if(group==='手风琴'&&accordion.has(s.id))return 'accordion'
     if(group==='演唱'&&s.vocal&&themesById.get(group).ids.includes(s.id))return 'vocal'
     const choice=preferences[s.id]
     if(group==='MIDI'&&hasPiano(s))return choice==='piano'?'piano':'mix'
     if(supported(s,choice)&&!(choice==='vocal'&&manualOnly.has(s.id)))return choice
     return s.vocal&&!instrumentalFirst.has(s.id)?'vocal':'mix'
   }
-  const editionInfo=(s,v)=>v==='vocal'?s:studio.get(s.id)||s
+  const editionInfo=(s,v)=>v==='vocal'?s:v==='accordion'?accordion.get(s.id):studio.get(s.id)||s
   const vocalList='enthusiasts tankers red-army blue-scarf tachanka bella moscow boat great-wall sacred eh homeland front warsaw gdr valleys tomorrow razin anthem internationale'
   const midiList=songs.filter(hasPiano).map(s=>s.id).join(' ')
   const themes=[
     ['演唱','原声精选',vocalList],
     ['MIDI','MIDI 器乐',midiList],
+    ['手风琴','手风琴独奏',accordionIds.join(' ')],
     ['革命','革命前夜','internationale warsaw dubinushka comrades internationale-strings'],
     ['内战','苏俄内战','yablochko river red-army shchors horses valleys tachanka comrades'],
     ['建设','社会主义建设','enthusiasts tankers homeland smiths tomorrow stalin-march dubinushka boat internationale-strings khatynka oak'],
@@ -136,6 +171,8 @@
     ['民歌','民歌与旧俄','birch kalinka razin boat pedlars eyes tsar oak khatynka borodino']
   ]
   const themesById=new Map(themes.map(([key,label,ids])=>[key,{label,ids:ids.split(' ').filter(Boolean)}]))
+  const playlists={vocals:'演唱',midi:'MIDI',accordion:'手风琴'}
+  const dedicated=group=>Object.values(playlists).includes(group)
   const groupSongs=group=>themesById.get(group)?.ids.map(id=>songs[localIndex(id)]).filter(Boolean)||songs
   const localIndex=id=>songs.findIndex(s=>s.id===id)
   const context=()=>{
@@ -273,7 +310,7 @@
          ${location.protocol==='file:' ? '<span>本机离线版</span>' : `<details class="gramOffline">
            <summary>离线保存</summary>
            <div>
-             <p>将 ${songs.length} 首曲目的人声、合奏、钢琴版以及正文和图片保存到此浏览器，约 216 MB。请保持本页打开，完成后可断网重访本网址。</p>
+             <p>将 ${songs.length} 首曲目的所有版本（含 ${accordionIds.length} 首手风琴独奏）、正文和图片保存到此浏览器。请保持本页打开，完成后可断网重访本网址。</p>
              <p role="status"></p>
              <button type="button" data-offline="save">保存到此设备</button>
              <button type="button" data-offline="clear" hidden>清除缓存</button>
@@ -285,7 +322,13 @@
        <div class="gramList" role="group" aria-label="选曲"></div>
      </div>
     </div>
-    <div class="gramFooter"><button type="button" data-tune="vocals">原声精选</button><button type="button" data-tune="midi">MIDI</button><button type="button" data-tune="voices">人物原声</button><button data-tune="close">${icon('close',15)} 关闭音乐</button></div>
+    <div class="gramFooter">
+      <button type="button" data-tune="vocals">原声精选</button>
+      <button type="button" data-tune="midi">MIDI</button>
+      <button type="button" data-tune="accordion">手风琴</button>
+      <button type="button" data-tune="voices">人物原声</button>
+      <button data-tune="close">${icon('close',15)} 关闭音乐</button>
+    </div>
   </div>`
   const mini=document.createElement('aside')
   mini.className='gramMini'
@@ -332,12 +375,12 @@
       try{
         const part=await caches.has(bucket)
         const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
-        const old=done&&done.headers.get('X-Reader-Mix')!=='4'
+        const old=done&&done.headers.get('X-Reader-Mix')!=='5'
         if(!saveLocal.disabled){
           status(!!done,part)
           if(old){
             label.textContent='更新离线版'
-            msg.textContent='此设备仍保存着旧版录音。请联网更新后再离线收听新版。'
+            msg.textContent='此设备仍保存着旧版录音。联网更新后即可离线收听手风琴版。'
           }
         }
       }catch{msg.textContent='无法读取浏览器存储，可下载 ZIP。'}
@@ -381,7 +424,7 @@
           }
         }
         await Promise.all(Array.from({length:5},download))
-        await cache.put(base+'offline.json',new Response(JSON.stringify(paths),{headers:{'X-Reader-Mix':'4'}}))
+        await cache.put(base+'offline.json',new Response(JSON.stringify(paths),{headers:{'X-Reader-Mix':'5'}}))
         await cache.delete(base+'assets/vocals/tsar.mp3')
         status(true)
       }catch(e){
@@ -401,7 +444,7 @@
     }
   }
   const normal=s=>s.toLowerCase().replaceAll('ё','е').replace(/[\s·，,、—！!？?《》]/g,'').replaceAll('的前进','地前进').replaceAll('人们的军队','人民的军队')
-  const songFile=s=>'assets/'+(s.vocal&&studio.has(s.id)?'vocals/':solo(s)?'piano/':'music/')+s.id+'.mp3'
+  const songFile=s=>'assets/'+(s.vocal&&studio.has(s.id)?'vocals':instruments[edition]?edition:'music')+'/'+s.id+'.mp3'
   const links=s=>s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
   function updateMode(){
     el('.gramStation span').textContent=themesById.get(station)?.label||'全曲库'
@@ -410,8 +453,11 @@
     for(const b of list.querySelectorAll('[data-song]'))
       b.setAttribute('aria-pressed',String(+b.dataset.song===index))
   }
+  const searchGroup=()=>scope||(/手风琴|accordion/i.test(search.value)?'手风琴':'')
   function browse(){
     choose.value=scope
+    for(const button of box.querySelectorAll('.gramFooter [data-tune]:not([data-tune=close])'))
+      button.setAttribute('aria-pressed',String(scope===(playlists[button.dataset.tune]||'voices')))
     if(scope==='voices'){
       search.hidden=true
       el('.gramCount').textContent='录音、节选与译注'
@@ -419,13 +465,15 @@
       return
     }
     search.hidden=false
-    search.placeholder=scope==='演唱'||scope==='MIDI'?'歌单内检索':'中文或原文检索'
-    const q=normal(search.value)
-    const rows=groupSongs(scope).filter(s=>!q||normal([s.title,s.ru,s.credit,s.year,s.alias,s.vocal,studio.get(s.id)?.credit,hasPiano(s)?'MIDI 钢琴 合奏':''].join(' ')).includes(q))
+    search.placeholder=dedicated(scope)?'歌单内检索':'中文或原文检索'
+    const group=searchGroup()
+    const q=group==='手风琴'?normal(search.value).replace(/手风琴(独奏|版)?|accordion/g,''):normal(search.value)
+    const rows=groupSongs(group).filter(s=>!q||normal([s.title,s.ru,s.credit,s.year,s.alias,s.vocal,studio.get(s.id)?.credit,hasPiano(s)?'MIDI 钢琴 合奏':''].join(' ')).includes(q))
       .map(s=>{
-        const v=preferred(s,scope)
+        const v=preferred(s,group)
         const info=editionInfo(s,v)
-        return {...info,badge:info.vocal||(v==='piano'?'钢琴':hasPiano(s)?'MIDI':'器乐')+(s.vocal?' · 可听原声':'')}
+        const badge=info.vocal||instruments[v]||(hasPiano(s)?'MIDI':'器乐')
+        return {...info,badge:badge+(!info.vocal&&s.vocal?' · 可听原声':'')}
       })
     el('.gramCount').textContent=`${rows.length} 首　·　${clock(rows.reduce((total,s)=>total+s.length,0))}`
     list.innerHTML=rows.map((s,i)=>`<button type="button" data-song="${localIndex(s.id)}"><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}<em class="gramVocal">${s.badge}</em><small lang="${s.lang||'ru'}">${s.ru}</small>${s.year?`<small class="gramDate">${s.year}</small>`:''}</span><span>${clock(s.length)}</span></button>`).join('')||'<div class="gramEmpty">没有找到曲目，请试试中文或原文歌名。</div>'
@@ -440,7 +488,7 @@
   }
   choose.addEventListener('change',()=>filter(choose.value))
   search.addEventListener('input',()=>{
-    if(scope&&search.value&&scope!=='演唱'&&scope!=='MIDI')scope=''
+    if(scope&&search.value&&!dedicated(scope))scope=''
     browse()
   })
   function showSong(){
@@ -452,17 +500,19 @@
     original.textContent=s.ru
     const download=el('.gramDownload')
     download.setAttribute('href',songFile(s))
-    download.download=s.title+(s.vocal?'（'+s.vocal+'）':solo(s)?'（钢琴独奏）':'')+'.mp3'
+    const instrument=instruments[edition]
+    download.download=s.title+(s.vocal?'（'+s.vocal+'）':instrument?'（'+instrument+'独奏）':'')+'.mp3'
     download.setAttribute('aria-label','下载当前版本 '+download.download)
     const editions=el('.gramEditions')
-    const version=(id,label,selected)=>`<button type="button" data-version="${id}" aria-pressed="${!!selected}">${label}</button>`
+    const version=(id,label)=>`<button type="button" data-version="${id}" aria-pressed="${id===edition}">${label}</button>`
     const both=studio.has(s.id)
     const picks=[]
     const recording=songs[index]
-    if(s.id==='internationale-strings')picks.push(version('record-intro','影视原声',false))
-    if(both)picks.push(version('vocal',/电影|电视|纪录片/.test(recording.vocal)?'影视原声':'演唱',s.vocal))
-    if(both||hasPiano(s))picks.push(version('mix',hasPiano(s)?'MIDI 合奏':'器乐',!s.vocal&&!solo(s)))
-    if(hasPiano(s))picks.push(version('piano','钢琴',solo(s)))
+    if(s.id==='internationale-strings')picks.push(version('record-intro','影视原声'))
+    if(both)picks.push(version('vocal',/电影|电视|纪录片/.test(recording.vocal)?'<span><span class="gramPrefix">影视</span>原声</span>':'演唱'))
+    if(both||hasPiano(s))picks.push(version('mix',hasPiano(s)?'<span><span class="gramPrefix">MIDI </span>合奏</span>':'器乐'))
+    for(const [id,label] of Object.entries(instruments))
+      if(supported(recording,id))picks.push(version(id,label))
     editions.innerHTML=picks.join('')||(s.id==='internationale'?'<button type="button" data-version="solo-intro">听钢琴版 →</button>':s.vocal||'器乐录音')
     const brief=s.credit.split(/\s+·\s+/)[0]
     const tip=el('.gramEditionTip')
@@ -470,21 +520,23 @@
     if(both){
       if(manualOnly.has(s.id))tip.textContent=recording.year+' · 演唱仅供手动选听'
       else if(s.vocal)tip.textContent=recording.vocal+' · 切到器乐将从头播放'
-      else if(s.id==='nightingales')tip.textContent='1982 年电视演唱选段 · 唱片转录有轻微杂音'
+      else if(s.id==='nightingales')tip.textContent='另可听 1982 年电视演唱选段，转录有轻微杂音'
       else if(s.id==='kalinka')tip.textContent='1931 年男低音录音有沙声，默认播放合成器版'
       else tip.textContent='可选听'+(recording.year||'')+' · '+recording.vocal
     }
-    el('.gramCredit').textContent=(s.year?s.year+'　·　':'')+(solo(s)?'钢琴独奏':brief)
-    el('.gramSource').textContent=s.credit+(solo(s)?'。正在播放钢琴独奏，下文的乐器说明对应合奏版。':'')
+    const year=s.year?s.year+'　·　':''
+    el('.gramCredit').textContent=(s.accordion?'':year)+(edition==='piano'?'钢琴独奏':brief)
+    el('.gramSource').textContent=(s.accordion?year:'')+s.credit+(edition==='piano'?'。正在播放钢琴独奏，下文的乐器说明对应合奏版。':'')
     el('.gramStory summary').textContent=s.question
     el('.gramStory p').textContent=s.story
     el('.gramStory p:last-of-type').textContent=s.note
     el('.gramCues').innerHTML=s.cues.map(([sec,label],i)=>{
-      const caption=solo(s)?'选段 '+(i+1):label
+      const caption=edition==='piano'?'选段 '+(i+1):label
       return `<button type="button" data-seconds="${sec}" aria-label="从 ${clock(sec)} 播放，${caption}">${icon('play',13)} ${clock(sec)}　${caption}</button>`
     }).join('')
     el('.gramLinks').innerHTML=links(s)
-    if(!s.vocal&&hasPiano(s))el('.gramLinks').insertAdjacentHTML('beforeend','<small>钢琴采样由 Alexander Holm 录制，取自 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noreferrer noopener">Salamander Grand Piano V3</a>。本站重新调音和编配，采样采用 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer noopener">CC BY 3.0</a> 许可。</small>')
+    if(s.accordion)el('.gramLinks').insertAdjacentHTML('beforeend','<small>手风琴采样取自 <a href="https://freepats.zenvoid.org/Organ/accordion.html" target="_blank" rel="noreferrer noopener">FreePats · Button Accordion HN</a>。Jeff Stauffer 录制 Hohner 按钮手风琴，michael02022 制作音色库（CC0）。</small>')
+    else if(!s.vocal&&hasPiano(s))el('.gramLinks').insertAdjacentHTML('beforeend','<small>钢琴采样由 Alexander Holm 录制，取自 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noreferrer noopener">Salamander Grand Piano V3</a>。本站重新调音和编配，采样采用 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer noopener">CC BY 3.0</a> 许可。</small>')
     updateMode()
     error.textContent=''
     refreshTime()
@@ -513,7 +565,8 @@
   function paint(){
     const playing=isOn()&&!audio.paused&&!audio.ended
     const label=isOn()?'暂停':intent==='paused'&&elapsed()>0?'续播':'播放'
-    const text=label+'《'+now().title+'》'+(now().vocal?' · '+now().vocal:solo(now())?' · 钢琴':'')
+    const version=now().vocal||instruments[edition]
+    const text=label+'《'+now().title+'》'+(version?' · '+version:'')
     play.setAttribute('aria-label',isOn()?'暂停':'播放')
     play.title=play.getAttribute('aria-label')
     play.innerHTML=icon(isOn()?'pause':'play',22)
@@ -570,14 +623,15 @@
     audio.pause()
     paint()
   }
-  function select(i,resume,reset=false){
+  function select(i,resume,reset=false,next=preferred(songs[i],station)){
     if(i===index&&!reset)return
-    edition=preferred(songs[i],station)
+    // Keep the score position across arrangements. A recording has its own timing.
+    position=i===index&&edition!==next&&edition!=='vocal'&&next!=='vocal'?elapsed():0
+    edition=next
     seeking=false
     request++
     intent='paused'
     loaded=false
-    position=0
     audio.pause()
     audio.removeAttribute('src')
     audio.load()
@@ -666,24 +720,11 @@
       if(b.getAttribute('aria-pressed')==='true')return
       const next=b.dataset.version
       if(!supported(songs[index],next))return
-      const toVocal=next==='vocal'
-      const resume=isOn()||intent==='blocked'
-      // Only the piano and the studio arrangement share a score and timeline.
-      position=toVocal||now().vocal?0:elapsed()
       remember(now().id,next)
-      edition=next
-      seeking=false
-      request++
-      loaded=false
-      intent='paused'
-      audio.pause()
-      audio.removeAttribute('src')
-      audio.load()
       const top=list.scrollTop
-      if(scope!=='voices'){browse();list.scrollTop=top}
-      showSong()
-      if(resume)start()
-      else paint()
+      if(scope!=='voices')browse()
+      select(index,isOn()||intent==='blocked',true,next)
+      list.scrollTop=top
       el('[data-version="'+b.dataset.version+'"]').focus({preventScroll:true})
       return
     }
@@ -695,16 +736,20 @@
     }
     if(b.hasAttribute('data-song')){
       follow=false
-      station=scope
+      station=searchGroup()
       if(+b.dataset.song===index&&preferred(songs[index],station)!==edition)select(index,true,true)
       else if(+b.dataset.song===index){updateMode();if(!isOn())start();else save()}
       else select(+b.dataset.song,true)
       if(box.scrollTop>0){box.scrollTop=0;play.focus({preventScroll:true})}
       return
     }
+    const playlist=playlists[b.dataset.tune]
+    if(playlist){
+      filter(scope===playlist?'':playlist)
+      list.scrollIntoView({block:'nearest'})
+      return
+    }
     switch(b.dataset.tune){
-      case 'midi':filter(scope==='MIDI'?'':'MIDI');list.scrollIntoView({block:'nearest'});break
-      case 'vocals':filter(scope==='演唱'?'':'演唱');list.scrollIntoView({block:'nearest'});break
       case 'voices':filter(scope==='voices'?station:'voices');list.scrollIntoView({block:'nearest'});break
       case 'follow':
         follow=!follow
@@ -786,7 +831,7 @@
     const id=command.dataset.hear
     if(command.hasAttribute('data-vocal-play')){
       follow=false
-      station=command.dataset.vocalPlay==='MIDI'?'MIDI':'演唱'
+      station=dedicated(command.dataset.vocalPlay)?command.dataset.vocalPlay:'演唱'
       mode=2
       modeText()
       select(queue()[0],true,true)
@@ -802,7 +847,7 @@
     list.querySelector('[data-song="'+localIndex(id)+'"]')?.click()
     followSong()
   })
-  window.historyMusic={open,songs,catalog:songs,
+  window.historyMusic={open,songs,catalog:songs,accordionIds,
     defaultTrack:s=>{
       const v=preferred(s,'')
       const info=editionInfo(s,v)
@@ -810,6 +855,6 @@
     },
     pauseForVoice(){if(isOn())pause()},
     resumeAfterVoice(){if(intent==='paused'&&!leaving)start()},
-    get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode,follow,station,edition,piano:solo(now()),vocal:!!now().vocal}}}
+    get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode,follow,station,edition,piano:edition==='piano',accordion:edition==='accordion',vocal:!!now().vocal}}}
   window.dispatchEvent(new Event('historymusicready'))
 })()

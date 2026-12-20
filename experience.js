@@ -34,7 +34,7 @@ function secondaryGateways(){
  <a class="collectionEntry" href="people.html"><div class="faceStrip">${join(faces,p=>`<img src="${p.src}" alt="${p.title}" loading="lazy">`)}</div>
  <small>人物传记 · 书信、日记与回忆</small><h2>时代人物志 ${icon('open',22)}</h2><p>从普列汉诺夫到曼纳海姆，从矿工到守楼的军士。沿着一场争论、一座城市或一次战役，读同时代人的不同经历。</p></a></div><div>
  <a class="collectionEntry" href="world.html"><div class="faceStrip"><img src="assets/world/rapallo.jpg" alt="拉巴洛会议" loading="lazy"></div>
- <small>国际史别册 · 1917 — 1949</small><h2>世界与苏联 ${icon('open',22)}</h2><p>从德国秘密航空学校到苏联援华航线，追寻苏联与邻国的相互影响。</p></a></div>
+ <small>国际史别册 · 1917 — 1949</small><h2>世界与苏联 ${icon('open',22)}</h2><p>从德国秘密航空学校到苏联援华航线，追寻苏联与邻国的相互影响。</p></a><a class="atlasInvite" href="world.html#routes">打开交互地图　${icon('open',16)}</a></div>
  <nav><a href="people.html">人物传记 ${icon('next',17)}</a><a href="world.html">国际史别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a><a href="#people">本卷人物 ${icon('people',17)}</a><a href="#essays">思想专题 ${icon('idea',17)}</a><a href="#archive">原始文献 ${icon('book',17)}</a><a href="#archive/photos">图像档案 ${icon('photo',17)}</a></nav></section>`
 }
 function paperTrail(ch,part){
@@ -86,10 +86,10 @@ function bibliography(detail){
 }
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
- return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从 1942 年银幕上的《蓝色的头巾》，听到红旗歌舞团唱意大利语的《啊，朋友再见》。20 首原声精选收录电影和唱片演唱。想安静阅读，可连播 34 首 MIDI 器乐曲。选中曲目后，在进度条下方切换可用版本。</p>
- <div class="soundChoices"><button data-vocal-play>${icon('music',22)} 原声精选</button><button data-vocal-play="MIDI">${icon('music',22)} MIDI 器乐</button><button class="soundOpen" data-records="演唱">选曲</button></div>
+ return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从 1942 年银幕上的《蓝色的头巾》，听到红旗歌舞团唱意大利语的《啊，朋友再见》。20 首原声精选收录电影和唱片演唱。另有 34 首 MIDI 器乐曲和 8 首手风琴改编。听听《货郎》里跳动的低音，再换到《夜莺》的长句。可以在进度条下方切换同一首歌的不同版本。</p>
+ <div class="soundChoices"><button data-vocal-play>${icon('music',22)} 原声精选</button><button data-vocal-play="MIDI">${icon('music',22)} MIDI 器乐</button><button data-vocal-play="手风琴">${icon('music',22)} 手风琴</button><button class="soundOpen" data-records="演唱">选曲</button></div>
  <div class="chapterRecords"><div class="reelTitle">按主题选听</div>
- ${join([['内战','苏俄内战与红军'],['建设','社会主义建设'],['卫国战争','卫国战争与胜利纪念'],['国际','国际主义'],['战后','战后传唱的歌曲']],([era,label])=>`<button data-records="${era}"><i aria-hidden="true">♫</i><span>${label}</span><em>选曲 →</em></button>`)}
+ ${join([['手风琴','手风琴改编 · 八首'],['内战','苏俄内战与红军'],['建设','社会主义建设'],['卫国战争','卫国战争与胜利纪念'],['国际','国际主义'],['战后','战后传唱的歌曲']],([era,label])=>`<button data-records="${era}"><i aria-hidden="true">♫</i><span>${label}</span><em>选曲 →</em></button>`)}
  </div>
  ${window.historyVoices.render('archive')}
  <div id="soundTracks"></div>

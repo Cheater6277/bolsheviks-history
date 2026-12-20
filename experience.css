@@ -525,3 +525,7 @@ body.inArticle :is(.original,.clue,.pairGrid) blockquote[lang=ru]{font-size:calc
 .soundChoices [data-vocal-play="MIDI"]{color:inherit;border-color:currentColor;background:transparent}
 .soundChoices [data-vocal-play="MIDI"]:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 @media(max-width:400px){.soundChoices{gap:6px}.soundChoices button{padding-inline:7px;font-size:14px;gap:4px}}
+.secondaryGateways .atlasInvite{display:inline-flex;gap:.35em;align-items:center;color:var(--fireside);border-bottom:1px solid;margin-top:8px;min-height:42px;font-weight:650}
+.soundChoices [data-vocal-play="手风琴"]{background:#295351;border-color:#295351}
+.soundChoices [data-vocal-play="手风琴"]:hover{background:#193b39}
+@media(max-width:665px){.soundChoices{display:grid;grid-template-columns:1fr 1fr}.soundChoices button{white-space:nowrap;padding-inline:4px;gap:5px;font-size:clamp(13px,3.75vw,16px)}}

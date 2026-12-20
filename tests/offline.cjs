@@ -77,7 +77,7 @@ async function check(browser,base,width,server){
   const s=historyMusic.state
   return s.id===id&&s.intent==='playing'&&s.position>start+.1
  },[id,start])
- let pianoCount=0,recordingCount=0,alternateCount=0
+ let pianoCount=0,recordingCount=0,alternateCount=0,accordionCount=0
  for(const [i,id] of ids.entries()){
   try{
    await rows.nth(i).tap()
@@ -123,6 +123,15 @@ async function check(browser,base,width,server){
     const soloTime=await page.evaluate(()=>historyMusic.state.position)
     await tap('[data-version=mix]')
     await playUntil(id,soloTime)
+    if(await page.locator('[data-version=accordion]').count()){
+     const start=await page.evaluate(()=>historyMusic.state.position)
+     await tap('[data-version=accordion]')
+     await playUntil(id,start)
+     assert.equal(await href(),'assets/accordion/'+id+'.mp3')
+     await tap('[data-version=mix]')
+     await playUntil(id,start)
+     accordionCount++
+    }
     pianoCount++
    }
   }catch(e){
@@ -132,11 +141,19 @@ async function check(browser,base,width,server){
  }
  assert.deepEqual(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],.gramList')]
    .filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className)),[],'页面横向溢出')
+ assert.equal(accordionCount,8,'手风琴曲数')
+ const map=await page.goto(base+'world.html#routes/harbin')
+ if(server)assert.ok(map.fromServiceWorker(),'地图未从离线缓存加载')
+ await tap('#atlasRoot [data-geo=follow]')
+ assert.equal(await page.getAttribute('#atlasRoot','data-event'),'tokyo')
+ await tap('#atlasRoot .geoLinks a')
+ await tap('.geoPlaces [data-open-atlas=harbin]')
+ await page.waitForSelector('#chapterMap[data-event=harbin] .geoPin')
  assert.deepEqual(errors,[])
  assert.equal(pianoCount,34,'独奏切换')
  assert.equal(recordingCount,22,'人声默认播放')
  assert.equal(alternateCount,14,'实录和器乐切换')
- console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、49 首主曲、14 份选配演唱录音、34 首钢琴独奏、切换进度及选段跳转通过')
+ console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、49 首主曲、14 份选配演唱录音、34 首钢琴独奏、8 首手风琴、事件地图、切换进度及选段跳转通过')
 }
 
 ;(async()=>{

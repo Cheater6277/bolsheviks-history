@@ -20,7 +20,7 @@
     const take=window.VOCAL_EDITIONS[track.id]
     const s=window.historyMusic?.defaultTrack({...track,...take})||
       (window.INSTRUMENTAL_FIRST.includes(track.id)?track:{...track,...take})
-    const label=s.vocal||(s.piano?'钢琴':take?'器乐与原声':'')
+    const label=s.vocal||(s.piano?'钢琴':s.accordion?'手风琴':take?'器乐与原声':'')
     return `<i aria-hidden="true">▶</i><span>${escape(s.title)}<small>${escape(s.year)}${label?' · '+escape(label):''}</small></span><em>${Math.floor(s.length/60)}:${String(s.length%60).padStart(2,'0')}</em>`
   }
   function updateTracks(){

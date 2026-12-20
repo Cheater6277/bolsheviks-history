@@ -36,7 +36,9 @@
 
 十章可单独阅读，时间从 1917 年延伸至 1949 年。打开本地 [world.html](world.html)，可以从德国工兵委员会读到苏联的车间和音乐厅，也可以从 [中国与远东](world.html#china-japan)、[苏维埃中亚](world.html#central-asia) 或 [伊朗、阿拉伯半岛与巴勒斯坦](world.html#iran-middle-east) 进入。各节附资料说明，章末两份材料为中文转述。旧的四卷 `#world/主题名` 链接会进入新册对应章节。
 
-[地图上的十份史料](world.html#routes)可以按地名选读。条约、信件和亲历者回忆均附文字出处，点击「回到第几节」可查上下文。底图采用 [Natural Earth 的公有领域陆地轮廓](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)，地点与莫斯科的弧线表示叙事联系。地图省略政治边界和具体行程。
+[外交与革命地图](world.html#routes)把十章中的 46 件事放回 45 个地点。拖动、双指缩放或切换地区，查看视野内的事件。点击时间轴、地名或相邻地点旁的数字，可读故事、核对出处和进入正文。正文段末点地名又能打开本章地图。试着从[哈尔滨](world.html#routes/harbin)接读[东京](world.html#routes/tokyo)，或对读[柏林工兵代表大会](world.html#routes/berlin-councils)和[柏林空运](world.html#routes/berlin-airlift)。地图下方保留十城史料。
+
+底图使用 [Natural Earth 公有领域陆地轮廓](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/)，不绘历史国界。地图虚线表示可接读的关联事件，时间轴每格一件。城市或地区的坐标用于定位，精确日期与出处随故事列出。
 
 独立页正文在 `data/atlas-*.js`。修改章名、小标题或关联主线章节后，请运行 `npm run index` 同步四卷简目。封面以荷兰国家档案馆编号 254-2674 的照片制作拼贴，第一、三、四章新增照片的馆藏与授权见各章图注。图录保留原署名，页面按版面显示局部，点开可查看全幅。字号、夜读模式和阅读位置只保存在当前浏览器。
 
@@ -52,7 +54,7 @@
 - 从[算一次月薪](index.html#trail/calendar)、[比较两个译词](volume-2.html#trail/oneword)、[查看地铁票的打孔](volume-3.html#trail/ticket)或[对照北极海上的三封电报](volume-4.html#trail/whitepaint)开始。点题图下的注记可展开对应图版。看图时选一个观察点，再选「原图」隐藏标记。照片、画格、海报与示意票据的来源分别标注。
 - 手机底栏提供导读、探索、听歌和收藏。进入正文后，底栏可返回、跳到本页某一节、调整排版、听歌或收藏。支持 16 到 24 像素的五档正文字号、两种行距与字体及深浅底色。动画遵循设备的减少动态效果偏好。
 - 四卷首页新开时以 15% 音量尝试播放《国际歌》。直接打开某章时，唱片机按阅读主题选曲。浏览器限制自动播放时，点页首的播放键。选定曲目后可以跨章续听，开启「跟随章节」即可恢复自动选曲。暂停、静音和关闭在本次会话里保留。
-- [声音档案](index.html#sound)的 49 首曲目均含本地 MP3。可连播 20 首「原声精选」或 34 首「MIDI 器乐」。全库有 27 份演唱，14 首可直接切换器乐与人声，34 首可切换合奏与钢琴。带唱针声的《夜莺》《卡林卡》初听默认使用器乐。详见[演唱原声与片源](notes/演唱录音.md)。见[录音与编配](notes/录音与编配.md)、[民歌复核](notes/民歌复核.md)与[旋律复核](notes/旋律复核.md)。联网时在唱片机点「离线保存」→「保存到此设备」，进度完成后可在此浏览器断网重访。电脑也可[下载整站 ZIP](https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip)，解压后打开 `index.html`。进入[列宁的声音](people.html#lenin/recordings)或[斯大林的声音](people.html#stalin/recordings)，展开唱片和广播记录。参见[听歌说明](notes/听歌说明.md)和[原声档案](notes/原声档案.md)。
+- [声音档案](index.html#sound)的 49 首曲目均含本地 MP3。可连播 20 首「原声精选」、34 首「MIDI 器乐」或 8 首「手风琴」。手风琴使用按钮手风琴单音采样重新编配，与钢琴、合奏之间切换时保留进度。《夜莺》为开头选段。参见[手风琴采样与八首导听](notes/手风琴.md)。全库有 27 份演唱，14 首可直接切换器乐与人声，34 首可切换合奏与钢琴。带唱针声的《夜莺》《卡林卡》初听默认使用器乐。详见[演唱原声与片源](notes/演唱录音.md)。见[录音与编配](notes/录音与编配.md)、[民歌复核](notes/民歌复核.md)与[旋律复核](notes/旋律复核.md)。联网时在唱片机点「离线保存」→「保存到此设备」，进度完成后可在此浏览器断网重访。电脑也可[下载整站 ZIP](https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip)，解压后打开 `index.html`。进入[列宁的声音](people.html#lenin/recordings)或[斯大林的声音](people.html#stalin/recordings)，展开唱片和广播记录。参见[听歌说明](notes/听歌说明.md)和[原声档案](notes/原声档案.md)。
 - 36 章主线、10 章国际史和 7 篇人物长传共有 53 组图解。例如在[西班牙与反法西斯阵线](world.html#fascism-spain/scene)切换欧洲城市，在[斯大林生平对读](people.html#stalin/parallel)点肖像打开同年事迹。地理示意据 Natural Earth 海岸线与城市点位绘制，文献见每组「图解依据」。
 - 搜索可切换「本卷全文」与「四卷索引」。前者包括当卷正文和支线，后者检索题名、人名、日期、地点等索引项。阅读位置、收藏和设置保存在本机浏览器。手机若仅用文件管理器预览单个 HTML，可能无法执行脚本或读取相邻文件。请使用支持本地网站的浏览器或将完整网站按静态文件方式提供给手机。
 
@@ -160,7 +162,7 @@
 
 网页可直接打开。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时执行 `npm test` 校验条目、图片、引用、图解与章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。
 
-执行 `npm run test:international` 检查五人长传、中外文对读、立场选择及比较史跨册导航。执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
+执行 `npm run test:map` 复测滑动、双指缩放、地图筛选和章节互跳，`npm run test:accordion` 检查手风琴歌单、音频版本和播放进度。执行 `npm run test:international` 检查五人长传、中外文对读、立场选择及比较史跨册导航。执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
 
 ## 发布到 GitHub Pages
 
