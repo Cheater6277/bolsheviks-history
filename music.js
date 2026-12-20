@@ -189,9 +189,13 @@
       return tune?['person/'+hash[0],{zhukov:'卫国战争',stalin:'建设',trotsky:'内战'}[hash[0]]||'革命',tune]:['people','','internationale']
     }
     if(hash[0]!=='chapter')return !hash[0]||hash[0]==='home'?['home','','internationale']:null
+    if(+hash[1]>=51){
+      const n=+hash[1],tunes=['fight-goes-on','eh','gdr','great-wall','anthem','pioneer-squads','beautiful-future','internationale']
+      return ['chapter/'+n,n===58?'革命':[53,54,55,56].includes(n)?'国际':'建设与生活',tunes[n-51]]
+    }
     if(+hash[1]>=44){
       const n=+hash[1],tunes=['fight-goes-on','gdr','eh','pioneer-squads','great-wall','anthem','beautiful-future','internationale']
-      return ['chapter/'+n,n===51?'革命':[45,48,49].includes(n)?'国际':'解冻年代',tunes[n-44]]
+      return ['chapter/'+n,[45,48,49].includes(n)?'国际':'解冻年代',tunes[n-44]]
     }
     if(+hash[1]>=37){
       const n=+hash[1],tunes=['eh','pioneer-squads','gdr','great-wall','anthem','fight-goes-on','beautiful-future']
@@ -411,7 +415,7 @@
         const part=await caches.has(bucket)
         const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
         const old=done&&done.headers.get('X-Reader-Mix')!=='5'
-        const missingVolume=done&&!(await caches.match(base+'volume-6.html',{cacheName:bucket}))
+        const missingVolume=done&&!(await caches.match(base+'volume-7.html',{cacheName:bucket}))
         if(!saveLocal.disabled){
           status(!!done,part)
           if(old){
@@ -419,7 +423,7 @@
             msg.textContent='此设备仍保存着旧版录音。联网更新后即可离线收听手风琴版。'
           }else if(missingVolume){
             label.textContent='更新离线版'
-            msg.textContent='新增第六卷《解冻与权力》，全书终章已移至第 51 章。请联网更新一次，之后即可断网查阅。'
+            msg.textContent='新增第七卷《鼎盛与停滞》，全书终章已移至第 58 章。请联网更新一次，之后即可断网查阅。'
           }
         }
       }catch{msg.textContent='无法读取浏览器存储，可下载 ZIP。'}

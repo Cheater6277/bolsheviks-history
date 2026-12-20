@@ -68,7 +68,7 @@
   }
   if(!['world','chapter'].includes(kind)||(kind==='chapter')!==/^\d+$/.test(id)||!Object.prototype.hasOwnProperty.call(sheets,id))return
   const s=sheets[id]
-  const notes=kind==='world'?window.ATLAS?.find(c=>c.id===id)?.sources:(id<9?window.REFS:id<17?window.VOL2_REFS:id<27?window.VOL3_REFS:id<37?window.VOL4_REFS:id<44?window.VOL5_REFS:window.VOL6_REFS)
+  const notes=kind==='world'?window.ATLAS?.find(c=>c.id===id)?.sources:(id<9?window.REFS:id<17?window.VOL2_REFS:id<27?window.VOL3_REFS:id<37?window.VOL4_REFS:id<44?window.VOL5_REFS:id<51?window.VOL6_REFS:window.VOL7_REFS)
   return {...s,kind,key:String(id),notes}
  }
  function pairView(s){

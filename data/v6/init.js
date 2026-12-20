@@ -15,5 +15,4 @@ window.SIXTH=[]
   id:'v6-plate-'+(44+i),title,date,credit,rights,note,url:pages[i],src:'assets/v6/'+(44+i)+'.jpg',
   related:i===1||i===6?[['https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0'],...(i===1?[['https://fortepan.hu/en/photos/?id=93004','Fortepan 馆藏']]:[])]:i===3?[['https://creativecommons.org/licenses/by/4.0/','CC BY 4.0']]:[]
  }))
- window.VOL6_PHOTOS.push({...window.VOL5_PHOTOS.at(-1),id:'v6-plate-51'})
 })()

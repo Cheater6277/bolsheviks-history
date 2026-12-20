@@ -66,7 +66,7 @@
  })
  const hits=list=>list.map(b=>`<div class="result"><a href="${url(b)}"><span>民间史</span><div><b>${esc(b.title)}</b><p>${esc(b.name)}</p></div>↗</a>${b.found>=0?`<a class="streetHit" href="${url(b,b.sections[b.found].anchor||b.found+1)}"><span>第 ${pad(b.found+1)} 章</span><div>${esc(b.sections[b.found].title)}</div>→</a>`:''}</div>`).join('')
  function invite(){
-  const show=['school','tax','industry','housing','science','party'][current.no-1],b=lookup.get(show)
+  const show=['school','tax','industry','housing','science','party','food'][current.no-1],b=lookup.get(show)
   return `<div class="wrap streetGate">
     <a href="#society"><span>跨卷专题　/　${books.length} 册</span><h2>人间苏联　↗</h2><p>日记、家书、口述与地方档案</p></a>
     <a href="${url(b)}"><img ${bookImage(photo(b).src)} alt=""><div><span>本卷选读　/　${b.name}</span><h3>${esc(b.title)}</h3></div></a>

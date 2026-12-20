@@ -1,6 +1,6 @@
 // 从各卷实际加载的数据生成小型检索目录。正文、译文和注释仍各自只有一个底本。
 const fs=require('node:fs'), vm=require('node:vm')
-const pages=['index.html','volume-2.html','volume-3.html','volume-4.html','volume-5.html','volume-6.html']
+const pages=['index.html','volume-2.html','volume-3.html','volume-4.html','volume-5.html','volume-6.html','volume-7.html']
 function loadVolume(page){
  const ctx=vm.createContext({})
  ctx.window=ctx

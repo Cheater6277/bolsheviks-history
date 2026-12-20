@@ -2,7 +2,7 @@
   "name": "bolsheviks-history",
   "version": "1.0.0",
   "private": true,
-  "description": "布尔什维克 · 第一至六卷交互历史读本",
+  "description": "布尔什维克 · 第一至七卷交互历史读本",
   "scripts": {
     "test": "node tests/content.cjs && node tests/content.cjs --second && node tests/content.cjs --third && node tests/content.cjs --fourth && node tests/discovery.cjs && node tests/build-offline.cjs --check",
     "test:ui": "node tests/browser.cjs && node tests/browser.cjs --second && node tests/browser.cjs --third && node tests/browser.cjs --fourth",

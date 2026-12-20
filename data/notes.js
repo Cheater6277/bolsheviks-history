@@ -328,3 +328,128 @@ window.READING_NOTES.push(
  ['人物','苏斯洛夫','米哈伊尔·苏斯洛夫，苏共中央书记、中央主席团成员，长期负责意识形态工作。1964 年 10 月，主席团和书记处推他到中央全会陈述对赫鲁晓夫的批评。','v6meeting'],
  ['人物','特瓦尔多夫斯基','亚历山大·特瓦尔多夫斯基，苏联诗人、《新世界》主编。他为索尔仁尼琴写劳改营生活的小说向最高领导层争取发表许可。小说于 1962 年 11 月刊出后，有读者请作者帮忙找寻失踪的家属。','v6journal']
 )
+
+// 第七卷 · 企业经营、家庭消费与农业
+Object.assign(window.NOTE_SOURCES,{
+ v7ecoLib:["叶夫谢伊·利别尔曼《计划、利润、奖金》· 1962 年 9 月 9 日《真理报》","https://crystalbook.ru/wp-content/uploads/2021/05/%D0%9B%D0%B8%D0%B1%D0%B5%D1%80%D0%BC%D0%B0%D0%BD-%D0%95.-%D0%9F%D0%BB%D0%B0%D0%BD-%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C-%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D1%8F.pdf#page=1"],
+ v7ecoProfit:["苏共中央、部长会议第 729 号决议 · 1965 年 10 月 4 日","https://meganorm.ru/mega_doc/dop_norm/57/metodicheskie_ukazaniya_po_perevodu_predpriyatiy/0/postanovlenie_tsk_kpss_sovmina_sssr_ot_04_10_1965_N_729_red.html"],
+ v7ecoDirector:["苏联部长会议第 731 号决议《社会主义国营生产企业条例》· 1965 年 10 月 4 日","https://meganorm.ru/mega_doc/dop_fire/postanovlenie_pravitelstva_rf_ot_03_02_2020_N_80_o_priznanii/1/postanovlenie_sovmina_sssr_ot_04_10_1965_N_731_s_izm_ot_10.html"],
+ v7ecoLabour:["詹姆斯·尼利《谢基诺方法》·《当代欧洲史》2025 年第 34 卷","https://www.cambridge.org/core/journals/contemporary-european-history/article/shchekino-method-flexible-production-with-socialist-characteristics/8C5F9F3D68090EEA23136EDC097738E9"],
+ v7ecoSharov:["《论据与事实》图拉版 · 谢基诺怎样提高劳动生产率","https://tula.aif.ru/society/shchyokinskiy-metod-kak-v-sssr-podnimali-proizvoditelnost-na-predpriyatiyah"],
+ v7ecoDiary:["国家安全档案馆 · 切尔尼亚耶夫日记及生平","https://nsarchive.gwu.edu/anatoly-chernyaev-diary"],
+ v7ecoPay:["苏共中央、部长会议第 372 号决议 · 1966 年 5 月 16 日","https://m.bigenc.ru/vault/2a209e22ffb38b5a179b75eaa76e2434.pdf#page=1"],
+ v7ecoGrain:["美国审计总署《与苏联和中国的长期双边粮食协定》· 1989 年","https://www.gao.gov/assets/nsiad-89-63.pdf#page=15"],
+ v7ecoOil:["萨莫特洛尔口述史 · 谢尔盖·韦利科波利斯基访谈","https://samotlor-r1.ru/memories/velikopolskiy-sergey-dmitrievich/"],
+ v7ecoStock:["苏联国家统计委员会《1987 年苏联国民经济》· 各期年均增速","https://istmat.org/files/uploads/17728/narhoz_sssr_1987_obshchie_pokazteli.pdf#page=3"],
+ v7ecoFood:["《苏联食品纲要》及五月全会材料 · 1982 年 5 月 24 日","https://mpck.kpss.su/XXVI/III.pdf#page=18"]
+})
+window.READING_NOTES.push(
+ ["人物","叶夫谢伊·利别尔曼|利别尔曼","哈尔科夫工程经济学院教授。1962 年在《真理报》发表文章，试图用一张长期稳定的奖金表，引导工厂主动报出真正的生产能力。苏联政府后来实施的办法只采纳了他的部分主张。","v7ecoLib"],
+ ["概念","资金利润率","把利润同企业占用的固定资产和流动资金相比。两家厂一年同样赚十万卢布，所占用的资产相差一倍，按这个标准看，资产用得少的那家成绩会更好。价格若定得不合适，成绩也会失真。","v7ecoProfit"],
+ ["制度","一长制","俄语 единоначалие。企业最高行政责任集中在一个负责人身上。1965 年国营企业条例把这条原则同职工参与讨论写在一起，同时另列厂长任免办法。","v7ecoDirector"],
+ ["地点","谢基诺化工联合厂|谢基诺","苏联图拉州的工业城。当地化工联合厂从 1967 年开始试行保留工资基金、合并岗位等办法。考察节约了多少人力，还得查附近工厂是否接收了调出的人。","v7ecoLabour"],
+ ["人物","彼得·沙罗夫|沙罗夫","主持谢基诺试验的化工厂厂长。工资总额得到保障后，他调整工种间的待遇，把部分节余用于当地建设。晚年他批评主管部限制了试验的推广。","v7ecoSharov"],
+ ["制度","工资基金","一个单位在一定时期内可用于支付工资的总额。过去减人往往连带削减工资基金。谢基诺试验暂时把总额固定下来，职工才有可能直接分得兼工节约的钱。","v7ecoLabour"],
+ ["人物","阿纳托利·切尔尼亚耶夫|切尔尼亚耶夫","1972 至 1985 年担任苏共中央国际部副部长，后来任戈尔巴乔夫的顾问。他的日记常把听来的消息、参加会议的见闻和个人猜测写在同一天，读时要分清三者。","v7ecoDiary"],
+ ["制度","保底报酬","1966 年苏方建议集体农庄参照国营农场相近工种的工资标准，按劳动量向社员支付一笔有保障的报酬，现金部分每月至少结算一次，最终产量和质量可以另计。","v7ecoPay"],
+ ["条约","长期粮食协定","这里指美苏 1975 年签署、次年十月生效的粮食协定。它约定基本购买量，越过一定数量须另行磋商，价格仍按成交时的市场行情确定。","v7ecoGrain"],
+ ["地点","萨莫特洛尔油田|萨莫特洛尔","西西伯利亚下瓦尔托夫斯克附近的大油田。1965 年发现，1969 年开始出油。新井、输油管和石油城同期开建，这里的一代工人也在建设自己的居住地。","v7ecoOil"],
+ ["概念","生产性固定资产","能在较长时间内反复参加物质生产的厂房、设备等。观察投资效果要分清施工中、交付使用和达到预定产能的时间，一笔钱花出去并不立刻增加产量。","v7ecoStock"],
+ ["政策","食品纲要","1982 年五月中央全会讨论的苏联食品供应方案，目标延伸到 1990 年。除了农业生产，还涉及储藏、运输和企业自办农场。表中远期人均消费量是计划目标。","v7ecoFood"]
+)
+
+Object.assign(window.NOTE_SOURCES,{
+ v7gltalk:["勃列日涅夫与基辛格会谈纪要 · 1972 年 4 月 22 日","https://history.state.gov/historicaldocuments/frus1969-76v32/d262"],
+ v7glabm:["军备控制协会 · 反导条约及 1974 年议定书","https://www.armscontrol.org/factsheets/anti-ballistic-missile-abm-treaty-glance"],
+ v7glsalt:["军备控制协会 · 第一阶段限制战略武器协议","https://www.armscontrol.org/treaties/strategic-arms-limitation-talks"],
+ v7glwest:["卢森堡大学欧洲研究资料库 · 勃兰特的东方政策","https://www.cvce.eu/content/publication/2011/10/5/e4d3fb27-c070-4bd4-8cd6-323fbfc51d95/publishable_en.pdf#page=2"],
+ v7glhels:["欧洲安全与合作组织 · 1975 年赫尔辛基峰会","https://www.osce.org/mc/58376"],
+ v7glguard:["美国国家安全档案馆 · 尤里·奥尔洛夫档案","https://nsarchive.gwu.edu/briefing-book/russia-programs/2020-09-28/mourning-yuri-orlov-giant-human-rights-physics"],
+ v7glnato:["北约部长特别会议公报 · 1979 年 12 月 12 日","https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1979/12/12/special-meeting"],
+ v7glpdpa:["托马斯·鲁蒂格 · 阿富汗人民民主党建党六十年","https://www.afghanistan-analysts.org/en/reports/context-culture/between-reform-and-repression-the-60th-anniversary-of-the-pdpa/"],
+ v7glamin:["托马斯·鲁蒂格 · 四十年前苏联入侵阿富汗的决定","https://www.afghanistan-analysts.org/en/reports/war-and-peace/a-turning-point-in-world-history-40-years-ago-the-soviet-union-invaded-afghanistan/"],
+ v7glherat:["查理·甘梅尔 · 1979 年 3 月赫拉特起义","https://www.afghanistan-analysts.org/en/reports/context-culture/failings-of-inclusivity-the-herat-uprising-of-march-1979/"],
+ v7glmasud:["哈桑·卡卡尔《阿富汗，苏联的入侵与阿富汗人的反应，1979—1982》","https://publishing.cdlib.org/ucpressebooks/public/book/afghanistan-the-soviet-invasion-and-the-afghan-response-1979-1982.html"],
+ v7glwar:["《真理报》记者谢德罗夫给苏共中央的内部报告 · 1981 年 11 月 12 日","https://nsarchive.gwu.edu/sites/default/files/documents/r16jo4-ts2t9/1981.11.12%20Shchedrov%20Letter%20on%20Afghanistan.pdf#page=1"],
+ v7glchina:["新华社消息 · 1979 年 12 月 29 日《人民日报》第五版","https://cn.govopendata.com/renminribao/1979/12/29/5/"],
+ v7glvalley:["新华社 · 阿富汗的伊斯兰促进会与北方联盟","https://mil.news.sina.com.cn/2001-10-05/36110.html"]
+})
+window.READING_NOTES.push(
+ ["人物","基辛格","亨利·基辛格，1972 年任美国总统尼克松的国家安全事务助理。正式代表团在赫尔辛基谈限制战略武器时，他和苏联驻美大使多勃雷宁另有秘密联络，替两国最高层试探可以接受的条件。","v7gltalk"],
+ ["条约","反导条约","1972 年苏美约定限制拦截战略弹道导弹的防御系统。双方各自保留能实施报复的力量，希望使对方不敢先开战。保护全国每一座城市的方案因此受到限制。","v7glabm"],
+ ["概念","限制战略武器谈判","英文缩写 SALT，1969 年开谈。这里的战略武器主要指双方用来打击对方本土的远程武器。用于欧洲的许多中程武器要另行谈判。","v7glsalt","v7glnato"],
+ ["人物","维利·勃兰特|勃兰特","1969 年就任联邦德国总理的社会民主党人。他把改善同苏联、波兰和民主德国的关系列入外交日程，希望先在德国仍然分裂的条件下改善两边的往来。","v7glwest"],
+ ["组织","莫斯科赫尔辛基小组|赫尔辛基小组","1976 年苏联公民自发成立的履约监督团体。物理学家奥尔洛夫等人从各地收集材料，把居民碰到的具体问题同《赫尔辛基最后文件》的条文逐一比照。","v7glguard","v7glhels"],
+ ["事件","双轨决定","北约 1979 年 12 月提出在欧洲准备部署新的美国中程核武器，同时寻求谈判限制这类武器。把两项政策合在一起，既为谈判施压，也引起欧洲人对本土安全的争论。","v7glnato"],
+ ["人物","努尔·穆罕默德·塔拉基|塔拉基","阿富汗人民民主党创始人之一，人民派领袖。1978 年四月政变后执政，次年因赫拉特起义向苏联求援。同派的阿明随后夺权，塔拉基在 1979 年秋遭杀害。","v7glpdpa","v7glamin"],
+ ["人物","哈菲祖拉·阿明|阿明","阿富汗人民民主党人民派干部，早年当过教师，党内负责军官组织工作。1979 年取代塔拉基，又在同年 12 月 27 日被苏联特种部队杀死。","v7glamin","v7glchina"],
+ ["人物","巴布拉克·卡尔迈勒|卡尔迈勒","旗帜派领袖，曾当选阿富汗议会议员。人民派掌权后被派驻捷克斯洛伐克。1979 年 12 月，苏军推翻阿明，卡尔迈勒回国执政。","v7glpdpa","v7glamin","v7glchina"],
+ ["事件","赫拉特起义","1979 年 3 月，阿富汗西部赫拉特省的抗争传入省城，第十七师发生兵变。各乡、城内居民和军人卷入起义的时间不一，争夺起义领导权的说法多在事后形成。","v7glherat"],
+ ["人物","艾哈迈德·沙阿·马苏德|马苏德","阿富汗伊斯兰促进会在潘杰希尔河谷的指挥官。谷地靠近苏军补给要道萨朗公路。在喀布尔工作的河谷居民与家乡保持联系，成为马苏德收集消息的重要来源。","v7glmasud","v7glvalley"],
+ ["人物","谢德罗夫","《真理报》记者。1981 年 11 月，他把在阿富汗听到的顾问意见、村庄控制数字和农民请求写入给苏共中央的内部报告。他主张巩固当地政府，也记录了反复出兵给平民造成的伤害。","v7glwar"]
+)
+
+// 第七卷 · 布拉格与中苏边界
+Object.assign(window.NOTE_SOURCES,{
+ v7nbDub:["美国国会图书馆《捷克斯洛伐克国别研究》· 政治与政府","https://tile.loc.gov/storage-services/master/frd/frdcstdy/cz/czechoslovakiaco00gawd/czechoslovakiaco00gawd.pdf#page=209"],
+ v7nbHus:["基兰·威廉斯《布拉格之春及其后果》第九章","https://www.cambridge.org/core/books/abs/prague-spring-and-its-aftermath/after-dubcek/2B3800D7196F961539802655D98E1B87"],
+ v7nbCong:["捷克安全部门档案馆 · 维索恰尼代表大会","https://www.abscr.cz/archivalie/vysocansky-sjezd-1968/"],
+ v7nbProt:["《莫斯科议定书》· 1968 年 8 月 26 日","https://csds.cz/cs/g6/4654-DS.html"],
+ v7nbShop:["雅库布·什劳夫《1968—1969 年捷克斯洛伐克工业中的自治社会主义》","https://www.sd.usd.cas.cz/contents/sod/2020/01.pdf#page=38"],
+ v7nbDoctrine:["列昂·罗曼涅茨基《勃列日涅夫有限主权与干涉学说的来源》","https://www.cambridge.org/core/journals/israel-law-review/article/abs/sources-of-the-brezhnev-doctrine-of-limited-sovereignty-and-intervention/8BDA7DB7C09CE79EFEB1F5AFE3CC905C"],
+ v7nbRiver:["迈克尔·格尔森《中苏边界冲突》","https://www.cna.org/reports/2010/d0022974.a2.pdf"],
+ v7nbIsland:["《中苏国界东段协定》· 1991 年 5 月 16 日","https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhgjty/ldbjty/202303/P020230320538669617544.pdf#page=1"],
+ v7nbWest:["新疆塔城地区地方史资料《烈火丹心 光照青史》","https://xjtc.gov.cn/upload/history/main/_local/c/18/0f/b6c1b2f87feb113c8619adece8a_95f69c4f_15ec8d2.pdf#page=67"],
+ v7nbThird:["孔寒冰《人去曲未终——20 世纪 60 年代下半期的中苏关系》","https://www.aisixiang.com/data/57.html"],
+ v7nbObst:["中国外交部 · 中苏关系正常化","https://www.mfa.gov.cn/ziliao_674904/wjs_674919/2159_674923/200011/t20001107_7950013.shtml"],
+ v7nbGuard:["俄罗斯滨海边疆区国家档案馆 · 达曼斯基岛战斗","https://arhiv-25.ru/archival-documents/publications/568/"]
+})
+window.READING_NOTES.push(
+ ["人物","杜布切克","亚历山大·杜布切克，曾主持斯洛伐克共产党。1968 年 1 月，各派妥协选他接掌捷共。到夏天，上级要求他约束报刊，他却得先想想新一届党代会能否接受这些约束。","v7nbDub"],
+ ["人物","胡萨克","古斯塔夫·胡萨克，斯洛伐克共产党人。1969 年 4 月接替杜布切克。他在斯洛伐克曾试图以较小范围的人事调整恢复党内秩序，后来主持全国性的整肃。","v7nbHus"],
+ ["事件","维索恰尼大会","1968 年 8 月 22 日在布拉格机械厂食堂提前召开的捷共非常十四大。多数代表原为九月大会选出。与会者另选中央委员会，几天后《莫斯科议定书》宣布大会无效。","v7nbCong"],
+ ["史料","《莫斯科议定书》","1968 年 8 月 26 日捷克斯洛伐克与苏联谈判的文件。条文并列写下不干涉内政、整顿新闻界和取消非常党代会效力。判断承诺有多大分量，还须看谁掌握撤军时间。","v7nbProt"],
+ ["制度","职工委员会","这里指 1968 至 1969 年捷克斯洛伐克部分企业成立的职工自治机构。它可参与选任经理、审议经营决定，成员中有不少工程技术人员。工会仍可代表职工另行提出要求。","v7nbShop"],
+ ["概念","勃列日涅夫主义","西方用来概括苏联干预社会主义盟国内部事务所持理由的称呼。1968 年 9 月《真理报》论及国家主权与社会主义共同义务时，华约部队已进入捷克斯洛伐克。","v7nbDoctrine"],
+ ["地理","黑瞎子岛","黑龙江与乌苏里江汇流处的岛屿，邻近苏联远东重镇哈巴罗夫斯克。这一带的划界争议使 1964 年已经接近一致的其他界段也没能单独签订协定。","v7nbRiver"],
+ ["地点","珍宝岛|达曼斯基岛","乌苏里江中的小岛。主航道经过它与俄方江岸之间。沿主航道画国界和沿中国一侧江岸画国界，会使它归属不同的国家。1991 年东段协定在这一带采用主航道中心线。","v7nbIsland"],
+ ["地点","铁列克提","在新疆塔城地区裕民县，位于当时的中苏边界西段。1969 年 8 月 13 日双方在此交火。从三月的乌苏里江到八月的新疆，战斗已经转移到几千公里外。","v7nbWest"],
+ ["政策","三线建设","中国自六十年代中期为应对战争威胁，把一批交通、工业、科研项目布置到西南、西北等内地。它早于珍宝岛交火，最初的顾虑还包括美国在越南扩大作战。","v7nbThird"],
+ ["事件","三大障碍","后来中国在中苏关系正常化磋商中提出的三项问题，涉及苏联在中苏边境和蒙古的重兵、苏军进入阿富汗，以及苏联支持越南出兵柬埔寨。","v7nbObst"],
+ ["人物","斯特列利尼科夫","伊万·斯特列利尼科夫，苏联边防哨所负责人。1969 年 3 月 2 日带队接近中方巡逻人员时遇火身亡。下米哈伊洛夫卡哨所后来改用他的名字。","v7nbGuard"]
+)
+
+Object.assign(window.NOTE_SOURCES,{
+ "v7job1": [
+  "哈尔科夫人权小组 · 乌克兰异议运动虚拟博物馆《弗拉基米尔·克列巴诺夫》俄文传记",
+  "https://museum.khpg.org/ru/1628664646"
+ ],
+ "v7job5": [
+  "苏共二十三大《关于部分修改苏共党章的决议》· 1966 年，第 3 项",
+  "https://opentextnn.ru/old/history/rushist/sovigu/libraries/ustavkpss/index.html%40id%3D7228"
+ ],
+ "v7job6": [
+  "亚历山大·奇斯季科夫《1960 至 1980 年代的苏共列宁格勒州委》",
+  "https://hist.spbiiran.ru/wp-content/uploads/2022/10/pizh_2_34_2022_94-100_chistikov.pdf#page=2"
+ ],
+ "v7job7": [
+  "约拉姆·戈尔利茨基《信任过多？勃列日涅夫时期的地方党委领导人与政治网络》",
+  "https://personalpages.manchester.ac.uk/staff/yoram.gorlizki/sovietprovinces/documents/07-Gorlizki.pdf#page=8"
+ ],
+ "v7job9": [
+  "俄罗斯总统事务管理局 · 医疗管理总局机构沿革",
+  "https://udprf.ru/content/glavnoe-medicinskoe-upravlenie"
+ ],
+ "v7job10": [
+  "唐·菲尔策《共产主义社会的特权与不平等》",
+  "https://academic.oup.com/edited-volume/35402/chapter-abstract/302649980"
+ ]
+})
+window.READING_NOTES.push(
+ ['人物','弗拉基米尔·克列巴诺夫|克列巴诺夫','顿巴斯的矿业技术人员，因矿上劳动条件和管理问题屡次申诉。他与其他申诉者从分别要求复职走向共同起草工会章程。1978 年被强制送医。','v7job1'],
+ ['事件','苏共二十三大|第二十三次党代表大会','1966 年春召开的苏共大会。部分修改党章，撤销对换届比例和连续任职的硬性规定。讨论其后果时，须分别看党章允许什么、地方上实际发生什么。','v7job5'],
+ ['地点','季赫温','列宁格勒州的一座工业城市。列宁格勒基洛夫工厂生产联合体在这里设有生产单位。1973 和 1975 年，这里的厂党委选票上有选举人补写的名字。','v7job6'],
+ ['人物','马利巴霍夫','季姆博拉·马利巴霍夫，卡巴尔达－巴尔卡尔自治共和国的地方党委第一书记。在捷列克地区共事过的干部成为他在地方的重要支持者。中央通过调整第二书记等职位对他加强制约。','v7job7'],
+ ['机构','第四总局','这里指苏联卫生部负责特定服务对象医疗保障的部门，下辖医院和其他医疗机构。本文谈到的恰佐夫自 1967 年执掌该系统。','v7job9'],
+ ['概念','特权阶层','本书用这个词讨论一群人怎样借职务取得普通家庭不易获得的资源，又怎样通过教育机会和人际关系给子女提供优势。不同级别相差很大，具体的官职也不能合法世袭。','v7job10']
+)

@@ -16,7 +16,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  '.mp3':'audio/mpeg','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml',
  '.webp':'image/webp','.avif':'image/avif','.woff2':'font/woff2','.mid':'audio/midi','.txt':'text/plain'}
 const routes=['index.html','index.html#chapter/5','volume-4.html#chapter/30',
- 'volume-6.html#chapter/51','people.html','world.html']
+ 'volume-6.html#chapter/49','volume-7.html#chapter/58','people.html','world.html']
 const mobile={viewport:{width:390,height:820},isMobile:true,hasTouch:true,reducedMotion:'reduce'}
 
 // 固定网络提示，避免本机 Chrome 将上一次读图耗时误当成下一页的网络状况。

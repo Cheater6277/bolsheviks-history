@@ -1,5 +1,5 @@
 // node tests/postwar.cjs [file:///.../解压目录/]
-// 同时检查第五卷、第六卷与旧终章收藏入口。直接读取指定版本的页面数据。
+// 同时检查第五至七卷与旧终章收藏入口。直接读取指定版本的页面数据。
 const assert=require('node:assert/strict')
 const {resolve}=require('node:path')
 const {pathToFileURL}=require('node:url')
@@ -9,7 +9,8 @@ const base=arg&&/^(?:file|https?):/i.test(arg)?new URL(arg):pathToFileURL(resolv
 if(!base.pathname.endsWith('/'))base.pathname+='/'
 const volumes=[
  {no:5,first:37,last:43,title:'胜利以后',person:'v5-stalin'},
- {no:6,first:44,last:51,title:'解冻与权力',person:'v6-khrushchev'}
+ {no:6,first:44,last:50,title:'解冻与权力',person:'v6-khrushchev'},
+ {no:7,first:51,last:58,title:'鼎盛与停滞',person:'v7-kosygin'}
 ]
 const bookUrl=no=>new URL('volume-'+no+'.html',base).href
 const compact=s=>s.replace(/\s+/g,'')
@@ -49,7 +50,7 @@ async function check(browser,width,{no,first,last,title,person}){
   const data=await p.evaluate(vol=>({
    ids:CHAPTERS.map(c=>c.id),
    people:PEOPLE.map(t=>[t.id,t.name]),
-   items:(vol===5?POSTWAR:SIXTH).map(c=>({
+   items:(vol===5?POSTWAR:vol===6?SIXTH:SEVENTH).map(c=>({
     id:c.id,title:c.title,sources:c.sources.map(r=>r[1]),
     cites:[c.lead,...c.sections.flatMap(s=>s.body)].flatMap(s=>[...s.matchAll(/\[(\d+)\]/g)].map(m=>+m[1])),
     docs:c.documents.map((t,i)=>({id:'v'+vol+'-'+c.id+'-'+(i+1),text:t.text,zh:t.zh,url:c.sources[t.ref-1]?.[1]}))
@@ -86,10 +87,22 @@ async function check(browser,width,{no,first,last,title,person}){
     }
     await layout('互动 '+id)
    }
+   if(no===7&&id<58){
+    const card=p.locator('.sevenDesk')
+    const before=await card.locator('.deskResult').innerText()
+    if(id===51)await card.locator('input').press('End')
+    else await hit('.sevenDesk [data-view="2"]')
+    assert.notEqual(await card.locator('.deskResult').innerText(),before)
+    if(id===51)assert.match(await card.locator('.deskResult').innerText(),/15%/)
+    await hit('.sevenDesk .postCite')
+    await p.waitForSelector('#panel[open] a[href]')
+    await hit('#panel [data-action=close]')
+    await layout(label+' 互动')
+   }
    if(id<last)await hit('.pageTurns a[href="#chapter/'+(id+1)+'"]')
   }
 
-  if(no===6){
+  if(no===7){
    assert.equal(await p.innerText('main h1'),'谁有权代表劳动者')
    assert.equal(await p.locator('.closeReading').count(),20)
    await hit('.closingGuide summary')
@@ -109,7 +122,7 @@ async function check(browser,width,{no,first,last,title,person}){
    await p.waitForFunction(text=>document.querySelector('.reading').innerText!==text,output)
    await layout('终章工时')
   }else{
-   assert.equal(await p.locator('.pageTurns a[href="volume-6.html#chapter/44"]').count(),1)
+   assert.equal(await p.locator('.pageTurns a[href="volume-'+(no+1)+'.html#chapter/'+(last+1)+'"]').count(),1)
    assert.equal(await p.locator('[data-hours]').count(),0)
   }
   await hit('.pageTurns a[href="#chapter/'+(last-1)+'"]')
@@ -138,7 +151,7 @@ async function check(browser,width,{no,first,last,title,person}){
    await layout('文献对读 '+d.id)
   }
   if(width===320){
-   const {stories,pairs}=await p.evaluate(vol=>({stories:HISTORY_TRAILS.filter(x=>x.vol===vol).map(x=>x.id),pairs:vol===5?VOL5_BRIDGES:VOL6_BRIDGES}),no)
+   const {stories,pairs}=await p.evaluate(vol=>({stories:HISTORY_TRAILS.filter(x=>x.vol===vol).map(x=>x.id),pairs:window['VOL'+vol+'_BRIDGES']}),no)
    assert.ok(stories.length&&pairs.length,'缺少支线或跨卷对读')
    for(const id of stories){
     await jump('trail/'+id)
@@ -166,24 +179,23 @@ async function check(browser,width,{no,first,last,title,person}){
    assert.ok((await p.innerText('.dossier .prose')).trim(),name+' 生平为空')
    await layout(name)
   }
-  if(no===5){
-   // 正常翻章进入六卷第 44 章，旧的五卷第 44 章深链接仍须打开原来的全书终章。
-   await jump('chapter/43')
-   await hit('.pageTurns a[href="volume-6.html#chapter/44"]')
-   await p.waitForSelector('main [data-key="chapter/44"]')
-   assert.equal(p.url(),bookUrl(6)+'#chapter/44')
+  if(no<7){
+   await jump('chapter/'+last)
+   await hit('.pageTurns a[href="volume-'+(no+1)+'.html#chapter/'+(last+1)+'"]')
+   await p.waitForSelector('main [data-key="chapter/'+(last+1)+'"]')
+   assert.equal(p.url(),bookUrl(no+1)+'#chapter/'+(last+1))
    assert.notEqual(await p.innerText('main h1'),'谁有权代表劳动者')
-   await hit('.pageTurns a[href="volume-5.html#chapter/43"]')
-   await p.waitForSelector('main [data-key="chapter/43"]')
-   assert.equal(p.url(),bookUrl(5)+'#chapter/43')
-   await p.goto(home+'#chapter/44',{waitUntil:'commit'})
-   await p.waitForSelector('main [data-key="chapter/51"]')
-   assert.equal(p.url(),bookUrl(6)+'#chapter/51')
+   await hit('.pageTurns a[href="volume-'+no+'.html#chapter/'+last+'"]')
+   await p.waitForSelector('main [data-key="chapter/'+last+'"]')
+   assert.equal(p.url(),bookUrl(no)+'#chapter/'+last)
+   await p.goto(home+'#chapter/'+(last+1),{waitUntil:'commit'})
+   await p.waitForSelector('main [data-key="chapter/58"]')
+   assert.equal(p.url(),bookUrl(7)+'#chapter/58')
    assert.equal(await p.innerText('main h1'),'谁有权代表劳动者')
    await layout('旧终章链接')
   }
   assert.deepEqual(errors,[])
-  console.log(width+' px · '+first+'—'+last+' 章、页首翻章、引注、'+(no===5?'跨卷往返及旧终章跳转':'工时滑块')+'、摘译、对读与 '+data.people.length+' 位人物通过')
+  console.log(width+' px · '+first+'—'+last+' 章、页首翻章、引注、'+(no<7?'跨卷往返及旧终章跳转':'工时滑块')+'、摘译、对读与 '+data.people.length+' 位人物通过')
  }catch(e){
   console.error(width+' px · '+p.url(),...errors)
   throw e

@@ -193,7 +193,7 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
 @media(max-width:640px){
  .top .brand{min-height:44px}
  .top .tools button{width:clamp(33px,9.7vw,44px)}
- .top .volumes [data-no]{width:clamp(28px,7.9vw,38px);min-height:42px}
+ .top .volumes [data-no]{width:clamp(23px,7vw,38px);min-height:42px}
  .reading{position:relative}
  .reading>.actions{
   position:absolute;inset:0 calc(-1 * var(--gutter)) auto;z-index:1;
