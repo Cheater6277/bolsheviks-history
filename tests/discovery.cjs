@@ -42,7 +42,33 @@ for(const [key,s] of Object.entries(supplements)){
 console.log('新编人物传记',extraLives.length,'篇',extraLives.flatMap(p=>p.record.sections).length,'节',extraLives.flatMap(p=>p.record.ties).length,'条关系，国际史补叙',Object.keys(supplements).length,'节')
 global.LIVES=[]
 for(const [,file] of fs.readFileSync('people.html','utf8').matchAll(/src="(data\/lives-\w+\.js)"/g))require('../'+file)
-assert.equal(new Set(LIVES.map(p=>p.id)).size,7)
+assert.equal(LIVES.length,12)
+assert.equal(new Set(LIVES.map(p=>p.id)).size,12)
+require('../data/international-history.js')
+const article=SECOND_INTERNATIONAL
+const longById=new Map(LIVES.map(b=>[b.id,b]))
+for(const id of article.five){
+ const b=longById.get(id)
+ assert.ok(b.sections.length>=8&&b.sources.length>=12&&b.voice.lang===(id==='plekhanov'?'ru':'de'),id)
+ assert.ok(b.sections.flatMap(s=>s.paragraphs).join('').length>3000,id)
+ assert.ok(b.voice.after>0&&b.voice.after<=b.sections.length,id)
+}
+const cited=new Set()
+for(const s of article.sections){
+ assert.ok(s.title&&s.body.length>=3&&s.refs.length>=2)
+ for(const k of s.refs)cited.add(k)
+}
+for(const [n,year,title,sides] of article.debates){
+ assert.ok(article.sections[n-1]&&sides.length>=2&&year&&title)
+ for(const [id,i,heading,body,k] of sides){
+  assert.ok(longById.get(id).sections[i-1]&&heading&&body,id)
+  assert.ok(article.sections[n-1].refs.includes(k),k)
+ }
+}
+for(const [k,t,a,b,refs] of article.comparison)assert.ok(k&&t&&a&&b&&refs.split(' ').every(r=>cited.has(r)),k)
+assert.deepEqual(cited,new Set(Object.keys(article.sources)))
+for(const [label,link,note] of Object.values(article.sources))assert.ok(label&&note&&new URL(link).protocol==='https:',label)
+console.log(article.name,article.sections.length,'节',article.debates.length,'组论战',cited.size,'条资料')
 assert.equal(Object.keys(EARLY_LIVES).length,12)
 for(const [id,s] of Object.entries(EARLY_LIVES)){
  assert.ok(ids.has(id)&&s.period&&s.title&&s.body.length>=2&&s.refs.length>=2,id)

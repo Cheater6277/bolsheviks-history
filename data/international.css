@@ -1,0 +1,110 @@
+/* 五人合读。借用原读本的纸色、夜间模式与正文字号。 */
+#five{scroll-margin-top:94px}
+.lifeYears{white-space:nowrap}
+.congressEntry,.iCover .frame{display:grid;grid-template-columns:minmax(280px,.87fr) minmax(440px,1.13fr);gap:5%;align-items:center}
+.congressEntry{padding-block:34px;border-bottom:1px solid var(--rule)}
+.issueLink span,.labelLine,.debateByline{font:650 14px/1.6 var(--sans);letter-spacing:.08em;color:var(--red)}
+.issueLink h2{font-size:clamp(29px,3.3vw,48px);margin:.18em 0 .04em}
+.issueLink p{font:500 clamp(17px,1.45vw,24px)/1.6 var(--song)}
+.issueLink b{font:600 15px/1.5 var(--sans);color:var(--red);display:block;margin-top:16px}
+.issueLink:hover h2,.fromLife a:hover,.stance a:hover,.iCitation a:hover{text-decoration:underline;text-underline-offset:5px}
+.delegateList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2%}
+.delegateList a{min-width:0;position:relative;display:block}
+.delegateList img{width:100%;aspect-ratio:.65;object-fit:cover;object-position:50% 23%;filter:grayscale(1) contrast(1.1) sepia(.2)}
+.delegateList b{display:block;margin-top:8px;text-align:center;font:650 clamp(13px,1.05vw,16px)/1.6 var(--song)}
+.delegateList a:hover b{color:var(--red)}
+.iCover{background:#1e282c;color:#fff3d8;isolation:isolate;position:relative;overflow:hidden}
+.iCover:before,.iCover:after{content:"";position:absolute;pointer-events:none;inset:0;z-index:-1}
+.iCover:before{background:linear-gradient(116deg,transparent 54%,#a62b1e 54% 78%,transparent 78%)}
+.iCover:after{background-image:url(../assets/grain.svg);opacity:.35}
+.iCover .frame{padding-block:clamp(28px,5vw,86px)}
+.iCover .labelLine{margin:2.3em 0 .7em;color:#ffae8c}
+.iCover h1{font-size:clamp(34px,4.75vw,66px);font-weight:900;letter-spacing:-.045em}
+.iCover p{font:550 clamp(19px,1.72vw,26px)/1.6 var(--song);margin-top:.55em}
+.iCover .delegateList{gap:1%;transform:rotate(-4deg)}
+.iCover .delegateList a{padding:5%;background:#efe5d0;color:#2e211a;box-shadow:1px 3px 10px #0004}
+.iCover .delegateList a:nth-child(even){top:10%}
+.iCover .delegateList img{aspect-ratio:.56}
+.iCover .delegateList a:hover b{color:#8c2c22}
+.iCover .delegateList b{font-size:clamp(12px,1vw,16px)}
+.iCover .frame>div>a{display:inline-block;padding:8px 0;font:15px/1.6 var(--sans)}
+.iCitation{padding:14px 0;border-top:1px solid var(--rule)}
+.iCitation a,.stance a,.fromLife a,.comparePage a,.resultChapter b{color:var(--red)}
+.iCitation p{color:var(--quiet);margin:5px 0 0;text-align:left}
+.iRefs summary,.comparePage summary{padding-block:10px;font-weight:600}
+.fromLife{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font:600 14px/1.7 var(--sans);margin-bottom:26px}
+.fromLife .earlier{font-size:14px}
+.fromLife .earlier[open]{width:100%;padding:15px 20px;background:var(--shade)}
+.earlier h3{font-size:19px;margin-block:20px 10px}
+.earlier p{font:470 var(--body-size)/1.9 var(--song);margin-block:.8em}
+.earlier a{overflow-wrap:anywhere}
+.resultChapter{display:grid;border-bottom:1px solid var(--rule);padding-block:12px}
+.lifeText .discussion,.lifeText .parallelCities{padding:24px clamp(13px,3vw,28px);border-top:3px solid var(--red);background:var(--shade);margin-block:1.5em}
+.debateByline{font-size:13px}
+.discussion>h3,.parallelCities>h2{font-size:1.16em;line-height:1.6;margin:.46em 0 .75em}
+.pickSpeaker,.pickSubject{display:flex;align-items:stretch;border-bottom:1px solid var(--rule);gap:4px;margin-top:16px}
+.pickSpeaker button,.pickSubject button{display:flex;align-items:center;justify-content:center;padding:.7em .25em;flex:1;min-width:0;gap:8px;border-bottom:3px solid transparent;font:600 15px/1.56 var(--sans);min-height:48px}
+.pickSpeaker img{height:44px;width:38px;object-fit:cover;object-position:50% 20%;filter:grayscale(1) sepia(.17)}
+:is(.pickSpeaker,.pickSubject) [aria-pressed=true]{background:var(--paper);color:var(--red);border-bottom-color:currentColor}
+.stance h3,.comparePage h3{margin:20px 0 .6em;font-size:1.05em}
+.stance p,.comparePage p{margin:.75em 0}
+.stance a{display:block;font:550 15px/1.7 var(--sans);padding-block:8px}
+.stance a b{display:block;font-size:13px}
+.stance small a{color:var(--quiet);font-size:14px}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:1em}
+.columns b{font:650 15px var(--sans);color:var(--red)}
+.comparePage details{border-top:1px solid var(--rule)}
+.fromEssay .delegateList{margin-block:1.2em}
+.international .turn{flex-wrap:wrap;gap:10px;font-size:16px}
+@media(max-width:990px){
+ .congressEntry,.iCover .frame{grid-template-columns:minmax(0,1fr);gap:24px;max-width:690px}
+ .iCover .delegateList{width:94%;margin:0 auto 9%;transform:rotate(-3deg)}
+ .iCover .labelLine{margin:1em 0 .5em}
+ .iCover h1{font-size:clamp(34px,9.8vw,58px)}
+ .iCover:before{background:linear-gradient(116deg,transparent 56%,#922b20 56% 79%,transparent 79%)}
+ .iCover .delegateList img{aspect-ratio:.73}
+ .issueLink b{margin-top:10px}
+}
+@media(max-width:680px){
+ .congressEntry{padding-block:22px;gap:16px}
+ .delegateList a b,.iCover .delegateList a b{font-size:13px;writing-mode:vertical-rl;margin:7px auto 3px;letter-spacing:.1em}
+ .delegateList img{aspect-ratio:.7}
+ .pickSpeaker button{flex-direction:column;font-size:14px;gap:5px}
+ .pickSubject button{font-size:14px}
+ .columns{display:block}
+ .columns p{margin-top:.2em}
+ .discussion .stance p{text-align:left}
+ .fromLife>*,.fromLife summary{padding-block:7px}
+ .fromLife{gap:0}
+ .lifeTools{flex-wrap:wrap}
+ .international .turn{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stance,.comparePage{animation:argumentIn .31s ease-out}
+ .delegateList a{transition:transform .2s}
+ .delegateList a:is(:hover,:focus-visible){transform:translateY(-7px)}
+ .iCover .delegateList a{animation:printIn .5s ease-out backwards}
+ .iCover .delegateList a:nth-child(2){animation-delay:.05s}
+ .iCover .delegateList a:nth-child(3){animation-delay:.10s}
+ .iCover .delegateList a:nth-child(4){animation-delay:.15s}
+ .iCover .delegateList a:nth-child(5){animation-delay:.20s}
+ @keyframes argumentIn{from{opacity:.3;transform:translateY(6px)}}
+ @keyframes printIn{from{opacity:.2;transform:translateY(18px)}}
+}
+#main .international :is(h2,h3){text-wrap:pretty}
+#main .international .iCover h1{line-break:strict}
+@media(max-width:460px){
+ .album .begin{gap:6px 12px}
+ .album .begin a:not(:first-child){font-size:14px}
+ .fromEssay .delegateList b{line-height:1.25}
+}
+.nameplate .surname{display:inline-block;white-space:nowrap}
+@media(max-width:480px){
+ .album .begin{justify-content:space-between;gap:4px}
+ .album .begin a:first-child{padding-inline:9px;gap:5px}
+ .album .begin a:not(:first-child){font-size:13px}
+ .biocover .subtitle{text-wrap:balance}
+}
+@media(max-width:730px){
+ .nameplate h1:has(.surname){font-size:6.7vw;white-space:nowrap}
+}

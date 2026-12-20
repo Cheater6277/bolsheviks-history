@@ -63,3 +63,8 @@
  @keyframes printShow{from{opacity:0;translate:0 12px;rotate:-5deg}}
  @keyframes inkShow{from{opacity:.16;translate:0 5px}}
 }
+.readInter{display:grid;gap:6px;padding:18px 0;margin:14px 0;border-block:1px solid var(--rule);font:650 1em/1.6 var(--song);text-decoration:none}
+.readInter small{color:var(--red);font:600 14px/1.6 system-ui,sans-serif}
+.reading .readInter{border-color:#ffffff40;color:#fee8cd}
+.reading .readInter small{color:#ff997b}
+.readInter:hover span{text-decoration:underline;text-underline-offset:5px}

@@ -12,6 +12,7 @@
     "test:mobile": "node tests/walk.cjs && node tests/world.cjs && node tests/people.cjs",
     "test:listening": "node tests/listening.cjs",
     "test:people": "node tests/people.cjs",
+    "test:international": "node tests/international.cjs",
     "test:encounters": "node tests/encounters.cjs",
     "test:world": "node tests/world.cjs",
     "publish:pages": "node tests/pages.cjs"

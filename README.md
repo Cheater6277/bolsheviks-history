@@ -10,9 +10,21 @@
 
 ## [时代人物志 · 人物传记](https://cheater6277.github.io/bolsheviks-history/people.html)
 
-人物索引收录 76 人。七篇长传分别写[列宁](people.html#lenin)、[克鲁普斯卡娅](people.html#krupskaya)、[托洛茨基](people.html#trotsky)、[科伦泰](people.html#kollontai)、[斯大林](people.html#stalin)、[布哈林](people.html#bukharin)、[朱可夫](people.html#zhukov)。各篇按生平分节，超出 1949 年的部分随传主经历延伸。可从[人物关系图](people.html#stalin/ties)进入当事人的记载，也可读[俄文原录和中译](people.html#kollontai/voice)。
+人物索引收录 76 人，含十二篇长传。新编的[第二国际与德俄革命比较史](https://cheater6277.github.io/bolsheviks-history/people.html#international)从 1889 年巴黎大会写到 1923 年德国十月行动。可从[德俄两国的战争、生计、代表与军令](https://cheater6277.github.io/bolsheviks-history/people.html#international/compare)出发，或按人选读。
 
-另有 69 篇小传，其中 34 篇按事件和年代分节，附材料说明与人物关系。可在[人物与事件对读](people.html#meetings)中翻看俄德社会主义者的三场争论，或从 16 个历史现场进入不同人物的生平。[斯达汉诺夫运动](volume-3.html#chapter/22)可按采煤工个人、三人分工和全矿工时分别解读同一份产量纪录。阿法纳西耶夫一篇用守卫据点的历史照片代替肖像。
+| 五人长传 | 主要问题 |
+| --- | --- |
+| [普列汉诺夫](https://cheater6277.github.io/bolsheviks-history/people.html#plekhanov) | 俄国工人能否先发起革命，德国工人能否接续 |
+| [伯恩施坦](https://cheater6277.github.io/bolsheviks-history/people.html#bernstein) | 企业集中的同时，为什么持股人数也在增长 |
+| [考茨基](https://cheater6277.github.io/bolsheviks-history/people.html#kautsky) | 如何从议会少数成为多数，又怎样保护反对者 |
+| [卢森堡](https://cheater6277.github.io/bolsheviks-history/people.html#luxemburg) | 为什么要向华沙的罢工学习，为什么主张参加德国制宪选举 |
+| [卡尔·李卜克内西](https://cheater6277.github.io/bolsheviks-history/people.html#liebknecht) | 拒绝战争拨款的议员怎样走进柏林的革命委员会 |
+
+<img src="notes/预览/第二国际.jpg" width="31%" alt="比较史手机封面"> <img src="notes/预览/论战对读.jpg" width="31%" alt="三人对读修正主义"> <img src="notes/预览/卢森堡家书.jpg" width="31%" alt="卢森堡的狱中来信">
+
+另七篇长传分别写[列宁](people.html#lenin)、[克鲁普斯卡娅](people.html#krupskaya)、[托洛茨基](people.html#trotsky)、[科伦泰](people.html#kollontai)、[斯大林](people.html#stalin)、[布哈林](people.html#bukharin)、[朱可夫](people.html#zhukov)。各篇按生平分节，超出 1949 年的部分随传主经历延伸。可从[人物关系图](people.html#stalin/ties)进入当事人的记载，也可读[俄文原录和中译](people.html#kollontai/voice)。
+
+另有 64 人以小传为主。本册保留了五篇新长传原有的简读版。34 篇小传按事件和年代分节，附材料说明与人物关系。可在[人物与事件对读](people.html#meetings)中翻看俄德社会主义者的三场争论，或从 16 个历史现场进入不同人物的生平。[斯达汉诺夫运动](volume-3.html#chapter/22)可按采煤工个人、三人分工和全矿工时分别解读同一份产量纪录。阿法纳西耶夫一篇用守卫据点的历史照片代替肖像。
 
 <img src="notes/预览/党派之争.jpg" width="32%" alt="党员资格与战争拨款争论"> <img src="notes/预览/采煤纪录.jpg" width="32%" alt="比较采煤工、支护工与全矿工时的统计口径">
 
@@ -129,7 +141,8 @@
 | data/guide.js、data/trails.js | 导读、4 条路线、17 篇支线和补充图像的题录及标记 |
 | data/directory.js | 由四卷生成的跨卷目录，正文仍以原卷数据为准 |
 | people.html、people.js、people.css | 人物索引、传记、关系图与互读 |
-| data/lives-*.js、data/portraits-*.js、data/portrait-images.json | 人物传记、相互关系、肖像及授权说明，由 npm run index 合入 data/people-index.js |
+| data/lives-*.js、data/international-history.js、data/international.css | 人物长传、德俄比较史及其对读界面。由 people.html 直接加载 |
+| data/portraits-*.js、data/portrait-images.json | 小传、相互关系、肖像及授权说明，由 npm run index 合入 data/people-index.js |
 | data/case-reader.js、data/party-debate.js、data/empires.js、data/borders.js | 章节插页、事件对读和国际史补叙 |
 | data/world-cases.js、tools/coast.cjs | 国际史十份材料与海岸线图制作脚本 |
 | music.js、music.css、data/songs*.js、assets/music/、assets/vocals/、assets/piano/ | 随章歌单、本地音频、导听和演奏资料 |
@@ -147,7 +160,7 @@
 
 网页可直接打开。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时执行 `npm test` 校验条目、图片、引用、图解与章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。
 
-执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
+执行 `npm run test:international` 检查五人长传、中外文对读、立场选择及比较史跨册导航。执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
 
 ## 发布到 GitHub Pages
 

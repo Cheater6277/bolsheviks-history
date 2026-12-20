@@ -7,7 +7,7 @@
  const number=n=>String(n).padStart(2,'0')
  const volume=['','第一卷','第二卷','第三卷','第四卷']
  const people=new Map(LIFE_INDEX.map(p=>[p.id,p]))
- const longReads=['lenin','krupskaya','trotsky','kollontai','stalin','bukharin','zhukov']
+ const longReads=['lenin','krupskaya','trotsky','kollontai','stalin','bukharin','zhukov',...window.SECOND_INTERNATIONAL.five]
  const stories=longReads.map(id=>LIVES.find(b=>b.id===id)).filter(Boolean)
  for(const b of stories)people.get(b.id).bio=b
  const recordGroups=['左翼','德意志帝国','芬波','英美法','轴心国','基层']
@@ -33,6 +33,94 @@
   document.documentElement.classList.toggle('night',night)
   document.documentElement.style.setProperty('--body-size',size+'px')
  }
+ const essay=window.SECOND_INTERNATIONAL
+ const isFive=p=>essay.five.includes(p?.id)
+ const figureName=id=>id==='liebknecht'?'李卜克内西':people.get(id).name
+ function cast(){
+  return `<nav class="delegateList" aria-label="五人长传">${list(essay.five,id=>`<a href="#${id}">${photo(people.get(id))}<b>${figureName(id)}</b></a>`)}</nav>`
+ }
+ function entryEssay(){
+  return `<section class="frame congressEntry" id="five">
+   <a href="#international" class="issueLink"><span>人物合读　 /　 1889—1923</span>
+    <h2>第二国际的分裂</h2><p>${essay.title}</p><b>读比较史　 →</b></a>
+   ${cast()}
+  </section>`
+ }
+ function essayNav(){
+  return `<nav class="chapternav" aria-label="比较史目录">${anchor(essay,'top',essay.name)}
+   ${list(essay.sections,(s,i)=>anchor(essay,i+1,number(i+1)+'　'+s.title)+(i===6?anchor(essay,'compare','对照彼得格勒与柏林'):''))}
+   ${anchor(essay,'profiles','五人长传')}</nav>`
+ }
+ function essayRef(key,detail=false){
+  const [label,href,note]=essay.sources[key]
+  return detail?`<div class="iCitation">${ext(href,label)}<p>${esc(note)}</p></div>`:ext(href,label)
+ }
+ function viewpoint(index,selected){
+  const [id,n,title,text,key]=essay.debates[index][3][selected]
+  const person=people.get(id),part=person.bio?.sections[n-1]
+  return `<div class="stance"><h3>${esc(title)}</h3><p>${esc(text)}</p>
+  <a href="#${id}${part?'/'+n:''}"><b>${figureName(id)}传${part?' · 第 '+n+' 节':''}</b>${esc(part?.title||person.record.role)} →</a>
+  <small>${essayRef(key)}</small></div>`
+ }
+ function opinions(index){
+  const [,date,label,choices]=essay.debates[index]
+  return `<div class="discussion" data-discussion="${index}">
+   <div class="debateByline">${date}　 /　 立场对读 · 编者转述</div><h3>${label}</h3>
+   <div role="group" class="pickSpeaker" aria-label="${label}">${list(choices,([id],i)=>`<button data-speaker="${i}" aria-pressed="${i===0}">${photo(people.get(id))}<b>${figureName(id)}</b></button>`)}</div>
+   <div class="statements" aria-live="polite">${viewpoint(index,0)}</div></div>`
+ }
+ function spread(i){
+  const [,title,ru,de,refs]=essay.comparison[i]
+  return `<div class="comparePage"><h3>${title}</h3>
+   <div class="columns"><div><b>彼得格勒　1917</b><p>${ru}</p></div><div><b>柏林　1918</b><p>${de}</p></div></div>
+   <details><summary>核对这一项的材料</summary>${list(refs.split(' '),key=>essayRef(key))}</details></div>`
+ }
+ function compare(){
+  return `<section class="parallelCities" data-place="compare"><div class="debateByline">德俄革命对照　/　1917—1918</div>
+   <h2>谁能让一项决定生效？</h2>
+   <div role="group" class="pickSubject" aria-label="选择比较角度">${list(essay.comparison,([title],i)=>`<button data-subject="${i}" aria-pressed="${i===0}">${title}</button>`)}</div>
+   <div id="spread" aria-live="polite">${spread(0)}</div></section>`
+ }
+ function fullEssay(){
+  return `<article class="life international">
+  <header class="iCover"><div class="frame">
+   <div><a href="#five">← 时代人物志</a><div class="labelLine">欧洲工人运动　/　1889—1923</div>
+   <h1>${essay.name}</h1><p>${essay.title}</p></div>${cast()}</div></header>
+  <div class="frame lifeLayout"><aside>${essayNav()}</aside><div class="lifeText">
+   <div class="lifeTools"><button data-action="contents">篇内目录</button><button data-annotations hidden>随文注解</button>${anchor(essay,'compare','德俄对照 ↓')}</div>
+   <div class="prose"><p class="opening">${essay.lead}</p><p>${essay.intro}</p></div>
+   ${list(essay.sections,(s,i)=>{
+    const debate=essay.debates.findIndex(d=>d[0]===i+1)
+    return `<section class="prose" data-place="${i+1}">
+     <time>${number(i+1)}　/　${s.date}</time><h2>${s.title}</h2>
+     ${list(s.body,p=>`<p>${esc(p)}</p>`)}
+     <details class="iRefs"><summary>本节依据 · ${s.refs.length}</summary>${list(s.refs,key=>essayRef(key,true))}</details>
+     ${debate>=0?opinions(debate):''}
+    </section>${i===6?compare():''}`
+   })}
+   <section data-place="profiles" class="fromEssay"><h2>沿着五个人的经历重读</h2>${cast()}</section>
+   <nav class="turn"><a href="index.html#chapter/3">俄国十月革命 ↗</a><a href="world.html#rapallo/1">魏玛德国与苏俄 ↗</a></nav>
+  </div></div></article>`
+ }
+ function setOpinion(i,j){
+  const area=root.querySelector('[data-discussion="'+i+'"]')
+  if(!area)return
+  area.querySelectorAll('[data-speaker]').forEach((button,k)=>button.setAttribute('aria-pressed',j===k))
+  area.querySelector('.statements').innerHTML=viewpoint(i,j)
+ }
+ function setComparison(j){
+  root.querySelectorAll('[data-subject]').forEach((button,k)=>button.setAttribute('aria-pressed',j===k))
+  $('#spread').innerHTML=spread(j)
+ }
+ function essayState(){
+  return {subjects:+(root.querySelector('[data-subject][aria-pressed=true]')?.dataset.subject||0),speakers:Array.from(root.querySelectorAll('[data-speaker][aria-pressed=true]'),el=>+el.dataset.speaker)}
+ }
+ function shortVersion(p){
+  const r=p.record
+  return `<details class="earlier"><summary>简读 · ${p.name}小传</summary>
+   ${list(r.sections,s=>`<h3>${esc(s.title)}</h3>${list(s.body,t=>`<p>${esc(t)}</p>`)}${list(s.refs,n=>ext(r.sources[n-1][1],r.sources[n-1][0]))}`)}
+  </details>`
+ }
  function entry(b,i){
   const p=people.get(b.id)
   return `<a class="lifeCard" href="#${p.id}">
@@ -43,22 +131,23 @@
   return `<a class="face" href="#${p.id}">${photo(p)}<span><strong>${p.name}</strong><time>${p.years}</time><small>${esc(p.record?.role||p.profiles[0].role)}</small></span></a>`
  }
  function home(){
-  const last=prefs('last',{}),recent=people.get(last.id)
+  const last=prefs('last',{}),recent=last.id===essay.id?essay:people.get(last.id)
   return `<section class="album"><div class="frame stage">
    <div><div class="folio"><i></i> 布尔什维克　/　人物传记</div>
    <h1>时代人物志</h1>
-   <p>列宁和马尔托夫为党章的第一条争执不下。一个常年替党送报的铁路工人，算不算党员？三十二年后，顿巴斯一座煤矿里，三人分工采出的煤记在了谁的名下？</p>
-   <div class="begin"><a href="#meetings">从一场争论读起 <span>↓</span></a><a href="#index">全部 ${people.size} 人 ↓</a></div>
+   <p>伯恩施坦与考茨基合写党纲，后来为它争论，又在大战中联名反对吞并。普列汉诺夫把希望寄托在德国工人身上，为什么在十月起义后，又劝彼得格勒工人放弃独自执政？</p>
+   <div class="begin"><a href="#international">读第二国际 <span>→</span></a><a href="#meetings">事件对读 ↓</a><a href="#index">全部 ${people.size} 人 ↓</a></div>
    ${recent?`<a class="resumeLife" href="#${recent.id}/${last.landmark||1}">接着读 · ${recent.name}　→</a>`:''}</div>
    <div class="prints">${list(['luxemburg','lenin','plekhanov'],id=>{const p=people.get(id);return `<a href="#${id}">${photo(p,'eager')}<span>${p.name} <i>${p.years}</i></span></a>`})}</div>
   </div></section>
+  ${entryEssay()}
   <section class="frame encounters" id="meetings">
     <div class="lifeHeading"><h2>同时代的人</h2><span>人物对读　/　沿事件找人</span></div>
     <nav class="shelfShortcuts" aria-label="按群体浏览">${list(shelves,(s,i)=>`<a href="#index" data-shelf="${i+6}">${s} ↘</a>`)}</nav>
     ${window.partyDebate?.render()||''}
     ${window.historyCases.deck()}
   </section>
-  <section class="frame" id="portraits"><div class="lifeHeading"><h2>人物长传</h2><span>书信、回忆与档案　/　俄汉对读</span></div>
+  <section class="frame" id="portraits"><div class="lifeHeading"><h2>人物长传</h2><span>十二篇　/　俄德原文与中译</span></div>
   <div class="featured">${list(stories,entry)}</div></section>
   <section class="frame" id="index"><div class="lifeHeading"><h2>人物索引</h2><button data-action="search">查找人物　⌕</button></div>
   <div class="filters">${list(['全部','革命与内战','新经济政策','工业化与清洗','卫国战争','人物小传',...shelves],(s,i)=>`<button data-filter="${i}">${s}</button>`)}</div>
@@ -77,8 +166,8 @@
  })
  const anchor=(p,id,name)=>`<a href="#${p.id}/${id}">${esc(name)}</a>`
  const original=(b)=>`<section class="testimony" data-place="voice">
-  <div class="folio">俄文原录　/　中译</div>
-  <blockquote lang="ru">«${esc(b.voice.ru)}»</blockquote>
+  <div class="folio">${b.voice.lang==='de'?'德文':'俄文'}原录　/　中译</div>
+  <blockquote lang="${b.voice.lang||'ru'}">${b.voice.lang==='de'?'„'+esc(b.voice.ru)+'“':'«'+esc(b.voice.ru)+'»'}</blockquote>
   <p>${esc(b.voice.zh)}</p><cite>${ext(b.sources[b.voice.ref-1][1],b.voice.by)}</cite>
   <small>${esc(b.voice.note)}</small></section>`
  function explainTie(b,i){
@@ -106,11 +195,12 @@
   })}</details>`
  }
  function toc(p){
+  if(p===essay)return essayNav()
   const b=p.bio
   return `<nav aria-label="生平目录" class="chapternav">
   ${anchor(p,'top',p.name+' · '+p.years)}
-  ${b?anchor(p,'origins','家庭与教育')+list(b.sections,(s,i)=>anchor(p,i+1,s.period+'　'+s.title))+anchor(p,'voice','俄文原录与中译')+anchor(p,'parallel','生平对读')+anchor(p,'ties','关系图谱'):list(essays(p),(t,i)=>anchor(p,i+1,t.question))}
-  ${p.record?anchor(p,'ties','关系图谱'):''}
+  ${b?anchor(p,'origins','家庭与教育')+list(b.sections,(s,i)=>anchor(p,i+1,s.period+'　'+s.title))+anchor(p,'voice',b.voice.lang==='de'?'德文原录与中译':'俄文原录与中译')+anchor(p,'parallel','生平对读')+anchor(p,'ties','关系图谱'):list(essays(p),(t,i)=>anchor(p,i+1,t.question))}
+  ${p.record&&!b?anchor(p,'ties','关系图谱'):''}
   ${window.historyVoices.filter('person',p.id).length?anchor(p,'recordings','历史原声'):''}
   ${anchor(p,'sources','资料与相关章节')}</nav>`
  }
@@ -126,8 +216,8 @@
   return `<article class="life">
    <div class="biocover"><div class="frame">
     <div class="nameplate"><a href="#${long?'portraits':'index'}">← ${long?'人物长传':'人物索引'}</a>
-    <div class="folio">${long?'长传　/　'+number(base.indexOf(p)+1):shelf(p)||'人物小传'}　　${p.years}</div>
-    <h1>${p.name}</h1><p>${esc(p.ru)}</p></div>
+    <div class="folio">${isFive(p)?'第二国际':long?'长传　/　'+number(base.indexOf(p)+1):shelf(p)||'人物小传'}　<span class="lifeYears">${p.years}</span></div>
+    <h1>${p.id==='liebknecht'?'卡尔·<span class="surname">李卜克内西</span>':esc(p.name)}</h1><p>${esc(p.ru)}</p></div>
     <figure><button data-action="portrait" aria-label="查看${p.name}的配图与来源">${photo(p,'eager')}<span>↗</span></button>${p.imageLabel?'<figcaption>'+p.imageLabel+'</figcaption>':''}</figure>
     <div class="subtitle">${esc(b?.title||p.record?.role||p.profiles[0].role)}</div>
    </div></div>
@@ -135,6 +225,7 @@
     <aside>${toc(p)}</aside>
     <div class="lifeText">
      <div class="lifeTools"><button data-action="contents">${long?'生平':'本篇'}目录</button><button data-annotations hidden>随文注解</button>${book?anchor(p,'ties','关系图谱 ↓'):anchor(p,'sources','资料 ↓')}</div>
+     ${isFive(p)?`<nav class="fromLife"><a href="#international">第二国际的分裂　 /　 读比较史 →</a>${shortVersion(p)}</nav>`:''}
      ${b?`<div class="prose"><p class="opening">${esc(b.lead)}</p></div>
      <dl data-place="origins">${list([['姓名',p.full],['生卒',[b.born,b.died].join(' — ')],['出生地',b.place],['家庭',b.family],['教育',b.education],['兴趣',b.interest]],([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`)}</dl>
      ${list(b.sections,(s,i)=>`<section class="prose" data-place="${i+1}">
@@ -177,14 +268,16 @@
   const query=q.trim().toLowerCase()
   const matches=LIFE_INDEX.filter(p=>[p.name,p.ru,p.full,p.years,p.record?.role,p.record?.intro,p.record?.keywords,shelf(p),...essays(p).flatMap(t=>[t.role,t.question,...t.body]),p.bio?.title,p.bio?.place,...(p.bio?.sections||[]).flatMap(s=>[s.title,...s.paragraphs])].join(' ').toLowerCase().includes(query))
   $('#count').textContent='找到 '+matches.length+' 人'
-  $('#results').innerHTML=list(matches,tile)
+  const results=essay.sections.map((s,i)=>({...s,n:i+1})).filter(s=>query&&[s.title,s.brief,s.date,...s.body].join(' ').includes(query))
+  if(results.length)$('#count').textContent+='，比较史 '+results.length+' 节'
+  $('#results').innerHTML=list(results,s=>`<a class="resultChapter" href="#international/${s.n}"><small>第二国际的分裂　/　${s.date}</small><b>${esc(s.title)} ↗</b></a>`)+list(matches,tile)
  }
  function options(){
   const choice=(key,val,label,selected)=>`<button data-${key}="${val}" aria-pressed="${selected}">${label}</button>`
   modal('阅读设置',`<div class="option"><h3>正文字号</h3>${list([16,17,19,21,24],n=>choice('size',n,n,size===n))}<h3>纸张</h3>${choice('night',0,'浅色',!night)+choice('night',1,'夜读',night)}</div><p class="sample">沿着书信与回忆，走进他们还不知道自己将成为谁的年代。</p>`)
  }
  function contents(){
-  modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#meetings">同时代的人　·　事件对读</a><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">四卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`)
+  modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#international">第二国际的分裂 · 德俄革命比较史</a><a href="#meetings">同时代的人　·　事件对读</a><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">四卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`)
   window.readerLayout.markMenu(panel,root.querySelector('.chapternav .current'))
  }
  function select(i){
@@ -197,6 +290,8 @@
   if(el.matches('a')&&panel.open)panel.close()
   if(el.matches('a')&&el.getAttribute('href')===location.hash){e.preventDefault();jump()}
   const d=el.dataset
+  if(d.speaker!=null)setOpinion(+el.closest('[data-discussion]').dataset.discussion,+d.speaker)
+  if(d.subject!=null)setComparison(+d.subject)
   if(d.tie){
    select(Number(d.tie))
    history.replaceState({...history.state,contact:Number(d.tie)},'','#'+active.id+'/ties-'+d.tie)
@@ -230,21 +325,21 @@
    $('.caseDeck').scrollIntoView()
    return
   }
-  const element=active?places.find(el=>el.dataset.place===mark):['portraits','index','meetings'].includes(id)?document.getElementById(id):null
+  const element=active?places.find(el=>el.dataset.place===mark):['portraits','index','meetings','five'].includes(id)?document.getElementById(id):null
   if(active&&mark==='ties'&&bioOf(active)?.ties[tie])select(Number(tie))
   if(mark==='sources'&&active&&bioOf(active))document.querySelector('.allSources').open=true
   if(element)element.scrollIntoView()
   else scrollTo(0,0)
  }
  function progress(){
-  window.readerLayout.mastProgress(active?.name)
+  window.readerLayout.mastProgress(active===essay?'第二国际':active?.id==='liebknecht'?'李卜克内西':active?.name)
   if(!active)return
   const mark=places.filter(el=>el.getBoundingClientRect().top<innerHeight*.35).at(-1)?.dataset.place||'top'
   for(const a of root.querySelectorAll('.chapternav a'))a.classList.toggle('current',a.hash==='#'+active.id+'/'+mark)
   save('last',{id:active.id,landmark:mark})
  }
  function snapshot(){
-  return {y:scrollY,filter,cases:window.historyCases.remember(),opened:Array.from(root.querySelectorAll('details'),el=>el.open)}
+  return {y:scrollY,filter,debates:active===essay?essayState():null,cases:window.historyCases.remember(),opened:Array.from(root.querySelectorAll('details'),el=>el.open)}
  }
  function savePosition(){
   if(currentKey===history.state?.peopleKey)history.replaceState({...history.state,portrait:snapshot()},'')
@@ -259,10 +354,11 @@
   if(currentKey)historyPositions.set(currentKey,snapshot())
   if(!history.state?.peopleKey)history.replaceState({peopleKey:Math.random().toString(36).slice(2)},'')
   const key=currentKey=history.state.peopleKey
-  const p=people.get(location.hash.slice(1).split('/')[0])
+  const id=location.hash.slice(1).split('/')[0]
+  const p=id===essay.id?essay:people.get(id)
   if(active!==p||!root.children.length){
    active=p
-   root.innerHTML=p?profile(p):home()
+   root.innerHTML=p===essay?fullEssay():p?profile(p):home()
    if(!p)showFaces()
    window.readingNotes.attach(root,0,p?.id)
    document.title=(p?p.name+' · ':'')+'时代人物志 · 布尔什维克人物传记'
@@ -274,6 +370,10 @@
   if(previous){
    if(!p&&previous.filter!==filter){filter=previous.filter;showFaces()}
    window.historyCases.restore(previous.cases)
+   if(previous.debates&&p===essay){
+    previous.debates.speakers.forEach((j,i)=>setOpinion(i,j))
+    setComparison(previous.debates.subjects)
+   }
    if(p&&bioOf(p)?.ties[history.state.contact])select(history.state.contact)
    root.querySelectorAll('details').forEach((el,i)=>{el.open=!!previous.opened[i]})
   }
