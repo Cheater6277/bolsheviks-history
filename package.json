@@ -19,6 +19,7 @@
     "test:accordion": "node tests/accordion.cjs",
     "test:world": "node tests/world.cjs",
     "test:countries": "node tests/countries.cjs",
+    "test:territory": "node tests/territory.cjs",
     "publish:pages": "node tests/pages.cjs"
   },
   "devDependencies": {

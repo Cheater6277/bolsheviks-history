@@ -376,7 +376,7 @@
         const part=await caches.has(bucket)
         const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
         const old=done&&done.headers.get('X-Reader-Mix')!=='5'
-        const missingCountries=done&&!(await caches.match(base+'data/countries-reader.js',{cacheName:bucket}))
+        const missingCountries=done&&!(await caches.match(base+'data/territory-reader.js',{cacheName:bucket}))
         if(!saveLocal.disabled){
           status(!!done,part)
           if(old){
@@ -384,7 +384,7 @@
             msg.textContent='此设备仍保存着旧版录音。联网更新后即可离线收听手风琴版。'
           }else if(missingCountries){
             label.textContent='更新离线版'
-            msg.textContent='国际史别册新增十二篇国别史和配套地图。请联网更新一次，之后即可断网查阅。'
+            msg.textContent='国际史别册新增四幅动态地图和地区档案。请联网更新一次，之后即可断网查阅。'
           }
         }
       }catch{msg.textContent='无法读取浏览器存储，可下载 ZIP。'}

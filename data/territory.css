@@ -1,0 +1,140 @@
+.taIndex,.taLinked,.taDoor,.taBar,.taBar>div:last-child,.taLegend,.taLegend div,.taControl .taHead,.taEnds,.taPlaces,.taDates{display:flex;align-items:center}
+.taDoor,.taIndex,.taLinked{flex-wrap:wrap;gap:0 22px;color:var(--red);font:650 14px/1.4 var(--sans)}
+.taDoor{margin-top:18px}
+.taDoor a,.taLinked a,.taIndex a{display:inline-flex;align-items:center;min-height:44px}
+.taDoor a:first-child{padding:0 16px;color:var(--paper);background:var(--red)}
+.taIndex{border-top:1px solid var(--rule);padding:8px 0}
+.taIndex strong,.taLinked{color:var(--quiet)}
+.taLinked a{color:var(--red)}
+.ta{--deep:#183839;--warm:#ffe4ac;--mapink:#f8f0da;scroll-margin-top:82px;margin:32px 0 40px;min-width:0}
+.taBar{justify-content:space-between;gap:12px;margin-bottom:16px}
+.taBar span,.taStatus small,.taStamp,.taSource small{font:700 12px/1.6 var(--sans);letter-spacing:.08em;color:var(--red)}
+.taBar h2{margin-top:4px;font-size:clamp(23px,2.2vw,34px)}
+.taBar>div:last-child{gap:18px;color:var(--red);font:600 14px var(--sans)}
+.ta select{color:inherit;background:var(--paper);font:600 14px var(--sans);padding:0 10px;border:1px solid var(--rule);border-radius:2px;height:44px;min-width:0;cursor:pointer;max-width:100%}
+.taGrid{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(340px,1fr);border-block:2px solid var(--color)}
+.taPlate,.taSide{min-width:0}
+.taPlate{background:var(--deep);color:var(--mapink);display:flex;flex-direction:column}
+.taSheet{position:relative;isolation:isolate;flex:1;min-height:clamp(345px,32vw,464px);overflow:hidden}
+.taScene,.taScene canvas,.taScene:after,.taMarks{position:absolute;inset:0;width:100%;height:100%}
+.taScene:after{content:"";z-index:0;background:url(../assets/grain.svg);opacity:.22;box-shadow:inset 0 0 52px #12232399;pointer-events:none}
+.taScene{touch-action:pan-y;cursor:crosshair}
+.taScene.taMoving{touch-action:none;cursor:grab}
+.taScene.taMoving:active{cursor:grabbing}
+.taCompass,.taTools,.taZoom{position:absolute;z-index:2}
+.taCompass{display:grid;justify-items:center;top:13px;left:14px;font:700 14px var(--roman);color:#1b2c2e;text-shadow:0 0 2px #fff3d2,1px 1px 0 #fff3d2}
+.taCompass i{width:16px;height:24px;background:linear-gradient(90deg,#2a393a 50%,#fff2ce 50%);clip-path:polygon(50% 0,100% 100%,50% 77%,0 100%)}
+.taTools{right:8px;top:9px;display:grid;background:var(--deep);box-shadow:0 1px 4px #1e2d2960}
+.taTools button{width:37px;min-height:39px;font:500 22px var(--sans);border-bottom:1px solid #ffffff4d}
+.taZoom{bottom:8px;left:8px;min-height:38px;background:#1b3637ef;font:600 13px var(--sans);color:var(--warm);padding:0 12px}
+.taMarks{pointer-events:none;z-index:1}
+.taMarks button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;padding:3px 6px;white-space:nowrap;font:650 13px/1.35 var(--sans);background:#fff8e4ed;color:#152e2d;box-shadow:0 1px 2px #24202061;border-radius:2px}
+.taMarks button:before{content:"";position:absolute;inset:-7px -3px}
+.taMarks button[aria-pressed=true],.taMarks button:hover{background:#a02e1d;color:#fff7e6;z-index:1}
+.taLegend{gap:5px 16px;flex-wrap:wrap;justify-content:space-between;padding:9px 16px 4px;font:500 13px/1.55 var(--sans);border-top:1px solid #ffffff42}
+.taLegend div{gap:3px 14px;flex-wrap:wrap}
+.taLegend span,.taTrace{display:flex;align-items:center;gap:6px}
+.taLegend i{width:11px;height:11px;display:inline-block;border:1px solid #fff4}
+.taTrace{color:var(--warm);min-height:32px;text-align:left}
+.taTrace:before{content:"";width:20px;border-top:2px dashed}
+.taTrace[aria-pressed=false]{text-decoration:line-through;color:#d6d2c6}
+.taControl{margin:0 16px;padding-block:10px 14px;border-top:1px solid #fcf9e332}
+.taControl .taHead{gap:6px}
+.taControl .taDate{flex:1;color:var(--warm);background:var(--deep);border:0;padding:0 4px;font:700 16px/1.5 var(--song);text-overflow:ellipsis}
+.taHead button{border:1px solid #ffffff42;min-width:40px;height:40px;font:500 25px/1 var(--roman)}
+.taHead button:disabled{opacity:.36}
+.taHead button.taPlay{font:650 13px var(--sans);background:var(--mapink);color:var(--deep);min-width:72px}
+.taControl input{width:100%;display:block;margin:2px 0 0;appearance:none;height:36px;cursor:ew-resize;background:linear-gradient(90deg,#f68258 var(--percentage),#f3e7c575 var(--percentage)) center/100% 3px no-repeat;touch-action:pan-y}
+.taControl input::-webkit-slider-thumb{appearance:none;background:#f47a51;width:19px;height:19px;border:3px solid var(--mapink);border-radius:50%}
+.taControl input::-moz-range-thumb{background:#f47a51;width:14px;height:14px;border:3px solid var(--mapink);border-radius:50%}
+.taTicks{display:flex;justify-content:space-between;margin:-11px 0 -3px}
+.taTicks button{width:18px;height:17px;display:grid;place-items:center}
+.taTicks button:before{content:"";height:6px;width:1px;background:#f8efd697}
+.taTicks button[aria-pressed=true]:before{background:#ff8966;width:3px}
+.taEnds{justify-content:space-between;font:500 12px/1.65 var(--sans);color:#ffedce}
+.taSide{contain:size;display:flex;flex-direction:column;background:var(--shade)}
+.taStatus{padding:20px 22px 12px}
+.taStatus h3,.taFile h3{font-size:clamp(20px,1.65vw,26px);margin:5px 0 9px}
+.taStatus p{font:500 15px/1.8 var(--sans)}
+.taPlaces{gap:10px;padding:0 22px 12px;border-bottom:1px solid var(--rule)}
+.taPlaces select{flex:1}
+.taLock{font:650 13px var(--sans);color:var(--red);min-height:44px;min-width:70px}
+.taFile{flex:1;height:0;min-height:0;overflow:auto;scrollbar-color:var(--quiet) transparent;padding:12px 22px 20px;font:500 clamp(16px,calc(var(--body-size) - 2px),22px)/1.98 var(--song);overflow-wrap:anywhere}
+.taNow{font:500 14px/1.7 var(--sans)}
+.taDates{flex-wrap:wrap;gap:5px;margin:10px 0 18px}
+.taDates button{background:var(--paper);font:600 13px/1 var(--sans);min-height:35px;padding:0 9px;border:1px solid var(--rule)}
+.taDates [aria-pressed=true]{color:var(--paper);background:var(--red);border-color:var(--red)}
+.taDateNote{color:var(--quiet);font:500 14px/1.7 var(--sans);border-left:2px solid var(--red);padding:4px 0 4px 10px}
+.taFile p{margin:12px 0 0}
+.taPaper b,.taFile button[data-at]:not(.taDates button){color:var(--red);margin-right:9px;font:700 14px/1.7 var(--sans)}
+.taSource{border-top:1px solid var(--rule);margin:22px 0 0;padding-top:16px}
+.taSource h4{font:750 16px/1.6 var(--song);margin:0 0 12px}
+.taSource blockquote{margin:6px 0 15px;padding:12px;background:var(--paper);font:500 1em/1.7 var(--roman),var(--song);white-space:pre-line}
+.taSource p{margin-top:4px}
+.taSource p.taComment{color:var(--quiet);font:500 15px/1.85 var(--sans);margin-top:12px}
+.taNotes,.taFile details,.taBack{margin:12px 0;font:550 14px/1.8 var(--sans)}
+.taNotes p{max-width:72em;margin-bottom:10px}
+.taNotes summary,.taFile summary{cursor:pointer;padding:8px 0}
+.taFile a,.taNotes a{display:block;color:var(--red);padding:6px 0}
+.ta button:focus-visible,.ta select:focus-visible,.ta input:focus-visible{outline:2px solid #ef7852;outline-offset:1px}
+@media(max-width:1000px){
+ .taGrid{grid-template-columns:minmax(0,1fr) 320px}
+ .taControl .taDate{font-size:14px}
+ .taStatus,.taPlaces,.taFile{padding-inline:15px}
+}
+@media(max-width:850px){
+ .taGrid{display:block}
+ .taSide{contain:none}
+ .taSheet{min-height:clamp(266px,71vw,435px)}
+ .taFile{height:auto;overflow:visible;min-height:0;flex:auto}
+ .taStatus{padding-top:13px}
+ .taBar h2{font-size:22px}
+ .taBar>div:last-child{gap:6px;flex-wrap:wrap-reverse;justify-content:end}
+ .taBar a{font-size:13px}
+ .taStatus p{font-size:16px}
+ .taHead button,.taDates button{min-height:40px}
+ .taPlaces,.taDates{gap:6px}
+ .taSource blockquote{font-size:17px}
+ .ta{scroll-margin-top:62px}
+}
+@media(max-width:560px){
+ .ta{margin:24px -10px}
+ .taIndex{gap:0 14px;font-size:13px}
+ .taIndex strong{width:100%}
+ .taBar{padding:0 8px}
+ .taBar h2{max-width:11em;font-size:20px}
+ .taBar>div:last-child{max-width:98px}
+ .taBar .taBook{font-size:13px;padding-inline:5px}
+ .taMarks button{font-size:12px;padding:3px 4px}
+ .taTools{right:4px;top:4px}
+ .taZoom{bottom:5px;left:5px;font-size:12px;min-height:36px}
+ .taLegend{padding:7px 10px 3px;font-size:12px;gap:0}
+ .taLegend div{gap:2px 10px}
+ .taControl{margin:0 10px}
+ .taControl .taHead{gap:4px}
+  .taControl .taDate{font:700 15px var(--sans);padding:0}
+ .taHead button{min-width:36px}
+ .taHead button.taPlay{min-width:57px}
+ .taEnds{font-size:11px}
+ .taSource blockquote{padding:12px 8px}
+ .taSheet{min-height:clamp(264px,70vw,348px)}
+ .taHead .taDate{font:700 16px var(--sans);text-align:center}
+ .taHead .taPlay{min-width:68px}
+ .taFile{padding-bottom:24px}
+}
+.taRead,.taUp{font:650 14px var(--sans);color:var(--red);min-height:44px;white-space:nowrap}
+.taSource{scroll-margin-top:76px}
+.taUp{margin-top:14px}
+.taLegend{min-height:80px;align-content:center}
+.taStatus h3{font-size:clamp(18px,1.6vw,24px)}
+@media(max-width:850px){
+ .taLegend{order:3;align-content:start;min-height:0;padding-bottom:10px}
+ .taControl{border-top:0;padding-bottom:7px}
+ .taPlaces select{font-size:14px;padding-inline:6px}
+ .taSheet{flex:none}
+}
+.taMini{display:none}
+.taPlaces{scroll-margin-top:75px}
+@media(max-width:850px){
+ .taMini{display:block;position:absolute;right:6px;bottom:6px;min-height:38px;background:#922716;color:#fff9eb;padding:0 10px;font:600 13px var(--sans);z-index:2}
+}
