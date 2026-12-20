@@ -93,7 +93,8 @@
   const b=p.bio
   return `<nav aria-label="生平目录" class="chapternav">
   ${anchor(p,'top',p.name+' · '+p.years)}
-  ${b?anchor(p,'origins','家庭与教育')+list(b.sections,(s,i)=>anchor(p,i+1,s.period+'　'+s.title))+anchor(p,'voice','俄文原录与中译')+anchor(p,'ties','关系图谱'):list(essays(p),(t,i)=>anchor(p,i+1,t.question))}
+  ${b?anchor(p,'origins','家庭与教育')+list(b.sections,(s,i)=>anchor(p,i+1,s.period+'　'+s.title))+anchor(p,'voice','俄文原录与中译')+anchor(p,'parallel','生平对读')+anchor(p,'ties','关系图谱'):list(essays(p),(t,i)=>anchor(p,i+1,t.question))}
+  ${window.historyVoices.filter('person',p.id).length?anchor(p,'recordings','历史原声'):''}
   ${anchor(p,'sources','资料与相关章节')}</nav>`
  }
  function profile(p){
@@ -121,6 +122,8 @@
       <time>${esc(s.period)}</time><h2>${esc(s.title)}</h2>${list(s.paragraphs,t=>`<p>${esc(t)}</p>`)}
       <details><summary>本节出处 · ${s.refs.length}</summary>${refList(b,s.refs)}</details>
      </section>${i===split?original(b):''}`)}
+     <div data-place="parallel">${window.historyScenes.render('person',p.id)}</div>
+     ${window.historyVoices.render('person',p.id)}
      ${graph(p)}`:
      `<p class="realname">${p.full}　·　${p.years}</p>
      ${list(essays(p),(t,i)=>`<section class="prose" data-place="${i+1}">
@@ -129,6 +132,7 @@
        <details><summary>本节出处 · ${t.refs.length}</summary>${list(t.refs,r=>ext(r.url,r.title))}</details>
       </section>`)}
      ${list(incoming,s=>`<a class="crosslife" href="#${s.id}/ties-${s.ties.findIndex(t=>t[0]===p.id)}">见${people.get(s.id).name}传 · 两人关系 →</a>`)}`}
+     ${!long?window.historyVoices.render('person',p.id):''}
      <section class="lifeSources" data-place="sources">
      <h2>资料与相关章节</h2>
      ${b?`<details class="allSources"><summary>书信、回忆与研究 · ${b.sources.length}</summary>${refList(b,b.sources.map((_,i)=>i+1))}</details>`:''}

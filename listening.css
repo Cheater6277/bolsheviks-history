@@ -1,0 +1,36 @@
+.recordCabinet{margin:3rem auto;min-width:0;border-block:2px solid currentColor;color:inherit;font-family:var(--sans,sans-serif);overflow-wrap:anywhere}
+.reelTitle{font-weight:700;font-size:15px;letter-spacing:.08em;padding:16px 0}
+.chapterRecords{margin-block:38px;border-top:2px solid;font-family:var(--sans,sans-serif)}
+.chapterRecords button{width:100%;padding:13px 0;display:flex;align-items:center;gap:13px;text-align:left;font-size:17px;font-weight:600;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.chapterRecords i{display:grid;place-items:center;font:normal 12px sans-serif;color:white;background:#a53124;width:32px;aspect-ratio:1;border-radius:50%;flex:none}
+.chapterRecords small,.chapterRecords em{display:block;font:400 14px/1.6 var(--sans,sans-serif);opacity:.85}
+.chapterRecords em{margin-left:auto;flex:none}
+.chapterRecords button:hover span{text-decoration:underline;text-underline-offset:4px}
+.gramStory .gramLinks button{color:var(--gram-accent);min-height:44px;font-size:14px}
+.recordCabinet .soundReel{margin:0;padding:0;border:0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.soundReel>summary{position:relative;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 0;list-style:none;line-height:1.55}
+.soundReel summary::-webkit-details-marker{display:none}
+.recordCabinet .soundReel>summary{width:100%;color:inherit}
+.recordCabinet,.chapterRecords,.scn-block{scroll-margin-top:100px}
+.listenInline{display:grid;gap:10px;margin-block:15px;font:400 14px/1.7 var(--sans,sans-serif)}
+.listenInline iframe{border:none;width:100%;max-width:600px;height:165px;border-radius:10px}
+.listenInline a{font:500 15px/1.65 var(--sans,sans-serif);text-decoration:underline;text-underline-offset:5px;padding:8px 0}
+.chapterRecords>div:has(>button+button){display:flex;gap:12px;align-items:center;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.chapterRecords>div:has(>button+button) button{border:0}
+.chapterRecords .hearOnline{flex:0 0 auto;width:auto;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.chapterRecords button[aria-expanded="true"]{color:var(--red,#b44231)}
+.soundReel summary:after{margin-left:auto;content:'＋';font-size:17px}
+.soundReel[open] summary:after{content:'−'}
+.soundReel time,.soundReel b,.soundReel small{display:block}
+.soundReel time,.soundReel small{font:normal 14px/1.65 var(--sans,sans-serif);color:inherit;opacity:.83}
+.soundReel b{font:700 clamp(18px,2.8vw,22px)/1.5 var(--song,serif);margin-top:4px}
+.soundReel summary i{flex:none;width:46px;aspect-ratio:1;border:2px solid;border-radius:50%;background:radial-gradient(circle at center,currentColor 0 10%,transparent 11%),radial-gradient(circle at 30% 50%,currentColor 0 10%,transparent 11%),radial-gradient(circle at 70% 50%,currentColor 0 10%,transparent 11%),radial-gradient(circle at 50% 30%,currentColor 0 10%,transparent 11%),radial-gradient(circle at 50% 70%,currentColor 0 10%,transparent 11%);color:var(--red,#be462e)}
+.soundReel.onAir summary i{animation:reelRunning 3.5s linear infinite}
+@keyframes reelRunning{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.soundReel.onAir summary i{animation:none}}
+.reelBody{font-size:16px;line-height:1.85;display:grid;grid-template-columns:minmax(0,1fr);gap:15px;padding:0 0 16px}
+.reelBody audio{width:100%;min-width:0;max-width:100%}
+.reelBody a{display:inline-flex;align-items:center;font:600 15px/1.4 var(--sans,sans-serif);min-height:44px;margin-right:14px;text-decoration:underline;text-underline-offset:5px}
+.reelTranscript{font:600 18px/1.75 var(--song,serif);padding:15px 18px;border-left:3px solid var(--red,#be462e);background:color-mix(in srgb,currentColor 5%,transparent)}
+.reelTranscript span{display:block;opacity:.86;font:italic 19px/1.45 Georgia,serif;margin-bottom:10px}
+@media(max-width:500px){.soundReel>summary{gap:12px}.soundReel summary i{width:33px}.reelTranscript{padding:12px}.reelBody{font-size:15px}}

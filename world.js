@@ -93,7 +93,7 @@ function sourceList(c,ids){
 }
 const localLink=(c,id,title)=>`<a href="#${c.id}/${id}">${esc(title)}</a>`
 function sectionsNav(c){
- return `<nav class="localNav" aria-label="本章小节">${list(c.sections,(s,i)=>localLink(c,i+1,s.title))}${localLink(c,'document','史料细读')}${localLink(c,'voices','两份材料对读')}${localLink(c,'sources','出处与延伸阅读')}</nav>`
+ return `<nav class="localNav" aria-label="本章小节">${list(c.sections,(s,i)=>localLink(c,i+1,s.title))}${localLink(c,'scene','交互图解')}${localLink(c,'sound','原声与选听')}${localLink(c,'document','史料细读')}${localLink(c,'voices','两份材料对读')}${localLink(c,'sources','出处与延伸阅读')}</nav>`
 }
 function related(c){
  return list(c.chapters,id=>{
@@ -124,6 +124,8 @@ function article(c){
      ${records[c.id].at===j+1?`<a class="footdoc" href="#${c.id}/document"><span>史料细读　↘</span>${esc(records[c.id].title)}</a>`:''}
     </section>`)}
     <p class="closing">${esc(c.closing)}</p>
+    <div data-part="scene">${window.historyScenes.render('world',c.id)}</div>
+    <div data-part="sound">${window.historyVoices.render('world',c.id)}</div>
     <nav class="turn"><a href="${prev?'#'+prev.id:'#contents'}">← ${prev?'上一章':'目录'}</a>
      <a href="${next?'#'+next.id:'#book'}">${next?'下一章 · '+esc(next.title):'返回别册首页'} →</a>
     </nav>
@@ -289,7 +291,7 @@ function render(){
  if(chapter!==active){
   $('#reading').innerHTML=chapter?article(chapter):''
   window.readingNotes.attach($('#reading'),0,chapter?.id)
-  parts=Array.from(document.querySelectorAll('.copy>.lede,.copy>section,.copy>.closing'))
+  parts=Array.from(document.querySelectorAll('.copy>.lede,.copy>[data-part],.copy>.closing'))
  }
  active=chapter
  $('#book').hidden=!!active

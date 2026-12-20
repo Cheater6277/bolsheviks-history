@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .artwork{position:absolute;bottom:0;right:-4%;width:59%;max-height:100%;display:flex;align-items:flex-end;justify-content:center}
 .artwork svg{width:100%;max-height:clamp(490px,44vw,620px);overflow:visible}
 .artwork figcaption{position:absolute;right:6%;bottom:12px;font-size:11px;color:var(--quiet);letter-spacing:.04em;background:var(--shade);padding:3px 6px}
-#contents,.copy section{scroll-margin-top:88px}
+#contents,.copy [data-part],.copy section{scroll-margin-top:88px}
 .directoryTitle,footer,.turn,.panelTop{justify-content:space-between}
 .directoryTitle{padding:46px 0 22px;border-bottom:2px solid}
 .directoryTitle h2{font-size:30px}

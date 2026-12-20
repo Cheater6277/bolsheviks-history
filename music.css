@@ -129,3 +129,64 @@ dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px 
 .gramCues button svg{color:var(--gram-accent)}
 @media(max-width:365px){.gram .gramCues{gap:6px}.gramCues button{padding-inline:7px}}
 
+/* 选曲、分册试听与原声档案共享一台唱片机。 */
+.gram [hidden]{display:none!important}
+.gramShelf,.gramLocal,.gramRemote,.gramFilter{min-width:0}
+.gramStation,.gramFilter,.gramRemote a,.gramLinks{display:flex;align-items:center;gap:10px}
+.gramStation{justify-content:space-between;min-height:45px;font-size:14px;color:var(--gram-dim);border-bottom:1px solid var(--gram-rule);margin-bottom:10px}
+.gramStation span{font-weight:600;letter-spacing:.12em;color:#eccba1}
+.gramStation button{display:flex;min-height:44px;align-items:center;gap:6px;font:500 14px/1.4 var(--sans,sans-serif);color:#d5d0cb}
+.gramStation button:before{content:'';width:29px;height:17px;border-radius:10px;background:radial-gradient(circle at 9px 50%,white 5px,transparent 6px),#66615e}
+.gramStation button[aria-pressed=true]:before{background:radial-gradient(circle at 20px 50%,white 5px,transparent 6px),#bf412c}
+.gramShelf{padding-top:2px}
+.gramFilter{color-scheme:dark}
+.gramFilter select,.gramFilter input{font:400 15px/1.55 var(--sans,sans-serif);min-height:44px;border:1px solid #ffffff47;border-radius:3px;padding:5px 10px;background:#292823;color:#f7f2e6;min-width:0}
+.gramFilter select{cursor:pointer;max-width:53%;flex:auto}
+.gramFilter input{flex:1 1 45%;width:45%}
+.gramFilter input::placeholder{color:#c6beb2;font-size:14px}
+.gramCount,.gramEmpty{padding:12px 0;color:#c6beb2;font:400 13px/1.5 var(--sans,sans-serif)}
+.gramList .gramDate{font:400 12px/1.6 var(--sans,sans-serif);color:var(--gram-dim);margin-top:2px}
+.gramList button{padding:10px 4px;grid-template-columns:25px minmax(0,1fr) 41px}
+.gramList [data-preview] span:last-child{color:#edc9a2}
+.gramList .recordCabinet{margin:0;border:0}
+.gramList .reelTitle{display:none}
+.gramList .soundReel b{font-size:16px}
+.gramList .soundReel summary i{width:30px;color:var(--gram-accent)}
+.gramList .soundReel summary{gap:12px;padding:12px 0}
+.gramList .reelTranscript{font-size:16px}
+.gramList .reelBody a,.gramLinks a,.gramRemote button{color:var(--gram-accent)}
+.gramFooter [data-tune=voices]{color:#edc9a2}
+.gramRemote{overflow-wrap:anywhere;font:400 15px/1.75 var(--sans,sans-serif)}
+.gramRemote h3{font:700 23px/1.4 var(--song,serif);margin:6px 0}
+.gramRemote small{display:block;font-size:14px;line-height:1.65;color:var(--gram-dim);margin:8px 0}
+.gramRemote a,.gramRemote button{font-size:14px;min-height:44px;gap:4px}
+.gramRemote iframe{width:100%;height:165px;display:block;border:0;border-radius:9px;margin:15px 0;background:#262622}
+.gramRemote .atSource{display:inline-flex;color:#edc9a2;border-bottom:1px solid var(--gram-rule);margin-bottom:10px}
+.gramRemote p{font:400 16px/1.85 var(--song,serif)}
+.gramLinks{flex-wrap:wrap}
+@media(min-width:820px){
+ dialog.gram{width:910px}
+ .gramShelf .gramList{max-height:min(59dvh,488px)}
+ .gramColumns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:819px){
+ .gramStation{margin-bottom:0}
+ .gramNow{padding:14px 0 5px}
+ .gramFilter{padding-top:6px;border-top:1px solid var(--gram-rule)}
+ .gramStory summary{min-height:44px}
+ .gramCount{padding:6px 0}
+ .gramShelf .gramList{overscroll-behavior-y:auto;max-height:clamp(174px,calc(94dvh - 560px),380px)}
+ .gramShelf:has(.recordCabinet) .gramList{max-height:56dvh}
+ .gramInside:has(.recordCabinet) .gramPanel{display:none}
+ .gramInside:has(.recordCabinet) .gramShelf{padding-block:10px}
+}
+@media(max-width:520px){
+ .gramFilter input,.gramFilter select{font-size:16px}
+ .gramFilter{gap:6px}
+ .gramFilter select{padding-inline:5px}
+ .gramShelf input::placeholder{font-size:13px}
+ .gramNow h3{font-size:21px}
+ .gramDisc{width:clamp(58px,18vw,85px)}
+ .gramNow p[lang]{font-size:15px}
+}
+
