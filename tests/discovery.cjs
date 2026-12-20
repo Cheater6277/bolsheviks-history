@@ -59,5 +59,31 @@ for(const [id,plates] of Object.entries(SIDE_VIEWS)){
   for(const [what,x,y,intro] of dots)assert.ok(what&&intro&&x>0&&y>0&&x<100&&y<100)
  }
 }
-for(const file of ['birch','kalinka','razin','boat'])assert.ok(fs.statSync('assets/music/'+file+'.mp3').size>100000)
-console.log('4 期导读、4 条跨卷路线、17 篇支线、6 幅补图、4 首音乐及 464 条检索数据通过检查')
+const tracks=['birch','kalinka','razin','boat','pedlars','eyes','warsaw','tsar','internationale']
+for(const file of tracks)assert.ok(fs.statSync('assets/music/'+file+'.mp3').size>100000)
+for(const [,file] of fs.readFileSync('world.html','utf8').matchAll(/src="(data\/(?:[a-z]+-)?notes\.js)"/g))require('../'+file)
+const variants=new Set(HISTORY_DIRECTORY.filter(t=>t.type==='person').map(t=>t.title))
+const targets=new Set([...HISTORY_DIRECTORY.filter(t=>['event','person','chapter'].includes(t.type)).map(t=>String(t.id)),...companion.map(c=>c.id),...Object.keys(NOTE_SOURCES)])
+for(const [kind,names,body,...links] of READING_NOTES){
+ assert.ok(kind&&names&&body.length>18&&links.length,names)
+ for(const n of names.split('|')){
+  assert.ok(n.length>1&&!variants.has(n),'重叠或空白的注解词头 '+n)
+  variants.add(n)
+ }
+ for(const link of links)assert.ok(targets.has(String(link)),'注解去向无效 '+names+' → '+link)
+}
+for(const study of books[0].RESEARCH_READINGS){
+ assert.ok(study.body.length>=2&&study.refs.length>=2)
+ for(const [label,url] of study.refs)assert.ok(label&&new URL(url).protocol==='https:')
+ for(const id of study.chapters)assert.ok(item('chapter',id))
+}
+for(const [id,t] of Object.entries(books[0].PAPER_TRAILS)){
+ const curr=books[item('chapter',+id).vol-1]
+ assert.ok(curr.CHAPTERS.find(c=>c.id===+id).sections[t.part])
+ for(const [date,title,copy,source,url] of t.items){
+  assert.ok(date&&title&&copy)
+  if(url)assert.equal(new URL(url).protocol,'https:')
+  else check(curr,'events',source)
+ }
+}
+console.log(READING_NOTES.length,'条随文注解，四组研究对读、跨卷路线、支线、',tracks.length,'首音乐及',HISTORY_DIRECTORY.length,'条检索数据通过检查')

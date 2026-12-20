@@ -16,13 +16,16 @@
 
 ## 第一次来读
 
-建议打开[四卷导读](index.html#guide)，从 1914、1922、1928、1939 四个入口依次读到 1945 年。每段短读下面都能转到一个人、一个事件、一份文献或主线章节。四卷封面都有导读入口。
+建议先读[四卷总论](index.html#guide)，从沙皇退位读到战时动员。六个历史问题各有主线章节入口，文后讨论工人组织、政策退却和纠错的经验。[史学与文献](index.html#research)收有工厂与统计、斯大林的任命权、两地饥荒、基辅战役四组对读。文献入口注明可见的版本和材料类型。
+
+- 四卷主线共 36 章、178 节。打开[二月革命与双重政权](index.html#chapter/2)，点人名或术语下的虚线查看说明。翻章条里的「本章注解」可以回查。人物库与另编的 240 条随文注共用弹窗，部分词有别名，已辨明的同名人物分别处理。正文后可直接翻章，人物和文献留在延伸阅读区。
+- 第 2、15、24、29 章另有按日、月切换的文件，分别追踪退位、收粮、秘密镇压和对德战争。文件说明以中文转述，点击可查资料来源。
 
 - 在[探索支线](index.html#explore)里按国际、外交、日常、文化筛选 17 篇短文，也可以选一条跨卷路线。[一块面包](index.html#path/loaf)、[谁能召集下一次大会](index.html#path/voice)、[边界两边的家](index.html#path/border)和[纸上的名字](index.html#path/paper)各有四个停靠点。
 - 打开[第二卷的列宁](volume-2.html#person/v2-lenin)，选择「跨卷经历」或「展开线索」。人物、事件、文献和支线都有可以展开的关联内容。同章背景不意味着同一时刻在场。打开一条支线，再用「返回」可以恢复原来的位置和展开项。
 - 从[算一次月薪](index.html#trail/calendar)、[比较两个译词](volume-2.html#trail/oneword)、[查看地铁票的打孔](volume-3.html#trail/ticket)或[对照北极海上的三封电报](volume-4.html#trail/whitepaint)开始。点题图下的注记可展开对应图版。看图时选一个观察点，再选「原图」隐藏标记。照片、画格、海报与示意票据的来源分别标注。
 - 手机底栏提供导读、探索、听歌和收藏。进入正文后，底栏可返回、跳到本页某一节、调整排版、听歌或收藏。支持 16 到 24 像素的五档正文字号、两种行距与字体及深浅底色。动画遵循设备的减少动态效果偏好。
-- 选择「听歌」打开曲目和故事，需手动播放。站内收录四首器乐曲、八个试听点。同卷阅读、检索和翻页可连续播放。切换卷次会关闭原页面并停止播放。音源版本与许可见[听歌说明](notes/听歌说明.md)。
+- 选择「听歌」打开曲目和故事，需手动播放。[声音档案](index.html#sound)有九首站内曲目，包括《货郎》《黑眼睛》《华沙歌》《天佑沙皇》的器乐编配，以及托斯卡尼尼指挥的 1944 年电影合唱《国际歌》。亚历山德罗夫红旗歌舞团馆藏唱片另附外链。同卷阅读、检索和翻页可连续播放。切换卷次会关闭原页面并停止播放。音源版本与许可见[听歌说明](notes/听歌说明.md)。
 - 搜索可切换「本卷全文」与「四卷索引」。前者包括当卷正文和支线，后者检索题名、人名、日期、地点等索引项。阅读位置、收藏和设置保存在本机浏览器。手机若仅用文件管理器预览单个 HTML，可能无法执行脚本或读取相邻文件。请使用支持本地网站的浏览器或将完整网站按静态文件方式提供给手机。
 
 [资料复核记录](notes/四卷资料复核.md)说明人物、文献与事件之间的关系及目前局限。[支线取材说明](notes/支线取材.md)列出支线资料和补图的出处。
@@ -49,10 +52,10 @@
 
 ## 第四卷的读法
 
-1. 从[借来的时间](volume-4.html#chapter/27)进入英法苏谈判，对读[两次划分势力范围的文本](volume-4.html#archive/compare/v3-protocol/v4-frontier)。再到[边界经过谁家](volume-4.html#chapter/28)，换到被划线这一边。
-2. 在[命令来不及抵达](volume-4.html#chapter/29)依次读 1941 年 6 月的预警、戒备与反击指令，再看[从包围圈里回来](volume-4.html#chapter/30)和[允许改正的错误](volume-4.html#chapter/34)。哪些坏消息能改变命令？
-3. [把一座工厂搬走](volume-4.html#chapter/31)可以切换全国钢产量、后方占比、工业用工和女性比例。[到下一扇门](volume-4.html#chapter/32)把列宁格勒的面包卡同日记放在一起。再读[基辅的布告与幸存者证词](volume-4.html#archive/compare/v4-babyn/v4-witness)。外部原件涉及反犹迫害和屠杀，阅读前请留意提示。
-4. 从[谁能把一个要求变成共同的事](volume-4.html#essay/v4-agency)接续第三卷的工厂大会。再从[布尔什维克的祖先](volume-4.html#essay/v4-national)回到[第三十五章](volume-4.html#chapter/35)，读俄罗斯民族叙事、各民族的抵抗与被强迁者的经历。[胜利以后，谁说我们](volume-4.html#chapter/36)同时保留一封家书与一张人口估算表。
+1. 从[苏德互不侵犯条约](volume-4.html#chapter/27)进入英法苏谈判，对读[两次划分势力范围的文本](volume-4.html#archive/compare/v3-protocol/v4-frontier)。再到[苏联西部边界的重划](volume-4.html#chapter/28)，换到被划线这一边。
+2. 在[巴巴罗萨行动](volume-4.html#chapter/29)依次读 1941 年 6 月的预警、戒备与反击指令，再看[莫斯科保卫战](volume-4.html#chapter/30)和[斯大林格勒与库尔斯克](volume-4.html#chapter/34)。哪些坏消息能改变命令？
+3. [战时工业东迁](volume-4.html#chapter/31)可以切换全国钢产量、后方占比、工业用工和女性比例。[列宁格勒围城](volume-4.html#chapter/32)把列宁格勒的面包卡同日记放在一起。再读[基辅的布告与幸存者证词](volume-4.html#archive/compare/v4-babyn/v4-witness)。外部原件涉及反犹迫害和屠杀，阅读前请留意提示。
+4. 从[战争中的民众动员与自主行动](volume-4.html#essay/v4-agency)接续第三卷的工厂大会。再从[俄国爱国主义与苏联各民族](volume-4.html#essay/v4-national)回到[第三十五章](volume-4.html#chapter/35)，读俄罗斯民族叙事、各民族的抵抗与被强迁者的经历。[从明斯克到柏林](volume-4.html#chapter/36)同时保留一封家书与一张人口估算表。
 5. 在第四卷[文献库](volume-4.html#archive)可从四卷 102 则摘译中任选两则。本站提供十组卷内、五组跨卷导读，包括[从工会到战时离职](volume-4.html#archive/compare/unions/v4-labour)和[从建盟时的平等到战时的强迁](volume-4.html#archive/compare/v2-equality/v4-exile)。
 
 [取材与统计说明](notes/第四卷取材说明.md)给出三组数据的分母、时点与换算方法。[文献校勘](notes/第四卷文献校勘.md)逐则列出版本和译词。[图像索引](notes/第四卷图像索引.md)记录每件影像的出处、使用条件与存疑处。
@@ -60,8 +63,8 @@
 ## 第三卷的读法
 
 1. 从[第十七章](volume-3.html#chapter/17)读两份工业计划与冶金实物产量，再读[第十八章](volume-3.html#chapter/18)的三地入社表和农户申诉。把保卫国家的时限与一家人还能等几天放在一起。
-2. 从[全厂大会](volume-3.html#chapter/19)开始，追踪一封罢工电报，再到[第二十二章](volume-3.html#chapter/22)考察劳动纪录和模范工人的代表权。首页另有四组俄中摘译，可切换开会、定额、结社、离职。专题[工人越来越多以后](volume-3.html#essay/v3-subject)把三卷的无产阶级问题接起来。
-3. 把[饥荒的地区差异](volume-3.html#chapter/20)、[车站拦截记录](volume-3.html#chapter/21)与[饥荒在哪里发生](volume-3.html#essay/v3-famine)连读。分开核对减产、征收、禁运禁售、迁徙、救济与死亡估算。
+2. 从[全厂大会](volume-3.html#chapter/19)开始，追踪一封罢工电报，再到[第二十二章](volume-3.html#chapter/22)考察劳动纪录和模范工人的代表权。首页另有四组俄中摘译，可切换开会、定额、结社、离职。专题[从工业就业到罢工权](volume-3.html#essay/v3-subject)把三卷的无产阶级问题接起来。
+3. 把[饥荒的地区差异](volume-3.html#chapter/20)、[车站拦截记录](volume-3.html#chapter/21)与[大饥荒的地区差异与政治责任](volume-3.html#essay/v3-famine)连读。分开核对减产、征收、禁运禁售、迁徙、救济与死亡估算。
 4. 从[基洛夫案](volume-3.html#chapter/23)读到[三种秘密办案程序](volume-3.html#chapter/24)，对读[布哈林的狱中信与最后陈述](volume-3.html#archive/compare/v3-bukharin/v3-hearing)。[末章](volume-3.html#chapter/26)从劳动手册读到苏德两份文本。
 5. 从[工会与罢工者](volume-3.html#archive/compare/unions/v3-strike)进入跨卷对读。第三卷可以在 72 则摘译中任选两则，设有 10 组卷内、5 组跨卷导读。使用顶栏的放大镜或键盘 `/` 搜索当前卷。
 
@@ -69,8 +72,8 @@
 
 ## 第二卷的读法
 
-1. [从病榻上的联盟开始](volume-2.html#chapter/9)。对照建盟条约、民族问题口授笔记，再读第十章的识字数据、合作社、工农检查院和《论我国革命》。
-2. 在[第二卷首页](volume-2.html)下方切换斯大林与托洛茨基的四组争论。也可从[一国胜利的两种表述](volume-2.html#archive/compare/v2-first/v2-dec)读到[“首先”能持续多少年](volume-2.html#essay/v2-possibility)。
+1. [苏联成立与格鲁吉亚争端](volume-2.html#chapter/9)。对照建盟条约、民族问题口授笔记，再读第十章的识字数据、合作社、工农检查院和《论我国革命》。
+2. 在[第二卷首页](volume-2.html)下方切换斯大林与托洛茨基的四组争论。也可从[一国胜利的两种表述](volume-2.html#archive/compare/v2-first/v2-dec)读到[从一国首先胜利到一国建设](volume-2.html#essay/v2-possibility)。
 3. [第十五章](volume-2.html#chapter/15)按月或累计比较黑麦、小麦收购量。[第十六章](volume-2.html#chapter/16)把斯大林的“贡赋”、实际提价通令和布哈林的《一个经济学家的札记》放在一起读。
 4. [从税后支配权到按定价交粮](volume-2.html#archive/compare/tax/v2-grain)。第二卷的对读页可以在两卷 43 则摘译中任意配对，提供八组卷内问题和四组跨卷问题。点击文献标题可回到相应卷次的详情页。
 
@@ -94,28 +97,32 @@
 | data/essays.js | 6 篇思想专题 |
 | data/people.js、data/events.js | 14 位人物与 24 个事件，各自的出处 |
 | data/docs.js | 19 份俄文摘录与中文自译，8 组对读 |
-| data/photos.js | 18 幅历史照片和 1 页建国文件影印，另有 14 张人物照在人物库 |
+| data/photos.js | 19 幅历史照片和 1 页建国文件影印，另有 14 张人物照在人物库 |
 | data/sources.js | 章节和专题采用的研究、原始文件与方法读物 |
 | index.html、app.js、style.css | 入口、路由及交互、响应式样式 |
 | volume-2.html、volume.js、volume.css | 第二卷入口、论争对照、双系列图表及封面 |
-| data/v2/ | 8 章主线、6 篇专题、14 位人物、28 个事件、24 则俄文摘译、24 件图像、78 条参考资料 |
+| data/v2/ | 8 章主线、6 篇专题、14 位人物、28 个事件、24 则俄文摘译、24 件图像、90 条参考资料 |
 | assets/v2/ | 第二卷新增图像和肖像。部分人物沿用第一卷肖像，部分档案另有高清版本 |
 | volume-3.html、volume3.js、volume3.css | 第三卷入口、文献切换、六组史料交互与封面。版式复用 style.css 与 volume.css |
-| data/v3/ | 10 章主线、7 篇专题、17 位人物、42 个事件、29 则俄文摘译、28 件图像、107 条参考资料 |
+| data/v3/ | 10 章主线、7 篇专题、17 位人物、42 个事件、29 则俄文摘译、28 件图像、124 条参考资料 |
 | assets/v3/ | 新增档案图像、人物肖像及授权文本，另有 8 人沿用既有肖像 |
 | volume-4.html、volume4.js、volume4.css | 第四卷入口、合影封面、四组首页摘译与六组章内交互 |
-| data/v4/ | 10 章主线、7 篇专题、18 位人物、42 个事件、30 则俄文摘译、30 件图像、148 条参考资料 |
+| data/v4/ | 10 章主线、7 篇专题、18 位人物、42 个事件、30 则俄文摘译、30 件图像、184 条参考资料 |
 | assets/v4/ | 历史图像与 13 幅新增人物影像，另有 5 人沿用前三卷肖像 |
 | experience.js、experience.css | 四卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
 | data/guide.js、data/trails.js | 导读、4 条路线、17 篇支线和补充图像的题录及标记 |
 | data/directory.js | 由四卷生成的跨卷目录，正文仍以原卷数据为准 |
-| music.js、music.css、assets/music/ | 本地播放器、乐句试听和四首 MP3 |
+| music.js、music.css、assets/music/ | 本地播放器、乐句试听和九首 MP3 |
+| reader.js、reader.css | 四卷和国际史别册的随文注、正文阅读样式、章节导航 |
+| data/notes.js、data/atlas-notes.js、data/war-notes.js | 随文注与跨卷跳转目标，含同名人物的完整词形 |
+| data/core.js | 四卷总论、研究对读与四组档案的日期和出处 |
+| tools/arrange.cjs | 新增器乐曲的编配与合成脚本，录音和谱本的关系见听歌说明 |
 | assets/sides/ | 六件支线补图，单独列入支线取材说明 |
 | assets/fonts | 本地 Noto Serif SC 可变字体，来自 Fontsource 5.3.2，授权见 LICENSE |
 
 ## 维护与验收
 
-网页本身没有运行时依赖。修改卷内题名、人名、日期或影像后请先执行 `npm run index` 更新索引。开发时可用 Node.js 执行 `npm test` 校验条目、图片、引用和章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。另可执行 `npm run test:mobile`，在触控模拟视口复测跨卷返回、续读、排版调整、支线选择、图片观察点及本地音乐。外部链接的目标内容不属于网页自动化测试范围。
+网页本身没有运行时依赖。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时可用 Node.js 执行 `npm test` 校验条目、图片、引用和章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。另可执行 `npm run test:mobile`，在触控模拟视口复测跨卷返回、续读、排版调整、支线选择、图片观察点及本地音乐。外部链接的目标内容不属于网页自动化测试范围。
 
 ## 发布到 GitHub Pages
 

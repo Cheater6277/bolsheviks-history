@@ -291,11 +291,14 @@ async function check(browser,width) {
  assert.ok(Math.abs(restored-pos)<20,'阅读位置未恢复')
  const issues=await p.evaluate(async()=>{
   const issues=[]
-  const set=new Set(['guide','sound','explore','home','people','archive','events','essays','archive/photos','archive/refs',...available.filter(t=>t.type!=='world').map(t=>t.key),...[...PAIRS,...bridges].map(p=>'archive/compare/'+p.slice(0,2).join('/'))])
+   const set=new Set(['guide','research',...RESEARCH_READINGS.map((_,i)=>'research/'+(i+1)),'sound','explore','home','people','archive','events','essays','archive/photos','archive/refs',...available.filter(t=>t.type!=='world').map(t=>t.key),...[...PAIRS,...bridges].map(p=>'archive/compare/'+p.slice(0,2).join('/'))])
   for(const href of set){
    history.replaceState(null,'','#'+href);route()
    if(!document.querySelector('#header a[href="world.html"]'))issues.push('missing companion link '+href)
    if(href.startsWith('chapter/')){
+    if(!document.querySelector('.analysis + .endNav + .afterword'))issues.push('正文后缺少翻章入口 '+href)
+    if(!document.querySelector('.pageTurns [data-annotations]:not([hidden])'))issues.push('正文缺少注解 '+href)
+    if(document.querySelector('.pageTurns a:last-child').hash!==document.querySelector('.endNav a:last-child').hash)issues.push('翻章去向不符 '+href)
     const expected=WORLD_DOSSIERS.filter(t=>t.chapters.includes(Number(href.split('/')[1])))
     for(const c of expected)if(!document.querySelector('main a[href="world.html#'+c.id+'"]'))issues.push('missing '+c.id+' '+href)
    }

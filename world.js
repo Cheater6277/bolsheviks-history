@@ -75,6 +75,7 @@ function article(c){
   <div class="layout">
    <aside><div class="margin"><b>本章目录</b>${sectionsNav(c)}</div></aside>
    <div class="copy">
+    <div class="chapterKeys"><button data-annotations hidden>本章注解</button><a href="${next?'#'+next.id:'#book'}">${next?'下一章':'别册首页'} →</a></div>
     <p class="lede">${esc(c.lead)}</p>
     ${list(c.sections,(s,j)=>`<section data-part="${j+1}">
      <h2><small>${pad(j+1)}</small>${esc(s.title)}</h2>
@@ -82,6 +83,9 @@ function article(c){
      <details class="refs"><summary>本节依据 · ${s.refs.length}</summary>${sourceList(c,s.refs)}</details>
     </section>`)}
     <p class="closing">${esc(c.closing)}</p>
+    <nav class="turn"><a href="${prev?'#'+prev.id:'#contents'}">← ${prev?'上一章':'目录'}</a>
+     <a href="${next?'#'+next.id:'#book'}">${next?'下一章 · '+esc(next.title):'返回别册首页'} →</a>
+    </nav>
     <section data-part="voices" class="voices">
      <div class="folio">史料对读 <em>/</em> 中文转述</div>
      <h2>两份材料，两个立场</h2>
@@ -91,9 +95,6 @@ function article(c){
      <details class="refs"><summary>全章出处与说明 · ${c.sources.length}</summary>${sourceList(c,c.sources.map((_,n)=>n+1))}</details>
      <details><summary>对照四卷主线 · ${c.chapters.length}</summary>${related(c)}</details>
     </section>
-    <nav class="turn"><a href="${prev?'#'+prev.id:'#contents'}">← ${prev?'上一章':'目录'}</a>
-     <a href="${next?'#'+next.id:'#book'}">${next?'下一章 · '+esc(next.title):'返回别册首页'} →</a>
-    </nav>
    </div>
   </div></article>`
 }
@@ -241,6 +242,7 @@ function render(){
  const key=currentKey
  if(chapter!==active){
   $('#reading').innerHTML=chapter?article(chapter):''
+  window.readingNotes.attach($('#reading'),0,chapter?.id)
   parts=Array.from(document.querySelectorAll('.copy>.lede,.copy>section,.copy>.closing'))
  }
  active=chapter

@@ -26,6 +26,13 @@ async function check(browser,width){
   assert.ok(await p.evaluate(()=>scrollY<5),'章首位置 '+p.url())
   assert.equal(await p.locator('.copy [data-part] h2 small').count(),c.sections.length)
   assert.equal(await p.locator('.voices h3').count(),2)
+  assert.ok(await p.locator('.copy .noteTerm').count()>0,c.id+' 缺少随文注解')
+  if(i===0){
+   await tap('[data-annotations]')
+   await p.locator('.noteIndex button').filter({hasText:'利佩茨克'}).tap()
+   assert.match(await p.locator('.fieldNote p').innerText(),/飞行学校/)
+   await tap('.fieldNote [aria-label="关闭注解"]')
+  }
   assert.equal(await p.locator('.more details>a').count(),c.chapters.length)
   await p.locator('.plate img').evaluate(img=>img.decode())
   await overflow()

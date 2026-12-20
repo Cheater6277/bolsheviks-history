@@ -25,7 +25,37 @@
       question:'一群人怎么知道何时一起用力？',
       story:'在伏尔加河上，一队船工得让彼此听见同一个发力的时刻。试着跟着开头的四个音，找一找你会在哪一拍迈步。等到高音加入，节奏稍稍加快，原来的步子还跟得上吗？',
       note:'依俄罗斯传统劳动号子的旋律编写器乐慢板，用程序合成音色。高低声部的变化是本次编配的听觉提示，无法据此推断船工实际的步速。',
-      links:[['常见唱法','https://tuttifluty.com/recorder/packs/songs-russian/volga-boatmen/'],['船工与劳动号子','https://mus.academy/archive/number/178/page/33']]}
+      links:[['常见唱法','https://tuttifluty.com/recorder/packs/songs-russian/volga-boatmen/'],['船工与劳动号子','https://mus.academy/archive/number/178/page/33']]},
+    {id:'pedlars',title:'货郎',ru:'Коробейники',
+      credit:'俄罗斯民歌曲调 · 本站器乐编配',length:87,cover:'К',cues:[[6,'拨弦奏出曲调'],[48,'簧片接奏']],
+      question:'货郎的箱子里装着什么？',
+      story:'一箱印花棉布和锦缎，一枚戒指。涅克拉索夫在 1861 年发表的长诗《货郎》开头，写年轻人到黑麦地里摊开货物，和姑娘卡佳讨价还价。姑娘最后只留下戒指。诗人写的是小贩走村串户的生活，传唱最广的几节，却让人听见了一场求爱。',
+      note:'取民间流传的快板曲调，用合成拨弦、笛声和簧片音色编成四段，逐次加快。这里没有人声，故事依据长诗第一章。',
+      links:[['俄文原诗','https://ru.wikisource.org/wiki/Коробейники_(Некрасов)'],['民歌曲调与异本','https://thesession.org/tunes/13747']]},
+    {id:'eyes',title:'黑眼睛',ru:'Очи чёрные',
+      credit:'十九世纪浪漫曲 · 本站器乐编配',length:103,cover:'О',cues:[[0,'低弦起句'],[37,'笛声重奏主题']],
+      question:'《黑眼睛》的诗和曲写在同一年吗？',
+      story:'格列边卡写下这首俄文情诗是在 1843 年。他用乌克兰语写寓言，也用俄语写诗。数十年后，莫斯科出版的歌集把《黑眼睛》列作吉卜赛浪漫曲，注明采用了赫尔曼的圆舞曲旋律。听开头两个相隔半音的音，低弦先奏一遍，接着把这句交给了笛声。',
+      note:'按流传曲调重新配和声，以合成音色演奏。不同歌集对于旋律作者和编曲者的署名有出入。',
+      links:[['十九世纪歌集线索','https://musicbrainz.org/work/f12819fc-7f01-3a00-bfa3-ce3ca9774da8'],['旋律谱例','https://tuttifluty.com/recorder/packs/songs-russian/ochi-chyornye/']]},
+    {id:'warsaw',title:'华沙歌',ru:'Варшавянка',
+      credit:'波兰工人歌曲 · 本站据俄文版曲调编配',length:115,cover:'В',cues:[[0,'低声部伴奏'],[39,'副歌齐奏']],
+      question:'华沙的工人歌曲怎么传到了巴塞罗那？',
+      story:'波兰社会主义者斯维恩齐茨基写下的歌，后来有了几种不同的政治生命。1900 年刊行的俄文版把进军的号召唱给“劳动人民”。1933 年，巴塞罗那的《土地与自由》刊出同一曲调的新谱，西班牙无政府主义者唱起了《到街垒去》。一首歌能越过国界，唱它的人却未必同意工人应当怎样组织起来。',
+      note:'旋律据 1965 年苏联六年级《歌唱》课本第 68、69 页，另写伴奏。第一遍的副歌加入高八度笛声，第二遍转为簧片与圆号音色合奏。录音为本站合成。',
+      links:[['波兰歌曲数字馆','https://bibliotekapiosenki.pl/utwory/Warszawianka_(Smialo_podniesmy_sztandar_nasz_w_gore)'],['俄文初期版本','https://ru.wikisource.org/wiki/Варшавянка_(Кржижановский)/1900_(ДО)'],['西班牙工会的版本考','https://cantabria.cnt.es/155/'],['俄文乐谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=69']]},
+    {id:'tsar',title:'天佑沙皇',ru:'Боже, Царя храни!',
+      credit:'阿列克谢·利沃夫作曲 · 本站器乐编配',length:100,cover:'Б',cues:[[0,'木管独奏主题'],[51,'圆号与簧片合奏']],
+      question:'1899 年，里加学生的歌本从哪一页唱起？',
+      story:'翻开里加出版的学校歌集《巴扬》第三册，九十首三声部歌曲里排在第一的，就是这首颂歌。谱面要求“庄严地”唱。朱可夫斯基的词把对沙皇的忠诚写成祈祷，利沃夫 1833 年所作的旋律则取代了俄国宫廷早先借用的英国曲调。歌本留下了学校希望学生学会的东西，至于学生心里怎样想，还得另外寻找证词。',
+      note:'按 1899 年第二版歌集第 1 页的高声部编写。低音、和声、器乐与速度变化由本站另配，未使用历史唱片。',
+      links:[['里加校本原谱','https://www.digar.ee/arhiiv/en/download/211735#page=4'],['曲调沿革','https://www.hymnary.org/tune/russian_hymn_lvov']]},
+    {id:'internationale',title:'国际歌',ru:'Интернационал',
+      credit:'托斯卡尼尼指挥 · 1944 年影片俄语合唱',length:74,cover:'И',cues:[[0,'合唱第一段'],[36,'听副歌']],
+      question:'美国的战时电影里为什么会响起俄语《国际歌》？',
+      story:'意大利指挥家托斯卡尼尼为美国战时情报局的影片《万国颂》指挥威尔第的同名作品。他在原作之外加进《国际歌》和美国国歌，让战时盟国的名字通过曲调被听见。影片在 1944 年问世，恰逢苏联改用亚历山德罗夫作曲的新国歌。银幕上代表苏联的歌，与苏联此后在国家典礼上奏响的歌，就在这一年分开了。',
+      note:'演出者为 NBC 交响乐团与威斯敏斯特合唱团。美国政府影片原声选段，取自维基共享资源的 MP3 转码，本站调整响度并重编码。下方另附红旗歌舞团同年录制苏联新国歌的馆藏记录。',
+      links:[['影片原声与公版说明','https://commons.wikimedia.org/wiki/File:Toscanini_-_The_Internationale_(Russian_version,_1944).flac'],['影片背景','https://www.bpb.de/mediathek/reihen/504870/toscanini-hymn-of-the-nations-1944/'],['1944 年红旗歌舞团唱片档案','https://www.prlib.ru/item/1947122']]}
   ]
 
   const icons = {
@@ -51,7 +81,7 @@
   box.className='gram'
   box.setAttribute('aria-labelledby','gramTitle')
   box.innerHTML=`<div class="gramInside">
-    <div class="gramHead"><h2 id="gramTitle">俄罗斯民歌</h2><button data-tune="hide">收起 ${icon('hide',18)}</button></div>
+    <div class="gramHead"><h2 id="gramTitle">唱片机 <span>· ${songs.length} 首</span></h2><button data-tune="hide">收起 ${icon('hide',18)}</button></div>
     <section class="gramNow" aria-label="当前曲目">
       <div class="gramDisc" aria-hidden="true"></div>
       <div aria-live="polite" aria-atomic="true"><h3></h3><p lang="ru"></p><p class="gramCredit"></p></div>
@@ -62,8 +92,8 @@
       <div class="gramVolume">${key('speaker','静音',18)}<input type="range" min="0" max="100" value="48" aria-label="音乐音量"></div>
     </div>
     <p class="gramError" role="status"></p>
-    <div class="gramList" role="group" aria-label="选曲">${songs.map((s,i)=>`<button data-song="${i}"><span>0${i+1}</span><span>${s.title}</span><span>${clock(s.length)}</span></button>`).join('')}</div>
     <details class="gramStory"><summary></summary><p></p><div class="gramCues"></div><p></p><div class="gramLinks"></div></details>
+    <div class="gramList" role="group" aria-label="选曲">${songs.map((s,i)=>`<button data-song="${i}"><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}</span><span>${clock(s.length)}</span></button>`).join('')}</div>
   </div>`
   const mini=document.createElement('aside')
   mini.className='gramMini'
@@ -111,7 +141,7 @@
     for(const b of document.querySelectorAll('[data-action="music"]')){
       b.classList.toggle('playing',playing)
       b.classList.toggle('played',playing)
-      b.setAttribute('aria-label',playing?'正在播放，'+songs[index].title+'，打开音乐':'听俄罗斯民歌')
+      b.setAttribute('aria-label',playing?'正在播放，'+songs[index].title+'，打开音乐':'打开唱片机')
     }
   }
   function paint(){
@@ -139,6 +169,7 @@
     speaker.innerHTML=icon(muted?'mute':'speaker',18)
   }
   function open(target){
+    if(typeof target==='string')target=songs.findIndex(song=>song.id===target)
     if(Number.isInteger(target)&&songs[target]&&target!==index)select(target,false)
     hidden=false
     if(!box.isConnected)document.body.append(box)
@@ -222,7 +253,11 @@
       if(audio.paused)start()
       refreshTime();return
     }
-    if(b.hasAttribute('data-song')){select(+b.dataset.song,!audio.paused);return}
+    if(b.hasAttribute('data-song')){
+      select(+b.dataset.song,!audio.paused)
+      if(box.scrollTop>0){box.scrollTop=0;play.focus({preventScroll:true})}
+      return
+    }
     switch(b.dataset.tune){
       case 'hide':box.close();break
       case 'expand':open();break
@@ -269,5 +304,6 @@
   modeText()
   levelText()
   headers()
-  window.historyMusic={open}
+  window.historyMusic={open,songs}
+  window.dispatchEvent(new Event('historymusicready'))
 })()

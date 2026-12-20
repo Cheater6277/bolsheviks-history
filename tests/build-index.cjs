@@ -20,7 +20,7 @@ function directory(){
     const item={vol:index+1,type,id,title:t.name||t.title}
     if(t.date||t.years)item.date=t.date||t.years
     if(type==='photo')item.src=t.src
-    if(type==='person')Object.assign(item,{src:t.src,ru:t.ru,question:t.question,role:t.role})
+    if(type==='person')Object.assign(item,{full:t.full,intro:t.body[0],src:t.src,ru:t.ru,question:t.question,role:t.role})
     if(type==='chapter')Object.assign(item,{src:data.PHOTOS.find(p=>p.id===t.photo).src,question:t.question})
     if(type==='event')Object.assign(item,{place:t.place,chapter:t.chapter})
     if(type==='doc')Object.assign(item,{author:t.author})
@@ -34,6 +34,7 @@ function atlas(){
  const ctx=vm.createContext({ATLAS:[]})
  ctx.window=ctx
  for(const [,file] of fs.readFileSync('world.html','utf8').matchAll(/<script src="(data\/atlas-[a-z]+\.js)"/g)){
+  if(file==='data/atlas-notes.js')continue
   vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file})
  }
  return JSON.parse(JSON.stringify(ctx.ATLAS))

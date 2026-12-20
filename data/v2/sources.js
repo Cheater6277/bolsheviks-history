@@ -82,6 +82,18 @@ Object.assign(window.VOL2_REFS,{
  relations:['俄罗斯纪录片史博物馆','1927 年英苏断交','https://csdfmuseum.ru/history/61-разрыв-дипломатических-отношений-между-ссср-и-великобританией','与英国议会记录和斯大林十二月的解释对读。']
 })
 Object.assign(window.VOL2_REFS,{
+defendGeo:['列宁 · 1923 年 3 月 5 日','致托洛茨基的电话口授信及秘书附注','https://www.marxists.org/archive/lenin/works/1923/mar/05b.htm','与次日给姆迪瓦尼等人的信对照，分清维护当事人申辩权和赞成全部政策主张。'],
+secretariat:['詹姆斯·哈里斯 · 剑桥大学出版社','斯大林任总书记时的干部任命程序与权力性质','https://www.cambridge.org/core/books/abs/stalin/stalin-as-general-secretary-the-appointments-process-and-the-nature-of-stalins-power/A3E90CEDA03F5BD0ED0F4685EA14417F','章节摘要。任命权和受任者长期政治忠诚之间的联系需要说明。'],
+staffing:['斯大林 · 1923 年 4 月','俄共（布）十二大中央组织报告及结论','https://www.marxists.org/reference/archive/stalin/works/1923/04/17.htm','干部登记、工业企业负责人和县委书记培养计划。'],
+oath:['斯大林 · 1924 年 1 月','悼列宁演说','https://www.marxists.org/reference/archive/stalin/works/1924/01/30.htm','以党员集体名义承诺忠于列宁所提出的任务。'],
+lessons:['托洛茨基 · 1924','十月的教训','https://www.marxists.org/archive/trotsky/1924/lessons/index.htm','为重印 1917 年文稿所作的序言，结合德国革命失利理解作者为什么重提起义时机。'],
+polemic:['斯大林 · 1924 年 11 月','托洛茨基主义还是列宁主义？','https://www.marxists.org/reference/archive/stalin/works/1924/11_19.htm','对照《十月的教训》。这是交锋一方对党史的解释。'],
+redResign:['托洛茨基 · 1930','《我的生平》第 42 章 · 最后阶段的党内斗争','https://www.marxists.org/archive/trotsky/1930/mylife/ch42.htm','回忆 1925 年一月离开军事领导岗位而保留政治局席位的经过。'],
+bukharinDebate:['托尼·克利夫 · 托洛茨基传第三卷第六章','执政三人集团的分裂','https://www.marxists.org/archive/cliff/works/1991/trotsky3/06-split.html','关于布哈林四月讲话、季诺维也夫六月答复和十四大后的列宁格勒。作者支持反对派，立场与斯大林的大会报告不同。'],
+luoShanghai:['中共中央党史和文献研究院','纪念党的早期领导人罗亦农同志','https://www.dswxyjy.org.cn/n1/2019/0228/c423732-30916774.html','按上海区委的活动追溯三次武装起义和北伐军进城的先后。'],
+wangShanghai:['中共中央党史和文献研究院','上海总工会委员长汪寿华的生平','https://www.dswxyjy.org.cn/n1/2018/0502/c244523-29960425.html','上海市民代表会议、工人纠察队、复工令及四月清党。'],
+partyPress:['共产国际英文通讯 · 1927 年 11 月 17 日','关于开除反对派领导人的报道','https://www.marxists.org/history/international/comintern/inprecor/1927/v07n64-nov-17-1927-inprecor-op.pdf#page=13','以多数派的立场描述周年纪念中的反对派活动，对读托洛茨基回忆录。'],
+juneChina:['托尼·克利夫 · 托洛茨基传第三卷第九章','中国革命与联合反对派','https://www.marxists.org/archive/cliff/works/1991/trotsky3/09-chirev.html','引录 1927 年 6 月 23 日托洛茨基内部通函，区分他个人的判断和联合反对派何时公开主张中共退出国民党。'],
  loan:['联合反对派 · 1927 年 9 月','联合反对派纲领 · 粮食借款一项','https://vtoraya-literatura.com/pdf/kommunisticheskaya_oppozitsiya_v_sssr_tom4_1988__ocr.pdf#page=138','《苏联的共产主义反对派》第四卷扫描。分清前项对超额利润征税的卢布数和本项以普特计的粮食借款。'],
  turn:['托洛茨基 · 1928 年','列宁以后的第三国际 · 关于收购危机和政策转向','https://www.marxists.org/archive/trotsky/1928/3rd/ti13.htm','托洛茨基称为强制借款并回述为一亿五千万至两亿普特。正文据纲领本身，保留其“不少于”的说法。']
 })
