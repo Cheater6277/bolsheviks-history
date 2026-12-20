@@ -6,7 +6,7 @@ function loadVolume(page){
  ctx.window=ctx
  const html=fs.readFileSync(page,'utf8')
  for(const [,file] of html.matchAll(/<script src="(data\/(?:v\d+\/)?\w+\.js)"/g)){
-  if(!['data/trails.js','data/guide.js','data/directory.js'].includes(file))vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file})
+  if(!['data/trails.js','data/guide.js','data/directory.js','data/voices.js','data/scenes.js','data/songs.js'].includes(file))vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file})
  }
  return ctx
 }

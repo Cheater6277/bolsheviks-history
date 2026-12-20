@@ -87,7 +87,52 @@ for(const [id,plates] of Object.entries(SIDE_VIEWS)){
  }
 }
 const tracks=['birch','kalinka','razin','boat','pedlars','eyes','warsaw','tsar','internationale','dubinushka','oak','khatynka','borodino','internationale-strings']
+require('../data/songs.js')
+for(const part of ['civil','build','late'])require('../data/songs-'+part+'.js')
+for(const song of SONGBOOK){
+ assert.ok(song.title&&song.ru&&song.credit&&song.story&&song.year&&song.era&&song.links.length,song.id)
+ for(const [,url] of song.links)assert.ok(/^https?:/.test(url),song.id+' 资料链接')
+ if(song.listen)assert.ok(/^https:\/\//.test(song.listen),song.id)
+ if(!song.length){assert.ok(song.listen,song.id);continue}
+ assert.ok(song.question&&song.note&&song.cover&&song.cues.length,song.id)
+ for(const [t] of song.cues)assert.ok(t>=0&&t<song.length,song.id+' 曲目标记')
+ tracks.push(song.id)
+}
+assert.equal(new Set(SONGBOOK.map(s=>s.id)).size,SONGBOOK.length)
+assert.equal(SONGBOOK.length,26)
+assert.equal(new Set(tracks).size,tracks.length)
 for(const file of tracks)assert.ok(fs.statSync('assets/music/'+file+'.mp3').size>100000)
+require('../data/voices.js')
+assert.equal(new Set(HISTORY_VOICES.map(s=>s.id)).size,HISTORY_VOICES.length)
+for(const v of HISTORY_VOICES){
+ assert.ok(v.title&&v.date&&v.url&&v.credit&&v.context&&v.chapters.length,v.id)
+ assert.ok(v.chapters.every(n=>Number.isInteger(n)&&n>=1&&n<=36),v.id)
+ assert.ok((v.world||[]).every(key=>companion.some(c=>c.id===key)),v.id)
+ if(v.src)assert.ok(v.src.startsWith('assets/voices/')&&fs.statSync(v.src).size>10000&&v.ru&&v.zh&&v.license,v.id)
+}
+require('../data/scenes.js')
+const {sheets,parallels}=historySceneData
+const byPerson=new Map(LIVES.map(b=>[b.id,b.sections]))
+const linked=new Set()
+for(const [year,a,i,b,j,description] of parallels){
+ assert.ok(year&&description&&byPerson.get(a)?.[i-1]&&byPerson.get(b)?.[j-1],year+' '+a+' / '+b)
+ linked.add(a);linked.add(b)
+}
+assert.equal(linked.size,LIVES.length)
+const verifySheet=(id,lookup)=>{
+ const s=sheets[id]
+ assert.ok(s?.title&&s.guide&&s.stages.length>1,'缺图解 '+id)
+ for(const [date,title,,sources,caption] of s.stages){
+  assert.ok(date&&title&&caption&&sources,'缺图注 '+id)
+  for(const key of sources.split(' '))assert.ok(lookup(key),'图解出处 '+id+' / '+key)
+ }
+}
+for(const [i,book] of books.entries()){
+ const refs=book[i?'VOL'+(i+1)+'_REFS':'REFS']
+ for(const c of book.CHAPTERS)verifySheet(c.id,k=>refs[k])
+}
+for(const c of companion)verifySheet(c.id,n=>c.sources[n-1])
+console.log('图解',Object.keys(sheets).length+linked.size,'组，原声',HISTORY_VOICES.length,'项，新增曲目',SONGBOOK.length,'首')
 for(const [,file] of fs.readFileSync('world.html','utf8').matchAll(/src="(data\/(?:[a-z]+-)?notes\.js)"/g))require('../'+file)
 const variants=new Set(HISTORY_DIRECTORY.filter(t=>t.type==='person').map(t=>t.title))
 const targets=new Set([...HISTORY_DIRECTORY.filter(t=>['event','person','chapter'].includes(t.type)).map(t=>String(t.id)),...companion.map(c=>c.id),...Object.keys(NOTE_SOURCES)])

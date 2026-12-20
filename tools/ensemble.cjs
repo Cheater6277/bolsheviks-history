@@ -155,6 +155,8 @@ function render(id,play){
   console.log(id,'duration',(time+2.3).toFixed(2))
 }
 
+module.exports={render,chord}
+if(require.main===module){
 render('dubinushka',phrase=>{
   const verse=`
     Em -/2 E4 G4
@@ -324,3 +326,4 @@ render('internationale-strings',phrase=>{
   phrase(verse,95,'violin','bow')
   phrase(refrain,87,'violin','ripples','bass')
 })
+}

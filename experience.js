@@ -88,6 +88,10 @@ function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
  return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从帝俄的颂歌、工人的游行曲，到战时银幕上的俄语合唱。选择一首曲子，可在唱片机里查阅版本、制作说明与出处。按下播放后，回到本卷正文仍可继续听。</p>
  <button class="soundOpen" data-action="music">${icon('music',22)} 打开唱片机</button>
+ <div class="chapterRecords"><div class="reelTitle">按主题选听</div>
+ ${join([['内战','苏俄内战与红军'],['建设','社会主义建设'],['卫国战争','卫国战争与胜利纪念'],['国际','国际主义'],['战后','战后传唱的歌曲']],([era,label])=>`<button data-records="${era}"><i aria-hidden="true">♫</i><span>${label}</span><em>选曲 →</em></button>`)}
+ </div>
+ ${window.historyVoices.render('archive')}
  <div id="soundTracks"></div>
  <h2 class="soundHeading">从民歌到军歌　·　六首延伸导听</h2>
  <div class="soundList">${join(classics,([cn,ru,note],i)=>`<article><span>${pad(i+1)}</span><div><h2>${cn}</h2><p lang="ru">${ru}</p><p>${note}</p></div></article>`)}</div>
@@ -252,10 +256,10 @@ function relatedTrails(c){
  return `<section class="related">${headLine('沿支线读','<a class="moreLink" href="#explore">全部支线 '+icon('next',17)+'</a>')}<div class="branchCards">${join(near,storyCard)}${join(routes,pathCard)}</div></section>`
 }
 function dossierJump(){
- const targets=$$('.lead,.reading .measure>section,.reading .measure>details,.dossier>.prose,.dossier .clue,.personThread,.tree,.imageDesk,.trailParts>details,.waypoint,.original,.photoText,.pairGrid article,article>.references,.coreGuide h1,.propositionList section,.reckoning,.coreGuide>.studyLink,.volumeArguments h2')
+ const targets=$$('.lead,.reading .scn-block,.reading .recordCabinet,.reading .chapterRecords,.reading .measure>section,.reading .measure>details,.dossier>.prose,.dossier .clue,.personThread,.tree,.imageDesk,.trailParts>details,.waypoint,.original,.photoText,.pairGrid article,article>.references,.coreGuide h1,.propositionList section,.reckoning,.coreGuide>.studyLink,.volumeArguments h2')
  const here=targets.findLastIndex(el=>el.getBoundingClientRect().top<innerHeight*.35)
  const list=targets.map((el,i)=>{
-  const title=el.matches('h1,h2,.studyLink')?el.textContent:el.querySelector('h2,h3,strong')?.textContent||(el.matches('.imageDesk')?'看图中的细节':el.matches('.lead')?'开篇':el.matches('.original')?'原文与译文':el.matches('.personThread')?'跨卷经历':el.matches('.photoText')?'图像说明':'')
+  const title=el.matches('h1,h2,.studyLink')?el.textContent:el.querySelector('h2,h3,strong,.scn-title,.reelTitle')?.textContent||(el.matches('.imageDesk')?'看图中的细节':el.matches('.lead')?'开篇':el.matches('.original')?'原文与译文':el.matches('.personThread')?'跨卷经历':el.matches('.photoText')?'图像说明':'')
   const serial=el.querySelector('h2[data-serial]')?.dataset.serial
   return title?`<button data-dir="${i}" ${i===here?'aria-current="true"':''}><small>${serial||($('.reading')?'·':pad(i+1))}</small>${esc(title)}${icon('next',17)}</button>`:''
  })

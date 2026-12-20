@@ -88,6 +88,68 @@
       links:[['俄文歌谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=21'],['词曲作者和 1944 年版本','https://commons.wikimedia.org/wiki/File:Toscanini_-_The_Internationale_(Russian_version,_1944).flac']]}
   ]
 
+  const extra=window.SONGBOOK
+  const catalog=[...songs,...extra]
+  songs.push(...extra.filter(s=>s.length))
+  const themes=[
+    ['革命','革命前夜','internationale warsaw dubinushka comrades internationale-strings'],
+    ['内战','苏俄内战','yablochko river red-army comrades'],
+    ['建设','社会主义建设','enthusiasts smiths dubinushka boat internationale-strings khatynka oak'],
+    ['卫国战争','卫国战争','moscow legend guard'],
+    ['国际','国际主义','bella front youth'],
+    ['战后','战后传唱',''],
+    ['民歌','民歌与旧俄','birch kalinka razin boat pedlars eyes tsar oak khatynka borodino']
+  ]
+  const themesById=new Map(themes.map(([key,label,ids])=>[key,{label,ids:ids.split(' ').filter(Boolean)}]))
+  const inGroup=(s,group)=>!group||s.era===group||themesById.get(group)?.ids.includes(s.id)
+  const localIndex=id=>songs.findIndex(s=>s.id===id)
+  const context=()=>{
+    const path=location.pathname,hash=location.hash.slice(1).split(/[/?]/)
+    if(path.endsWith('world.html')){
+      const chapter=window.ATLAS?.find(c=>c.id===hash[0])
+      const which=chapter?.id||'book'
+      const pick=['rapallo','fascism-spain','collective-security'].includes(which)?'front':
+        ['united-states','china-japan','central-asia','iran-middle-east'].includes(which)?'youth':'bella'
+      return ['world/'+which,'国际',pick]
+    }
+    if(path.endsWith('people.html')){
+      const tune={lenin:'internationale',trotsky:'red-army',krupskaya:'comrades',kollontai:'warsaw',bukharin:'internationale-strings',stalin:'smiths',zhukov:'moscow'}[hash[0]]
+      return tune?['person/'+hash[0],{zhukov:'卫国战争',stalin:'建设',trotsky:'内战'}[hash[0]]||'革命',tune]:['people','','internationale']
+    }
+    if(hash[0]!=='chapter')return !hash[0]||hash[0]==='home'?['home','','internationale']:null
+    const n=+hash[1],group=n<5?'革命':n<=8?'内战':n<27?'建设':'卫国战争'
+    const chapterSongs=['','warsaw','comrades','internationale','internationale-strings',
+      'red-army','river','comrades','yablochko','internationale-strings','dubinushka','boat',
+      'internationale-strings','smiths','internationale-strings','boat','smiths','enthusiasts',
+      'boat','dubinushka','khatynka','oak','enthusiasts','internationale-strings','oak','boat','smiths',
+      'guard','moscow','moscow','moscow','legend','guard','guard','legend','guard','legend']
+    return ['chapter/'+n,group,chapterSongs[n]]
+  }
+  let follow=true,scope='',station='',lastPage='',preview=null
+  function routeMusic(init=false){
+    const route=context()
+    if(!route||route[0]===lastPage)return
+    lastPage=route[0]
+    if(!follow)return
+    scope=station=route[1]
+    const choice=localIndex(route[2])
+    if(choice<0||choice===index)return
+    if(init){index=choice;position=0;return}
+    const before=intent
+    select(choice,isOn())
+    if(before==='blocked'||before==='closed'){intent=before;paint()}
+  }
+  function queue(){
+    const order=themesById.get(station)?.ids.map(localIndex).filter(i=>i>=0)||[]
+    if(order.length)return order
+    return songs.map((_,i)=>i)
+  }
+  function skip(dir){
+    const order=queue(),at=order.indexOf(index)
+    const dest=order[at<0?0:(at+dir+order.length)%order.length]
+    if(dest===index){position=0;if(loaded)audio.currentTime=0;if(isOn())start()}
+    else select(dest,isOn())
+  }
   const icons = {
     play:'<path d="M6 4v16l14-8z" fill="currentColor"/>',
     pause:'<path d="M7 5v14m10-14v14" stroke-width="4"/>',
@@ -116,7 +178,7 @@
   function save(){
     if(leaving)return
     try{
-      sessionStorage.setItem(keyName,JSON.stringify({id:now().id,position:elapsed(),mode,intent,level,muted:audio.muted}))
+      sessionStorage.setItem(keyName,JSON.stringify({id:now().id,position:elapsed(),mode,intent,level,muted:audio.muted,follow,station,lastPage}))
     }catch{} // Local file readers may disallow storage.
   }
   function restore(){
@@ -131,15 +193,21 @@
     if(Number.isFinite(state.level)&&state.level>0&&state.level<=1)level=state.level
     if(['playing','paused','blocked','closed'].includes(state.intent))intent=state.intent
     audio.muted=state.muted===true
+    follow=state.follow!==false
+    station=scope=themesById.has(state.station)?state.station:''
+    lastPage=state.lastPage||''
   }
   const box=document.createElement('dialog')
   box.className='gram'
   box.setAttribute('aria-labelledby','gramTitle')
   box.innerHTML=`<div class="gramInside">
-    <div class="gramHead"><h2 id="gramTitle">唱片机 <span>· ${songs.length} 首</span></h2>
+    <div class="gramHead"><h2 id="gramTitle">唱片机 <span>· ${catalog.length} 首</span></h2>
       <button data-tune="hide">收起 ${icon('hide',18)}</button></div>
     <div class="gramColumns">
      <div class="gramPanel">
+      <div class="gramStation"><span></span><button data-tune="follow" type="button" aria-pressed="true">跟随章节</button></div>
+      <div class="gramRemote" hidden></div>
+      <div class="gramLocal">
       <section class="gramNow" aria-label="当前曲目">
         <div class="gramDisc" aria-hidden="true"><i></i></div>
         <div aria-live="polite" aria-atomic="true"><h3></h3><p lang="ru"></p><p class="gramCredit"></p></div>
@@ -151,10 +219,18 @@
       </div>
       <p class="gramError" role="status"></p>
       <details class="gramStory"><summary></summary><p></p><div class="gramCues"></div><p></p><div class="gramLinks"></div></details>
+      </div>
      </div>
-     <div class="gramList" role="group" aria-label="选曲">${songs.map((s,i)=>`<button data-song="${i}"><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}<small lang="${s.lang||'ru'}">${s.ru}</small></span><span>${clock(s.length)}</span></button>`).join('')}</div>
+     <div class="gramShelf">
+       <div class="gramFilter">
+        <select aria-label="筛选歌单"><option value="">全部曲目</option>${themes.map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}<option value="voices">人物原声</option></select>
+        <input type="search" autocomplete="off" aria-label="搜曲名或演唱者" placeholder="中文或原文检索">
+       </div>
+       <div class="gramCount" role="status"></div>
+       <div class="gramList" role="group" aria-label="选曲"></div>
+     </div>
     </div>
-    <div class="gramFooter"><span>本次阅读可跨卷续听</span><button data-tune="close">${icon('close',15)} 关闭音乐</button></div>
+    <div class="gramFooter"><button type="button" data-tune="voices">人物原声　${window.HISTORY_VOICES.length}</button><button data-tune="close">${icon('close',15)} 关闭音乐</button></div>
   </div>`
   const mini=document.createElement('aside')
   mini.className='gramMini'
@@ -176,6 +252,100 @@
   const error=el('.gramError')
   const list=el('.gramList')
   const transport=mini.querySelector('[data-tune="resume"]')
+  const choose=el('.gramFilter select'),search=el('.gramFilter input')
+  const remote=el('.gramRemote'),local=el('.gramLocal')
+  const normal=s=>s.toLowerCase().replaceAll('ё','е').replace(/[\s·，,、—！!？?《》]/g,'').replaceAll('的前进','地前进').replaceAll('人们的军队','人民的军队')
+  const links=(s,offer=false)=>(offer&&s.length&&s.listen?`<button type="button" data-preview="${s.id}">演唱版试听 ↗</button>`:'')+s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
+  function updateMode(){
+    el('.gramStation span').textContent=themesById.get(station)?.label||'全曲库'
+    el('[data-tune=follow]').setAttribute('aria-pressed',String(follow))
+    el('[data-tune=follow]').title=follow?'关闭跟随，换章时保留曲目':'恢复跟随当前章节'
+    for(const b of list.querySelectorAll('[data-song]'))
+      b.setAttribute('aria-pressed',String(preview===null&&+b.dataset.song===index))
+    for(const b of list.querySelectorAll('[data-preview]'))
+      b.setAttribute('aria-pressed',String(preview===b.dataset.preview))
+  }
+  function browse(){
+    choose.value=scope
+    if(scope==='voices'){
+      search.hidden=true
+      el('.gramCount').textContent='录音、节选与译注　·　点击展开'
+      list.innerHTML=historyVoices.render('archive')
+      return
+    }
+    search.hidden=false
+    const q=normal(search.value)
+    const rows=catalog.filter(s=>inGroup(s,scope)&&(!q||normal([s.title,s.ru,s.credit,s.year,s.alias].join(' ')).includes(q)))
+    const count=rows.filter(s=>s.length).length
+    el('.gramCount').textContent='站内 '+count+' 首　·　在线 '+(rows.length-count)+' 首'
+    list.innerHTML=rows.map((s,i)=>{
+      const attr=s.length?'data-song="'+localIndex(s.id)+'"':'data-preview="'+s.id+'"'
+      return `<button type="button" ${attr}><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}<small lang="${s.lang||'ru'}">${s.ru}</small>${s.year?`<small class="gramDate">${s.year}</small>`:''}</span><span>${s.length?clock(s.length):'在线'}</span></button>`
+    }).join('')||'<div class="gramEmpty">没有找到曲目，请试试中文或原文歌名。</div>'
+    list.scrollTop=0
+    updateMode()
+  }
+  function filter(next){
+    if(scope==='voices'&&next!==scope)historyVoices.release()
+    if(next==='voices'&&preview)dismissPreview()
+    scope=next
+    search.value=''
+    browse()
+  }
+  choose.addEventListener('change',()=>filter(choose.value))
+  search.addEventListener('input',()=>{
+    if(scope&&search.value)scope=''
+    browse()
+  })
+  function dismissPreview(){
+    preview=null
+    remote.replaceChildren()
+    remote.hidden=true
+    local.hidden=false
+    updateMode()
+  }
+  function embedPlayer(s){
+    const apple=s.listen.match(/^https:\/\/music\.apple\.com\/([a-z]{2})\/song\/(?:[^/]+\/)?(\d+)(?:\?|$)/)
+    return apple?`<iframe title="Apple Music 试听 · ${s.title}" src="https://embed.music.apple.com/${apple[1]}/song/${apple[2]}" allow="autoplay *; encrypted-media *; fullscreen *" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe><small>轻点上方播放器试听，时长和地区由 Apple Music 提供。加载较慢时可前往原站。</small>`:''
+  }
+  let activeOnline=null
+  function closeOnline(){
+    if(!activeOnline)return
+    activeOnline.setAttribute('aria-expanded','false')
+    activeOnline.parentElement?.nextElementSibling?.closest('.listenInline')?.remove()
+    activeOnline=null
+  }
+  function listenOnPage(button){
+    const song=catalog.find(s=>s.id===button.dataset.online)
+    const closing=button===activeOnline
+    closeOnline()
+    if(closing||!song?.listen)return
+    historyVoices.stop()
+    if(isOn())pause()
+    activeOnline=button
+    button.setAttribute('aria-expanded','true')
+    button.parentElement.insertAdjacentHTML('afterend',`<div class="listenInline"><b>${song.credit}</b>${embedPlayer(song)}
+      <a href="${song.listen}" target="_blank" rel="noopener noreferrer">前往原站听《${song.title}》 ↗</a>${song.story}</div>`)
+    button.parentElement.nextElementSibling.scrollIntoView({block:'nearest'})
+  }
+  function audition(id){
+    const s=catalog.find(s=>s.id===id)
+    if(!s?.listen)return
+    historyVoices.stop()
+    closeOnline()
+    if(isOn())pause()
+    preview=id
+    local.hidden=true
+    remote.hidden=false
+    const embed=embedPlayer(s)
+    remote.innerHTML=`<button type="button" data-tune="local">← 返回站内播放</button>
+      <h3>${s.title}</h3><small>${s.year}　·　${s.credit}</small>${embed}
+      <a class="atSource" href="${s.listen}" target="_blank" rel="noopener noreferrer">去原站听 ${icon('arrow',15)}</a>
+      <p>${s.story}</p>${s.note?`<small>${s.note}</small>`:''}
+      <div class="gramLinks">${links(s)}</div>`
+    updateMode()
+    box.scrollTop=0
+  }
   function showSong(){
     const s=now()
     el('.gramDisc i').textContent=s.cover
@@ -183,13 +353,13 @@
     const original=el('.gramNow p[lang]')
     original.lang=s.lang||'ru'
     original.textContent=s.ru
-    el('.gramCredit').textContent=s.credit
+    el('.gramCredit').textContent=(s.year?s.year+'　·　':'')+s.credit
     el('summary').textContent=s.question
     el('.gramStory p').textContent=s.story
     el('.gramStory p:last-of-type').textContent=s.note
     el('.gramCues').innerHTML=s.cues.map(([sec,label])=>`<button type="button" data-seconds="${sec}" aria-label="从 ${clock(sec)} 播放，${label}">${icon('play',13)} ${clock(sec)}　${label}</button>`).join('')
-    el('.gramLinks').innerHTML=s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
-    for(const [i,b] of [...list.children].entries())b.setAttribute('aria-pressed',String(i===index))
+    el('.gramLinks').innerHTML=links(s,true)
+    updateMode()
     error.textContent=''
     refreshTime()
   }
@@ -246,13 +416,19 @@
   }
   function followSong(){
     if(!box.open||list.clientHeight>=list.scrollHeight)return
-    const b=list.children[index]
+    const b=list.querySelector('[aria-pressed=true]')
+    if(!b)return
     if(b.offsetTop<list.scrollTop||b.offsetTop+b.offsetHeight>list.scrollTop+list.clientHeight)
-      list.scrollTop=list.children[Math.max(0,index-Math.floor(list.clientHeight/b.offsetHeight/2))].offsetTop
+      list.scrollTop=Math.max(0,b.offsetTop-(list.clientHeight-b.offsetHeight)/2)
   }
   function open(target){
     if(typeof target==='string')target=songs.findIndex(song=>song.id===target)
-    if(Number.isInteger(target)&&songs[target]&&target!==index)select(target,false)
+    if(Number.isInteger(target)&&songs[target]){
+      follow=false
+      station=songs[target].era||''
+      select(target,false)
+    }
+    filter(station)
     if(!box.isConnected)document.body.append(box)
     if(!box.open)box.showModal()
     box.scrollTop=0
@@ -282,6 +458,9 @@
     else paint()
   }
   function start(){
+    closeOnline()
+    historyVoices.stop()
+    if(preview)dismissPreview()
     error.textContent=''
     if(!loaded||audio.error){
       audio.src='assets/music/'+now().id+'.mp3'
@@ -309,7 +488,7 @@
   })
   audio.addEventListener('ended',()=>{
     if(!isOn()||leaving)return
-    if(mode===2)select((index+1)%songs.length,true)
+    if(mode===2)skip(1)
     else if(mode===1)start()
     else{position=0;audio.currentTime=0;pause();refreshTime()}
   })
@@ -339,12 +518,29 @@
       if(!isOn())start()
       refreshTime();return
     }
+    if(b.dataset.preview){audition(b.dataset.preview);return}
     if(b.hasAttribute('data-song')){
-      select(+b.dataset.song,isOn())
+      if(preview)dismissPreview()
+      follow=false
+      station=scope
+      if(+b.dataset.song===index){updateMode();if(!isOn())start();else save()}
+      else select(+b.dataset.song,true)
       if(box.scrollTop>0){box.scrollTop=0;play.focus({preventScroll:true})}
       return
     }
     switch(b.dataset.tune){
+      case 'local':dismissPreview();break
+      case 'voices':dismissPreview();filter(scope==='voices'?station:'voices');list.scrollIntoView({block:'nearest'});break
+      case 'follow':
+        follow=!follow
+        if(follow){
+          dismissPreview()
+          lastPage=''
+          routeMusic()
+          filter(station)
+          followSong()
+        }
+        updateMode();save();break
       case 'hide':box.close();break
       case 'expand':open();break
       case 'close':pause('closed');if(box.open)box.close();break
@@ -355,12 +551,14 @@
         levelText();save();break
       case 'resume':
       case 'play':if(isOn())pause();else start();break
-      case 'prev':select((index+songs.length-1)%songs.length,isOn());break
-      case 'next':select((index+1)%songs.length,isOn());break
+      case 'prev':skip(-1);break
+      case 'next':skip(1);break
     }
   }
   box.addEventListener('close',()=>{
     if(box.open)return
+    if(preview)dismissPreview()
+    if(scope==='voices')historyVoices.release()
     box.remove()
     paint()
   })
@@ -373,6 +571,7 @@
   function enter(){
     restore()
     leaving=false
+    routeMusic(true)
     audio.volume=level
     const deviceControls=Math.abs(audio.volume-level)>.01
     if(deviceControls&&!levelBar.hidden){
@@ -388,6 +587,7 @@
     else paint()
   }
   addEventListener('pagehide',()=>{
+    closeOnline()
     save()
     leaving=true
     request++
@@ -402,12 +602,31 @@
     enter()
   })
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})
-  addEventListener('hashchange',()=>{if(box.open)box.close();headers()})
+  addEventListener('hashchange',()=>{if(box.open)box.close();closeOnline();routeMusic();headers()})
   const changed=new MutationObserver(headers)
   for(const area of document.querySelectorAll('#header,#panel,#readDock'))changed.observe(area,{childList:true,subtree:true})
   const main=document.getElementById('main')
   if(main)changed.observe(main,{childList:true})
   enter()
-  window.historyMusic={open,songs,get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode}}}
+  document.addEventListener('click',e=>{
+    const online=e.target.closest('[data-online]')
+    if(online){listenOnPage(online);return}
+    const command=e.target.closest('[data-hear],[data-records]')
+    if(!command)return
+    const id=command.dataset.hear
+    open()
+    if(command.dataset.records){filter(command.dataset.records);return}
+    if(id==='voices'){filter('voices');list.scrollIntoView({block:'nearest'});return}
+    const song=catalog.find(s=>s.id===id)
+    if(!song)return
+    filter(song.era||'')
+    if(!song.length&&song.listen)audition(id)
+    else list.querySelector('[data-song="'+localIndex(id)+'"]')?.click()
+    followSong()
+  })
+  window.historyMusic={open,songs,catalog,
+    pauseForVoice(){closeOnline();if(isOn())pause();if(preview)dismissPreview()},
+    resumeAfterVoice(){if(intent==='paused'&&!leaving&&!preview)start()},
+    get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode,follow,station}}}
   window.dispatchEvent(new Event('historymusicready'))
 })()
