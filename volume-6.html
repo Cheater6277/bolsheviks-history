@@ -7,10 +7,13 @@
 <meta name="description" content="第六卷《解冻与权力》。1954—1964 年的苏联。从秘密报告、匈牙利事件到粮食危机、中苏交恶、古巴导弹危机和赫鲁晓夫下台。">
 <title>解冻与权力 · 布尔什维克 1914—1982</title>
 <link rel="icon" href="assets/star.svg">
-<link rel="stylesheet" href="assets/fonts/index.css">
+<script>
+if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
+ window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
+</script>
+<script defer src="data/open-reader.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="volume.css">
-<link rel="preload" href="assets/v6/50.jpg" as="image">
 <link rel="stylesheet" href="experience.css">
 <link rel="stylesheet" href="music.css">
 <link rel="stylesheet" href="reader.css">
@@ -18,8 +21,6 @@
 <link rel="stylesheet" href="listening.css">
 <link rel="stylesheet" href="scenes.css">
 <link rel="stylesheet" href="data/social.css">
-<link rel="stylesheet" href="data/campaign-reader.css">
-<link rel="stylesheet" href="data/operations-view.css">
 <link rel="stylesheet" href="data/v5/after.css">
 <link rel="stylesheet" href="data/v6/six.css">
 </head>
@@ -31,6 +32,10 @@
 <dialog id="panel"></dialog>
 <div id="notice" role="status"></div>
 <noscript>请启用 JavaScript 以阅读交互历史档案。</noscript>
+<div id="readingStatus" role="status" class="booting"><span>正在打开《解冻与权力》…</span> <button type="button" onclick="location.reload()">重试</button></div>
+<template id="readingFiles">
+<script src="data/previews.js"></script>
+<script src="data/pictures.js"></script>
 <script src="data/sources.js"></script>
 <script src="data/people.js"></script>
 <script src="data/docs.js"></script>
@@ -76,30 +81,18 @@
 <script src="data/guide.js"></script>
 <script src="data/core.js"></script>
 <script src="data/trails.js"></script>
-<script>window.SOCIAL_BOOK=[]</script>
-<script src="data/social-rights.js"></script>
-<script src="data/social-forces.js"></script>
-<script src="data/social-economy.js"></script>
-<script src="data/social-voices.js"></script>
-<script src="data/coastline.js"></script>
-<script src="data/period-geography.js"></script>
-<script src="data/period-map.js"></script>
-<script src="data/social-plates.js"></script>
+<script src="data/shelf-index.js"></script>
+<script src="data/social-rights.js" data-part="social-rights"></script>
+<script src="data/social-forces.js" data-part="social-forces"></script>
+<script src="data/social-economy.js" data-part="social-economy"></script>
+<script src="data/social-voices.js" data-part="social-voices"></script>
+<script src="data/coastline.js" data-part="coast"></script>
+<script src="data/period-geography.js" data-part="coast"></script>
+<script src="data/period-map.js" data-part="coast"></script>
+<script src="data/social-plates.js" data-part="plates"></script>
 <script src="data/social-reader.js"></script>
-<script src="data/coastline.js"></script>
-<script src="data/campaign-water.js"></script>
-<script src="data/campaign-west.js"></script>
-<script src="data/campaign-brest.js"></script>
-<script src="data/campaign-civil.js"></script>
-<script src="data/campaign-1941.js"></script>
-<script src="data/campaign-1945.js"></script>
-<script src="data/campaign-draw.js"></script>
-<script src="data/operations-terrain.js"></script>
-<script src="data/operations-moscow.js"></script>
-<script src="data/operations-stalingrad.js"></script>
-<script src="data/operations-view.js"></script>
-<script src="data/campaign-reader.js"></script>
 <script src="experience.js"></script>
 <script src="app.js"></script>
 <script src="music.js"></script>
+</template>
 </body></html>

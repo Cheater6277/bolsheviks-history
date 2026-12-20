@@ -62,7 +62,11 @@ const validPages=new Set([...Object.keys(nav),'explore','events','essays','resea
 const pageNames={...nav,society:'人间苏联',people:'历史人物',events:'关键事件',essays:'思想专题',archive:'史料档案',research:'史学与文献'}
 const get=(type,id)=>groups[type]?.find(i=>i.id==id)
 const pic=id=>get('photo',id)
-const poster=(id,cl='',lazy=true)=>`<img class="${cl}" src="${!lazy&&pic(id).fullSrc||pic(id).src}" alt="${esc(pic(id).title)}" ${lazy?'loading="lazy"':''}>`
+function poster(id,role='card'){
+  const p=pic(id)
+  const src=role==='hero'&&p.fullSrc||p.src
+  return `<img ${bookImage(src,role)} alt="${esc(p.title)}">`
+}
 const ext=(url,text)=>`<a href="${esc(url)}" class="ext" rel="noopener noreferrer" target="_blank">${esc(text)} ${icon('open',15)}</a>`
 const brand='<a href="#home" class="brand" aria-label="布尔什维克，返回首页"><img alt="" src="assets/star.svg"><strong>布尔什维克</strong><span>1914 — 1982</span></a>'
 const main=$('#main'),panel=$('#panel')
@@ -86,8 +90,8 @@ function headLine(title,right=''){
 function home(){
   return (extended?volumeHero(last):`<section class="hero">
     <div class="art" aria-hidden="true">
-      <div class="sky"></div><div class="sun"></div><div class="crowd"></div>
-      <img class="speaker" src="assets/archive/speech.png" alt="">
+      <div class="sky"><img ${bookImage('assets/archive/speech.png','hero')} alt=""></div><div class="sun"></div><div class="crowd"></div>
+      <img class="speaker" ${bookImage('assets/archive/speech.png','hero')} alt="">
       <div class="fade"></div>
     </div>
     <div class="wrap heroIn">
@@ -104,7 +108,7 @@ function home(){
     <section class="wrap timeline">
       ${headLine('历史主线',`<button data-action="toc" class="toc">${icon('list',17)}全部章节</button><div class="transit"><button data-action="earlier" aria-label="上一组章节">${icon('prev')}</button><button data-action="later" aria-label="下一组章节">${icon('next')}</button></div>`)}
       <div class="rail">${join(CHAPTERS,c=>`<a class="chapterTile" href="#chapter/${c.id}">
-        <div class="stamp"><i></i>${c.date}</div><div class="cover">${poster(c.photo,'',c.id>offset+4)}
+        <div class="stamp"><i></i>${c.date}</div><div class="cover">${poster(c.photo)}
         <div class="tileIn"><small>第${numeral[c.id]}章</small><h3>${c.title}</h3></div></div>
       </a>`)}</div>
     </section>
@@ -117,7 +121,7 @@ function essayCard(t){
   return `<a class="essayCard" href="#essay/${t.id}">${poster(t.photo)}<div><small>${t.tag}</small><h3>${t.title}</h3><p>${t.sub}</p></div>${icon('open')}</a>`
 }
 function personCard(t){
-  return `<a class="personCard" href="#person/${t.id}"><div><img src="${t.src}" alt="${t.name}" loading="lazy"></div><h3>${t.name}</h3><p>${t.role}</p></a>`
+  return `<a class="personCard" href="#person/${t.id}"><div><img ${bookImage(t.src)} alt="${t.name}"></div><h3>${t.name}</h3><p>${t.role}</p></a>`
 }
 function docRow(t){
   return `<a class="docRow" href="#doc/${t.id}"><time>${t.date}</time><div><h3>${t.title}</h3><p>${t.author}</p></div>${icon('open')}</a>`
@@ -165,7 +169,7 @@ function topActions(type,t){
   let base=paths[type],link=type==='chapter'?'历史主线':type==='doc'?'文献摘译':['path','trail'].includes(type)?'探索支线':labels[type]
   return `<div class="actions"><a href="#${base}">${icon('back',16)}${link}</a>${type==='chapter'?'<button data-action="toc">'+icon('list',17)+'章节目录</button>':''}<button class="fontSet" data-action="typeset">${icon('type',17)}排版</button>${saveButton(type,t)}</div>`
 }
-const fig=(id,label='')=>`<figure><a href="#photo/${id}">${poster(id)}${icon('expand')}</a><figcaption>${label}${pic(id).title}　·　${pic(id).date}</figcaption>${id==='kalganov'?'<p class="imageProof">馆藏的俄文题名特意注明，右边两位是老卡尔加诺夫的儿子和孙女，都在工厂的车间工作。大战爆发前，乌拉尔的兵工厂已经可以见到几代人接续做工。<a href="#photo/kalganov">查阅原图与题记 ↗</a></p>':''}</figure>`
+const fig=(id,label='')=>`<figure><a href="#photo/${id}">${poster(id,'figure')}${icon('expand')}</a><figcaption>${label}${pic(id).title}　·　${pic(id).date}</figcaption>${id==='kalganov'?'<p class="imageProof">馆藏的俄文题名特意注明，右边两位是老卡尔加诺夫的儿子和孙女，都在工厂的车间工作。大战爆发前，乌拉尔的兵工厂已经可以见到几代人接续做工。<a href="#photo/kalganov">查阅原图与题记 ↗</a></p>':''}</figure>`
 const sources=refs=>`<details class="sources"><summary>资料与注释　${refs.split(' ').length} ${icon('down',16)}</summary>${join(refs.split(' '),refLine)}</details>`
 const textSections=([title,a,b,refs],i)=>`<section class="prose"><h2 data-serial="${pad(i+1)}">${title}</h2><p>${a}</p><p>${b}</p>${sources(refs)}</section>`
 function lens(c){
@@ -195,20 +199,20 @@ function reading(c,isCh){
  const turn=isCh?`<nav class="endNav" aria-label="接续主线"><a href="${prevUrl}">${icon('prev',18)}${prevLabel}</a><a href="${nextUrl}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'思想专题'}</span>${icon('next',22)}</a></nav>`:''
  return `<article class="reading wrap">
  ${topActions(type,c)}
- <div class="readHead">${poster(c.photo,'',false)}<div><small><b>${isCh?'第'+pad(c.id)+'章':'思想专题'}</b><i>${isCh?c.range:c.tag}</i><span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question||c.sub}</p></div></div>
+ <div class="readHead">${poster(c.photo,'hero')}<div><small><b>${isCh?'第'+pad(c.id)+'章':'思想专题'}</b><i>${isCh?c.range:c.tag}</i><span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question||c.sub}</p></div></div>
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
  <div class="measure">
  ${isCh?`<nav class="pageTurns" aria-label="翻章"><a href="${prevUrl}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="第 ${pad(c.id)} 章小节目录"><span>第 ${pad(c.id)} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextUrl}">${nextLabel}${icon('next',16)}</a></nav>`:''}
  <p class="lead">${c.lead}</p>
- ${isCh?window.battleReader?.launch(c.id)||'':''}
- ${join(sections,(part,i)=>textSections(part,i)+(isCh?window.battleReader?.passage(c.id,i+1)||'':'')+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
+ ${isCh?window.battleLinks?.launch(c.id)||'':''}
+ ${join(sections,(part,i)=>textSections(part,i)+(isCh?window.battleLinks?.passage(c.id,i+1)||'':'')+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
  ${isCh?window.historyScenes.render('chapter',c.id):''}
  ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2><p>${words}</p>${sources(refs)}</section>`:''}
  ${turn}
  ${isCh?`<div class="afterword"><b>延伸阅读</b><span>第 ${pad(c.id)} 章</span></div>`+lens(c)+(extended?join(sections,(_,i)=>chapterTool(c.id,i)):''):c.id==='class'?docExcerpt(c.docs[0]):''}
  ${isCh?window.historyVoices.render('chapter',c.id,window.historyCases.audioIds(c.id)):''}
  <section class="related">${headLine('文献对读', '<a class="moreLink" href="#archive/compare/'+(isCh?PAIRS[c.id-1-offset]:c.docs).slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}${join(c.docs.map(id=>get('doc',id)),docRow)}${join(bridges.filter(b=>b[4]===c.id),([a,b,q])=>`<a class="inlineLink across" href="#archive/compare/${a}/${b}"><span>跨卷对读</span>${q}${icon('next',17)}</a>`)}</section>
- ${isCh?`<section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(id=>get('person',id)),p=>`<a href="#person/${p.id}"><img src="${p.src}" alt="">${p.name}</a>`)}</div></section>
+ ${isCh?`<section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(id=>get('person',id)),p=>`<a href="#person/${p.id}"><img ${bookImage(p.src)} alt="">${p.name}</a>`)}</div></section>
  <section class="related">${headLine('本章事件')}${join(related,eventRow)}</section>
  <section class="related">${headLine('相关专题')}${join(ESSAYS.filter(e=>e.chapters.includes(c.id)),e=>`<a class="inlineLink" href="#essay/${e.id}"><span>${e.tag}</span>${e.title}${icon('next',17)}</a>`)}</section>
  <a href="#research/${current.no}" class="studyLink"><small>史学与文献</small><span>${window.RESEARCH_READINGS[current.no-1].title}</span>${icon('next',18)}</a>
@@ -227,7 +231,7 @@ function detailPage(type,t){
  }else if(type==='photo'){
    let index=PHOTOS.indexOf(t)
    back=initialPhotoChapters(t)
-   content=`<button class="fullPhoto" data-action="zoom" aria-label="放大图像">${poster(t.id,'',false)}${icon('expand')}</button><div class="photoNav"><a href="#photo/${PHOTOS.at(index-1).id}" aria-label="上一图">${icon('prev')}</a>${pad(index+1)}　/　${PHOTOS.length}<a href="#photo/${PHOTOS[(index+1)%PHOTOS.length].id}" aria-label="下一图">${icon('next')}</a></div><div class="measure photoText"><small>${t.date}</small><h1>${t.title}</h1><div class="prose"><p>${t.note}</p>${current.no===4&&t.id==='v4-factory'?'<p>本站第四卷封面采用当代拼贴，保留此图中的四位女工，以<a href="#photo/v4-march">乌斯季诺夫摄于莫斯科高尔基大街的行军照</a>作背景，另加红色圆形。两张照片记录不同场合。封面拼贴按 CC BY-SA 3.0 共享，以下为女工原片的署名与许可。</p>':''}${current.no===3&&t.id==='v3-miner'?'<p>封面将此图前景和<a href="#photo/v3-giant">马格尼托哥尔斯克的厂区</a>作了拼贴，红色圆形是当代设计。两张照片并非同一地点，不能把合影当作破纪录当班的实录。</p>':''}${t.id==='v2-gorki'?'<p>本卷封面是当代拼贴。人物取自这张合影，背景取自<a href="#photo/v2-construction">1926 年哈尔科夫的工地</a>。红色圆形为设计元素，原片没有工地。</p>':''}${t.id==='speech'?'<p>首页是当代封面拼贴。演讲台取自上图，背景人群取自<a href="#photo/puti">普梯洛夫工厂集会</a>，红色圆形为设计元素。两处人群不在同一现场。</p>':''}</div><div class="references">${ext(t.url,t.credit)}<p>${t.rights}</p>${join(t.related||[],([url,title])=>ext(url,title))}</div></div>`
+   content=`<button class="fullPhoto" data-action="zoom" aria-label="放大图像">${poster(t.id,'hero')}${icon('expand')}</button><div class="photoNav"><a href="#photo/${PHOTOS.at(index-1).id}" aria-label="上一图">${icon('prev')}</a>${pad(index+1)}　/　${PHOTOS.length}<a href="#photo/${PHOTOS[(index+1)%PHOTOS.length].id}" aria-label="下一图">${icon('next')}</a></div><div class="measure photoText"><small>${t.date}</small><h1>${t.title}</h1><div class="prose"><p>${t.note}</p>${current.no===4&&t.id==='v4-factory'?'<p>本站第四卷封面采用当代拼贴，保留此图中的四位女工，以<a href="#photo/v4-march">乌斯季诺夫摄于莫斯科高尔基大街的行军照</a>作背景，另加红色圆形。两张照片记录不同场合。封面拼贴按 CC BY-SA 3.0 共享，以下为女工原片的署名与许可。</p>':''}${current.no===3&&t.id==='v3-miner'?'<p>封面将此图前景和<a href="#photo/v3-giant">马格尼托哥尔斯克的厂区</a>作了拼贴，红色圆形是当代设计。两张照片并非同一地点，不能把合影当作破纪录当班的实录。</p>':''}${t.id==='v2-gorki'?'<p>本卷封面是当代拼贴。人物取自这张合影，背景取自<a href="#photo/v2-construction">1926 年哈尔科夫的工地</a>。红色圆形为设计元素，原片没有工地。</p>':''}${t.id==='speech'?'<p>首页是当代封面拼贴。演讲台取自上图，背景人群取自<a href="#photo/puti">普梯洛夫工厂集会</a>，红色圆形为设计元素。两处人群不在同一现场。</p>':''}</div><div class="references">${ext(t.url,t.credit)}<p>${t.rights}</p>${join(t.related||[],([url,title])=>ext(url,title))}</div></div>`
  }
  return `<article class="wrap detail ${type==='photo'?'wide':''}">${topActions(type,t)}${content}${type==='doc'?relationTree('doc',t):''}${back?.length?`<section class="related measure">${headLine('相关章节')}${links(back)}</section>`:''}</article>`
 }
@@ -272,6 +276,12 @@ function about(){
  <p>资料和字体保存在本地。外部原件需联网访问。阅读章节和收藏保存在当前浏览器，本页不上传记录。</p></div><a class="outline" href="#archive/refs">浏览参考资料 ${icon('next')}</a>`)
 }
 function results(mode){
+ renderResults(mode)
+ if(mode==='search'&&searchTerm.trim())streetBook.searchMore(()=>{
+  if(panel.open&&$('#results')&&$('input',panel))results('search')
+ })
+}
+function renderResults(mode){
  if(mode==='search'&&$('[data-scope=all][aria-pressed=true]',panel))return searchOutside()
  const saved=mode==='saved',q=searchTerm.toLocaleLowerCase().trim()
  const records=saved?favorites.map(k=>available.find(r=>r.key===k)).filter(Boolean):available.filter(({item})=>q.split(/\s+/).every(w=>Object.values(item).flat(3).join(' ').toLocaleLowerCase().includes(w)))
@@ -294,7 +304,7 @@ function show(name){
  case 'saved': showPanel(volumeName+' · 我的收藏','<div id="results"></div>');results(name);break
  case 'intro':intro();break
  case 'about':about();break
- case 'zoom':showPanel('查看图像',`<button data-action="toggleZoom" aria-label="切换原始大小"><img src="${$('.fullPhoto img').src}" alt="${$('.fullPhoto img').alt}"></button>`,'zoom');break
+ case 'zoom':showPanel('查看图像',`<button data-action="toggleZoom" aria-label="切换原始大小"><img ${bookImage($('.fullPhoto img').src,'original')} alt="${esc($('.fullPhoto img').alt)}"></button>`,'zoom');break
  case 'toggleZoom':$('.zoom [data-action="toggleZoom"]').classList.toggle('enlarged');break
  case 'close':panel.close();break
  case 'toc':{
@@ -335,6 +345,10 @@ history.scrollRestoration='manual'
 let activeKey
 function route(){
  if([5,6].includes(current.no)&&forwardEpilogue())return
+ const [type,id,mode]=location.hash.slice(1).split('/')
+ const battle=type==='chapter'&&mode==='map'&&window.battleLinks&&!window.battleReader
+ const wait=type==='society'?streetBook.prepare(id):null
+ if(readerParts.open('分册',wait,route))return
  window.battleReader?.leave()
  if(panel.open)panel.close()
  if(activeKey)rememberScreen()
@@ -396,7 +410,11 @@ function route(){
   if(spot?.mark)jumpPassage(spot.mark)
  }
  updateProgress()
- window.battleReader?.mount(page==='chapter'?t.id:null)
+ // A bookmark may link to a map whose data has never been cached. Always show the chapter first.
+ if(battle&&page==='chapter'){
+  const layers=Promise.all([readerParts.part('coast'),readerParts.part('battle')])
+  readerParts.open('战役地图',layers,()=>window.battleReader.mount(t.id))
+ }else window.battleReader?.mount(page==='chapter'?t.id:null)
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')

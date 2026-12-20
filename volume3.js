@@ -4,7 +4,7 @@ function volumeHero(last){
  return `<section class="hero thirdHero">
  <div class="art" aria-hidden="true">
    <div class="sky"></div><div class="sun"></div>
-   <img class="miners" src="assets/v3/archive/miner.jpg" alt="" fetchpriority="high">
+   <img class="miners" ${bookImage('assets/v3/archive/miner.jpg','hero')} alt="">
    <div class="fade"></div>
  </div>
  <div class="wrap heroIn">

@@ -36,7 +36,7 @@ function typography(){
 typography()
 const row=(c,i)=>`<li><a href="#${c.id}">
  <span class="ordinal">${pad(i+1)}</span>
- <img src="${picture(c).src}" loading="lazy" alt="">
+ <img ${bookImage(picture(c).src)} alt="">
  <div class="rowText"><small>${c.period}　/　${esc(c.region)}</small><h3>${esc(c.title)}</h3><p>${esc(c.question)}</p></div>
  <span aria-hidden="true" class="arrow">↗</span></a></li>`
 $('#chapters').innerHTML=list(books,row)
@@ -58,7 +58,7 @@ function chooseCity(index){
  const c=books[index],d=records[c.id]
  document.querySelectorAll('[data-point]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.point===index))
  const img=picture(c)
- $('#archivePhoto').innerHTML=`<img loading="lazy" src="${img.src}" alt="${esc(img.title)}"><figcaption>${esc(img.date)}　${esc(img.title)}</figcaption>`
+ $('#archivePhoto').innerHTML=`<img ${bookImage(img.src,'figure')} alt="${esc(img.title)}"><figcaption>${esc(img.date)}　${esc(img.title)}</figcaption>`
  $('#dispatch').innerHTML=`<small>${pad(index+1)}　/　${d.date}　·　${d.city}</small>
   <h3>${esc(d.title)}</h3><p>${esc(d.translation)}</p>
   <div><a href="#${c.id}/document">读史料 →</a><a href="#${c.id}">进入第 ${pad(index+1)} 章 ↗</a></div>`
@@ -76,14 +76,14 @@ function documentEssay(c){
   ${list(d.paragraphs,text=>`<p>${esc(text)}</p>`)}
   <div class="essayLinks">${d.more?external(d.more[1],d.more[0]):''}${external(ref[1],ref[0])}</div>
   <div class="footpaths">${localLink(c,d.at,'回到第 '+d.at+' 节 · '+c.sections[d.at-1].title)}
-   <a href="people.html#${d.person}"><img src="${p.src}" alt="" loading="lazy"><span>人物延读 · ${p.title} ↗</span></a></div>
+   <a href="people.html#${d.person}"><img ${bookImage(p.src)} alt=""><span>人物延读 · ${p.title} ↗</span></a></div>
  </section>`
 }
 
 
 function photoLine(c,img){
  const credit=img.credit?external(img.url,img.credit)+' · '+(img.terms?external(img.terms,img.license):img.license):`<a href="${href(img)}">原图与出处 ↗</a>`
- return `<figure class="plate"><button data-action="photo" aria-label="查看整幅照片"><img src="${img.src}" alt="${esc(img.title)}"></button><figcaption>${esc(img.date)}　${esc(img.title)}<br>${credit}</figcaption></figure>`
+ return `<figure class="plate"><button data-action="photo" aria-label="查看整幅照片"><img ${bookImage(img.src,'hero')} alt="${esc(img.title)}"></button><figcaption>${esc(img.date)}　${esc(img.title)}<br>${credit}</figcaption></figure>`
 }
 function sourceList(c,ids){
  return list(ids,n=>{
@@ -184,7 +184,7 @@ function settings(){
  const selected=(v,current)=>`aria-pressed="${v===current}"`
  $('#body').innerHTML=`<div class="option"><h3>正文字号</h3>${list(sizes,(s,i)=>`<button data-size="${i}" ${selected(i,size)}>${s}</button>`)}</div>
  <div class="option"><h3>纸张</h3><button data-theme="day" ${selected(false,night)}>浅色</button><button data-theme="night" ${selected(true,night)}>夜读</button></div>
- <p class="sample">一个要改变世界的政权，怎样被世界改变？</p>`
+ <p class="sample">一个要改变世界的政权，怎样被世界改变？</p>${readerLayout.networkOptions()}`
 }
 function menu(){
  openPanel('阅读目录',`${active?`<h3>${esc(active.title)}</h3>${sectionsNav(active)}`:''}
@@ -197,7 +197,7 @@ function menu(){
 }
 function explainPhoto(){
  const img=picture(active)
- openPanel('完整图像',`<figure><a href="${img.src}" target="_blank" rel="noopener"><img src="${img.src}" alt="${esc(img.title)}"></a><figcaption>${esc(img.title)} · ${esc(img.date)}　点图查看原尺寸 ↗</figcaption></figure>`)
+ openPanel('完整图像',`<figure><a href="${img.src}" target="_blank" rel="noopener"><img ${bookImage(img.src,'original')} alt="${esc(img.title)}"></a><figcaption>${esc(img.title)} · ${esc(img.date)}　点图查看原尺寸 ↗</figcaption></figure>`)
 }
 const actions={
  contents:menu,photo:explainPhoto,close:()=>panel.close(),
@@ -215,7 +215,22 @@ const actions={
  search(){
   openPanel('搜索全册','<input type="search" placeholder="试试「孙中山」或「铁幕」" aria-label="输入关键词" maxlength="100"><p id="count" role="status"></p><div id="results"></div>')
   const field=$('#panel input')
-  field.oninput=()=>search(field.value)
+  let timer
+  field.oninput=()=>{
+   clearTimeout(timer)
+   search(field.value)
+   if(!field.value.trim()||territory.ready())return
+   $('#count').textContent+=' · 正在检索边界档案…'
+   timer=setTimeout(async()=>{
+    if(!field.isConnected||!panel.open)return
+    try{
+     await territory.prepare()
+     if(field.isConnected&&panel.open)search(field.value)
+    }catch{
+     if(field.isConnected)$('#count').textContent+=' 网络中断，暂缺边界档案。'
+    }
+   },250)
+  }
   field.focus()
   search('')
  },
@@ -292,6 +307,8 @@ function progress(){
  }
 }
 function render(){
+ const country=location.hash.slice(1).split('/')[0].replace(/^country-/,'')
+ if(readerParts.open('边界档案',territory.valid(country)?territory.prepare():null,render))return
  remember()
  busy=true
  if(panel.open)panel.close()
@@ -316,6 +333,12 @@ function render(){
  document.querySelector('.skip').href=active?'#'+active.id+'/1':'#contents'
  document.title=active?active.title+' · 世界与苏联':'世界与苏联 · 布尔什维克国际史别册'
  if(!active){
+  // 直达文章不请求隐藏的封面。首次回到别册首页时再加载这张拼贴底片。
+  const art=$('.artwork image[data-art-src]')
+  if(art&&!art.hasAttribute('href')){
+   art.addEventListener('error',()=>art.setAttribute('href','assets/v3/archive/paris.jpg'),{once:true})
+   art.setAttribute('href',art.dataset.artSrc)
+  }
   mapReader.load(id==='routes'?hash.split('/')[1]:null)
   const last=read('resume',{})
   const recent=library.find(b=>b.id===last.id)

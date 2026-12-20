@@ -25,7 +25,7 @@ function closingTexts(c,i){
 
 function seventhCover(last){
  return `<section class="hero postHero sevenHero">
- <div class="art" aria-hidden="true"><div class="sevenStrip"><img src="assets/v7/55.jpg" alt=""><img src="assets/v7/52.jpg" alt=""></div><img class="sevenFace" src="assets/v7/57.jpg" alt="" fetchpriority="high"><i></i></div>
+ <div class="art" aria-hidden="true"><div class="sevenStrip"><img ${bookImage('assets/v7/55.jpg','figure')} alt=""><img ${bookImage('assets/v7/52.jpg','figure')} alt=""></div><img class="sevenFace" ${bookImage('assets/v7/57.jpg','hero')} alt=""><i></i></div>
  <div class="wrap heroIn"><div class="heroText">
  <div class="kicker"><b>第七卷</b><i></i><span>1964 — 1982</span></div>
  <h1>鼎盛与停滞</h1><h2>勃列日涅夫的十八年</h2>

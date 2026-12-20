@@ -38,11 +38,12 @@ main{min-height:80vh;outline:none}
 .art,.fade,.sky,.crowd{position:absolute;inset:0;pointer-events:none}
 .art{overflow:hidden;z-index:-1;background:linear-gradient(100deg,#151514 24%,#33322f 66%,#24221e)}
 .art:before,.sun:before,.sun:after,.cover:after{content:"";position:absolute;inset:0;background:url(assets/grain.svg);opacity:.35;pointer-events:none}
-.sky{background:url(assets/archive/speech.png) no-repeat center 18%/cover;opacity:.2;filter:grayscale(1) sepia(.35);mask-image:linear-gradient(to right,transparent 34%,#000 65%),linear-gradient(0deg,transparent 10%,black 66%);mask-composite:intersect}
+.sky img{height:100%;object-position:center 18%}
+.sky{opacity:.2;filter:grayscale(1) sepia(.35);mask-image:linear-gradient(to right,transparent 34%,#000 65%),linear-gradient(0deg,transparent 10%,black 66%);mask-composite:intersect}
 .sun{position:absolute;left:calc(var(--middle) + 1.4%);top:7%;transform:translateX(-50%);height:89%;aspect-ratio:1;border-radius:100%;background:radial-gradient(ellipse at 30% 33%,#dc4530,#c83120 58%,#9b2015);overflow:hidden;box-shadow:inset 0 0 15px #4a0b0526}
 .sun:before{mix-blend-mode:multiply;opacity:.95;filter:contrast(2.5)}
 .sun:after{mix-blend-mode:screen;opacity:.33;filter:contrast(3);background-size:280px}
-.crowd{background:url(assets/archive/puti.jpg) right 63%/67% auto no-repeat;filter:grayscale(1) sepia(.25) contrast(1.2) brightness(.76);mask-image:linear-gradient(0deg,black 20%,#000e 31%,transparent 57%),linear-gradient(90deg,transparent 33%,#000 55%);mask-composite:intersect}
+.crowd{background:url(assets/archive/puti.jpg) right 63%/67% auto no-repeat;background-image:image-set(url(assets/thumbs/480/archive/puti.webp) type("image/webp"),url(assets/archive/puti.jpg));filter:grayscale(1) sepia(.25) contrast(1.2) brightness(.76);mask-image:linear-gradient(0deg,black 20%,#000e 31%,transparent 57%),linear-gradient(90deg,transparent 33%,#000 55%);mask-composite:intersect}
 .art .speaker{position:absolute;clip-path:url(#podium);top:calc(18% - 174 * var(--size));left:calc(var(--middle) - 392 * var(--size));width:calc(1280 * var(--size));height:calc(849 * var(--size));filter:grayscale(1) contrast(1.04) brightness(1.07) sepia(.24)}
 .fade{background:linear-gradient(90deg,#151513 0%,#151513eF 19%,#151513df 31%,#151513a6 42%,#15151300 66%),linear-gradient(0deg,var(--ink) 0%,#14141277 11%,transparent 34%),linear-gradient(180deg,#12110f55,transparent 16%)}
 .heroIn{height:100%;position:relative;display:flex;align-items:center}
@@ -329,7 +330,8 @@ html:has(dialog[open]){overflow:hidden}
  .hero{height:auto;--size:clamp(.67px,.17vw,.82px);--middle:63%;padding-top:clamp(206px,55vw,275px)}
  .heroIn{align-items:flex-end}
  .art{bottom:auto;height:clamp(325px,82vw,420px)}
- .sky{background-position:100% 18%;background-size:193% auto;mask-image:linear-gradient(to top,transparent 34%,black)}
+ .sky img{position:absolute;right:0;top:18%;transform:translateY(-18%);height:auto;width:193%;max-width:none}
+ .sky{mask-image:linear-gradient(to top,transparent 34%,black)}
  .art .speaker{top:calc(16% - 174 * var(--size))}
  .hero .sun{height:76%;top:5%}
  .hero .crowd{background-position:50% 58%;background-size:135% auto;mask-image:linear-gradient(to top,black 4%,black 39%,transparent 66%)}

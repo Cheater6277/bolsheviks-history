@@ -1,6 +1,6 @@
 /* 井下合影与厂区是两张原片。圆盘、剪影和渐隐只用于封面。 */
 .thirdHero .art{--width:min(63vw,calc(846 * var(--size)));--axis:var(--middle);background:linear-gradient(112deg,#151513 20%,#55514b 76%,#24211d)}
-.thirdHero .sky{background:url(assets/v3/archive/giant.jpg) no-repeat right 46%/67% auto;filter:grayscale(1) sepia(.25) contrast(1.15);mask-image:linear-gradient(90deg,transparent 33%,#000 62%);opacity:.46}
+.thirdHero .sky{background:url(assets/v3/archive/giant.jpg) no-repeat right 46%/67% auto;background-image:image-set(url(assets/thumbs/480/v3/archive/giant.webp) type("image/webp"),url(assets/v3/archive/giant.jpg));filter:grayscale(1) sepia(.25) contrast(1.15);mask-image:linear-gradient(90deg,transparent 33%,#000 62%);opacity:.46}
 .thirdHero .miners{position:absolute;width:var(--width);max-width:none;height:auto;top:14%;left:var(--axis);transform:translate(-39%,-14%);clip-path:url(#miners);filter:grayscale(1) contrast(1.04) sepia(.26) brightness(1.12);mask-image:linear-gradient(90deg,transparent 0%,#000 14%)}
 .thirdHero .sun{height:87%;left:var(--axis);top:7%}
 .thirdHero .fade{background:linear-gradient(90deg,#151513 4%,#151513f2 24%,#15151396 43%,transparent 59%,transparent 90%,#15151344),linear-gradient(0deg,var(--ink),#141412b8 7%,transparent 34%)}

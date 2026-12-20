@@ -2,6 +2,17 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
+ window.readerRegistration=navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>null)
+</script>
+<script>
+if(window.readerRegistration)addEventListener('load',async()=>{
+ if(!await window.readerRegistration)return
+ const reg=await navigator.serviceWorker.ready
+ reg.active?.postMessage({type:'reader-seed',urls:[location.href.split('#')[0],...performance.getEntriesByType('resource').filter(e=>!e.workerStart).map(e=>e.name)]})
+})
+</script>
 <title>战地地图室 · 人间苏联</title>
 <link rel="stylesheet" href="field.css">
 </head><body>

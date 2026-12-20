@@ -24,7 +24,7 @@
  }
  const chapters=new Map(HISTORY_DIRECTORY.filter(e=>e.type==='chapter').map(c=>[c.id,c]))
  const url=(vol,type,id)=>(vol===1?'index':'volume-'+vol)+'.html#'+type+'/'+id
- const photo=(p,load='lazy')=>`<img src="${p.src}" alt="" loading="${load}">`
+ const photo=(p,role)=>`<img ${bookImage(p.src,role)} alt="">`
  const prefs=(name,init)=>{try{return JSON.parse(localStorage.getItem('lives-'+name))??init}catch{return init}}
  const save=(name,value)=>{try{localStorage.setItem('lives-'+name,JSON.stringify(value))}catch{}}
  let size=prefs('size',19),night=prefs('night',false),active,filter=0
@@ -138,7 +138,7 @@
    <p>伯恩施坦与考茨基合写党纲，后来为它争论，又在大战中联名反对吞并。普列汉诺夫把希望寄托在德国工人身上，为什么在十月起义后，又劝彼得格勒工人放弃独自执政？</p>
    <div class="begin"><a href="#international">读第二国际 <span>→</span></a><a href="#meetings">事件对读 ↓</a><a href="#index">全部 ${people.size} 人 ↓</a></div>
    ${recent?`<a class="resumeLife" href="#${recent.id}/${last.landmark||1}">接着读 · ${recent.name}　→</a>`:''}</div>
-   <div class="prints">${list(['luxemburg','lenin','plekhanov'],id=>{const p=people.get(id);return `<a href="#${id}">${photo(p,'eager')}<span>${p.name} <i>${p.years}</i></span></a>`})}</div>
+   <div class="prints">${list(['luxemburg','lenin','plekhanov'],id=>{const p=people.get(id);return `<a href="#${id}">${photo(p,'portrait')}<span>${p.name} <i>${p.years}</i></span></a>`})}</div>
   </div></section>
   ${entryEssay()}
   <section class="frame encounters" id="meetings">
@@ -218,7 +218,7 @@
     <div class="nameplate"><a href="#${long?'portraits':'index'}">← ${long?'人物长传':'人物索引'}</a>
     <div class="folio">${isFive(p)?'第二国际':long?'长传　/　'+number(base.indexOf(p)+1):shelf(p)||'人物小传'}　<span class="lifeYears">${p.years}</span></div>
     <h1>${p.id==='liebknecht'?'卡尔·<span class="surname">李卜克内西</span>':esc(p.name)}</h1><p>${esc(p.ru)}</p></div>
-    <figure><button data-action="portrait" aria-label="查看${p.name}的配图与来源">${photo(p,'eager')}<span>↗</span></button>${p.imageLabel?'<figcaption>'+p.imageLabel+'</figcaption>':''}</figure>
+    <figure><button data-action="portrait" aria-label="查看${p.name}的配图与来源">${photo(p,'portrait')}<span>↗</span></button>${p.imageLabel?'<figcaption>'+p.imageLabel+'</figcaption>':''}</figure>
     <div class="subtitle">${esc(b?.title||p.record?.role||p.profiles[0].role)}</div>
    </div></div>
    <div class="frame lifeLayout">
@@ -274,7 +274,7 @@
  }
  function options(){
   const choice=(key,val,label,selected)=>`<button data-${key}="${val}" aria-pressed="${selected}">${label}</button>`
-  modal('阅读设置',`<div class="option"><h3>正文字号</h3>${list([16,17,19,21,24],n=>choice('size',n,n,size===n))}<h3>纸张</h3>${choice('night',0,'浅色',!night)+choice('night',1,'夜读',night)}</div><p class="sample">沿着书信与回忆，走进他们还不知道自己将成为谁的年代。</p>`)
+  modal('阅读设置',`<div class="option"><h3>正文字号</h3>${list([16,17,19,21,24],n=>choice('size',n,n,size===n))}<h3>纸张</h3>${choice('night',0,'浅色',!night)+choice('night',1,'夜读',night)}</div><p class="sample">沿着书信与回忆，走进他们还不知道自己将成为谁的年代。</p>${readerLayout.networkOptions()}`)
  }
  function contents(){
   modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#international">第二国际的分裂 · 德俄革命比较史</a><a href="#meetings">同时代的人　·　事件对读</a><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">七卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`)
@@ -307,7 +307,7 @@
    panel.querySelector(d.size?'[data-size][aria-pressed=true]':'[data-night][aria-pressed=true]').focus({preventScroll:true})
   }
   switch(d.action){
-   case 'portrait':modal(active.name,`<figure>${photo(active,'eager')}<figcaption>${caption(active)}</figcaption></figure>`);break
+   case 'portrait':modal(active.name,`<figure>${photo(active,'original')}<figcaption>${caption(active)}</figcaption></figure>`);break
    case 'contents':contents();break
    case 'search':modal('查找人物','<input type="search" aria-label="查找人物" placeholder="姓名、原文、职务或经历"><div id="count"></div><div id="results"></div>');search('');$('#body input').oninput=e=>search(e.target.value);$('#body input').focus();break
    case 'type':options();break

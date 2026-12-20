@@ -285,6 +285,7 @@
     follow=state.follow!==false
     station=scope=themesById.has(state.station)?state.station:''
     lastPage=state.lastPage||''
+    return true
   }
   const box=document.createElement('dialog')
   box.className='gram'
@@ -320,12 +321,15 @@
        </div>
        <div class="gramTotals"><div class="gramCount" role="status"></div>
          ${location.protocol==='file:' ? '<span>本机离线版</span>' : `<details class="gramOffline">
-           <summary>离线保存</summary>
+           <summary>缓存与离线</summary>
            <div>
-             <p>将 ${songs.length} 首曲目的所有版本（含 ${accordionIds.length} 首手风琴独奏）、正文和图片保存到此浏览器。请保持本页打开，完成后可断网重访本网址。</p>
+             <p>已读页面、图片、字体与完整加载的曲目会自动缓存在本机，重访时优先使用。</p>
+             <button type="button" data-offline="browse" hidden>清除浏览缓存</button>
+             <p>完整离线版约 280 MB，含全书图片和 ${songs.length} 首曲目的所有版本。建议连接 Wi-Fi 后保存，期间保持本页打开。</p>
              <p role="status"></p>
-             <button type="button" data-offline="save">保存到此设备</button>
-             <button type="button" data-offline="clear" hidden>清除缓存</button>
+             <button type="button" data-offline="save">保存完整离线版</button>
+             <button type="button" data-offline="pause" hidden>暂停保存</button>
+             <button type="button" data-offline="clear" hidden>删除离线版</button>
              <a href="https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip" target="_blank" rel="noopener noreferrer">下载整站 ZIP ↗</a>
              <p>也可将 ZIP 解压到电脑，打开 index.html。参考文献和其他版本的外部链接需要联网。</p>
            </div>
@@ -369,22 +373,45 @@
     const saveLocal=el('[data-offline=save]'),clear=el('[data-offline=clear]')
     const label=el('.gramOffline summary'),msg=el('.gramOffline [role=status]')
     const base=new URL('./',location.href).href
-    const bucket='reader:'+base
+    const bucket='reader:'+base, browse='reader-browse:'+base
+    const clearBrowse=el('[data-offline=browse]'),pause=el('[data-offline=pause]')
+    const metadata=base+'data/edition.json'
     if(!window.isSecureContext||!('serviceWorker' in navigator)||!('caches' in window)){
       saveLocal.hidden=true
       el('.gramOffline p').textContent='当前浏览器不支持网页离线保存。可以下载整站压缩包。'
       return
     }
+    // 注册由页面开头发起。第一次安装的空档中，SW 没有收到 HTML 与首批样式请求。
+    const worker=()=>navigator.serviceWorker.register('sw.js',{scope:'./'})
+    function seed(reg){
+      if(!reg)throw Error('worker')
+      navigator.serviceWorker.addEventListener('message',e=>{
+        if(e.data?.type==='reader-ready')document.documentElement.dataset.readerCache='ready'
+      })
+      const send=()=>{
+        const urls=performance.getEntriesByType('resource').filter(r=>!r.workerStart&&r.name.startsWith(base)).map(r=>r.name)
+        reg.active.postMessage({type:'reader-seed',urls:[location.href.split('#')[0],...urls]})
+      }
+      if(document.readyState==='complete')send()
+      else window.addEventListener('load',send,{once:true})
+    }
+    const registration=window.readerRegistration||worker()
+    registration.then(reg=>(reg||navigator.serviceWorker.controller)&&navigator.serviceWorker.ready).then(seed).catch(()=>{
+      el('.gramOffline p').textContent='本次未能开启浏览缓存，请在联网后重试。'
+    })
     function status(saved,partial=false){
       offline.dataset.ready=saved?'yes':'no'
-      label.textContent=saved?'已离线保存':'离线保存'
-      saveLocal.textContent=saved?'更新离线版':partial?'继续保存':'保存到此设备'
+      label.textContent=saved?'已离线保存':'缓存与离线'
+      saveLocal.textContent=saved?'更新离线版':partial?'继续保存':'保存完整离线版'
       msg.textContent=saved?'已保存。清理浏览器数据或设备空间不足时，离线文件可能被移除。':partial?'上次未保存完，可接着下载。':''
       clear.hidden=!(partial||saved)
     }
     offline.addEventListener('toggle',async()=>{
       if(!offline.open||saveLocal.disabled)return
       try{
+        const count=await caches.has(browse)?(await (await caches.open(browse)).keys()).filter(k=>k.url!==metadata).length:0
+        clearBrowse.hidden=!count
+        clearBrowse.textContent='清除浏览缓存（'+count+' 个文件）'
         const part=await caches.has(bucket)
         const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
         const old=done&&done.headers.get('X-Reader-Mix')!=='5'
@@ -403,16 +430,22 @@
     })
     saveLocal.onclick=async()=>{
       const update=offline.dataset.ready==='yes'
-      clear.disabled=saveLocal.disabled=true
+      clearBrowse.disabled=clear.disabled=saveLocal.disabled=true
       offline.dataset.ready='no'
       msg.textContent='正在准备离线文件…'
       const controller=new AbortController()
+      pause.hidden=false
+      pause.onclick=()=>controller.abort()
       try{
-        await navigator.serviceWorker.register('sw.js',{scope:'./'})
+        await worker()
         await navigator.serviceWorker.ready
-        const res=await fetch('offline.json',{cache:'no-cache'})
+        const res=await fetch(metadata,{cache:'no-cache'})
         if(!res.ok)throw Error('manifest')
-        const paths=await res.json()
+        const edition=await res.json()
+        const paths=Object.keys(edition).filter(p=>p!=='offline.json')
+        if(!edition['index.html']||!edition['music.js'])throw Error('manifest')
+        const cached=await caches.match(metadata,{cacheName:browse})
+        const local=cached?await cached.json():{}
         const cache=await caches.open(bucket)
         const pending=paths.slice()
         let n=0
@@ -421,12 +454,19 @@
             const path=pending.shift()
             const url=new URL(path,base).href
             if(!url.startsWith(base))throw Error('path')
-            if(update||!(await cache.match(url,{ignoreVary:true}))){
+            const saved=await cache.match(url,{ignoreVary:true})
+            const revision=edition[path]
+            if(saved?.headers.get('X-Reader-Rev')!==revision){
               for(let attempt=0;;attempt++){
                 try{
-                  const file=await fetch(url,{cache:'reload',headers:{'X-Reader-Save':'1'},signal:controller.signal})
+                  const hit=local[path]===revision&&await caches.match(url,{cacheName:browse,ignoreVary:true})
+                  const file=hit||await fetch(url,{cache:'no-cache',headers:{'X-Reader-Save':'1'},signal:controller.signal})
                   if(file.status!==200||file.redirected)throw Error(path)
-                  await cache.put(url,file)
+                  const headers=new Headers(file.headers)
+                  headers.set('X-Reader-Rev',revision)
+                  headers.delete('Content-Encoding')
+                  headers.delete('Content-Length')
+                  await cache.put(url,new Response(file.body,{headers}))
                   break
                 }catch(e){
                   if(controller.signal.aborted||e.name==='QuotaExceededError'||attempt>=2)throw e
@@ -439,22 +479,37 @@
             msg.textContent=`已保存 ${n} / ${paths.length} 个文件`
           }
         }
-        await Promise.all(Array.from({length:5},download))
+        const slow=window.readerNetwork?.limited||navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType)
+        await Promise.all(Array.from({length:slow?2:5},download))
+        if(controller.signal.aborted)throw Error('paused')
         await cache.put(base+'offline.json',new Response(JSON.stringify(paths),{headers:{'X-Reader-Mix':'5'}}))
-        await cache.delete(base+'assets/vocals/tsar.mp3')
+        const retired=(await cache.keys()).filter(r=>!edition[r.url.slice(base.length)])
+        await Promise.all(retired.map(r=>cache.delete(r)))
+        navigator.serviceWorker.controller?.postMessage({type:'reader-saved',edition})
         status(true)
       }catch(e){
+        const paused=controller.signal.aborted
         controller.abort()
         status(update,true)
-        msg.textContent=e.name==='QuotaExceededError'?'设备空间不足。清理空间后可继续保存。':'未能保存全部文件。请检查网络后重试，或下载 ZIP。'
-      }finally{clear.disabled=saveLocal.disabled=false}
+        msg.textContent=paused?'已暂停。下次保存会跳过已下载的文件。':e.name==='QuotaExceededError'?'设备空间不足。清理空间后可继续保存。':'未能保存全部文件。请检查网络后重试，或下载 ZIP。'
+      }finally{
+        pause.hidden=true
+        clearBrowse.disabled=clear.disabled=saveLocal.disabled=false
+      }
+    }
+    clearBrowse.onclick=async()=>{
+      if(!confirm('清除自动缓存的页面、图片、字体和曲目？已单独保存的离线版、书签和进度会保留。'))return
+      try{
+        await caches.delete(browse)
+        clearBrowse.hidden=true
+        msg.textContent='浏览缓存已清除，继续阅读时会重新缓存。'
+      }catch{msg.textContent='清除失败，请检查浏览器存储设置。'}
     }
     clear.onclick=async()=>{
       if(!confirm('清除本书保存在浏览器中的离线文件？书签和阅读进度会保留。'))return
       try{
         await caches.delete(bucket)
-        const reg=await navigator.serviceWorker.getRegistration(base)
-        if(reg?.scope===base)await reg.unregister()
+        // 读者仍可使用自动缓存。
         status(false)
       }catch{msg.textContent='清除失败，请检查浏览器存储设置。'}
     }
@@ -803,7 +858,7 @@
   box.addEventListener('keydown',e=>e.stopPropagation())
   mini.addEventListener('click',action)
   function enter(){
-    restore()
+    const resumed=restore()
     leaving=false
     routeMusic(true)
     audio.volume=level
@@ -812,8 +867,11 @@
       levelBar.hidden=true
       levelBar.insertAdjacentHTML('afterend','<span>用设备调音量</span>')
     }
-    // If device volume cannot be lowered, leave the first play to the reader.
-    if(isOn()&&deviceControls)intent='blocked'
+    // 给音频赋 src 后再等待浏览器拦截，部分手机仍会先请求整首曲目。
+    const net=navigator.connection
+    const deferAudio=location.protocol!=='file:'&&(window.readerNetwork?.limited||net?.saveData||/2g|3g/.test(net?.effectiveType)||net?.downlink<1.6||
+      (!resumed&&navigator.getAutoplayPolicy?.('mediaelement')!=='allowed'))
+    if(isOn()&&(deviceControls||deferAudio))intent='blocked'
     showSong()
     modeText()
     levelText()

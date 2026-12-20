@@ -1,7 +1,7 @@
 'use strict'
 function sixthCover(last){
  return `<section class="hero postHero sixHero">
- <div class="art" aria-hidden="true"><img src="assets/v6/50.jpg" alt="" fetchpriority="high"></div>
+ <div class="art" aria-hidden="true"><img ${bookImage('assets/v6/50.jpg','hero')} alt=""></div>
  <div class="wrap heroIn"><div class="heroText">
  <div class="kicker"><b>第六卷</b><i></i><span>1954 — 1964</span></div>
  <h1>解冻与权力</h1><h2>赫鲁晓夫的十年</h2>
@@ -26,7 +26,7 @@ function sixthNotes(){
 function sixthClosing(){
  return `<section class="wrap postTail"><div><small>1964 — 1982　/　第七卷</small><h2>鼎盛与停滞</h2>
  <p>赫鲁晓夫下台后，中央重建工业部，又要求厂长自己算利润。下一届领导人怎样同时兑现这两项许诺？</p>
- <a href="volume-7.html">进入第七卷 ${icon('next',20)}</a></div><img src="assets/v7/57.jpg" alt="勃列日涅夫"></section>`
+ <a href="volume-7.html">进入第七卷 ${icon('next',20)}</a></div><img ${bookImage('assets/v7/57.jpg','figure')} alt="勃列日涅夫"></section>`
 }
 const sixthDesks={
  44:[2,'同一人，三种记录','翻阅埃赫的卷宗',[
