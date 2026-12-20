@@ -346,8 +346,8 @@ function route(){
  if(current.no===5&&forwardEpilogue())return
  const [type,id,mode]=location.hash.slice(1).split('/')
  const battle=type==='chapter'&&mode==='map'&&window.battleLinks&&!window.battleReader
- const wait=battle?Promise.all([readerParts.part('coast'),readerParts.part('battle')]):type==='society'?streetBook.prepare(id):null
- if(readerParts.open(battle?'战役地图':'分册',wait,route))return
+ const wait=type==='society'?streetBook.prepare(id):null
+ if(readerParts.open('分册',wait,route))return
  window.battleReader?.leave()
  if(panel.open)panel.close()
  if(activeKey)rememberScreen()
@@ -409,7 +409,11 @@ function route(){
   if(spot?.mark)jumpPassage(spot.mark)
  }
  updateProgress()
- window.battleReader?.mount(page==='chapter'?t.id:null)
+ // A bookmark may link to a map whose data has never been cached. Always show the chapter first.
+ if(battle&&page==='chapter'){
+  const layers=Promise.all([readerParts.part('coast'),readerParts.part('battle')])
+  readerParts.open('战役地图',layers,()=>window.battleReader.mount(t.id))
+ }else window.battleReader?.mount(page==='chapter'?t.id:null)
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')

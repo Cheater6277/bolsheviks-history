@@ -55,6 +55,10 @@
   },()=>{
    if(key!==active)return
    notice(name+'还没有载入。请检查网络后重试。','重试',()=>location.reload())
+   const exit=document.createElement('button')
+   exit.textContent=name==='战役地图'?'读正文':'返回目录'
+   exit.onclick=()=>location.replace(name==='战役地图'?hash.split('/map/')[0]:name==='分册'?'#society':'#countries')
+   status.append(exit)
   })
   return true
  }

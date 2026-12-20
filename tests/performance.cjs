@@ -115,6 +115,15 @@ async function check(browser,route){
     server.close()
     const offline=await visit('offline')
     assert.equal(offline.total,0)
+    if(route==='index.html#chapter/5'){
+     // A failed, never-cached map must not render a blank page or trap the reader.
+     await p.goto(server.url+'index.html#chapter/5/map/east/1')
+     await p.waitForSelector('#readingStatus button:text("读正文")')
+     assert.equal(await p.innerText(selector),title)
+     await p.tap('#readingStatus button:text("读正文")')
+     await p.waitForFunction(()=>location.hash==='#chapter/5'&&document.querySelector('#readingStatus').hidden)
+     assert.deepEqual(errors,[])
+    }
    }
   }
  }catch(e){console.error('加载测试失败',route,log.map(r=>r.name).join(' '),...errors);throw e}
