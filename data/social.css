@@ -83,3 +83,15 @@
 .timeRow div{background:var(--rule)}
 .timeRow i{display:block;height:12px;background:var(--sea);transform-origin:left}
 @media(prefers-reduced-motion:no-preference){.timeRow i{animation:clockHours .35s ease-out}@keyframes clockHours{from{transform:scaleX(.01)}}}
+.streetContents{margin:36px auto 60px;border-top:2px solid var(--sea)}
+.streetContents>b{display:block;margin:14px 0;font-size:19px}
+.streetContents a{display:grid;grid-template-columns:2em 1fr 1em;align-items:baseline;border-top:1px solid var(--rule);padding:15px 0;font:650 18px/1.55 var(--song);gap:6px}
+.streetContents small{display:block;font:400 14px/1.5 system-ui;opacity:.82;margin-top:4px}
+.streetTurn{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:8px 0;font:600 15px/1.5 system-ui}
+.streetTurn>*{padding:12px 0}
+.streetTurn button,.streetTurn a:hover,.streetContents a:hover{color:var(--sea)}
+.streetArticle .prose h3{font:700 1.16em/1.6 var(--song);margin:2em 0 .65em}
+.streetArticle .prose>span a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:520px){.streetContents a{font-size:17px;grid-template-columns:1.65em 1fr 1em}}
+.streetArticle .streetContents small{color:inherit;opacity:.78}
+.result a.streetHit{font-size:14px;padding-top:0;min-height:44px}
