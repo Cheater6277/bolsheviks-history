@@ -218,3 +218,113 @@ window.READING_NOTES.push(
  ['概念','工联意识|工联主义的意识|工联主义意识','列宁在《怎么办？》里用它指工人认识到要组织工会、同厂主斗争、争取劳动立法。他特意加了一条脚注，承认工会同样会开展政治活动。争论在于这种活动能否自行发展出改变整个社会制度的政治纲领。','v5unions'],
  ['制度','禁止党内派别|党内派别禁令','1921 年 3 月俄共（布）十大《关于党的统一》决议要求解散围绕共同纲领形成的派别，点名工人反对派、民主集中派等团体。党员还可以提出批评，要把意见维持为有组织的长期行动，风险就大得多。','v5factions']
 )
+
+Object.assign(window.NOTE_SOURCES,{
+ v6rud:["鲁坚科致苏共中央 · 1954 年 6 月 1 日","https://istmat.org/node/57854"],
+ v6osov:["鲁坚科、克鲁格洛夫、谢罗夫、戈尔舍宁关于成立复查委员会的建议 · 1954 年 3 月 19 日","https://istmat.org/node/57833"],
+ v6pos:["波斯佩洛夫委员会报告 · 1956 年 2 月 9 日","https://istmat.org/node/57975"],
+ v6eik:["赫鲁晓夫《关于个人崇拜及其后果》俄文流通本","https://grachev62.narod.ru/stalin/t16/t16_ap20.htm"],
+ v6tro:["联共（布）中央政治局关于西西伯利亚的决定 · 1937 年 6 月 28 日","https://istmat.org/node/31316"],
+ v6orl:["彼尔姆纪念协会 · 尤里·奥尔洛夫与热工实验室的党员大会","https://pmem.ru/index.php?id=8078"],
+ v6lab:["美国国家安全档案馆 · 尤里·奥尔洛夫档案选编，文件二至五","https://nsarchive.gwu.edu/briefing-book/russia-programs/2020-09-28/mourning-yuri-orlov-giant-human-rights-physics"],
+ v6poz:["波兹南地方数字档案馆 CYRYL · 六月事件与城市记忆","https://cyryl.poznan.pl/kolekcja/czerwiec-56-wydarzenia-i-pamiec-1956-1981/"],
+ v6gom:["波兰十月六十五周年 · Dzieje.pl","https://dzieje.pl/aktualnosci/pazdziernik-1956-65-rocznica"],
+ v6nag:["美国匈牙利博物馆 · 1956 年编年资料与学生十六点要求","https://magyarmuseum.org/1956/1956-chronology/"],
+ v6kad:["匈牙利国家档案馆 · 人物索引，卡达尔·亚诺什条","https://felsooktatas.oktatolapok.mnl.gov.hu/rendszervaltozas_magyarorszagon_1987_1990/tartalom/nevmutato"],
+ v6bud:["美国国家安全档案馆 · 1956 年匈牙利革命档案选编","https://nsarchive2.gwu.edu/NSAEBB/NSAEBB76/"],
+ v6raj:["匈牙利国家纪念委员会 · 拉伊克生平与重新安葬","https://letoltes.neb.hu/storage/assets/php3BrO3E.pdf#page=3"],
+ v6buc:["大布达佩斯工人中央委员会决议 · 1956 年 11 月 14 日","https://mek.oszk.hu/01900/01937/html/szerviz/dokument/kmt1114s.htm"],
+ v6ctr:["匈牙利国家纪念委员会 · 工人委员会","https://neb.hu/ismeretterjesztes/articles/show/munkastanacsok"]
+})
+window.READING_NOTES.push(
+ ['人物','鲁坚科','罗曼·鲁坚科，苏联总检察长。1954 年的政治案件复查中，他担任中央复查委员会主席，向党中央报告每次开会有多少人被平反、减刑或被驳回申诉。要查实际处理的是多少人，得留心一个卷宗有时装着十来个人的案子。','v6rud'],
+ ['制度','特别会议','这里指苏联内务和国家安全机关一度拥有的法庭之外的处分机构，俄文简称 ОСО。被告和证人不必到场。机构在 1953 年撤销，受过处分的人却还要通过另一次复查才能推翻旧决定。','v6osov'],
+ ['人物','波斯佩洛夫','彼得·波斯佩洛夫，苏共中央书记。1955 年底受命同另三人调阅国家安全机关的档案，查明十七大选出的中央委员和候补委员遭镇压的情形。他们交给主席团的报告与后来由赫鲁晓夫宣读的政治报告，是两份不同的文件。','v6pos'],
+ ['人物','罗伯特·埃赫|埃赫','曾任西西伯利亚边疆区党委书记、政治局候补委员。1937 年入选快速处理所谓暴动案件的三人小组，次年自己遭逮捕，1940 年被枪决。赫鲁晓夫在二十大报告里读了他写给斯大林的申诉。','v6tro','v6eik'],
+ ['人物','尤里·奥尔洛夫|奥尔洛夫','莫斯科核物理研究人员，1956 年因在党员大会上讨论社会主义和民主的关系被逐出实验室。二十年后参与创立莫斯科赫尔辛基小组，记录苏联政府实际履行人权承诺的情况。','v6lab','v6orl'],
+ ['机构','热工实验室','苏联科学院以这个名称掩护的一处核物理研究机构，后来成为理论与实验物理研究所。实验室内部设有政治部。要还原 1956 年的争论，可以对照科研人员的发言和政治部向中央上报的材料。','v6lab'],
+ ['地点','波兹南','波兰西部工业城市。当地有名的采盖尔斯基工厂当时以斯大林命名。1956 年 6 月 28 日，工厂队伍出门后，铁路维修、市政交通等不同单位也加入了进城的行列。','v6poz'],
+ ['人物','哥穆尔卡','弗瓦迪斯瓦夫·哥穆尔卡，曾是波兰工人党领导人，后来成为政治犯。1956 年 10 月出任波兰统一工人党第一书记。他的复出让一部分人看到摆脱苏联直接指挥的希望。他所愿意放开的群众动员却有自己的限度。','v6gom'],
+ ['人物','拉伊克·拉斯洛|拉伊克','匈牙利共产党人，曾任内务部长和外交部长。1949 年在一场政治审判后被处决。1956 年 10 月，民众为他和同案者送葬，原先公开羞辱他的国家又得公开承认死者的名誉。','v6raj'],
+ ['人物','纳吉·伊姆雷|纳吉','匈牙利共产党人，1953 年任总理时推行放松强制集体化等新政策。1956 年 10 月再度组阁，开始时试图劝散群众，后来承认多党政治、要求苏军撤走。1958 年经秘密审判被处决。文中整理工人委员会史的巴拉日·纳吉是另一人。','v6nag','v6bud'],
+ ['人物','卡达尔·亚诺什|卡达尔','匈牙利共产党人，做过内务部长，也曾在本党统治下被捕判刑。1956 年 10 月接任党的第一书记，11 月在苏联支持下组成取代纳吉内阁的政府。工业恢复期间，他的政府同工人委员会反复发生冲突。','v6kad','v6bud','v6ctr'],
+ ['机构','大布达佩斯工人中央委员会','1956 年 11 月 14 日由首都各地工人代表组成，试图以停工和复工权同新政府谈判。名字里的“大布达佩斯”限定了它声称可以代表的范围。两位主要领导人于 12 月 11 日被捕。','v6buc','v6ctr']
+)
+
+// 第六卷经济史随文注。与正文使用同一批文献，便于跨卷查阅。
+Object.assign(window.NOTE_SOURCES,{
+ v6steppe:['哈萨克斯坦国家档案馆 · 垦荒当年','https://ulttykarhiv.kz/ru/celina-kak-eto-bylo/'],
+ v6nobe:['野部公一 · 哈萨克斯坦垦荒与农业政策','https://www.jstage.jst.go.jp/article/sehs/56/4/56_KJ00002435301/_article/-char/en'],
+ v6garst:['希尔 · 玉米田里的赫鲁晓夫','https://sites.tufts.edu/fletcherrussia/files/2019/09/Jacob-Hill-Khrushchev-in-the-Cornfields.pdf#page=22'],
+ v6riazan:['戈尔利茨基 · 梁赞丑闻','https://www.researchgate.net/publication/265716221_Scandal_in_Riazan_Networks_of_Trust_and_the_Social_Dynamics_of_Deception'],
+ v6canada:['加拿大政府条约库 · 1963 年 9 月换文','https://www.treaty-accord.gc.ca/text-texte.aspx?id=100625'],
+ v6sovnarkhoz:['苏联工业和建筑业管理改组法 · 1957 年','https://meganorm.ru/mega_doc/dop1/47/postanovlenie_sovmina_sssr_ot_04_07_1957_N_752_o/0/zakon_sssr_ot_10_05_1957_o_dalneyshem_sovershenstvovanii.html'],
+ v6workdispute:['伊利诺伊大学 · 苏联劳动改革','https://seventeenmoments.web.illinois.edu/1956-2/labor-reforms/'],
+ v6labor1962:['伊利诺伊大学 · 新切尔卡斯克惨案','https://seventeenmoments.web.illinois.edu/1961-2/novocherkassk-massacre/'],
+ v6siuda:['图罗夫斯基 · 1962 年的新切尔卡斯克','https://relga.ru/articles/5245/'],
+ v6concert:['《新报》 · 罗斯托夫州委宣传部干部回忆','https://novayagazeta.ru/articles/2007/06/04/33233-problemu-reshili-zalpom']
+})
+window.READING_NOTES.push(
+ ['地点','阿克莫林斯克州','哈萨克苏维埃社会主义共和国北部的垦荒地区之一。1954 年春季，这个州一下添了二十七个国营农场。垦荒队员的家书或履历里有时会出现俄国城市的名字，因为新农场常按移民的出发地命名。','v6steppe'],
+ ['概念','休耕地|休耕','在轮作中安排土地暂时不播种，仍要进行田间管理。在干旱的草原垦区，把这些地算成闲地再摊派当年的任务，会改变下一年小麦可以利用的水分条件。','v6nobe'],
+ ['人物','罗斯韦尔·加斯特|加斯特','美国艾奥瓦州农场主和杂交玉米种子商。1955 年接待苏联农业代表团，1959 年又接待赫鲁晓夫本人。经营种子、加工设备和饲料的商业兴趣，使他愿意花工夫让冷战对手学会自己的办法。','v6garst'],
+ ['人物','阿列克谢·拉里奥诺夫|拉里奥诺夫','苏共梁赞州委第一书记。1959 年向国家交售十五万吨肉的承诺使他成为全国典型，随后展开的调查却使州委的统计制度也成了被调查的对象。地方干部的造假和中央的背书要一起考察。','v6riazan'],
+ ['概念','长吨','英制重量单位，一长吨约合 1.016 公吨。1963 年苏加粮食协议把小麦和面粉分项订货。比较合同时，既要统一重量单位，还要看合同写的是起运日期还是货物到港日期。','v6canada'],
+ ['机构','国民经济委员会|совнархоз','1957 年改组后，这类委员会在一个经济行政区内管理多个行业。行政区由加盟共和国最高苏维埃划定，委员会由共和国部长会议组建，并不由辖区工厂的工人推选。','v6sovnarkhoz'],
+ ['机构','劳动争议委员会','1957 年新程序下处理劳动争议的企业机构，管理方和工会代表人数相同。一个工人的工钱有没有算错，可以交它处理。决定今后全厂采用哪一套定额，还牵涉集体协商的权力。','v6workdispute'],
+ ['地点','新切尔卡斯克','顿河地区的工业城市。1962 年六月，食品提价与电力机车厂的定额调整相遇，停工从工厂扩展到城区。示威者在市中心遭到枪击，此事长期未见于苏联报刊。','v6labor1962'],
+ ['人物','彼得·休达|休达','电力机车厂钳工。他担心冲击政府机关引发流血，建议先商定诉求、游行进城。六月二日天亮时他已被捕。关于他劝说工人保持克制的细节，后来也有当时一名调查人员的回忆。','v6siuda'],
+ ['人物','库罗奇金','1962 年任新切尔卡斯克电力机车制造厂厂长。几种叙述都提到他用馅饼回应工人的食品负担问题，具体措辞各有不同。这番话在厂里怎样流传，比后来能否复原每一个字更有把握。','v6concert','v6labor1962']
+)
+
+// 第六卷 · 中苏同盟与古巴导弹危机
+Object.assign(window.NOTE_SOURCES,{
+ v6yudin:['潘佐夫、皮沃瓦罗夫 · 赫鲁晓夫与毛泽东的秘密谈判','https://www.wilsoncenter.org/publication/secret-negotiations-ns-khrushchev-and-mao-zedong-july-august-1958'],
+ v6ansteel:['复旦大学 · 一五时期的中苏经济合作','https://fddi.fudan.edu.cn/03/93/c18987a263059/page.htm'],
+ v6nie:['聂荣臻与 1961 年的攻关报告','https://www.cqzx.gov.cn/web/article/1437105617131499520/web/content_1437105617131499520.html'],
+ v6islets:['美国国务院历史办公室 · 两次台海危机','https://history.state.gov/milestones/1953-1960/taiwan-strait-crises'],
+ v6bucharest:['中方回述布加勒斯特会议 · 1963 年','https://www.marxists.org/subject/china/documents/polemic/cpsu.htm'],
+ v6openletter:['苏联共产党中央委员会公开信 · 1963 年','https://www.marxists.org/history/international/comintern/sino-soviet-split/cpsu/openletter.htm'],
+ v6bay:['美国国务院历史办公室 · 猪湾登陆','https://history.state.gov/milestones/1961-1968/bay-of-pigs'],
+ v6mongoose:['美国国家安全档案馆 · 猫鼬行动','https://nsarchive.gwu.edu/briefing-book/cuba/2019-10-03/kennedy-cuba-operation-mongoose'],
+ v6brothers:['美国国家安全档案馆 · 赫鲁晓夫会见卡斯特罗兄弟','https://nsarchive.gwu.edu/briefing-book/russia-programs-cuba-cuban-missile-crisis/2022-10-14/getting-know-cubans-khrushchev'],
+ v6archipov:['美国国家安全档案馆 · 潜艇人员口述与美军航海日志','https://nsarchive.gwu.edu/briefing-book/russia-programs/2022-10-03/soviet-submarines-nuclear-torpedoes-cuban-missile-crisis'],
+ v6dobrynin:['多勃雷宁 1962 年 10 月 27 日的电报','https://nsarchive.gwu.edu/document/29362-document-1-soviet-embassy-telegram-soviet-foreign-ministry-ambassador-dobrynin']
+})
+window.READING_NOTES.push(
+ ['人物','尤金','帕维尔·尤金，1958 年任苏联驻华大使。那年夏天他回苏联休假，赫鲁晓夫让他带着海军合作的口信回中国。后人讨论他有没有传错话，困难在于他同毛泽东谈话的材料比他在莫斯科接受口头委托时的材料多。','v6yudin'],
+ ['机构','鞍山钢铁公司|鞍钢','辽宁鞍山的钢铁联合企业。苏联援助的工程里有炼铁高炉和轧钢车间。对赴苏实习的中国人，轮流在各岗位跟班操作和学会俄语同样重要。后来东北又向别的地区派出技术人员。','v6ansteel'],
+ ['人物','聂荣臻','负责组织中国国防尖端技术研究的军队领导人。1957 年赴苏谈技术援助。到 1961 年国内经济困难时，他向中央提出保留导弹、原子弹等少数重点项目，并给出可能需要的年限。','v6nie'],
+ ['地点','金门','厦门近旁的岛屿，1949 年以后仍由国民党方面驻军。岛离大陆炮兵阵地近，离承担补给的台湾远。危机中，从台湾来的补给船能开到离岛还有多远的地方，牵动美国护航舰只是否卷入战斗。','v6islets'],
+ ['事件','布加勒斯特会议','1960 年 6 月，各国党代表借罗马尼亚工人党代表大会之机开会。莫斯科后来称它是党际讨论，北京则质疑会前散发批评材料却没有留下从容准备答辩的时间。','v6bucharest','v6openletter'],
+ ['人物','菲德尔·卡斯特罗|卡斯特罗','1959 年古巴革命胜利后出任总理。弟弟劳尔负责国防。兄弟俩在 1960 年先后会见赫鲁晓夫，劳尔细问防卫援助，菲德尔同他在纽约会面。两年后承担部署风险的古巴，未能同美苏一起决定撤弹条件。','v6brothers'],
+ ['事件','猪湾登陆|猪湾','1961 年 4 月，美方组织训练的古巴流亡者在古巴南岸登陆，意在推翻卡斯特罗政府。这支代号为 2506 旅的队伍在几天内便遭到古巴军队的打击而溃败。此后双方都担心，下一次进攻的规模可能更大。','v6bay'],
+ ['行动','猫鼬','猪湾失利后美国政府推动的对古巴秘密行动的代号。中情局和国防部等部门参与制定渗透、搜集情报和破坏等方案。档案中有计划、批准和执行等不同层次，不能把每个设想都算作已实施的行动。','v6mongoose'],
+ ['人物','阿尔希波夫','苏联海军第 69 潜艇支队参谋长。1962 年 10 月 27 日他和 B-59 号艇长一同上了指挥台。三十多年后，他在会议上讲过当夜的灯光和飞机。研究此事还可将他的叙述同美舰的值班日志相校。','v6archipov'],
+ ['人物','多勃雷宁','阿纳托利·多勃雷宁，危机时任苏联驻美国大使。1962 年 10 月 27 日，他把罗伯特·肯尼迪关于土耳其境内导弹的口头答复发回莫斯科。今天核对这一秘密安排，电报是关键证据之一。','v6dobrynin']
+)
+
+Object.assign(window.NOTE_SOURCES,{
+ "v6posts": [
+  "亚历山大·季托夫《赫鲁晓夫时期中央与地方关系中的党务机关部》",
+  "https://personalpages.manchester.ac.uk/staff/yoram.gorlizki/sovietprovinces/documents/Titov.Manchester.Dept.Party.Organs.paper.Sep.pdf#page=8"
+ ],
+ "v6state": [
+  "《苏联共产党纲领》· 1961 年，英译本第 104 至 105 页",
+  "https://www.marxists.org/history/ussr/cpsu/1961/3rd-cpsu-program.pdf#page=53"
+ ],
+ "v6meeting": [
+  "《关于赫鲁晓夫同志》· 1964 年 10 月 13 至 14 日，中央主席团第 164 号会议文件",
+  "https://diletant.media/articles/35900700/"
+ ],
+ "v6journal": [
+  "索尔仁尼琴家属访谈 · 《伊万·杰尼索维奇的一天》的发表经过",
+  "https://solzhenitsyn.ru/interview/?ELEMENT_ID=1518"
+ ]
+})
+window.READING_NOTES.push(
+ ['制度','职务名册|номенклатура','俄语 номенклатура 原指按任免权限编成的职位清单，也逐渐指担任这些职务的人。查一位工会负责人如何产生，要看工会的选举办法，也要查提名事先须经哪一级党委同意。','v6posts'],
+ ['概念','全民国家','1961 年苏共纲领宣称，无产阶级专政在国内已完成任务，国家转而代表全体人民，同时仍由工人阶级起领导作用。这两句连起来读，才看得出争论所在。工人与管理者利益不一致时，由谁来认定共同利益？','v6state'],
+ ['人物','苏斯洛夫','米哈伊尔·苏斯洛夫，苏共中央书记、中央主席团成员，长期负责意识形态工作。1964 年 10 月，主席团和书记处推他到中央全会陈述对赫鲁晓夫的批评。','v6meeting'],
+ ['人物','特瓦尔多夫斯基','亚历山大·特瓦尔多夫斯基，苏联诗人、《新世界》主编。他为索尔仁尼琴写劳改营生活的小说向最高领导层争取发表许可。小说于 1962 年 11 月刊出后，有读者请作者帮忙找寻失踪的家属。','v6journal']
+)

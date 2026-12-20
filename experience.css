@@ -533,3 +533,32 @@ body.inArticle :is(.original,.clue,.pairGrid) blockquote[lang=ru]{font-size:calc
 @media(max-width:485px){.top .tools [data-action="saved"]{display:none}.top .tools{gap:3px}}
 @media(max-width:365px){.top .brand img{display:none}.top .tools{gap:0}.top .volumes [data-no]{width:26px}}
 @media(min-width:641px) and (max-width:715px){.top .series{gap:9px}.top .volumes>*{padding-inline:5px}}
+
+/* 六卷入口在窄屏保留卷号，目录仍提供完整书名。 */
+.stages{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1390px) and (min-width:641px){
+ .top .volumes [data-no]{font-size:0;letter-spacing:0;padding:0;width:34px}
+ .top .volumes [data-no]:after{content:attr(data-no);font-size:14px}
+}
+@media(min-width:1391px) and (max-width:1620px){.top .volumes>*{padding-inline:6px}.top .brand span{display:none}}
+@media(max-width:740px){
+ .top .tools [data-action="saved"]{display:none}
+ .top .volumes [data-no]{width:30px}
+ .stages{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.2em}
+}
+@media(max-width:485px){
+ .top .brand img{display:none}
+ .top .series{gap:8px}
+ .top .volumes [data-no]{width:28px}
+ .top .tools{gap:0}
+ .top .tools button{width:33px}
+}
+@media(max-width:355px){
+ .top .volumes [data-no]{width:24px}
+ .top .series{gap:2px}
+ .top .brand strong{letter-spacing:0}
+ .top .volumes [data-no]:after{font-size:13px}
+ .top .brand strong{font-size:14px}
+ .top .tools button{width:31px}
+}
+@media(min-width:721px){.volumeArguments>a:last-child:nth-child(even){grid-column:auto}}
