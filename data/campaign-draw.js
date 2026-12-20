@@ -30,13 +30,14 @@ window.battleChart=(()=>{
  function stroke(ctx,color,width,dash=[]){
   ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
  }
- function terrain(ctx,w,h,cam,small){
+ function terrain(ctx,w,h,cam,small,historical=false){
   const {k,x,y,cos}=cam
   const point=pixel(cam,w,h)
   const preserve='#efe6cf',ocean='#b0c9c7'
   const dx=w/(2*cos*k),dy=h/(2*k)
-  ctx.fillStyle=ocean;ctx.fillRect(0,0,w,h)
+  ctx.fillStyle=historical?preserve:ocean;ctx.fillRect(0,0,w,h)
   ctx.save()
+  if(!historical){
   ctx.translate(w/2-k*x*cos,h/2+y*k)
   ctx.scale(k*cos/100,k/100)
   ctx.fillStyle=preserve
@@ -53,6 +54,7 @@ window.battleChart=(()=>{
     ctx.strokeStyle='#76a4ac';ctx.stroke(r.path)
    }
   }
+  }
   ctx.restore()
   const interval=[.01,.025,.05,.1,.25,.5,1,2,5,10,20,45,90].find(v=>v*k*cos>=(small?24:50))||90
   ctx.beginPath()
@@ -65,7 +67,7 @@ window.battleChart=(()=>{
    ctx.moveTo(0,top);ctx.lineTo(w,top)
   }
   stroke(ctx,'#76624536',.8)
-  if(small)return
+  if(small||historical)return
   ctx.textAlign='center';ctx.fillStyle='#39666f';ctx.font='italic 12px system-ui'
   const printed=[]
   for(const [s,lon,lat] of guide){
@@ -119,10 +121,23 @@ window.battleChart=(()=>{
    }
    ctx.restore()
   }
-  for(const line of frame.front){
+  for(const [i,line] of frame.front.entries()){
+   ctx.save()
+   ctx.globalAlpha=frame.opacity?.[i]??1
    path(ctx,line.map(point))
+   if(frame.opacity&&window.operationAtlas.closed(line)){
+    ctx.save()
+    ctx.clip()
+    ctx.fillStyle='#8a512415';ctx.fillRect(0,0,w,h)
+    ctx.beginPath()
+    for(let x=-h;x<w;x+=8){ctx.moveTo(x,h);ctx.lineTo(x+h,0)}
+    stroke(ctx,'#57381555',1.2)
+    ctx.restore()
+    path(ctx,line.map(point))
+   }
    stroke(ctx,'#fff7e6ce',thickness*2.2)
    stroke(ctx,'#393427',thickness*.78,[7,4])
+   ctx.restore()
   }
   for(const [i,[side,route]] of frame.moves.entries()){
    ctx.save()
