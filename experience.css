@@ -516,3 +516,9 @@ body.inArticle :is(.original,.clue,.pairGrid) blockquote[lang=ru]{font-size:calc
 .library .pairStart{max-width:100%}
 @media(max-width:900px){.secondaryGateways nav{grid-template-columns:repeat(2,minmax(0,1fr))}.secondaryGateways nav a{padding:11px 9px;font-size:14px;gap:4px}}
 @media(max-width:370px){.library .pairStart{gap:4px;font-size:13px}}
+
+.soundChoices{display:flex;flex-wrap:wrap;gap:10px;margin-block:24px 32px}
+.soundChoices button{display:flex;align-items:center;background:transparent;color:inherit;cursor:pointer;border:1px solid currentColor;margin:0;padding:12px 18px;min-height:46px;gap:8px;justify-content:center;font:600 16px/1.55 var(--sans,sans-serif)}
+.soundChoices [data-vocal-play]{color:#fff;background:#a53124;border-color:transparent}
+.soundChoices [data-vocal-play]:hover{background:#88261c}
+@media(max-width:420px){.soundChoices button{font-size:15px;padding-inline:10px;flex:auto}}

@@ -25,7 +25,7 @@ async function read(request, path) {
   // An older saved edition has MP3s with the same paths. Keep those files
   // available offline, but prefer the new masters online until re-saved.
   const manifest=path.startsWith('assets/music/')&&await caches.match(base+'offline.json',{cacheName:bucket})
-  if (!path.startsWith('assets/') || (manifest&&manifest.headers.get('X-Reader-Mix')!=='2')) {
+  if (!path.startsWith('assets/') || (manifest&&!['2','3'].includes(manifest.headers.get('X-Reader-Mix')))) {
     try {
       const live = await fetch(request)
       if (live.ok || live.status < 500) return live

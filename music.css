@@ -246,3 +246,14 @@ dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px 
  .gramInside .gramNow h3{font-size:19px}
 }
 
+
+.gramVocal{display:inline-block;font:500 12px/1.45 var(--sans,sans-serif);color:#f5c293;letter-spacing:.02em;vertical-align:1px;margin-inline-start:.65em}
+.gramVolume{min-width:0}
+.gramVolume input[type=range]{min-width:30px;max-width:100%;flex-shrink:1}
+.gramEditions{flex-shrink:0}
+.gramEditions button:not(:first-child):not(:last-child):before{border-radius:0}
+.gramVolume span{overflow-wrap:anywhere}
+@media(max-width:400px){
+ .gram .gramEditions button{min-width:50px;padding-inline:6px}
+ .gramVolume span{font-size:12px;max-width:6em}
+}
