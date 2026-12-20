@@ -66,10 +66,10 @@ function afterReading(c){
  const topics=ESSAYS.filter(e=>e.chapters.includes(id))
  const card=(s,i)=>{
   const refs=[...new Set([...(i?[]:[c.lead]),...s.body].flatMap(p=>Array.from(p.matchAll(/\[(\d+)\]/g),m=>'p'+id+'n'+m[1])))]
-  const records=c.documents.flatMap((d,j)=>refs.includes('p'+id+'n'+d.ref)?[c.docs[j]]:[])
-  return `<section class="prose"><h2 data-serial="${pad(i+1)}">${esc(s.title)}</h2>${join(s.body,p=>'<p>'+postText(c,p)+'</p>')}
-  ${sources(refs.join(' '))}</section>${records.length?'<div class="postRecords">'+join(records,k=>'<a href="#doc/'+k+'">'+icon('book',17)+'<span>'+esc(get('doc',k).title)+'</span>'+icon('open',15)+'</a>')+'</div>':''}
-  ${id===51&&s.title.includes('从矿井到平台')?postCalc():current.no===6?sixthExercise(c,i):''}`
+  const records=c.documents.flatMap((d,j)=>!d.part&&refs.includes('p'+id+'n'+d.ref)?[c.docs[j]]:[])
+  return `<section class="prose" data-endpart="${i+1}"><h2 data-serial="${pad(i+1)}">${esc(s.title)}</h2>${join(s.body,p=>'<p>'+postText(c,p)+'</p>')}
+  ${id===51?closingTexts(c,i):''}${sources(refs.join(' '))}</section>${records.length?'<div class="postRecords">'+join(records,k=>'<a href="#doc/'+k+'">'+icon('book',17)+'<span>'+esc(get('doc',k).title)+'</span>'+icon('open',15)+'</a>')+'</div>':''}
+  ${s.worktime?postCalc():current.no===6?sixthExercise(c,i):''}`
  }
  return `<article class="reading wrap postRead">
  ${topActions('chapter',c)}
@@ -77,6 +77,7 @@ function afterReading(c){
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
  <div class="measure"><nav class="pageTurns" aria-label="翻章"><a href="${prev}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="本章小节目录"><span>第 ${id} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextURL}">${nextLabel}${icon('next',16)}</a></nav>
  <p class="lead">${postText(c,c.lead)}</p>
+ ${id===51?closingGuide():''}
  ${join(c.sections,card)}
  <nav class="endNav" aria-label="接续主线"><a href="${prev}">${icon('prev',18)}${prevLabel}</a><a href="${nextURL}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'从革命到解冻年代'}</span>${icon('next',22)}</a></nav>
  ${window.historyScenes.render('chapter',id)}

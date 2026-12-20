@@ -35,3 +35,26 @@
  .seatSheet i{transition:background .28s}
  @keyframes deskShow{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
 }
+
+/* 终章的阅读路径与逐节短引。 */
+.closingGuide{margin:1.8em 0 2.2em;border-block:1px solid var(--stroke);padding:.85em 0}
+.closingGuide p{font:14px/1.85 system-ui,sans-serif;color:var(--soft);margin:.45em 0}
+.closingGuide summary,.closingGuide button{font:16px/1.6 system-ui,sans-serif;padding:.55em 0;color:var(--paper)}
+.closingGuide button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-top:1px solid var(--stroke)}
+.closingGuide button span{font-family:var(--roman);color:var(--light)}
+.closingGuide button svg{margin-left:auto;flex:none}
+.closingTexts{margin-top:1.1em}
+.closeReading{border-block-start:1px solid var(--stroke);font-family:system-ui,sans-serif}
+.closeReading summary{display:flex;align-items:baseline;gap:12px;list-style:none;letter-spacing:0;font:15px/1.75 system-ui,sans-serif;color:var(--paper);padding:.9em 0}
+.closeReading summary::-webkit-details-marker{display:none}
+.closeReading b,.closeReading small,.closeReading a{font:14px/1.7 system-ui,sans-serif;color:var(--light)}
+.closeReading b{white-space:nowrap}
+.closeReading svg{flex:none;align-self:center;margin-left:auto}
+.closeReading[open] summary svg{transform:rotate(180deg)}
+.closeReading>div{padding:1em 1.1em 1.35em;border-inline-start:2px solid var(--light);background:#8881;overflow-wrap:anywhere}
+.closeReading blockquote{margin:.35em 0 .85em;font:1em/1.72 var(--roman),var(--song)}
+.closeReading blockquote[lang=fr],.closeReading blockquote[lang=en],.closeReading blockquote[lang=de]{font-style:italic}
+.postRead .prose .closeReading p{font: .91em/1.9 var(--song);color:var(--soft);margin:0 0 .6em}
+.closeReading a{display:inline-flex;align-items:center;gap:.5em;min-height:42px}
+.closeReading summary:hover,.closingGuide button:hover{color:var(--light)}
+@media(max-width:520px){.closeReading summary{font-size:14px;gap:9px}.closeReading>div{padding:.85em}.closingGuide button{font-size:15px}}
