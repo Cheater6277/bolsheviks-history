@@ -33,6 +33,7 @@
     <a href="${url(b)}"><img src="${photo(b).src}" alt="" loading="lazy"><div><span>本卷选读　/　${b.name}</span><h3>${esc(b.title)}</h3></div></a>
    </div>`
  }
+ const atlas=(id='detail-kursk')=>`<a class="fieldCover" href="data/field.html#${id}"><div><small>1915 — 1945　/　20 组交互战图</small><b>战地地图室</b><small>沿时间轴追踪战线、番号与补给</small></div><i>↗</i></a>`
  function index(group){
   const i=Number(group)-1, selection=shelves[i]?books.filter(b=>b.shelf===i):books
   const cover=findEntry('photo','v4-water')
@@ -42,6 +43,7 @@
     <p>列宁格勒解围以后，妮娜回到家门前。房里已经住进了别人。她的妹妹塔尼娅留下过一本日记，市里还留着一本住户登记簿。两本册子记下了这个家不同的结局。</p>
     <a href="#society/housing">从这间房读起　→</a></div>
     <a href="${nodeUrl(cover)}"><img src="${cover.src}" alt="${esc(cover.title)}"><small>${esc(cover.title)}　·　${esc(cover.date)} ↗</small></a></header>
+   ${!shelves[i]||i===3?atlas():''}
    <nav aria-label="按题材选择">${['全部',...shelves.map(s=>s[0])].map((s,j)=>`<a ${(shelves[i]?i+1:0)===j?'aria-current="page"':''} href="#society${j?'/shelf/'+j:''}">${s}</a>`).join('')}</nav>
    <div class="streetList">${selection.map(b=>`<a href="${url(b)}"><img alt="" loading="lazy" src="${photo(b).src}"><div><span>${pad(books.indexOf(b)+1)}　/　${b.name}　·　${b.sections.length} 章</span><h2>${esc(b.title)}</h2><p>${esc(b.lead)}</p></div></a>`).join('')}</div></div>`
  }
@@ -95,6 +97,7 @@
     <header><span>${pad(i+1)}　/　${b.name}　·　${b.sections.length} 章　·　约 ${Math.ceil(b.sections.flatMap(s=>s.body).join('').length/280)} 分钟</span><h1>${esc(b.title)}</h1></header>
     <p class="lead">${esc(b.lead)}</p>
     <figure><a href="${nodeUrl(pic)}"><img src="${pic.src}" alt="${esc(pic.title)}"><figcaption>资料图　/　${esc(pic.title)}　${esc(pic.date)}　↗</figcaption></a></figure>
+    ${['army','navy','air','mobilization'].includes(b.id)?atlas(({navy:'detail-ladoga',air:'stalingrad',mobilization:'barbarossa'})[b.id]):''}
     <nav class="streetContents" aria-label="本册目录"><b>本册目录</b>${toc}</nav>
     ${streetPlates.land(b)}${b.sections.map(chapter).join('')}
     <section class="streetBack"><h2>回到主线</h2>${b.traces.slice().sort((x,y)=>x.chapter-y.chapter).map(t=>{const c=chapterEntry(t.chapter);return `<a href="${nodeUrl(c)}/street-${id}">第 ${pad(c.id)} 章　${esc(c.title)}　↗</a>`}).join('')}</section>

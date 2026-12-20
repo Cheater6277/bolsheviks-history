@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>战地地图室 · 人间苏联</title>
+<link rel="stylesheet" href="field.css">
+</head><body>
+<header><a href="../index.html#society/army" id="back">← 军事册</a><b>战地地图室</b>
+<select id="choose" aria-label="切换战役"></select></header>
+<main>
+<section id="mapPanel" aria-label="战役地图与时间轴">
+<div id="stage">
+<canvas tabindex="0" aria-label="战场，方向键平移，加减号缩放。可在下方选择部队。"></canvas>
+<div class="stamp"><span>▲ 北</span> <time></time><strong id="phase" aria-live="polite"></strong></div>
+<div id="tools">
+<button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button>
+<button id="home" aria-label="战场复位">复位</button><button id="wide" aria-pressed="false">大图</button>
+</div>
+<div id="peek" hidden><button aria-label="关闭选中详情">×</button><div></div></div>
+</div>
+<nav aria-label="切换图层" id="layers">
+<button data-layer="unit">番号</button><button data-layer="move">行动</button><button data-layer="front">战线</button><button data-layer="supply">后勤</button><button data-layer="border">国界</button><button data-layer="compare">上期</button>
+</nav>
+<div id="clock">
+<div><button id="play" aria-label="自动播放">▶</button><input type="range" aria-label="阶段时间轴" min="0" value="0"><output></output></div>
+<div><button id="prev" aria-label="上一阶段">‹</button><select id="when" aria-label="选择日期"></select><button id="next" aria-label="下一阶段">›</button></div>
+</div>
+</section>
+<article>
+<div class="kicker"></div>
+<h1></h1>
+<p id="sides"></p>
+<div id="dispatch"></div>
+<details id="key"><summary>读图说明与疆界依据</summary>
+<p>北向上，局部等距圆柱投影，比例尺按中心纬度估算。国界取本阶段起始日期，季度或月份按首日取图。紫色虚线为历史政治边界，黑色折线标示有记录的接触地段，灰色虚线可对照上期，缺少连续战线时改示上期行动方向。波兰在 1939 年遭德苏分割占领后仍保留战前法理轮廓。苏德战争初期，部队接触位置与这条线有明显距离。</p>
+<p>方框为部队所在地区，圆点为城镇。箭头表示该阶段的进退方向，绿色虚线表示运输联系或通道，包括被阻断的部分。点开线路看状态。位置按地名和作战方向概绘，放大后不具备街道、单兵或逐日测绘精度。兵力按原资料注明日期和范围。各期长短不同，播放速度不代表行军速度。</p>
+<p id="credits"></p></details>
+<a id="reader"></a>
+</article>
+</main>
+<script src="period-geography.js"></script>
+<script src="period-map.js"></script>
+<script src="coastline.js"></script>
+<script src="campaign-water.js"></script>
+<script src="campaign-draw.js"></script>
+<script src="campaign-west.js"></script>
+<script src="campaign-brest.js"></script>
+<script src="campaign-civil.js"></script>
+<script src="campaign-1941.js"></script>
+<script src="campaign-1945.js"></script>
+<script src="operations-moscow.js"></script>
+<script src="operations-stalingrad.js"></script>
+<script src="field-east.js"></script>
+<script src="field-north.js"></script>
+<script src="field-history.js"></script>
+<script src="field.js"></script>
+</body></html>

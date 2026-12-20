@@ -101,9 +101,9 @@
 .streetPlate{background:var(--note);color:inherit;padding:clamp(14px,3vw,28px);border-top:2px solid var(--sea);font:400 16px/1.7 system-ui}
 .streetPlate>small{color:var(--sea);letter-spacing:.07em}
 .streetPlate>strong{display:block;font:700 1.3em/1.45 var(--song);margin:.4em 0 .8em}
-.streetPlate svg{display:block;background:#2b4852;width:100%;margin-bottom:10px}
-.streetPlate text{fill:#122422;stroke:#f8f4e7;stroke-width:3;paint-order:stroke;font:700 12px system-ui}
-.streetBeacon{fill:#b33528;stroke:#fef1df;stroke-width:2}
+
+
+
 .streetPlate button{font:600 15px system-ui;border:1px solid var(--rule);margin:3px 5px 5px 0;padding:8px 12px;min-height:44px}
 .streetPlate button[aria-pressed=true]{color:var(--note);background:var(--sea)}
 .streetPlate footer{border-top:1px solid var(--rule);padding:10px 0 0;margin-top:10px;opacity:.86;font-size:14px;line-height:1.7;text-align:left}
@@ -113,14 +113,40 @@
 .streetBars i{display:block;height:13px;width:var(--w);min-width:2px;background:var(--sea);transform-origin:left}
 .streetBars output{text-align:right;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:no-preference){
- .streetBeacon{transition:cx .38s ease,cy .38s ease}
+
  .streetBars i{animation:streetGrow .55s ease-out}
  @keyframes streetGrow{from{transform:scaleX(.02)}}
 }
 .streetPlate[data-bars="diplomacy6"] .streetBars>div{grid-template-columns:5.2em 1fr 5.3em}
-.streetPlate svg text{font-size:13px}
+
 .streetArticle .streetOutline{border-block:1px solid var(--rule);font:500 15px/1.6 system-ui;margin:16px 0 24px}
 .streetOutline summary,.streetOutline button{padding:12px 0;min-height:46px;color:var(--sea)}
 .streetOutline button{display:block;width:100%;text-align:left;border-top:1px solid var(--rule);color:inherit}
 .streetOutline button:hover{color:var(--sea)}
 .streetArticle .prose h3{scroll-margin-top:90px}
+
+dialog.fieldDialog{position:fixed;inset:0;width:100%;height:100dvh;max-height:none;max-width:none;padding:0;margin:0;border:0;background:#f7f2e7}
+.fieldDialog iframe{display:block;width:100%;height:100%;border:0}
+body:has(.fieldDialog[open]){overflow:hidden}
+period-plate{display:block;font:16px/1.65 system-ui;text-align:left}
+.eraBar{display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14px}
+.eraBar select{background:var(--note);color:inherit;font:600 16px system-ui;border:1px solid var(--rule);min-height:44px;padding:0 4px}
+.eraSurface{position:relative;margin:8px 0}
+.eraSurface canvas{display:block;width:100%;height:clamp(285px,45vw,400px);touch-action:pan-y pinch-zoom;cursor:crosshair}
+.eraSurface>div{position:absolute;right:5px;top:5px}
+.streetPlate .eraSurface button{display:block;width:44px;height:44px;padding:0;border:0;margin:0 0 2px;background:#203937ed;color:white;font:16px system-ui}
+.eraSurface output{position:absolute;left:5px;top:5px;pointer-events:none;background:#fff9e8df;color:#213938;padding:3px 6px;font:600 13px system-ui;max-width:70%}
+.eraNote{font-size:14px;border-left:2px solid var(--sea);padding-left:12px;margin:10px 0}
+dialog.eraDialog{box-sizing:border-box;width:100%;max-width:none;height:100dvh;max-height:none;color:inherit;background:var(--note);border:0;padding:12px;overflow:auto;overscroll-behavior:contain}
+.eraDialog canvas{height:max(255px,calc(100dvh - 236px));touch-action:none;cursor:grab}
+.eraDialog canvas:active{cursor:grabbing}
+body:has(dialog.eraDialog[open]){overflow:hidden}
+.streetPlate footer a,.toField{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+.toField{display:inline-block;padding:10px 0;font:600 16px/1.6 system-ui}
+.fieldCover{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:18px 5%;background:#203937;color:#fff6df!important;position:relative;overflow:hidden;margin:20px 0}
+.fieldCover:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#203937 28%,transparent),url('../assets/social-berlin.jpg') center 49% / cover;mix-blend-mode:luminosity;opacity:.4}
+.fieldCover>*{position:relative}
+.fieldCover b{font:700 clamp(21px,3vw,30px) var(--song);display:block}
+.fieldCover small{display:block;font:14px/1.5 system-ui;margin:4px 0;color:#d3e8dc}
+.fieldCover i{font:32px system-ui}
+@media(max-width:400px){.streetPlate .eraBar button{padding:6px;margin-right:0;font-size:14px}.streetPlate[data-atlas]{margin-inline:-7px;padding-inline:8px}}

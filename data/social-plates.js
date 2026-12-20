@@ -69,25 +69,139 @@
   const [title,unit,rows,note]=charts[id],max=Math.max(...rows.map(r=>r[1]))
   return `<aside class="streetPlate" data-bars="${id}"><small>数字档案　/　${unit}</small><strong>${title}</strong><div class="streetBars">${rows.map(([name,value])=>`<div><b>${name}</b><i style="--w:${100*value/max}%"></i><output>${value.toLocaleString('zh-CN')}</output></div>`).join('')}</div><button data-ratio aria-pressed="false">按首项比例比较</button><footer>${note}</footer></aside>`
  }
- function graticule(cx,cy,sx,sy){
-  const step=[1,2,5,10,15,30,45].find(n=>n*sx>32)||60
-  let path=''
-  for(let lon=-180;lon<=180;lon+=step){
-   const x=180+(lon-cx)*sx
-   if(x>0&&x<360)path+='M'+x+' 0V180'
-  }
-  for(let lat=-90;lat<=90;lat+=step){
-   const y=90+(-lat-cy)*sy
-   if(y>0&&y<180)path+='M0 '+y+'H360'
-  }
-  return `<path d="${path}" fill="none" stroke="#f8f4e7" opacity=".45" stroke-dasharray="3 3"/><path d="M16 8L10 27L16 22L22 27Z" fill="#223631" stroke="#fff"/><text x="16" y="42" text-anchor="middle">北</text>`
+ const dates={
+  science1:['1914-07-01','大战前的俄国。这里用城市标记试验站服务的区域。'],
+  refugees2:['1915-08-01','按帝俄疆域读向东迁移。塔什干当时属突厥斯坦总督辖区。'],
+  civil2:['1933-05-01','改乘驳船的地方仍在苏联境内。国家边界没有显示出强制迁移的距离。'],
+  party3:['1935-06-01','两处党组织在同一国家内进行审查。'],
+  ideology3:['1933-04-01','限制居住区是国内行政措施，地图上的边线不表示户籍限制。'],
+  comintern1:['1920-12-25','巴黎和图尔同属法兰西第三共和国。'],
+  diplomacy1:['1922-07-05','以难民证件协定时为准。对照 1918 年，留意布列斯特所处的国家发生了什么变化。'],
+  diplomacy3:['1939-08-22','波兰境内的维尔纳和利沃夫是谈判的关键。向后切到 1945 年 5 月，可见战后边界。'],
+  diplomacy4:['1942-07-04','PQ 17 遭袭时挪威在德国占领下，法理国界没有表示沿海的德军基地。'],
+  diplomacy7:['1948-06-24','柏林由四国分区占领。德国苏占区与西部占领区分列，未细分柏林市内四区和空中走廊。'],
+  intel2:['1941-06-21','德军已经占领波兰西部，苏联控制东部。图中仍可见战前波兰轮廓。'],
+  intel4:['1947-06-01','选取战后机构合并时期，古琴科出走发生在此之前。'],
+  army5:['1944-06-24','当天德军仍控制博布鲁伊斯克。要看两翼如何推进，打开下方战役图。'],
+  air2:['1925-04-15','魏玛德国与苏联不接壤。观察两国之间的波兰与东普鲁士。'],
+  navy3:['1942-01-01','拉多加湖西岸的疆界在冬季战争后改变。冰上车队的通道另见战役图。'],
+  tax3:['1942-01-01','围城时的通行条件由前线决定，行政联系依旧通向首都。'],
+  industry1:['1929-05-31','跨洋的合同连起两座工业城市。缩放后点地名定位。'],
+  agriculture3:['1933-01-01','哈尔科夫在乌克兰苏维埃社会主义共和国境内。图中只画苏联对外国界。'],
+  school6:['1949-01-01','以战后普及七年教育时为准，三个地点对应不同年代的办学经历。'],
+  cinema1:['1926-07-01','按萨马拉流动放映时期显示。'],
+  comintern6:['1947-10-01','贝尔格莱德为南斯拉夫首都。1948 年两党关系破裂时，国界并未随之改动。'],
+  housing4:['1942-02-01','湖上撤离要衔接两岸交通。参看拉多加湖战图中的冰路。']
  }
+ const battles={army5:'detail-bobruisk',navy3:'detail-ladoga',tax3:'detail-ladoga',housing4:'detail-ladoga',refugees2:'retreat',diplomacy1:'brest',intel2:'barbarossa',diplomacy7:'detail-berlin'}
+ const m=window.periodMap
+ let shore
  function map(id){
-  const [title,...steps]=maps[id],names=steps.map(s=>s.split('|')[0]),coords=names.map(n=>points[n]),xs=coords.map(c=>c[0]),ys=coords.map(c=>-c[1])
-  const center=a=>(Math.max(...a)+Math.min(...a))/2,span=a=>Math.max(...a)-Math.min(...a)
-  const cx=center(xs),cy=center(ys),h=Math.max(6,span(ys)*1.62,span(xs)*.62),sy=180/h,sx=sy*.63,x=i=>180+(xs[i]-cx)*sx,y=i=>90+(ys[i]-cy)*sy
-  return `<aside class="streetPlate" data-atlas="${id}"><small>地点索引　/　${steps.length} 处</small><strong>${title}</strong><svg viewBox="0 0 360 180" role="img" aria-label="${names.join('、')}的相对位置"><use href="#streetLand" transform="translate(180 90) scale(${sx/100} ${sy/100}) translate(${-100*cx} ${-100*cy})" fill="#adc1af" fill-rule="evenodd"/>${graticule(cx,cy,sx,sy)}${names.map((n,i)=>`<g transform="translate(${x(i)} ${y(i)})"><circle r="4" fill="#223631" stroke="white"/><text text-anchor="middle" y="${id==='ideology3'&&i===0?-13:id==='army5'&&i===1?-12:y(i)>92?19:-10}">${n}</text></g>`).join('')}<circle class="streetBeacon" cx="${x(0)}" cy="${y(0)}" r="6"/></svg><div>${names.map((n,i)=>`<button data-place="${i}" aria-pressed="${i===0}">${n}</button>`).join('')}</div><div aria-live="polite">${steps[0].split('|')[1]}</div><footer>点地名切换视角。仅示相对位置，不标历史国界与行军路线。海岸线取自 Natural Earth。</footer></aside>`
+  const [title,...steps]=maps[id],names=steps.map(s=>s.split('|')[0])
+  const [date,note]=dates[id]
+  const all=[...new Set([...PERIOD_GEO.dates,date,'1945-05-08'])].sort()
+  return `<aside class="streetPlate" data-atlas="${id}"><small>历史地图　/　${steps.length} 处</small><strong>${title}</strong>
+    <period-plate data-id="${id}">
+    <div class="eraBar"><label>国界　<select aria-label="政治国界日期">${all.map(d=>`<option ${d===date?'selected':''} value="${d}">${d}</option>`).join('')}</select></label>
+    <button data-tool="open">全屏看图</button></div>
+    <div class="eraSurface"><canvas tabindex="0" aria-label="${names.join('、')}的历史地图，方向键移动，加减号缩放"></canvas>
+    <div><button data-tool="in" aria-label="放大">＋</button><button data-tool="out" aria-label="缩小">−</button><button data-tool="home">复位</button></div>
+    <output>北 ↑</output></div>
+    <div>${names.map((n,i)=>`<button data-place="${i}" aria-pressed="${i===0}">${n}</button>`).join('')}</div>
+    <div aria-live="polite">${steps[0].split('|')[1]}</div>
+    <div class="eraNote">${note}</div>
+    </period-plate>
+    ${battles[id]?`<a class="toField" href="data/field.html#${battles[id]}">查看相关战役与交通线 →</a>`:''}
+    <footer>棕线为所选日期的政治疆界。战时占领、内战控制区与小范围变更可能未反映。点击国土查看名称，切换日期可比较同一地点。<br>${m.credit()}</footer></aside>`
  }
+ if(typeof customElements!=='undefined')customElements.define('period-plate',class extends HTMLElement{
+  connectedCallback(){
+   // The element is also moved into a native dialog for touch navigation.
+   queueMicrotask(()=>{
+    if(!this.isConnected)return
+    if(!this.observer)this.init()
+    this.observer.observe(this.querySelector('canvas'))
+   })
+  }
+  disconnectedCallback(){this.observer?.disconnect()}
+  init(){
+   const root=this,canvas=this.querySelector('canvas'),id=this.dataset.id,select=this.querySelector('select')
+   const [date,note]=dates[id],steps=maps[id].slice(1).map(t=>t.split('|')),coords=steps.map(([n])=>points[n])
+   const status=this.querySelector('[aria-live]'),tip=this.querySelector('output')
+   let i=0,hits=[],land=[],dlg
+   const api={draw,pan:()=>!!dlg,tap(x,y){
+    const spot=hits.find(([l,t,r,b])=>x>=l&&x<=r&&y>=t&&y<=b)
+    if(spot){choose(spot[4]);return}
+    const ctx=canvas.getContext('2d'),c=api.cam
+    ctx.save();ctx.resetTransform()
+    const X=100*(c.x+(x-canvas.clientWidth/2)/(c.k*c.cos)),Y=100*(-c.y+(y-canvas.clientHeight/2)/c.k)
+    const country=m.regions(c,canvas.clientWidth,canvas.clientHeight,select.value).flat().reverse().find(r=>ctx.isPointInPath(m.path(r),X,Y,'evenodd'))
+    ctx.restore();tip.textContent=(country?.name||'水域或未收录区域')+'　↑ 北'
+   }}
+   const zoom=m.interact(canvas,api)
+   function home(){
+    const w=canvas.clientWidth,h=canvas.clientHeight
+    if(!w||!h)return
+    const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1])
+    const c=api.cam=m.fit([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],w,h,Math.min(56,w*.18))
+    c.k=Math.min(c.k,h/8)
+    api.base=c.k;draw()
+   }
+   function draw(){
+    const {ctx,w,h}=m.prepare(canvas),c=api.cam
+    const project=m.project(c,w,h)
+    ctx.fillStyle='#abcbd1';ctx.fillRect(0,0,w,h)
+    shore ||= new Path2D(window.MAP_COASTLINE)
+    ctx.save();ctx.translate(w/2-c.x*c.k*c.cos,h/2+c.y*c.k);ctx.scale(c.k*c.cos/100,c.k/100)
+    ctx.fillStyle='#e2decd';ctx.fill(shore,'evenodd');ctx.restore()
+    land=m.paint(ctx,c,w,h,select.value)
+    const {place,boxes}=m.labels(ctx,w,h)
+    hits=[]
+    boxes.push([0,0,135,31])
+    const dots=coords.map(project)
+    dots.forEach(([x,y])=>boxes.push([x-6,y-6,x+6,y+6]))
+    for(const j of [i,...coords.map((_,a)=>a).filter(a=>a!==i)]){
+     const [x,y]=dots[j],color=i===j?'#a0271b':'#1e3638'
+     const rect=place(steps[j][0],x,y,{color,size:w>520?16:14})
+     if(rect)hits.push([...rect,j])
+     hits.push([x-15,y-15,x+15,y+15,j])
+     ctx.beginPath();ctx.arc(x,y,i===j?7:4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke()
+    }
+    for(const r of land)if(r.label)place(r.name,...project(r.label),{soft:true,color:'#625841',size:13})
+    m.scale(ctx,w,h,c)
+   }
+   function choose(j){
+    i=j;status.textContent=steps[i][1]
+    root.querySelectorAll('[data-place]').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+    const [x,y]=m.project(api.cam,canvas.clientWidth,canvas.clientHeight)(coords[i])
+    if(x<35||x>canvas.clientWidth-35||y<28||y>canvas.clientHeight-28)[api.cam.x,api.cam.y]=coords[i]
+    tip.textContent='北 ↑';draw()
+   }
+   select.onchange=()=>{
+    root.querySelector('.eraNote').textContent=select.value===date?note:'跨期对照 · 原图日期 '+date+'。只改变政治疆界，保留原文地名与史事。'
+    tip.textContent='北 ↑';draw()
+   }
+   this.onclick=e=>{
+    const b=e.target.closest('button')
+    if(!b)return
+    if(b.hasAttribute('data-place'))return choose(+b.dataset.place)
+    switch(b.dataset.tool){
+     case 'home':home();break
+     case 'in':zoom(1.55);break
+     case 'out':zoom(.65);break
+     case 'open':{
+      if(dlg){dlg.close();return}
+      const host=this.parentElement
+      dlg=document.createElement('dialog');dlg.className='eraDialog';dlg.setAttribute('aria-label',maps[id][0])
+      host.append(dlg);dlg.append(this);b.textContent='退出全屏'
+      dlg.onclose=()=>{host.insertBefore(this,dlg);dlg.remove();dlg=null;b.textContent='全屏看图';b.focus({preventScroll:true});home()}
+      dlg.showModal();b.focus();home()
+     }
+    }
+   }
+   this.observer=new ResizeObserver(home)
+  }
+ })
  function plate(b,j){
   const id=key(b,j),image=photos[b.id].split(' ')[j],pic=image&&image!=='-'?findEntry('photo',image):null
   if(maps[id]&&charts[id])return [map(id),chart(id)]
@@ -104,7 +218,9 @@
    return pars[i-1].startsWith('## ')?i-1:i
   }
   const jumps=breaks.length<2?'':`<details class="streetOutline"><summary>章内导航　·　${breaks.length} 节</summary>${breaks.map((i,n)=>`<button data-subhead="${n}">${String(n+1).padStart(2,'0')}　${esc(pars[i].slice(3))}</button>`).join('')}</details>`
-  return jumps+pars.map((p,i)=>{
+  const related={army1:['east','红军东线与伏尔加河'],army2:['winter-war','冬季战争'],army3:['moscow','莫斯科保卫战'],army4:['detail-kursk','库尔斯克北翼'],army5:['detail-berlin','奥得河到柏林'],air3:['stalingrad','斯大林格勒'],air4:['bagration','巴格拉季昂行动'],navy1:['petrograd','彼得格勒保卫战'],mobilization2:['barbarossa','巴巴罗萨行动'],refugees4:['leningrad','列宁格勒围城']}[key(b,j)]
+  const link=related?`<a class="toField" href="data/field.html#${related[0]}">战地地图室　/　${related[1]} ↗</a>`:''
+  return jumps+link+pars.map((p,i)=>{
    const heading=breaks.indexOf(i)
    const node=heading>=0?`<h3>${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`
    const image=print&&p.startsWith(print[4])?`<figure class="streetImage"><a href="${esc(print[3])}" target="_blank" rel="noopener noreferrer"><img src="assets/social-${print[0]}.jpg" loading="lazy" alt="${print[1]}"><figcaption>${print[1]}　/　${print[2]}　公有领域 · 图源 ↗</figcaption></a></figure>`:''
@@ -112,9 +228,7 @@
    return convoy+image+(i===position(.34)?media[0]:'')+(i===position(.68)?media[1]:'')+node
   }).join('')
  }
- function land(b){
-  return b.sections.some((s,j)=>maps[key(b,j)])?`<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><path id="streetLand" d="${window.MAP_COASTLINE}"/></defs></svg>`:''
- }
+ function land(){return ""}
  if(typeof document!=='undefined')document.addEventListener('click',event=>{
   const jump=event.target.closest('[data-subhead]')
   if(jump){
@@ -123,7 +237,7 @@
    if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()}
    return
   }
-  const btn=event.target.closest('[data-place],[data-ratio]')
+  const btn=event.target.closest('[data-ratio]')
   if(!btn)return
   const el=btn.closest('.streetPlate')
   if(el.dataset.bars){
@@ -131,12 +245,20 @@
    btn.setAttribute('aria-pressed',String(rel))
    btn.textContent=rel?'显示原数':'按首项比例比较'
    el.querySelectorAll('output').forEach((v,i)=>v.textContent=rel?(rows[i][1]/rows[0][1]*100).toFixed(1)+'%':rows[i][1].toLocaleString('zh-CN'))
-  }else{
-   const i=+btn.dataset.place,spot=el.querySelectorAll('g')[i].transform.baseVal[0].matrix,marker=el.querySelector('.streetBeacon')
-   marker.setAttribute('cx',spot.e);marker.setAttribute('cy',spot.f)
-   el.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===btn)))
-   el.querySelector('[aria-live]').textContent=maps[el.dataset.atlas][i+1].split('|')[1]
   }
+ })
+ // Keep the playing record and the current paragraph while reading a map.
+ if(typeof document!=='undefined')document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="data/field.html#"]')
+  if(!link||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!window.HTMLDialogElement)return
+  e.preventDefault()
+  const d=document.createElement('dialog'),pane=document.createElement('iframe')
+  d.className='fieldDialog';pane.title='战地地图室';pane.src='data/field.html?reader'+link.hash
+  d.setAttribute('aria-label',pane.title)
+  const close=event=>{if(event.source===pane.contentWindow&&event.data==='close-field-map')d.close()}
+  window.addEventListener('message',close)
+  d.onclose=()=>{window.removeEventListener('message',close);d.remove();link.focus({preventScroll:true})}
+  d.append(pane);document.body.append(d);d.showModal()
  })
  return {content,land}
 })()
