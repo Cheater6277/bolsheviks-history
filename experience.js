@@ -32,7 +32,7 @@ function secondaryGateways(){
  const faces=['lenin','kollontai','v3-stalin','v4-zhukov'].map(id=>findEntry('person',id))
  return `<section class="wrap secondaryGateways"><div>
  <a class="collectionEntry" href="people.html"><div class="faceStrip">${join(faces,p=>`<img src="${p.src}" alt="${p.title}" loading="lazy">`)}</div>
- <small>人物传记 · 书信、日记与回忆</small><h2>时代人物志 ${icon('open',22)}</h2><p>从一个人的童年读到晚年，循着亲友、同事与论敌的回忆，了解他们在革命中的分歧。</p></a></div><div>
+ <small>人物传记 · 书信、日记与回忆</small><h2>时代人物志 ${icon('open',22)}</h2><p>从普列汉诺夫到曼纳海姆，从矿工到守楼的军士。沿着一场争论、一座城市或一次战役，读同时代人的不同经历。</p></a></div><div>
  <a class="collectionEntry" href="world.html"><div class="faceStrip"><img src="assets/world/rapallo.jpg" alt="拉巴洛会议" loading="lazy"></div>
  <small>国际史别册 · 1917 — 1949</small><h2>世界与苏联 ${icon('open',22)}</h2><p>从德国秘密航空学校到苏联援华航线，追寻苏联与邻国的相互影响。</p></a></div>
  <nav><a href="people.html">人物传记 ${icon('next',17)}</a><a href="world.html">国际史别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a><a href="#people">本卷人物 ${icon('people',17)}</a><a href="#essays">思想专题 ${icon('idea',17)}</a><a href="#archive">原始文献 ${icon('book',17)}</a><a href="#archive/photos">图像档案 ${icon('photo',17)}</a></nav></section>`
@@ -373,9 +373,10 @@ function changeClue(i){
  box.textContent=[d.zh,d.ru,d.note][i]
 }
 function customState(){
- return {leaf:$('[data-leaf][aria-pressed=true]')?.dataset.leaf,pins:$$('.study [data-pin][aria-pressed=true]').map(b=>+b.dataset.pin),piece:$('.specimen')?.dataset.ink,era:$('[data-era][aria-pressed=true]')?.dataset.era,genre:$('[data-genre][aria-pressed=true]')?.dataset.genre,clue:$('[data-clue][aria-pressed=true]')?.dataset.clue}
+ return {cases:window.historyCases.remember(),leaf:$('[data-leaf][aria-pressed=true]')?.dataset.leaf,pins:$$('.study [data-pin][aria-pressed=true]').map(b=>+b.dataset.pin),piece:$('.specimen')?.dataset.ink,era:$('[data-era][aria-pressed=true]')?.dataset.era,genre:$('[data-genre][aria-pressed=true]')?.dataset.genre,clue:$('[data-clue][aria-pressed=true]')?.dataset.clue}
 }
-function useCustom({era,genre,clue,piece,pins,leaf}){
+function useCustom({era,genre,clue,piece,pins,leaf,cases}){
+ window.historyCases.restore(cases)
  if(leaf)$('[data-leaf="'+leaf+'"]')?.click()
  if(pins)$$('.study').forEach((el,i)=>showPin(el,pins[i]??-1))
  if(piece&&$('.specimen'))choosePiece(+piece)
@@ -383,11 +384,16 @@ function useCustom({era,genre,clue,piece,pins,leaf}){
  if(genre&&$('#allTrails'))changeGenre(genre)
  if(clue&&$('.clue'))changeClue(+clue)
 }
+function portraitHits(q){
+ const hits=window.historyCases.matches(q)
+ return join(hits,p=>`<div class="result"><a href="people.html#${p.id}"><span>人物册</span><div><b>${esc(p.name)}</b><p>${esc(p.years+'　'+p.role)}</p></div>${icon('open',16)}</a></div>`)
+}
 function searchOutside(){
  const terms=searchTerm.trim().toLowerCase().split(/\s+/)
  const rows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
  const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
- $('#results').innerHTML=`<small>四卷索引 · ${items.length}</small>`+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!items.length?'<p class="empty">四卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
+ const hits=portraitHits(searchTerm)
+ $('#results').innerHTML=`<small>四卷索引与人物册 · ${items.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">四卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')

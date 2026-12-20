@@ -37,7 +37,7 @@
     kam: ["《公开名单》加米涅夫条目，判决及平反日期","https://ru.openlist.wiki/Каменев_Лев_Борисович_(1883)"],
     zin: ["《公开名单》季诺维也夫条目，判决及平反日期","https://ru.openlist.wiki/Зиновьев_Григорий_Евсеевич_(1883)"],
     trial: ["苏联最高法院军事审判庭，1936 年 8 月 19 日庭审记录","https://istmat.org/node/59102"],
-    sc: ["利夫内地方史料，斯达汉诺夫和两名支护工的分工","https://ww.kolpna-adm.ru/article4652"],
+    sc: ["利夫内地方史料，斯达汉诺夫和两名支护工的分工","https://www.adm-livr.ru/article4652"],
     mine: ["瓦季姆·罗戈文《斯达汉诺夫运动》，作者持托派立场","https://stuff.mit.edu/people/fjk/Rogovin/volume3/xxxvi.html"],
     trade: ["斯大林在全苏第一次斯达汉诺夫工作者会议上的讲话，1935 年 11 月 17 日，英译","https://www.marxists.org/reference/archive/stalin/works/1935/11/17.htm"],
     railWorker: ["《共产党人报》1935 年 11 月 18 日第二版，11 月 16 日会议纪事","https://tert.nla.am/archive/NLA%20TERT/kommunist1934/1935/266_ocr.pdf#page=2"],

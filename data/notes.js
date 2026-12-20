@@ -1,5 +1,9 @@
 // [类别，词头和异名，释文，事件 / 人物 / 章节 / 别册 / 外部资料键……]
 window.NOTE_SOURCES={
+ rules1903:['俄国社会民主工党二大通过的党章','https://www.marxists.org/history/international/social-democracy/rsdlp/1903/rules.htm'],
+ spd:['德国历史博物馆 · 德国社会民主党','https://www.dhm.de/lemo/kapitel/kaiserreich/innenpolitik/spd2'],
+ uspd:['德国历史博物馆 · 独立社会民主党','https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/uspd'],
+ spartakus:['德国历史博物馆 · 斯巴达克同盟','https://www.dhm.de/lemo/kapitel/weimarer-republik/revolution-191819/spartakusbund'],
  workers32:['杰弗里·罗斯曼 · 1932 年捷伊科沃工潮研究','https://libcom.org/article/strikes-against-stalin-1930s-russia-jeffrey-rossman'],
  looms37:['《真理报》1937 年 8 月 2 日 · 从维丘加寄来的信','https://oldgazette.org/pravda/02081937/text3.html'],
  abdication:['俄罗斯总统图书馆 · 尼古拉二世退位','https://www.prlib.ru/news/1292269'],
@@ -11,6 +15,10 @@ window.NOTE_SOURCES={
  invasion:['美国大屠杀纪念馆 · 德国入侵苏联','https://encyclopedia.ushmm.org/content/en/article/invasion-of-the-soviet-union-june-1941']
 }
 window.READING_NOTES=[
+ ['党派','俄国社会民主工党|俄国社民党','1898 年在明斯克召开第一次代表大会。沙皇警察很快逮捕了一批代表，地方组织之间仍靠地下交通维持联系。1903 年二大要为全党订立共同的党章，列宁和马尔托夫在党员资格与领导机关的组成上发生分歧。','rules1903','martov'],
+ ['党派','德国社会民主党|德国社民党','德意志帝国时期的工人政党，德文缩写 SPD。1912 年成为帝国议会最大党团，宰相仍由皇帝任命。大战中围绕战争拨款的争执使党分裂，留下的多数派由艾伯特等人领导。','spd','uspd'],
+ ['党派','德国独立社会民主党|独立社会民主党|独立社民党','1917 年在哥达成立的德国反战派政党，简称 USPD。反对本党继续投票支持战争的人中，既有伯恩施坦、考茨基这样的议会政治拥护者，也有希望由工兵代表会掌权的革命者。共同反战的联盟到战争结束时便面临新的分裂。','uspd','spartakus'],
+ ['组织','斯巴达克同盟|斯巴达克派|斯巴达克党','罗莎·卢森堡和卡尔·李卜克内西等人组织的德国反战团体，以秘密散发的《斯巴达克书信》得名。1917 年加入独立社会民主党，保留自己的组织。1918 年底至次年初，同盟参与建立德国共产党。','spartakus','rapallo'],
  ['人物','木工切尔诺夫','1932 年参加捷伊科沃工人抗议的木工。他在联合厂供职十八年。配给削减时，他比较自己家里和管理人员得到的面包。在这场争论中，家属能领到什么与工资一样要紧。','workers32'],
  ['人物','厂长阿列克谢耶夫','1937 年织工维诺格拉多娃给《真理报》的来信中提到的维丘加工厂负责人。信中记录了他与织工就先进工人数量下降的谈话。','looms37','v3-weaver-letter'],
  ['人物','列昂尼德·尼古拉耶夫','1934 年 12 月 1 日在斯莫尔尼宫枪杀基洛夫的刺客。刺杀案给随后扩大镇压提供了借口。关于刺客是否受人指使，存在争议。','v3-smolny'],

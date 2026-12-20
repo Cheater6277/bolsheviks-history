@@ -185,7 +185,7 @@ function reading(c,isCh){
  const prevLabel=c.id>offset+1?'上一章':previousVol?'上一卷':'卷首页'
  const nextLabel=next?'下一章':followingVol?'下一卷':'读专题'
  const sections=c.sections||c.body
- const minutes=Math.ceil([c.lead,...sections.flatMap(p=>p.slice(1,3)),words].join('').length/280)
+ const minutes=Math.ceil([c.lead,...sections.flatMap(p=>p.slice(1,3)),words,isCh?window.historyCases.rows.find(r=>r[0]===c.id)?.[4]:''].join('').length/280)
  const turn=isCh?`<nav class="endNav" aria-label="接续主线"><a href="${prevUrl}">${icon('prev',18)}${prevLabel}</a><a href="${nextUrl}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'思想专题'}</span>${icon('next',22)}</a></nav>`:''
  return `<article class="reading wrap">
  ${topActions(type,c)}
@@ -194,12 +194,12 @@ function reading(c,isCh){
  <div class="measure">
  ${isCh?`<nav class="pageTurns" aria-label="翻章"><a href="${prevUrl}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="第 ${pad(c.id)} 章小节目录"><span>第 ${pad(c.id)} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextUrl}">${nextLabel}${icon('next',16)}</a></nav>`:''}
  <p class="lead">${c.lead}</p>
- ${join(sections,(part,i)=>textSections(part,i)+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?paperTrail(c.id,i):''))}
+ ${join(sections,(part,i)=>textSections(part,i)+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
  ${isCh?window.historyScenes.render('chapter',c.id):''}
  ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2><p>${words}</p>${sources(refs)}</section>`:''}
  ${turn}
  ${isCh?`<div class="afterword"><b>延伸阅读</b><span>第 ${pad(c.id)} 章</span></div>`+lens(c)+(extended?join(sections,(_,i)=>chapterTool(c.id,i)):''):c.id==='class'?docExcerpt(c.docs[0]):''}
- ${isCh?window.historyVoices.render('chapter',c.id):''}
+ ${isCh?window.historyVoices.render('chapter',c.id,window.historyCases.audioIds(c.id)):''}
  <section class="related">${headLine('文献对读', '<a class="moreLink" href="#archive/compare/'+(isCh?PAIRS[c.id-1-offset]:c.docs).slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}${join(c.docs.map(id=>get('doc',id)),docRow)}${join(bridges.filter(b=>b[4]===c.id),([a,b,q])=>`<a class="inlineLink across" href="#archive/compare/${a}/${b}"><span>跨卷对读</span>${q}${icon('next',17)}</a>`)}</section>
  ${isCh?`<section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(id=>get('person',id)),p=>`<a href="#person/${p.id}"><img src="${p.src}" alt="">${p.name}</a>`)}</div></section>
  <section class="related">${headLine('本章事件')}${join(related,eventRow)}</section>
@@ -268,7 +268,8 @@ function results(mode){
  if(mode==='search'&&$('[data-scope=all][aria-pressed=true]',panel))return searchOutside()
  const saved=mode==='saved',q=searchTerm.toLocaleLowerCase().trim()
  const records=saved?favorites.map(k=>available.find(r=>r.key===k)).filter(Boolean):available.filter(({item})=>q.split(/\s+/).every(w=>Object.values(item).flat(3).join(' ').toLocaleLowerCase().includes(w)))
- $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length}</small>`+join(records,({type,item:t,key})=>`<div class="result"><a href="${type==='world'?'world.html#'+t.id:'#'+key}"><span>${labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
+ const relatedPeople=saved?[]:window.historyCases.matches(q)
+ $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length+relatedPeople.length}</small>`+(relatedPeople.length?portraitHits(q):'')+join(records,({type,item:t,key})=>`<div class="result"><a href="${type==='world'?'world.html#'+t.id:'#'+key}"><span>${labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!relatedPeople.length&&!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
 }
 function show(name){
  switch(name){
@@ -372,7 +373,12 @@ function route(){
    if(restore.count) $('[data-count="'+restore.count+'"]')?.click()
  }
  main.focus({preventScroll:true})
- window.scrollTo(0,restore?.y||0)
+ const marker=restore?.custom?.cases?.marker
+ window.historyCases.returnTo(restore?.y||0,marker)
+ if(marker){
+  const key=activeKey,y=scrollY
+  document.fonts.ready.then(()=>{if(key===activeKey&&Math.abs(scrollY-y)<4)window.historyCases.returnTo(y,marker)})
+ }
  if(!restore&&page==='chapter'&&a==='resume'){
   const spot=db.read('progress-'+t.id,null)
   if(spot?.mark)jumpPassage(spot.mark)

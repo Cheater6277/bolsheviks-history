@@ -1,6 +1,6 @@
 ;(()=>{
   const escape=v=>String(v).replace(/[<>&"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-  const names={lenin:'列宁',trotsky:'托洛茨基',kerensky:'克伦斯基',stalin:'斯大林',zhukov:'朱可夫',kollontai:'柯伦泰',krupskaya:'克鲁普斯卡娅',bukharin:'布哈林'}
+  const names={roosevelt:'罗斯福',hirohito:'裕仁',lenin:'列宁',trotsky:'托洛茨基',kerensky:'克伦斯基',stalin:'斯大林',zhukov:'朱可夫',kollontai:'柯伦泰',krupskaya:'克鲁普斯卡娅',bukharin:'布哈林'}
   const filter=(kind,id)=>(window.HISTORY_VOICES||[]).filter(v=>kind==='archive'||(kind==='person'?v.person===id:kind==='chapter'?v.chapters.includes(+id):v.world?.includes(id)))
   const out=(url,label)=>`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ↗</a>`
   function record(v){
@@ -9,10 +9,10 @@
       <summary><i aria-hidden="true"></i><span><time>${escape(v.date)}　/　${v.src?'站内原声 · '+Math.round(v.length)+' 秒':'馆藏与节目'}</time><b>${escape(title)}</b></span></summary>
       <div class="reelBody">
        ${v.src?`<audio controls preload="none" src="${escape(v.src)}" aria-label="${escape(title)}"></audio>`:out(v.url,'前往原站收听')}
-       ${v.ru?`<div class="reelTranscript"><span lang="ru">${escape(v.ru)}</span>${escape(v.zh)}</div>`:''}
+       ${v.ru?`<div class="reelTranscript"><span lang="${v.lang||'ru'}">${escape(v.ru)}</span>${escape(v.zh)}</div>`:''}
        <div>${escape(v.context)}</div>
        <small>${escape(v.credit)}</small>
-       <div>${out(v.url,'录音出处')} ${v.license?out(v.license,'使用说明'):''}</div>
+       <div>${out(v.url,'录音出处')} ${v.document?out(v.document[1],v.document[0]):''} ${v.license?out(v.license,'使用说明'):''}</div>
       </div>
     </details>`
   }
@@ -31,8 +31,8 @@
   }
   addEventListener('historymusicready',updateTracks)
   addEventListener('musiceditionchange',updateTracks)
-  function render(kind,id){
-    const items=filter(kind,id)
+  function render(kind,id,omit=[]){
+    const items=filter(kind,id).filter(v=>!omit.includes(v.id))
     const audio=items.length?`<div class="recordCabinet" data-place="recordings"><div class="reelTitle">历史原声　/　${String(items.length).padStart(2,'0')} 段</div>${items.map(record).join('')}</div>`:''
     if(kind!=='chapter'&&kind!=='world')return audio
     const listening=kind==='world'?(id==='china-japan'?['great-wall','front','youth']:
@@ -94,5 +94,8 @@
   })
   addEventListener('hashchange',()=>finish(true))
   addEventListener('pagehide',()=>finish(false))
-  window.historyVoices={filter,render,stop:()=>finish(false),release:()=>finish(true)}
+  window.historyVoices={filter,render,excerpt:id=>{
+    const v=window.HISTORY_VOICES.find(r=>r.id===id)
+    return v?'<div class="recordCabinet inStory">'+record(v)+'</div>':''
+  },stop:()=>finish(false),release:()=>finish(true)}
 })()

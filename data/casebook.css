@@ -1,0 +1,65 @@
+/* 人物册对读、主线插页、国际史人物小节 */
+#meetings{scroll-margin-top:88px}
+.caseDeck,.caseInsert,.caseExtra{--accent:var(--red);--hair:var(--rule);--aside:var(--quiet);min-width:0;overflow-wrap:anywhere;line-height:1.7}
+.caseDeck{scroll-margin-top:74px;margin-block:36px;border-block:2px solid currentColor}
+.casePicker{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;border-bottom:1px solid var(--hair)}
+.casePicker button{display:block;min-height:48px;font:22px Georgia,serif;color:var(--accent)}
+.casePicker button:hover{background:var(--shade)}
+.casePicker select{min-width:0;width:100%;color:inherit;background:var(--paper);border:none;border-inline:1px solid var(--hair);padding:10px 18px;font:650 16px/1.6 var(--sans);cursor:pointer}
+.caseSpread{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);align-items:center;gap:6%;padding:38px 0}
+.casePrints{isolation:isolate;position:relative;aspect-ratio:1.07;background:linear-gradient(145deg,transparent 50%,#982c22 50% 75%,transparent 75%)}
+.casePrints:before{content:"";width:72%;aspect-ratio:1;position:absolute;left:12%;top:6%;border-radius:50%;background:#b53728;z-index:-2}
+.casePrints figure{margin:0;position:absolute;width:48%;left:4%;top:4%;padding:2% 2% 1%;background:#efe5d0;box-shadow:2px 4px 16px #301b113b;transform:rotate(-6deg)}
+.casePrints img{width:100%;aspect-ratio:.84;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.07) sepia(.15)}
+.casePrints figcaption{font:800 clamp(12px,1.18vw,17px)/2 var(--song);text-align:center;color:#372720}
+.casePrints figure+figure{left:48%;top:12%;transform:rotate(5deg)}
+.casePrints time{position:absolute;bottom:1%;left:2%;font:italic bold clamp(40px,5vw,76px)/1 Georgia,serif;color:#fff8e4;background:#2d2520;letter-spacing:-.05em;padding:0 .22em .12em}
+.caseDateline,.caseRule{display:flex;align-items:center;gap:14px;color:var(--accent);font:650 14px/1.6 system-ui,sans-serif;letter-spacing:.08em}
+.caseDateline time{font:italic 600 22px/1 Georgia,serif}
+.caseDateline:before,.caseRule:before{content:"";height:2px;width:30px;background:currentColor}
+.caseCopy h3{font:850 clamp(23px,2.22vw,34px)/1.45 var(--song);margin:.5em 0}
+.caseCopy p,.caseMine p{font:490 var(--body-size,18px)/1.9 var(--song);margin-block:.7em;text-align:justify}
+.caseDeck .caseCopy p{font-size:clamp(16px,var(--body-size),23px)}
+.casePeople{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0}
+.casePeople .caseLink{display:flex;align-items:center;gap:9px;min-height:44px;font:620 15px/1.45 var(--song);text-decoration:none}
+.caseLink:hover,.caseLink i,.caseChapter,.caseSource,.caseMine>a,.caseRefs a{color:var(--accent)}
+.casePeople .caseLink img{width:37px;height:43px;object-fit:cover;object-position:50% 22%;filter:grayscale(1) sepia(.15);margin:0}
+.caseLink i{font:14px system-ui}
+.caseChapter,.caseSource,.caseMine>a{font:600 15px/1.6 system-ui,sans-serif}
+.caseRefs{border-top:1px solid var(--hair);font:14px/1.65 system-ui,sans-serif}
+.caseRefs summary,.caseRefs a{display:block;padding:10px 0}
+.caseRefs summary{color:var(--aside);cursor:pointer}
+.caseRefs summary::after{content:' ＋'}
+.caseRefs[open] summary::after{content:' －'}
+.reading .caseInsert{--accent:#ff967b;--hair:#ffffff36;--aside:#d1c6b8;background:#242220;color:#f6efe3;padding:clamp(17px,3.2vw,34px);margin:2em 0 2.6em;border-top:3px solid #b63c2a;position:relative}
+.caseInsert .caseCopy h3{font-size:1.28em}
+.caseInsert .caseCopy p,.caseInsert .caseMine p{font-size:.94em;line-height:1.94}
+.caseInsert .caseMine{margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--hair)}
+.caseMeasures{display:flex;margin:18px 0;gap:6px}
+.caseMeasures button{flex:1;min-height:44px;border:1px solid var(--hair);font:560 15px/1.4 system-ui,sans-serif}
+.caseMeasures button[aria-pressed=true]{color:#2a1e15;background:#f4dfbb}
+.caseResult{display:flex;gap:22px;align-items:center}
+.caseResult strong{display:block;flex:0 0 25%;color:#f4dfbb;font:italic bold clamp(52px,6.2vw,84px)/1.13 Georgia,serif;text-align:center}
+.caseResult small{display:block;font:15px/1.6 system-ui,sans-serif}
+.copy .caseExtra h2{margin-top:.72em;display:block;text-wrap:pretty}
+.caseExtra{scroll-margin-top:82px;border-top:2px solid;padding-top:1.5em}
+.recordCabinet.inStory{margin-block:18px}
+.reading .inStory{--red:var(--accent);--quiet:var(--aside);--rule:var(--hair)}
+@media(max-width:800px){
+ .caseSpread{grid-template-columns:1fr;gap:16px;padding:22px 0 5px}
+ .casePrints{max-width:300px;width:92%;margin:0 auto}
+ .casePicker{grid-template-columns:42px minmax(0,1fr) 42px}
+ .casePicker select{padding:6px;font-size:14px}
+ .caseDeck{margin-block:22px}
+ .casePeople{gap:8px 12px}
+ .caseResult{display:block}
+ .caseResult strong{display:flex;align-items:baseline;gap:10px;justify-content:center}
+ .caseMeasures button{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .casePrints figure{animation:printShow .46s ease both}
+ .casePrints figure+figure{animation-delay:.08s}
+ .caseResult,.caseDeck .caseCopy,#tie>*{animation:inkShow .32s ease-out both}
+ @keyframes printShow{from{opacity:0;translate:0 12px;rotate:-5deg}}
+ @keyframes inkShow{from{opacity:.16;translate:0 5px}}
+}

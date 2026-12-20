@@ -180,3 +180,27 @@ aside .chapternav{position:sticky;top:90px;max-height:calc(100dvh - 110px);overf
  .prints i{display:none}
  .lifeTools{gap:6px}
 }
+
+#faceResult{font:14px var(--sans);color:var(--quiet);margin-bottom:12px}
+.biocover figcaption{font:13px/1.6 var(--sans);padding-top:10px}
+.nameplate h1{overflow-wrap:anywhere}
+#tie>div{flex-wrap:wrap}
+.lifeSources .also a{overflow-wrap:anywhere}
+.lifeText .recordCabinet.inStory{margin-block:22px}
+@media(max-width:540px){
+ .nameplate h1{font-size:clamp(29px,7.65vw,41px)}
+ .album .begin{gap:14px;flex-wrap:wrap}
+ .album .begin a:first-child{padding-inline:13px;gap:10px}
+ .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .filters button{padding-inline:4px}
+}
+
+
+.shelfShortcuts{display:flex;flex-wrap:wrap;gap:0 22px;margin:12px 0 20px}
+.shelfShortcuts a{font:600 14px/1.4 var(--sans);color:var(--red);padding-block:12px}
+.shelfShortcuts a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:540px){
+ .shelfShortcuts{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+ .shelfShortcuts a{border-bottom:1px solid var(--rule)}
+ .lifeTools{gap:15px}
+}

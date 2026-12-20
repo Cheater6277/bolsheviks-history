@@ -93,7 +93,7 @@ function sourceList(c,ids){
 }
 const localLink=(c,id,title)=>`<a href="#${c.id}/${id}">${esc(title)}</a>`
 function sectionsNav(c){
- return `<nav class="localNav" aria-label="本章小节">${list(c.sections,(s,i)=>localLink(c,i+1,s.title))}${localLink(c,'scene','交互图解')}${localLink(c,'sound','原声与选听')}${localLink(c,'document','史料细读')}${localLink(c,'voices','两份材料对读')}${localLink(c,'sources','出处与延伸阅读')}</nav>`
+ return `<nav class="localNav" aria-label="本章小节">${list(c.sections,(s,i)=>localLink(c,i+1,s.title))}${window.historyCases.extra(c.id)?localLink(c,'peoples',window.historyCases.extra(c.id).title):''}${localLink(c,'scene','交互图解')}${localLink(c,'sound','原声与选听')}${localLink(c,'document','史料细读')}${localLink(c,'voices','两份材料对读')}${localLink(c,'sources','出处与延伸阅读')}</nav>`
 }
 function related(c){
  return list(c.chapters,id=>{
@@ -103,7 +103,7 @@ function related(c){
 }
 function article(c){
  const i=books.indexOf(c),next=books[i+1],prev=books[i-1]
- const length=[c.lead,...c.sections.flatMap(s=>s.paragraphs),c.closing,...records[c.id].paragraphs].join('').length
+ const length=[c.lead,...c.sections.flatMap(s=>s.paragraphs),c.closing,...(window.historyCases.extra(c.id)?.paragraphs||[]),...records[c.id].paragraphs].join('').length
  return `<article class="reader frame">
   <div class="opener">
    <div><a class="crumb" href="#contents">← 全册目录</a>
@@ -122,10 +122,12 @@ function article(c){
      ${list(s.paragraphs,t=>`<p>${esc(t)}</p>`)}
      <details class="refs"><summary>本节依据 · ${s.refs.length}</summary>${sourceList(c,s.refs)}</details>
      ${records[c.id].at===j+1?`<a class="footdoc" href="#${c.id}/document"><span>史料细读　↘</span>${esc(records[c.id].title)}</a>`:''}
+     ${window.historyCases.worldClip(c.id,j+1)}
     </section>`)}
+    ${window.historyCases.companion(c.id)}
     <p class="closing">${esc(c.closing)}</p>
     <div data-part="scene">${window.historyScenes.render('world',c.id)}</div>
-    <div data-part="sound">${window.historyVoices.render('world',c.id)}</div>
+    <div data-part="sound">${window.historyVoices.render('world',c.id,window.historyCases.extra(c.id)?window.historyCases.worldIds(c.id):[])}</div>
     <nav class="turn"><a href="${prev?'#'+prev.id:'#contents'}">← ${prev?'上一章':'目录'}</a>
      <a href="${next?'#'+next.id:'#book'}">${next?'下一章 · '+esc(next.title):'返回别册首页'} →</a>
     </nav>
@@ -150,11 +152,12 @@ function openPanel(title,html){
 }
 function search(value){
  const term=value.toLowerCase().trim()
- const hits=[]
+ const hits=window.historyCases.matches(term).map(p=>`<a href="people.html#${p.id}"><small>人物册　${p.years}</small><strong>${esc(p.name)}</strong><p>${esc(p.role)}</p></a>`)
  for(const [i,c] of books.entries()){
   const d=records[c.id]
   const places=[['',c.title,[c.title,c.region,c.period,c.question,c.lead]],
    ...c.sections.map((s,n)=>[n+1,s.title,[s.title,...s.paragraphs]]),
+   ...[window.historyCases.extra(c.id)].filter(Boolean).map(s=>['peoples',s.title,[s.title,...s.paragraphs]]),
    ['voices','结语与史料对读',[c.closing,...c.voices.flatMap(v=>[v.name,v.text])]],
    ['document',d.title,[d.title,d.city,d.quote,d.translation,d.author,...d.paragraphs]],
    ['sources','出处与说明',c.sources.flatMap(([t,,note])=>[t,note])]]
@@ -306,8 +309,11 @@ function render(){
   }
  }
  $('#main').focus({preventScroll:true})
- const restored=positions.get(key)
- const anchor=()=>{if(restored!=null)scrollTo(0,restored);else locate(hash)}
+ const restored=positions.get(key)??history.state.worldScroll
+ if(!positions.has(key)&&history.state.worldOpen){
+  document.querySelectorAll('#reading details').forEach((el,i)=>{el.open=!!history.state.worldOpen[i]})
+ }
+ const anchor=()=>{if(restored!=null)window.historyCases.returnTo(restored,history.state?.worldMarker);else locate(hash)}
  anchor()
  progress()
  const start=scrollY
@@ -325,6 +331,13 @@ addEventListener('scroll',()=>{
  task=requestAnimationFrame(()=>{task=0;progress();remember()})
 },{passive:true})
 addEventListener('resize',progress)
-addEventListener('pagehide',remember)
+function saveReading(){
+ remember()
+ if(currentKey!==history.state?.worldKey)return
+ const worldOpen=Array.from(document.querySelectorAll('#reading details'),el=>el.open)
+ history.replaceState({...history.state,worldOpen,worldScroll:scrollY,worldMarker:window.historyCases.landmark()},'')
+}
+addEventListener('pagehide',saveReading)
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="people.html"]'))saveReading()})
 addEventListener('hashchange',render)
 render()

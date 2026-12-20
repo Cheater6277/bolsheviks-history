@@ -273,7 +273,7 @@
          ${location.protocol==='file:' ? '<span>本机离线版</span>' : `<details class="gramOffline">
            <summary>离线保存</summary>
            <div>
-             <p>将 ${songs.length} 首曲目的人声、合奏、钢琴版以及正文和图片保存到此浏览器，约 212 MB。请保持本页打开，完成后可断网重访本网址。</p>
+             <p>将 ${songs.length} 首曲目的人声、合奏、钢琴版以及正文和图片保存到此浏览器，约 216 MB。请保持本页打开，完成后可断网重访本网址。</p>
              <p role="status"></p>
              <button type="button" data-offline="save">保存到此设备</button>
              <button type="button" data-offline="clear" hidden>清除缓存</button>

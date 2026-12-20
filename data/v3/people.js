@@ -9,7 +9,7 @@
     buk: ["布哈林在法庭上的最后陈述，1938 年 3 月 12 日，杨彦君据英译本译出，见版本说明","https://www.marxists.org/chinese/bukharin/mia-chinese-bukhrin-19380312.htm"],
     bukbio: ["《公开名单》布哈林条目及档案线索","https://ru.openlist.wiki/Бухарин_Николай_Иванович_(1888)"],
     feb: ["谢罗夫 1956 年关于布哈林、李可夫等人案的调查材料及编者校注","https://istmat.org/node/46740"],
-    sc: ["利夫内地方史料，斯达汉诺夫和两名支护工的分工","https://ww.kolpna-adm.ru/article4652"],
+    sc: ["利夫内地方史料，斯达汉诺夫和两名支护工的分工","https://www.adm-livr.ru/article4652"],
     mine: ["瓦季姆·罗戈文《斯达汉诺夫运动》，作者持托派立场","https://stuff.mit.edu/people/fjk/Rogovin/volume3/xxxvi.html"],
     trade: ["斯大林在全苏第一次斯达汉诺夫工作者会议上的讲话，1935 年 11 月 17 日，英译","https://www.marxists.org/reference/archive/stalin/works/1935/11/17.htm"],
     miner: ["俄罗斯总统图书馆，斯达汉诺夫《我的方法》馆藏记录","https://www.prlib.ru/item/2045601"],
