@@ -169,4 +169,37 @@
   }
  }
  window.readingNotes={attach}
+ // 以离屏幕上沿最近的阅读段落定位，避免大字号把读者送回前几屏。
+ function keepPlace(change){
+  const item=[...document.querySelectorAll('main :is(p,dt,dd,h2,blockquote,summary)')].find(el=>{
+   const rect=el.getBoundingClientRect()
+   return rect.height&&rect.bottom>70&&rect.top<innerHeight
+  })
+  const before=item?.getBoundingClientRect()
+  change()
+  if(!before||!item.isConnected)return
+  const top=Math.max(before.top,70)
+  const fraction=(top-before.top)/before.height
+  const after=item.getBoundingClientRect()
+  window.scrollBy(0,after.top+fraction*after.height-top)
+ }
+ function markMenu(panel,source){
+  if(!source)return
+  const entry=[...panel.querySelectorAll('nav a')].find(a=>a.hash===source.hash)
+  if(!entry)return
+  entry.setAttribute('aria-current','location')
+  entry.scrollIntoView({block:'nearest'})
+ }
+ function mastProgress(title){
+  const name=document.querySelector('.mast .name'),line=document.getElementById('line')
+  if(!name||!line)return
+  const max=document.documentElement.scrollHeight-innerHeight
+  const percent=title&&max>0?Math.max(0,Math.min(100,100*scrollY/max)):0
+  line.style.width=percent+'%'
+  if(title){
+   const position=title+' · '+Math.round(percent)+'%'
+   if(name.dataset.position!==position)name.dataset.position=position
+  }else delete name.dataset.position
+ }
+ window.readerLayout={keepPlace,markMenu,mastProgress}
 })()

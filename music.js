@@ -3,13 +3,13 @@
   'use strict'
   const songs = [
     {id:'birch', title:'田野里有一棵白桦树', ru:'Во поле берёза стояла',
-      credit:'俄罗斯民歌 · 本站器乐编配', length:94, cover:'Б', cues:[[5,'听拨弦'],[25,'听笛声']],
+      credit:'俄罗斯民歌 · 本站器乐编配', length:63, cover:'Б', cues:[[0,'四个同音起句'],[16,'长笛接入'],[31,'舞步加快'],[45,'拉长收尾']],
       question:'白桦树怎样长进了交响乐？',
-      story:'听过开头的引子，试着记住连续四个同音，接着旋律一步步往下走。柴可夫斯基把这支民歌放进了《第四交响曲》的终乐章，交给木管乐器。这里让拨弦和笛声轮流接过那四个音。换了音色，你在第几秒又听见了它？',
-      note:'依传统旋律重新配器，用程序合成乐器音色。未使用交响曲录音。',
+      story:'先听连续四个同音，接着旋律一步步往下走。把这四个音交给长笛，约十六秒后你就能再认出它。柴可夫斯基在《第四交响曲》终乐章里也请木管乐器奏出了这支民歌。',
+      note:'旋律取自里姆斯基－科萨科夫《俄罗斯民歌一百首》第 39 首。听末两句的中间，第二次多拐了一个弯。伴奏另配。',
       links:[['民歌曲谱','https://commons.wikimedia.org/wiki/File:Rimsky-Korsakov_Vo_pole_bereza_stoyala.jpg'],['交响曲中的引句','https://www.deartchaikovsky.com/en/works/th27-symphony-no-4/']]},
     {id:'kalinka', title:'卡林卡', ru:'Калинка',
-      credit:'伊万·拉里奥诺夫作曲 · Pracchia-78 制作', length:212, cover:'К', cues:[[47,'听慢段'],[196,'听快段']],
+      credit:'伊万·拉里奥诺夫作曲 · Pracchia-78 制作', length:207, cover:'К', cues:[[44,'听慢段'],[193,'听快段']],
       question:'人人会唱的歌，也能查到它的作者吗？',
       story:'1860 年，伊万·拉里奥诺夫给萨拉托夫的一出业余戏剧写了这首歌。后来，亚历山德罗夫的编曲经红旗歌舞团传向世界。今天人们常把它当作一首古老的民歌。舞台上写出来的曲子，究竟要传唱多久才会变成大家的歌？',
       note:'此处为 Pracchia-78 于 2013 年上传的合成器版，含手风琴音色。制作人将录音献入公有领域。本站调整音量并转为 MP3。',
@@ -21,34 +21,34 @@
       note:'Roderich Kahn，2018 年。取自维基共享资源提供的 MP3，已调整音量并重新编码。本站音频沿用 CC BY-SA 4.0。',
       links:[['原录音','https://commons.wikimedia.org/wiki/File:Stenka_Rasin_01.ogg'],['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],['看彩绘漆盒','https://ar.culture.ru/ru/subject/iz-za-ostrova-na-strezhen']]},
     {id:'boat', title:'伏尔加纤夫歌', ru:'Эй, ухнем!',
-      credit:'俄罗斯劳动号子 · 本站器乐编配', length:98, cover:'Э', cues:[[6,'听低声呼唤'],[34,'听高音加入']],
+      credit:'俄罗斯劳动号子 · 本站器乐编配', length:91, cover:'Э', cues:[[0,'低声呼唤'],[31,'钢琴重述'],[59,'高声应答']],
       question:'一群人怎么知道何时一起用力？',
       story:'在伏尔加河上，一队船工得让彼此听见同一个发力的时刻。试着跟着开头的四个音，找一找你会在哪一拍迈步。等到高音加入，节奏稍稍加快，原来的步子还跟得上吗？',
-      note:'依俄罗斯传统劳动号子的旋律编写器乐慢板，用程序合成音色。高低声部的变化是本次编配的听觉提示，无法据此推断船工实际的步速。',
+      note:'这支常见的唱法只用五个不同的音。每次呼号的最后一个音都留足了四拍，像在等下一次合力。这里的快慢是编配时的选择，无法据此推断船工实际的步速。',
       links:[['常见唱法','https://tuttifluty.com/recorder/packs/songs-russian/volga-boatmen/'],['船工与劳动号子','https://mus.academy/archive/number/178/page/33']]},
     {id:'pedlars',title:'货郎',ru:'Коробейники',
-      credit:'俄罗斯民歌曲调 · 本站器乐编配',length:87,cover:'К',cues:[[6,'拨弦奏出曲调'],[48,'簧片接奏']],
+      credit:'俄罗斯民歌曲调 · 本站器乐编配',length:80,cover:'К',cues:[[0,'钢琴领奏'],[23,'单簧管加入'],[42,'弦乐拉长旋律'],[61,'回到快板']],
       question:'货郎的箱子里装着什么？',
       story:'一箱印花棉布和锦缎，一枚戒指。涅克拉索夫在 1861 年发表的长诗《货郎》开头，写年轻人到黑麦地里摊开货物，和姑娘卡佳讨价还价。姑娘最后只留下戒指。诗人写的是小贩走村串户的生活，传唱最广的几节，却让人听见了一场求爱。',
-      note:'取民间流传的快板曲调，用合成拨弦、笛声和簧片音色编成四段，逐次加快。这里没有人声，故事依据长诗第一章。',
+      note:'前两遍短句紧凑，临近中段，旋律的节奏忽然放宽，一小节才换一个音。留意钢琴怎样从这些长音里重新带出起初的快板。音乐取自流传的民间舞曲版本，故事据长诗第一章。',
       links:[['俄文原诗','https://ru.wikisource.org/wiki/Коробейники_(Некрасов)'],['民歌曲调与异本','https://thesession.org/tunes/13747']]},
     {id:'eyes',title:'黑眼睛',ru:'Очи чёрные',
-      credit:'十九世纪浪漫曲 · 本站器乐编配',length:103,cover:'О',cues:[[0,'低弦起句'],[37,'笛声重奏主题']],
+      credit:'十九世纪浪漫曲 · 本站器乐编配',length:102,cover:'О',cues:[[0,'半音上行'],[35,'长笛接奏'],[65,'回到钢琴']],
       question:'《黑眼睛》的诗和曲写在同一年吗？',
       story:'格列边卡写下这首俄文情诗是在 1843 年。他用乌克兰语写寓言，也用俄语写诗。数十年后，莫斯科出版的歌集把《黑眼睛》列作吉卜赛浪漫曲，注明采用了赫尔曼的圆舞曲旋律。听开头两个相隔半音的音，低弦先奏一遍，接着把这句交给了笛声。',
-      note:'按流传曲调重新配和声，以合成音色演奏。不同歌集对于旋律作者和编曲者的署名有出入。',
+      note:'先试着打四拍。第一句唱到下一小节才停，第二句又赶在重拍前起头。这里采用常见教学谱，另配和声。不同歌集对于旋律作者和编曲者的署名有出入。',
       links:[['十九世纪歌集线索','https://musicbrainz.org/work/f12819fc-7f01-3a00-bfa3-ce3ca9774da8'],['旋律谱例','https://tuttifluty.com/recorder/packs/songs-russian/ochi-chyornye/']]},
     {id:'warsaw',title:'华沙歌',ru:'Варшавянка',
-      credit:'波兰工人歌曲 · 本站据俄文版曲调编配',length:115,cover:'В',cues:[[0,'低声部伴奏'],[39,'副歌齐奏']],
+      credit:'波兰工人歌曲 · 本站据俄文版曲调编配',length:113,cover:'В',cues:[[0,'钢琴起句'],[38,'圆号与副歌'],[56,'第二段主歌'],[92,'再次进入副歌']],
       question:'华沙的工人歌曲怎么传到了巴塞罗那？',
       story:'波兰社会主义者斯维恩齐茨基写下的歌，后来有了几种不同的政治生命。1900 年刊行的俄文版把进军的号召唱给“劳动人民”。1933 年，巴塞罗那的《土地与自由》刊出同一曲调的新谱，西班牙无政府主义者唱起了《到街垒去》。一首歌能越过国界，唱它的人却未必同意工人应当怎样组织起来。',
-      note:'旋律据 1965 年苏联六年级《歌唱》课本第 68、69 页，另写伴奏。第一遍的副歌加入高八度笛声，第二遍转为簧片与圆号音色合奏。录音为本站合成。',
+      note:'旋律据 1965 年苏联六年级《歌唱》第 68、69 页。主歌里常有一长一短的两个音接得很紧。副歌末尾，有一处换成了均等的两步，像队伍走齐了。可对着两页谱寻找同一行旋律的变化。',
       links:[['波兰歌曲数字馆','https://bibliotekapiosenki.pl/utwory/Warszawianka_(Smialo_podniesmy_sztandar_nasz_w_gore)'],['俄文初期版本','https://ru.wikisource.org/wiki/Варшавянка_(Кржижановский)/1900_(ДО)'],['西班牙工会的版本考','https://cantabria.cnt.es/155/'],['俄文乐谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=69']]},
     {id:'tsar',title:'天佑沙皇',ru:'Боже, Царя храни!',
-      credit:'阿列克谢·利沃夫作曲 · 本站器乐编配',length:100,cover:'Б',cues:[[0,'木管独奏主题'],[51,'圆号与簧片合奏']],
+      credit:'阿列克谢·利沃夫作曲 · 本站器乐编配',length:99,cover:'Б',cues:[[0,'钢琴领奏'],[49,'圆号加入']],
       question:'1899 年，里加学生的歌本从哪一页唱起？',
       story:'翻开里加出版的学校歌集《巴扬》第三册，九十首三声部歌曲里排在第一的，就是这首颂歌。谱面要求“庄严地”唱。朱可夫斯基的词把对沙皇的忠诚写成祈祷，利沃夫 1833 年所作的旋律则取代了俄国宫廷早先借用的英国曲调。歌本留下了学校希望学生学会的东西，至于学生心里怎样想，还得另外寻找证词。',
-      note:'按 1899 年第二版歌集第 1 页的高声部编写。低音、和声、器乐与速度变化由本站另配，未使用历史唱片。',
+      note:'取 1899 年第二版歌集第 1 页的高声部。第二段有几处高声部停住，内声部还在往下走。这里请钢琴守住上面那条旋律，另配低音与和声。',
       links:[['里加校本原谱','https://www.digar.ee/arhiiv/en/download/211735#page=4'],['曲调沿革','https://www.hymnary.org/tune/russian_hymn_lvov']]},
     {id:'internationale',title:'国际歌',ru:'Интернационал',
       credit:'托斯卡尼尼指挥 · 1944 年影片俄语合唱',length:74,cover:'И',cues:[[0,'合唱第一段'],[36,'听副歌']],
@@ -57,38 +57,42 @@
       note:'演出者为 NBC 交响乐团与威斯敏斯特合唱团。美国政府影片原声选段，取自维基共享资源的 MP3 转码，本站调整响度并重编码。下方另附红旗歌舞团同年录制苏联新国歌的馆藏记录。',
       links:[['影片原声与公版说明','https://commons.wikimedia.org/wiki/File:Toscanini_-_The_Internationale_(Russian_version,_1944).flac'],['影片背景','https://www.bpb.de/mediathek/reihen/504870/toscanini-hymn-of-the-nations-1944/'],['1944 年红旗歌舞团唱片档案','https://www.prlib.ru/item/1947122']]},
     {id:'dubinushka',title:'杜宾努什卡',ru:'Дубинушка',
-      credit:'俄罗斯劳动号子 · 本站器乐编配',length:96,cover:'Д',cues:[[1,'大提琴领唱'],[32,'圆号应答'],[49,'单簧管接唱']],
+      credit:'俄罗斯劳动号子 · 本站器乐编配',length:91,cover:'Д',cues:[[0,'低声部领唱'],[31,'副歌应答'],[46,'钢琴接唱'],[73,'高弦应答']],
       question:'劳动号子怎样走上了音乐厅的舞台？',
       story:'合力抬重物，需要有人先起头，等众人一齐应声才好使劲。十九世纪，博格丹诺夫和奥利欣先后为这支曲调写词，把领唱者的见闻换成了对劳作与不公的控诉。男低音歌手夏里亚宾把它唱给音乐厅里的听众时，副歌仍留下了让全场接唱的位置。',
-      note:'在苏联课本中，第一行上方标着“领唱”，到副歌处才换成“合唱”。这里让大提琴先唱，圆号和小提琴在半分钟后一起答。与第 4 首《伏尔加纤夫歌》对照听，两曲都有劳动时的呼号，旋律却不同。',
+      note:'课本在第一行上方标着“领唱”，到副歌处才换成“合唱”。先听主歌里两个短音怎样把第一句引出来，再听半分钟后副歌开头那个拉长的音。与第 4 首《伏尔加纤夫歌》对照，两曲都有劳动时的呼号，旋律却不同。',
       links:[['俄文曲谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=30'],['歌词和演唱史','https://www.culture.ru/materials/50679/kalinka-malinka-i-drugie-ne-narodnye'],['1917 年在美录音目录','https://www.loc.gov/item/jukebox-22563/']]},
     {id:'oak',title:'平坦的山谷间',ru:'Среди долины ровные',
-      credit:'梅尔兹利亚科夫词 · 本站器乐编配',length:110,cover:'С',cues:[[1,'大提琴与竖琴'],[37,'单簧管接入'],[71,'高低弦合奏']],
+      credit:'梅尔兹利亚科夫词 · 本站器乐编配',length:100,cover:'С',cues:[[0,'弱拍起句'],[34,'单簧管加入'],[65,'钢琴分解和弦']],
       question:'山谷中一棵高大的橡树，怎么会让人想起新兵？',
       story:'俄国诗人梅尔兹利亚科夫先请人远望山坡上枝叶舒展的橡树。到了第二段，旷野里人人都看得见的孤树，成了一个刚入伍、独自站岗的年轻人。太阳出来，树荫给谁乘凉？天气一变，又有谁能替它挡风？这几句在歌本中被反复唱了两遍。',
-      note:'课本把这首歌列在俄罗斯民歌中，也保留了词作者的名字。本站改编保留六八拍的摇曳感，三次陈述同一旋律。竖琴的分解和弦在末段回来，高低两组弦乐隔着八度重叠。',
+      note:'每小节六个八分音符，分成两组，像脚步一来一回。结尾那一拍尤其轻，它已经把下一段的第一个音带出来了。课本把这支曲子列为俄罗斯民歌，也保留了词作者的名字。',
       links:[['俄文歌谱和三段歌词','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=42'],['词作者生平与肖像','https://ar.culture.ru/ba/subject/portret-a-f-merzlyakova']]},
     {id:'khatynka',title:'这是谁家的小屋',ru:'Ой, чия це хатинка',lang:'uk',
-      credit:'乌克兰民歌 · 本站器乐编配',length:78,cover:'О',cues:[[0,'中提琴拨弦'],[19,'长笛变奏'],[70,'器乐尾声']],
+      credit:'乌克兰民歌 · 本站器乐编配',length:71,cover:'О',cues:[[0,'钢琴短句'],[19,'长笛重述'],[35,'单簧管接唱'],[52,'最后一段问答']],
       question:'这本俄文课本里，为什么有一段乌克兰语对唱？',
       story:'一边问，谁家的小屋还没打扫，谁家的姑娘还没编好辫子？另一边答，小屋总会扫，辫子也总会编。两句共用同一段曲调，换一个词尾，问话就成了回答。1965 年莫斯科出版的《歌唱》教材把这首乌克兰民歌连同原文印进了六年级课本，学生可以从反复的曲调中听出两种说法的差别。',
-      note:'前半段重复的短音由中提琴拨出，第二遍换长笛。四遍旋律之后另写了四小节尾声。这里的乐器分工取意于歌词里的对答，原谱标的是两个声部。',
+      note:'钢琴敲出一串短音，下一遍长笛也加入了。留意后半段问话怎样逐渐落到比开头低了八度的音上。这里沿着原谱的高声部走，唱到最后一个字就停住。',
       links:[['课本中的乌克兰语原谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=98'],['涅克拉索夫图书馆藏谱','https://music.nekrasovka.ru/notes/1/1470.pdf#page=11']]},
     {id:'borodino',title:'博罗季诺',ru:'Бородино',
-      credit:'莱蒙托夫诗作 · 本站器乐编配',length:81,cover:'Б',cues:[[0,'圆号发问'],[21,'弦乐应答'],[58,'末段合奏']],
+      credit:'莱蒙托夫诗作 · 本站器乐编配',length:99,cover:'Б',cues:[[0,'圆号发问'],[20,'钢琴应答'],[48,'单簧管发问'],[67,'末段应答']],
       question:'歌里讲起 1812 年的老兵，记得哪些事？',
       story:'博罗季诺一战，俄军同拿破仑的军队血战，随后却让出了莫斯科。这正是莱蒙托夫 1837 年诗中年轻人的疑惑。老兵说起的是连续两天的交火、等着发射霰弹的炮手，还有那位战死的上校。诗人出生在战后。这个老兵的口吻，属于下一代人对战争的想象。',
-      note:'1965 年的学生歌本删去了诗中一些段落，却保留了上校既忠于沙皇、又待兵如子的诗句。这里只取民歌曲调，另写圆号和弦乐的问答。可把诗歌全文与教材第 49 页的选段对读。',
+      note:'1965 年的学生歌本删去了诗中一些段落，却保留了上校既忠于沙皇、又待兵如子的诗句。唱到“全俄都不会忘记”时，课本让学生把这一句连同下一句再唱一次。听那几个长音怎样连过小节线，可与教材第 48、49 页对读。',
       links:[['莱蒙托夫原诗','https://www.culture.ru/poems/36608/borodino'],['诗作背景','https://www.culture.ru/materials/206290/mikhail-lermontov-borodino'],['音乐教材节选','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=49']]},
     {id:'internationale-strings',title:'国际歌 · 弦乐版',ru:'Интернационал',
-      credit:'皮埃尔·狄盖特作曲 · 本站器乐编配',length:179,cover:'И',cues:[[2,'大提琴独奏主题'],[47,'小提琴奏副歌'],[132,'末段副歌']],
+      credit:'皮埃尔·狄盖特作曲 · 本站器乐编配',length:172,cover:'И',cues:[[0,'大提琴伴随起句'],[44,'小提琴加入副歌'],[85,'第二段主歌'],[126,'末段副歌']],
       question:'没有歌词时，怎样听出合唱进来的地方？',
       story:'十九世纪末，狄盖特为欧仁·鲍狄埃的法文诗谱曲。翻看后来的俄文课本，主歌的长音收住，停顿一下，副歌用两个短音起头，接着才落在下一小节的重拍上。把这两个音和第 9 首战时电影里的合唱对着听，便能听清歌声怎样越过小节线。',
-      note:'供长篇阅读时选听。第一遍由大提琴和竖琴起句，副歌里小提琴和大提琴相隔八度齐奏。第二遍把主旋律交给高弦，末段稍慢。乐谱据苏联六年级教材，伴奏为本站另写。',
+      note:'钢琴奏出俄文课本的主旋律，大提琴从低处跟进。第二遍主歌开始前，前一段的最后一个长音恰好给弱拍上的起句留出了位置。谱据苏联六年级《歌唱》第 20、21 页，伴奏另配。',
       links:[['俄文歌谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=21'],['词曲作者和 1944 年版本','https://commons.wikimedia.org/wiki/File:Toscanini_-_The_Internationale_(Russian_version,_1944).flac']]}
   ]
 
   songs.push(...window.SONGBOOK)
+  const recordings=new Set(['internationale','kalinka','razin','valleys','tomorrow','eh'])
+  const hasPiano=s=>!recordings.has(s.id)
+  let piano=false
+  const solo=s=>piano&&hasPiano(s)
   const themes=[
     ['革命','革命前夜','internationale warsaw dubinushka comrades internationale-strings'],
     ['内战','苏俄内战','yablochko river red-army shchors valleys tachanka comrades'],
@@ -174,7 +178,7 @@
   function save(){
     if(leaving)return
     try{
-      sessionStorage.setItem(keyName,JSON.stringify({id:now().id,position:elapsed(),mode,intent,level,muted:audio.muted,follow,station,lastPage}))
+      sessionStorage.setItem(keyName,JSON.stringify({id:now().id,position:elapsed(),mode,intent,level,muted:audio.muted,follow,station,lastPage,piano}))
     }catch{} // Local file readers may disallow storage.
   }
   function restore(){
@@ -184,6 +188,7 @@
     const i=songs.findIndex(s=>s.id===state.id)
     if(i<0)return
     index=i
+    piano=state.piano===true
     if(Number.isFinite(state.position)&&state.position>=0&&state.position<now().length)position=state.position
     if(Number.isInteger(state.mode)&&modes[state.mode])mode=state.mode
     if(Number.isFinite(state.level)&&state.level>0&&state.level<=1)level=state.level
@@ -198,21 +203,26 @@
   box.setAttribute('aria-labelledby','gramTitle')
   box.innerHTML=`<div class="gramInside">
     <div class="gramHead"><h2 id="gramTitle">唱片机 <span>· ${songs.length} 首</span></h2>
+      <div class="gramStation"><span></span><button data-tune="follow" type="button" aria-pressed="true">跟随章节</button></div>
       <button data-tune="hide">收起 ${icon('hide',18)}</button></div>
     <div class="gramColumns">
      <div class="gramPanel">
-      <div class="gramStation"><span></span><button data-tune="follow" type="button" aria-pressed="true">跟随章节</button></div>
       <section class="gramNow" aria-label="当前曲目">
         <div class="gramDisc" aria-hidden="true"><i></i></div>
         <div aria-live="polite" aria-atomic="true"><h3></h3><p lang="ru"></p><p class="gramCredit"></p></div>
       </section>
       <div class="gramSeek"><span>0:00</span><input type="range" aria-label="播放进度" min="0" step="1" value="0"><span></span></div>
-      <div class="gramTransport">${key('prev','上一首',22)}${key('play','播放',22)}${key('next','下一首',22)}</div>
-      <div class="gramSettings"><button data-tune="mode">${icon('loop',17)}<span></span></button>
+      <div class="gramTransport">
+        <button data-tune="mode">${icon('loop',18)}<span></span></button>
+        ${key('prev','上一首',22)}${key('play','播放',22)}${key('next','下一首',22)}
+        <a class="gramDownload" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>MP3</a>
+      </div>
+      <div class="gramSettings">
+        <div class="gramEditions" role="group" aria-label="选择演奏版本"></div>
         <div class="gramVolume">${key('speaker','静音',18)}<input type="range" min="0" max="100" value="15" aria-label="音乐音量"></div>
       </div>
       <p class="gramError" role="status"></p>
-      <details class="gramStory"><summary></summary><p></p><div class="gramCues"></div><p></p><div class="gramLinks"></div></details>
+      <details class="gramStory"><summary></summary><div class="gramSource"></div><p></p><div class="gramCues"></div><p></p><div class="gramLinks"></div></details>
      </div>
      <div class="gramShelf">
        <div class="gramFilter">
@@ -223,7 +233,7 @@
          ${location.protocol==='file:' ? '<span>本机离线版</span>' : `<details class="gramOffline">
            <summary>离线保存</summary>
            <div>
-             <p>将 ${songs.length} 首音乐、正文和图片保存到此浏览器，约 115 MB。请保持本页打开，完成后可断网重访本网址。</p>
+             <p>将 ${songs.length} 首音乐、34 份钢琴独奏、正文和图片保存到此浏览器，约 151 MB。请保持本页打开，完成后可断网重访本网址。</p>
              <p role="status"></p>
              <button type="button" data-offline="save">保存到此设备</button>
              <button type="button" data-offline="clear" hidden>清除缓存</button>
@@ -282,7 +292,14 @@
       try{
         const part=await caches.has(bucket)
         const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
-        if(!saveLocal.disabled)status(!!done,part)
+        const old=done&&done.headers.get('X-Reader-Mix')!=='2'
+        if(!saveLocal.disabled){
+          status(!!done,part)
+          if(old){
+            label.textContent='更新离线版'
+            msg.textContent='此设备仍保存着旧版录音。请联网更新后再离线收听新版。'
+          }
+        }
       }catch{msg.textContent='无法读取浏览器存储，可下载 ZIP。'}
     })
     saveLocal.onclick=async()=>{
@@ -324,7 +341,7 @@
           }
         }
         await Promise.all(Array.from({length:5},download))
-        await cache.put(base+'offline.json',new Response(JSON.stringify(paths)))
+        await cache.put(base+'offline.json',new Response(JSON.stringify(paths),{headers:{'X-Reader-Mix':'2'}}))
         status(true)
       }catch(e){
         controller.abort()
@@ -343,9 +360,8 @@
     }
   }
   const normal=s=>s.toLowerCase().replaceAll('ё','е').replace(/[\s·，,、—！!？?《》]/g,'').replaceAll('的前进','地前进').replaceAll('人们的军队','人民的军队')
-  const songFile=s=>'assets/music/'+s.id+'.mp3'
-  const links=s=>`<a class="gramDownload" href="${songFile(s)}" download="${s.title}.mp3">↓ 保存本曲 MP3</a>`+
-    s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
+  const songFile=s=>'assets/'+(solo(s)?'piano/':'music/')+s.id+'.mp3'
+  const links=s=>s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
   function updateMode(){
     el('.gramStation span').textContent=themesById.get(station)?.label||'全曲库'
     el('[data-tune=follow]').setAttribute('aria-pressed',String(follow))
@@ -387,17 +403,33 @@
     const original=el('.gramNow p[lang]')
     original.lang=s.lang||'ru'
     original.textContent=s.ru
-    el('.gramCredit').textContent=(s.year?s.year+'　·　':'')+s.credit
+    const download=el('.gramDownload')
+    download.setAttribute('href',songFile(s))
+    download.download=s.title+(solo(s)?'（钢琴独奏）':'')+'.mp3'
+    download.setAttribute('aria-label','下载当前版本 '+download.download)
+    const editions=el('.gramEditions')
+    editions.innerHTML=hasPiano(s)?`<button type="button" data-version="mix" aria-pressed="${!piano}">合奏</button><button type="button" data-version="piano" aria-pressed="${piano}">钢琴</button>`:
+      s.id==='internationale'?'<button type="button" data-version="solo-intro">听钢琴版 →</button>':
+      ['kalinka','razin'].includes(s.id)?'器乐录音':'电影原声'
+    const brief=s.credit.split(/\s+·\s+/)[0]
+    el('.gramCredit').textContent=(s.year?s.year+'　·　':'')+(solo(s)?'钢琴独奏':brief)
+    el('.gramSource').textContent=s.credit+(solo(s)?'。正在播放钢琴独奏，下文的乐器说明对应合奏版。':'')
     el('.gramStory summary').textContent=s.question
     el('.gramStory p').textContent=s.story
     el('.gramStory p:last-of-type').textContent=s.note
-    el('.gramCues').innerHTML=s.cues.map(([sec,label])=>`<button type="button" data-seconds="${sec}" aria-label="从 ${clock(sec)} 播放，${label}">${icon('play',13)} ${clock(sec)}　${label}</button>`).join('')
+    el('.gramCues').innerHTML=s.cues.map(([sec,label],i)=>{
+      const caption=solo(s)?'选段 '+(i+1):label
+      return `<button type="button" data-seconds="${sec}" aria-label="从 ${clock(sec)} 播放，${caption}">${icon('play',13)} ${clock(sec)}　${caption}</button>`
+    }).join('')
     el('.gramLinks').innerHTML=links(s)
+    if(hasPiano(s))el('.gramLinks').insertAdjacentHTML('beforeend','<small>钢琴采样由 Alexander Holm 录制，取自 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noreferrer noopener">Salamander Grand Piano V3</a>。本站重新调音和编配，采样采用 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer noopener">CC BY 3.0</a> 许可。</small>')
     updateMode()
     error.textContent=''
     refreshTime()
   }
+  let seeking=false
   function refreshTime(){
+    if(seeking)return
     const d=loaded&&isFinite(audio.duration)?audio.duration:now().length
     const t=elapsed()
     range.max=Math.ceil(d)
@@ -419,7 +451,7 @@
   function paint(){
     const playing=isOn()&&!audio.paused&&!audio.ended
     const label=isOn()?'暂停':intent==='paused'&&elapsed()>0?'续播':'播放'
-    const text=label+'《'+now().title+'》'
+    const text=label+'《'+now().title+'》'+(solo(now())?' · 钢琴':'')
     play.setAttribute('aria-label',isOn()?'暂停':'播放')
     play.title=play.getAttribute('aria-label')
     play.innerHTML=icon(isOn()?'pause':'play',22)
@@ -478,6 +510,7 @@
   }
   function select(i,resume){
     if(i===index)return
+    seeking=false
     request++
     intent='paused'
     loaded=false
@@ -528,6 +561,14 @@
   audio.addEventListener('timeupdate',refreshTime)
   audio.addEventListener('volumechange',()=>{levelText();paint()})
   range.addEventListener('input',()=>{
+    seeking=true
+    el('.gramSeek span').textContent=clock(+range.value)
+    range.style.setProperty('--gram-fill',100*range.value/range.max+'%')
+    range.setAttribute('aria-valuetext',clock(+range.value))
+  })
+  range.addEventListener('pointercancel',()=>{seeking=false;refreshTime()})
+  range.addEventListener('change',()=>{
+    seeking=false
     position=+range.value
     if(loaded)audio.currentTime=Math.min(position,isFinite(audio.duration)?audio.duration:position)
     refreshTime()
@@ -544,6 +585,31 @@
     if(e.target===box){box.close();return}
     const b=e.target.closest('button')
     if(!b)return
+    if(b.dataset.version){
+      if(b.dataset.version==='solo-intro'){
+        piano=true
+        follow=false
+        filter(station='革命')
+        select(localIndex('internationale-strings'),true)
+        return
+      }
+      const next=b.dataset.version==='piano'
+      if(piano===next)return
+      const resume=isOn()||intent==='blocked'
+      position=elapsed()
+      request++
+      loaded=false
+      intent='paused'
+      audio.pause()
+      audio.removeAttribute('src')
+      audio.load()
+      piano=next
+      showSong()
+      if(resume)start()
+      else paint()
+      el('[data-version="'+b.dataset.version+'"]').focus({preventScroll:true})
+      return
+    }
     if(b.hasAttribute('data-seconds')){
       position=+b.dataset.seconds
       if(loaded)audio.currentTime=position
@@ -650,6 +716,6 @@
   window.historyMusic={open,songs,catalog:songs,
     pauseForVoice(){if(isOn())pause()},
     resumeAfterVoice(){if(intent==='paused'&&!leaving)start()},
-    get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode,follow,station}}}
+    get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode,follow,station,piano:solo(now())}}}
   window.dispatchEvent(new Event('historymusicready'))
 })()

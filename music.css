@@ -167,7 +167,8 @@ dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px 
 .gramList .reelBody a,.gramLinks a{color:var(--gram-accent)}
 .gramFooter [data-tune=voices]{color:#edc9a2}
 .gramLinks{flex-wrap:wrap}
-.gramLinks a.gramDownload{flex-basis:100%;min-height:44px;color:#f1cea5;border-bottom:1px solid var(--gram-rule)}
+.gramLinks small{display:block;margin-top:9px;color:var(--gram-dim);font:13px/1.8 var(--sans,sans-serif)}
+.gramLinks small a{display:inline;text-decoration:underline;color:#dec5ab}
 @media(min-width:820px){
  dialog.gram{width:910px}
  .gramShelf .gramList{max-height:min(59dvh,488px)}
@@ -192,5 +193,56 @@ dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px 
  .gramNow h3{font-size:21px}
  .gramDisc{width:clamp(58px,18vw,85px)}
  .gramNow p[lang]{font-size:15px}
+}
+
+/* The transport, version and volume controls always precede the notes and list. */
+.gramHead .gramStation{gap:22px;border:0;margin:0;min-height:44px}
+.gramHead .gramStation span{font-size:13px}
+.gramHead .gramStation button{color:#f0e4d4}
+.gramTransport{display:grid;grid-template-columns:minmax(54px,1fr) 48px 58px 48px minmax(54px,1fr);gap:clamp(3px,2.5vw,14px);justify-items:center}
+.gramTransport [data-tune=mode],.gramTransport .gramDownload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;min-width:48px;font:400 12px/1.3 var(--sans,sans-serif);color:#dbcbb8;text-decoration:none}
+.gramTransport [data-tune=mode]{justify-self:start}
+.gramTransport .gramDownload{justify-self:end}
+.gramSettings{padding:7px 0;gap:6px}
+.gramEditions{display:flex;gap:0;font:500 13px/1.4 var(--sans,sans-serif);color:var(--gram-dim)}
+.gramEditions button{position:relative;min-width:60px;font-size:14px;padding:0 12px;justify-content:center;isolation:isolate}
+.gramEditions button:before{content:'';position:absolute;inset:5px 0;border:1px solid #98897666;border-radius:5px;z-index:-1}
+.gramEditions button:first-child:not(:last-child):before{border-radius:5px 0 0 5px}
+.gramEditions button+button:before{border-radius:0 5px 5px 0}
+.gramEditions button[aria-pressed=true]{color:#201c17;font-weight:600}
+.gramEditions button[aria-pressed=true]:before{background:#efd0a9;border-color:#efd0a9}
+.gramEditions button[data-version=solo-intro]{color:#f4c995}
+.gramStory .gramSource{color:#dfbd93;font-size:14px;line-height:1.6;margin:8px 0}
+.gramCredit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.gramSeek input[type=range]{touch-action:pan-y}
+.gramList button{scroll-margin-block:6px}
+.gramList button[aria-pressed=true]{background:#f2b9840e;box-shadow:inset 2px 0 var(--gram-accent)}
+.gramList button[aria-pressed=true] span:first-child{font-size:0}
+.gramList button[aria-pressed=true] span:first-child:after{content:'♪';font-size:17px;margin-left:4px}
+.gramList button:hover,.gramTransport a:hover,.gramTransport button:not([data-tune=play]):hover{color:var(--gram-accent)}
+.gram a:focus-visible{outline:2px solid var(--gram-accent);outline-offset:1px}
+.gramOffline summary{min-height:44px}
+@media(max-width:819px){
+ .gramHead .gramStation span{display:none}
+ .gramInside .gramNow{padding:14px 0 3px}
+ .gramCredit{-webkit-line-clamp:1}
+ .gramShelf .gramList{max-height:clamp(186px,calc(100dvh - 540px),445px)}
+ .gramList .gramDate{display:none}
+ .gramShelf .gramList button{min-height:59px;grid-template-columns:25px minmax(0,1fr) 36px;padding:7px 4px}
+ .gramShelf .gramList small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .gramShelf .gramList span:nth-child(2){min-width:0}
+ .gramInside .gramFilter{padding-top:10px}
+ .gramStory summary{padding-block:5px}
+ .gramHead h2 span{font-size:12px}
+ .gramSeek input[type=range]::-webkit-slider-thumb,.gramVolume input[type=range]::-webkit-slider-thumb{width:17px;height:17px}
+ .gramMini button[data-tune=resume]{min-height:44px}
+ dialog.gram{overscroll-behavior:contain}
+}
+@media(max-width:365px){
+ .gramHead h2 span{display:none}
+ .gram .gramEditions button{min-width:54px;padding-inline:8px}
+ .gramVolume input[type=range]{width:76px}
+ .gram .gramTransport{gap:3px}
+ .gramInside .gramNow h3{font-size:19px}
 }
 

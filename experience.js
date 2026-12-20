@@ -86,7 +86,7 @@ function bibliography(detail){
 }
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
- return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从帝俄的颂歌、工人的游行曲，到战时银幕上的俄语合唱。选择一首曲子，可在唱片机里查阅版本、制作说明与出处。曲库中的 40 首均有本地音频，含电影原声、演奏和器乐节选。打开唱片机，选择“离线保存”，即可把音乐和全书一起存到设备上。</p>
+ return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从纤夫的号子到战时银幕上的俄语合唱，曲库收有 40 首录音、演奏和节选。选一首打开唱片机，其中 34 首能在合奏与钢琴独奏之间切换。想带着音乐读完四卷，可以选择“离线保存”。</p>
  <button class="soundOpen" data-action="music">${icon('music',22)} 打开唱片机</button>
  <div class="chapterRecords"><div class="reelTitle">按主题选听</div>
  ${join([['内战','苏俄内战与红军'],['建设','社会主义建设'],['卫国战争','卫国战争与胜利纪念'],['国际','国际主义'],['战后','战后传唱的歌曲']],([era,label])=>`<button data-records="${era}"><i aria-hidden="true">♫</i><span>${label}</span><em>选曲 →</em></button>`)}
@@ -298,12 +298,11 @@ function typePanel(){
  <button data-action="close" class="primary">完成</button>`,'typeset')
 }
 function typeChange(b){
- const mark=closestPassage()
  if(b.dataset.set)uiPreferences[b.dataset.set]=!!+b.dataset.val
  else uiPreferences.size=+b.dataset.size
  try{localStorage.setItem('history-typesetting',JSON.stringify(uiPreferences))}catch{}
- setType()
- if(mark)jumpPassage(mark)
+ window.readerLayout.keepPlace(setType)
+ updateProgress()
  $$('button',b.parentElement).forEach(el=>el.setAttribute('aria-pressed',el===b))
 }
 function closestPassage(){
@@ -348,7 +347,7 @@ function renderBar(page,t){
  dock.dataset.return=base||'home'
  dock.className=isRead?'readerTools':'landingTools'
  dock.innerHTML=isRead?
- btn('return','返回','back')+btn('sections','目录','list')+btn('typeset','排版','type')+btn('music','听歌','music')+
+ btn('return','返回','back')+(page==='chapter'?btn('toc','章节','list'):btn('sections','目录','list'))+btn('typeset','排版','type')+btn('music','听歌','music')+
  (t?`<button data-action="quickSave" aria-pressed="${favorites.includes(page+'/'+t.id)}">${icon('bookmark',21)}收藏</button>`:btn('saved','收藏','bookmark')):
  go('home','本卷','book')+go('guide','四卷导读','map')+go('explore','探索','idea')+btn('music','听歌','music')+btn('saved','收藏','bookmark')
 }
