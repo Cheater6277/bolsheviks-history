@@ -234,3 +234,31 @@ window.HISTORY_VOICES = [
     chapters: [1,2,3]
   }
 ];
+
+window.HISTORY_VOICES.push({
+ id:'fdr-1941',person:'roosevelt',lang:'en',date:'1941.12.08',title:'珍珠港次日的国会演说',
+ src:'assets/voices/fdr-1941.mp3',length:14,chapters:[30],world:['china-japan','united-states'],
+ ru:'Yesterday, December 7th, 1941 — a date which will live in infamy…',
+ zh:'昨天，1941 年 12 月 7 日，这个将永远蒙受耻辱的日子……',
+ context:'罗斯福向国会请求对日宣战。口授初稿说这一天将载入世界历史，他后来亲笔改成了耻辱。讲话当天美国对日宣战，直到 12 月 11 日德国向美国宣战，欧战和太平洋战争才有了这层正式联系。莫斯科城外的苏军此时已开始反攻。',
+ credit:'美国国家档案馆录音，取 00:12.98 至 00:27.08。保留停顿与会场底噪。原文件页标注美国联邦政府作品。',
+ url:'https://commons.wikimedia.org/wiki/File:FDR%27s_Speech_to_the_Congress_regarding_the_naval_attack_on_Pearl_Harbor.ogg',license:'https://commons.wikimedia.org/wiki/Template:PD-USGov',
+ document:['美国国家档案馆 · 手稿改动','https://prologue.blogs.archives.gov/2014/12/07/crafting-the-day-of-infamy-speech/']
+},{
+ id:'fdr-1944',person:'roosevelt',lang:'en',date:'1944.06.06',title:'诺曼底登陆当晚的广播',
+ src:'assets/voices/fdr-1944.mp3',length:19,chapters:[36],world:['collective-security','united-states'],
+ ru:'…troops of the United States and our Allies were crossing the Channel in another and greater operation.',
+ zh:'昨晚，我同你们谈到罗马陷落时，我当时就知道，美国和盟国的军队正在渡过海峡，参加另一场规模更大的行动。',
+ context:'前一晚，美国听众已听到解放罗马的消息。总统却还不能公开他知道的另一场行动。诺曼底登陆使德国在西欧面对一个新的陆上战场。两个多星期后，苏军在白俄罗斯展开“巴格拉季昂”攻势。两场进攻各有自己的指挥和补给系统。',
+ credit:'罗斯福《登陆日祈祷》，取 00:08.05 至 00:26.85。英文节列后半句，中文译出本段全句。共享资源文件页标注公有领域。',
+ url:'https://commons.wikimedia.org/wiki/File:Prayer_on_D-Day_(June_1944).ogg',license:'https://commons.wikimedia.org/wiki/File:Prayer_on_D-Day_(June_1944).ogg#Licensing'
+},{
+ id:'hirohito-1945',person:'hirohito',lang:'ja',date:'1945.08.15',title:'宣布接受《波茨坦公告》',
+ src:'assets/voices/hirohito-1945.mp3',length:15,chapters:[36],world:['china-japan'],
+ ru:'朕ハ帝國政府ヲシテ米英支蘇四國ニ對シ其ノ共同宣言ヲ受諾スル旨通告セシメタリ',
+ zh:'朕已命帝国政府向美、英、中、苏四国通告，接受其共同宣言。',
+ context:'8 月 14 日录音，次日中午播出。听四国国名的顺序。7 月 26 日发表公告时署名的只有美、英、中三国，苏联在对日宣战时加入。诏书保留了日本帝国当时对中国的歧视性简称，译文用“中国”。宣布接受公告、各地停火、9 月 2 日签署投降书是不同的环节。',
+ credit:'日本放送协会广播全本，取 02:19.70 至 02:35.06。轻度降噪，仍有广播杂音。原件的授权标记见档案页。',
+ url:'https://commons.wikimedia.org/wiki/File:Imperial_Rescript_on_the_Termination_of_the_War_(full_broadcast).ogg',license:'https://commons.wikimedia.org/wiki/File:Imperial_Rescript_on_the_Termination_of_the_War_(full_broadcast).ogg#Licensing',
+ document:['日本国立国会图书馆 · 终战诏书','https://www.ndl.go.jp/constitution/e/shiryo/01/017shoshi.html']
+})

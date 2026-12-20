@@ -10,11 +10,17 @@
 
 ## [时代人物志 · 人物传记](https://cheater6277.github.io/bolsheviks-history/people.html)
 
-人物索引将原来四卷的 63 份人物记录合并为 45 人。七篇长传分别写[列宁](people.html#lenin)、[克鲁普斯卡娅](people.html#krupskaya)、[托洛茨基](people.html#trotsky)、[科伦泰](people.html#kollontai)、[斯大林](people.html#stalin)、[布哈林](people.html#bukharin)、[朱可夫](people.html#zhukov)。各篇按生平分节，超出 1949 年的部分随传主经历延伸。可从[人物关系图](people.html#stalin/ties)进入当事人的记载，也可读[俄文原录和中译](people.html#kollontai/voice)。
+人物索引收录 76 人。七篇长传分别写[列宁](people.html#lenin)、[克鲁普斯卡娅](people.html#krupskaya)、[托洛茨基](people.html#trotsky)、[科伦泰](people.html#kollontai)、[斯大林](people.html#stalin)、[布哈林](people.html#bukharin)、[朱可夫](people.html#zhukov)。各篇按生平分节，超出 1949 年的部分随传主经历延伸。可从[人物关系图](people.html#stalin/ties)进入当事人的记载，也可读[俄文原录和中译](people.html#kollontai/voice)。
 
-另有 38 篇独立小传。12 篇补写了早年生活，包括[施略普尼柯夫](people.html#shliapnikov)、[莫洛托夫](people.html#molotov)和[塔尼娅·萨维切娃](people.html#savicheva)。小传侧重各人在四卷所涉事件中的经历。每份史料保留原出处，回忆中的叙述与当时的档案在注释里分列。
+另有 69 篇小传，其中 34 篇按事件和年代分节，附材料说明与人物关系。可在[人物与事件对读](people.html#meetings)中翻看俄德社会主义者的三场争论，或从 16 个历史现场进入不同人物的生平。[斯达汉诺夫运动](volume-3.html#chapter/22)可按采煤工个人、三人分工和全矿工时分别解读同一份产量纪录。阿法纳西耶夫一篇用守卫据点的历史照片代替肖像。
+
+<img src="notes/预览/党派之争.jpg" width="32%" alt="党员资格与战争拨款争论"> <img src="notes/预览/采煤纪录.jpg" width="32%" alt="比较采煤工、支护工与全矿工时的统计口径">
+
+原有小传中有 12 篇补写了早年生活，包括[施略普尼柯夫](people.html#shliapnikov)、[莫洛托夫](people.html#molotov)和[塔尼娅·萨维切娃](people.html#savicheva)。小传侧重各人在四卷所涉事件中的经历。每份史料保留原出处，回忆中的叙述与当时的档案在注释里分列。
 
 ## [世界与苏联 · 国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
+
+六章新增「国家与人物」小节，讨论[德国革命与军官团](world.html#rapallo/peoples)、[芬兰与波兰的战后选择](world.html#east-europe/peoples)、[反共产国际协定](world.html#fascism-spain/peoples)、[英法的战后结盟](world.html#collective-security/peoples)、[租借援助的终止](world.html#united-states/peoples)与[日军战俘的去向](world.html#china-japan/peoples)。可在正文中查听[罗斯福](people.html#roosevelt/recordings)与[裕仁](people.html#hirohito/recordings)的广播选段和中译。录音来源见[原声档案](notes/原声档案.md)。
 
 十章可单独阅读，时间从 1917 年延伸至 1949 年。打开本地 [world.html](world.html)，可以从德国工兵委员会读到苏联的车间和音乐厅，也可以从 [中国与远东](world.html#china-japan)、[苏维埃中亚](world.html#central-asia) 或 [伊朗、阿拉伯半岛与巴勒斯坦](world.html#iran-middle-east) 进入。各节附资料说明，章末两份材料为中文转述。旧的四卷 `#world/主题名` 链接会进入新册对应章节。
 
@@ -123,7 +129,8 @@
 | data/guide.js、data/trails.js | 导读、4 条路线、17 篇支线和补充图像的题录及标记 |
 | data/directory.js | 由四卷生成的跨卷目录，正文仍以原卷数据为准 |
 | people.html、people.js、people.css | 人物索引、传记、关系图与互读 |
-| data/lives-*.js、data/people-index.js | 七篇人物长传、十二篇成长短章和从四卷生成的人物索引 |
+| data/lives-*.js、data/portraits-*.js、data/portrait-images.json | 人物传记、相互关系、肖像及授权说明，由 npm run index 合入 data/people-index.js |
+| data/case-reader.js、data/party-debate.js、data/empires.js、data/borders.js | 章节插页、事件对读和国际史补叙 |
 | data/world-cases.js、tools/coast.cjs | 国际史十份材料与海岸线图制作脚本 |
 | music.js、music.css、data/songs*.js、assets/music/、assets/vocals/、assets/piano/ | 随章歌单、本地音频、导听和演奏资料 |
 | sw.js、offline.json | 按读者选择保存全书，在浏览器断网重访时读取缓存并支持音频快进 |
@@ -140,7 +147,7 @@
 
 网页可直接打开。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时执行 `npm test` 校验条目、图片、引用、图解与章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。
 
-执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
+执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
 
 ## 发布到 GitHub Pages
 

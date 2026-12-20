@@ -1,0 +1,166 @@
+{
+  "afanasiev": {
+    "src": "assets/portraits/afanasiev.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Pavlov%27s_House.jpg",
+    "credit": "战地旧照 · 1943 年的巴甫洛夫大楼，俄罗斯国家军事档案馆藏。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。",
+    "imageLabel": "1943 年的巴甫洛夫大楼"
+  },
+  "angelina": {
+    "src": "assets/portraits/angelina.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Pasha_Angelina.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "bernstein": {
+    "src": "assets/portraits/bernstein.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Eduard_Bernstein_Portrait_%28cropped%29.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "chapaev": {
+    "src": "assets/portraits/chapaev.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Vasily_Chapayev_001.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "churchill": {
+    "src": "assets/portraits/churchill.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg",
+    "credit": "Yousuf Karsh，加拿大图书档案馆 e010751643，修复版。维基共享资源 · CC BY 2.0，本站作尺寸适配和 JPEG 转码。",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "clemenceau": {
+    "src": "assets/portraits/clemenceau.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Georges_Clemenceau_par_Nadar.jpg",
+    "credit": "Paul Nadar。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "dan": {
+    "src": "assets/portraits/dan.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Fyodor_Dan.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "ebert": {
+    "src": "assets/portraits/ebert.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00015%2C_Friedrich_Ebert%28cropped%29.jpg",
+    "credit": "Bundesarchiv, Bild 102-00015 / Georg Pahl。维基共享资源 · CC BY-SA 3.0 DE，本站作尺寸适配和 JPEG 转码。",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+  },
+  "gaulle": {
+    "src": "assets/portraits/gaulle.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:De_Gaulle-OWI_%28cropped%29_%28c%29%282%29.jpg",
+    "credit": "美国战时情报局海外图片处。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "hindenburg": {
+    "src": "assets/portraits/hindenburg.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-C06886%2C_Paul_v._Hindenburg_%28cropped%29%282%29.jpg",
+    "credit": "Bundesarchiv, Bild 183-C06886。维基共享资源 · CC BY-SA 3.0 DE，本站作尺寸适配和 JPEG 转码。",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+  },
+  "hirohito": {
+    "src": "assets/portraits/hirohito.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Hirohito_in_dress_uniform_%28cropped%29.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "hitler": {
+    "src": "assets/portraits/hitler.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Hitler_portrait_crop_%28cropped%29%282%29.jpg",
+    "credit": "Heinrich Hoffmann，Bundesarchiv, Bild 183-H1216-0500-002。维基共享资源 · CC BY-SA 3.0 DE，本站作尺寸适配和 JPEG 转码。",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+  },
+  "kautsky": {
+    "src": "assets/portraits/kautsky.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Karl_Kautsky_High_Res.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "liebknecht": {
+    "src": "assets/portraits/liebknecht.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Karl_Liebknecht_portrait_%28cropped%29.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "lloyd-george": {
+    "src": "assets/portraits/lloyd-george.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:David_Lloyd_George.jpg",
+    "credit": "Harris & Ewing。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "ludendorff": {
+    "src": "assets/portraits/ludendorff.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Erich_Ludendorff_1924_Portrait_%283x4_cropped%29%282%29%28b%29.jpg",
+    "credit": "美国国家档案馆 162122128，原摄影者不详，剪裁版。维基共享资源 · CC BY-SA 4.0，本站作尺寸适配和 JPEG 转码。",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "luxemburg": {
+    "src": "assets/portraits/luxemburg.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Rosa_Luxemburg_%28cropped%29.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "mannerheim": {
+    "src": "assets/portraits/mannerheim.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Mannerheim1940.jpg",
+    "credit": "芬兰战地照片档案 SA-kuva。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "matsuoka": {
+    "src": "assets/portraits/matsuoka.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Plenipotentiary_Matsuoka_Yosuke_circa_1933_%28cropped%29%28b%29%282%29%29.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "mussolini": {
+    "src": "assets/portraits/mussolini.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Mussolini_mezzobusto.jpg",
+    "credit": "见 1939 年《身为记者的墨索里尼》第二版。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "paasikivi": {
+    "src": "assets/portraits/paasikivi.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:J.K._Paasikivi_1945_portrait_%28cropped%29.jpg",
+    "credit": "F. E. Fremling，芬兰遗产局。维基共享资源 · CC BY 4.0，本站作尺寸适配和 JPEG 转码。",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "pavlov": {
+    "src": "assets/portraits/pavlov.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Yakov_Pavlov_%281947%29.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "petrov": {
+    "src": "assets/portraits/petrov.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%87%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA_%D1%88%D0%B0%D1%85%D1%82%D1%8B_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%A1%D1%82%D0%B0%D0%BB%D0%B8%D0%BD%D0%B0_%D0%9A%D0%BE%D1%81%D1%82%D1%8F_%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2.jpg",
+    "credit": "叶列阿扎尔·朗曼，1930 年代。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "pilsudski": {
+    "src": "assets/portraits/pilsudski.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:J%C3%B3zef_Pi%C5%82sudski_%28-1930%29.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "plekhanov": {
+    "src": "assets/portraits/plekhanov.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Georgi_Plekhanov_seated_portrait_%28cropped%29.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "ribbentrop": {
+    "src": "assets/portraits/ribbentrop.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H04810%2C_Joachim_von_Ribbentrop_%28cropped%29.jpg",
+    "credit": "Bundesarchiv, Bild 183-H04810。维基共享资源 · CC BY-SA 3.0 DE，本站作尺寸适配和 JPEG 转码。",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+  },
+  "roosevelt": {
+    "src": "assets/portraits/roosevelt.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_%283x4_retouched%2C_cropped%29.jpg",
+    "credit": "Leon Perskie，罗斯福总统图书馆，修复裁切版。维基共享资源 · CC BY 2.0，本站作尺寸适配和 JPEG 转码。",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "sikorski": {
+    "src": "assets/portraits/sikorski.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Wladyslaw_Sikorski_2.jpg",
+    "credit": "美国战时情报局藏。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "tojo": {
+    "src": "assets/portraits/tojo.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Hideki_Tojo_Portrait_1941_%283x4_cropped%29%282%29.jpg",
+    "credit": "摄影者不详。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "wilhelm": {
+    "src": "assets/portraits/wilhelm.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:Kaiser_Wilhelm_II_of_Germany_-_1902_%283x4_cropped%29.jpg",
+    "credit": "T. H. Voigt，1902 年。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  },
+  "wilson": {
+    "src": "assets/portraits/wilson.jpg",
+    "photoUrl": "https://commons.wikimedia.org/wiki/File:President_Woodrow_Wilson_Harris_%26_Ewing_%283x4_cropped_b%29.jpg",
+    "credit": "Harris & Ewing。维基共享资源文件页标注公有领域，本站作尺寸适配和 JPEG 转码。"
+  }
+}

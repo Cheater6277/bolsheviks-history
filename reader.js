@@ -116,6 +116,13 @@
    const entry={kind,title:aliases[0],aliases:names,body,links}
    for(const name of aliases)map.set(name,entry)
   }
+  // 同一词条保留原注解的材料跳转，并补足通往独立传记的入口。
+  const aliases={roosevelt:['罗斯福'],pavlov:['巴甫洛夫'],gaulle:['戴高乐'],pilsudski:['毕苏茨基','皮尔苏德斯基'],stakhanov:['斯塔汉诺夫'],paasikivi:['帕西基维'],dan:['费奥多尔·唐恩'],angelina:['安格林娜'],mannerheim:['曼纳海姆元帅'],chapaev:['夏伯阳'],plekhanov:['普列哈诺夫'],liebknecht:['李卜克内西'],wilhelm:['德皇威廉二世']}
+  for(const p of (window.CROSS_PEOPLE||[]).filter(p=>p.intro)){
+   const existing=map.get(p.name)
+   const bio={kind:'人物',title:p.name,sub:p.full+' · '+p.role,date:p.years,body:p.intro,src:p.src,links:existing?.links||[],portrait:p.id}
+   for(const key of new Set([p.name,p.full,...(aliases[p.id]||[])]))map.set(key,bio)
+  }
   // 所有词形均为字面值。先匹配长词，避免把“列宁格勒”当作“列宁”。
   const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
   const pattern=new RegExp([...map.keys()].sort((a,b)=>b.length-a.length).map(escape).join('|'),'gu')
@@ -127,7 +134,7 @@
   volume=vol
   activeId=id
   currentNotes=[]
-  const paragraphs=root.querySelectorAll('.reading .lead,.prose>p,.analysis>p,.coreGuide>.coreLead,.propositionList p,.copy>.lede,.copy>.closing,.copy>section[data-part]:not(.voices,.more)>p')
+  const paragraphs=root.querySelectorAll('.reading .lead,.caseInsert .caseCopy>p,.prose>p,.analysis>p,.coreGuide>.coreLead,.propositionList p,.copy>.lede,.copy>.closing,.copy>section[data-part]:not(.voices,.more)>p')
   if(!paragraphs.length)return
   const {pattern,map}=terms(vol)
   const mentioned=new Set()
@@ -142,7 +149,12 @@
     const fragment=document.createDocumentFragment()
     for(const match of text.matchAll(pattern)){
      const [word]=match,n=map.get(word),start=match.index
-     if(mentioned.has(n)||n.src&&n.links[0]===id)continue
+     if(mentioned.has(n)||n.src&&(n.links[0]===id||n.portrait===id))continue
+     if(word==='卢森堡'&&/荷兰[、和及与]?$/.test(text.slice(0,start)))continue
+     if(word==='罗斯福'&&/(西奥多|西奥多·|富兰克林的叔父)$/.test(text.slice(0,start)))continue
+     if(word==='彼得罗夫'&&id!==22&&id!=='stakhanov')continue
+     if(word==='巴甫洛夫'&&/^(大楼|的房子|大将|将军|元帅|方面军|斯克)/.test(text.slice(start+word.length)))continue
+     if(word==='李卜克内西'&&/威廉·?$/.test(text.slice(0,start)))continue
      if((word==='列宁'||word==='斯大林')&&/^(格|主义)/.test(text.slice(start+word.length)))continue
      if(word==='安东诺夫'&&/^[－·—-]/.test(text[start+word.length]))continue
      if(word==='穆希娜'&&id!=='culture-everyday')continue

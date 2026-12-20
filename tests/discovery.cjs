@@ -18,7 +18,28 @@ require('../data/people-index.js')
 const portraits=require('./build-index.cjs').portraits()
 assert.deepEqual(LIFE_INDEX,JSON.parse(JSON.stringify(portraits)),'请先运行 npm run index 同步人物册')
 const ids=new Set(LIFE_INDEX.map(p=>p.id))
-assert.equal(ids.size,45)
+assert.equal(ids.size,76)
+assert.equal(CROSS_PEOPLE.length,ids.size)
+const extraLives=LIFE_INDEX.filter(p=>p.record)
+assert.equal(extraLives.length,34)
+for(const p of extraLives){
+ const r=p.record
+ assert.ok(fs.statSync(p.src).size>5000&&p.photoUrl.startsWith('https://')&&p.credit,p.id)
+ assert.ok(r.group&&r.intro&&r.role&&r.sections.length>=3&&r.sources.length>=2,p.id)
+ assert.ok(r.chapters.length&&r.chapters.every(n=>item('chapter',n))&&r.world.every(k=>companion.some(c=>c.id===k)),p.id)
+ for(const [title,url,description] of r.sources)assert.ok(title&&description&&new URL(url).protocol.startsWith('http'),p.id)
+ assert.ok(r.ties.length>=2,p.id)
+ for(const [key,relation,article] of r.ties)assert.ok(ids.has(key)&&key!==p.id&&relation&&article,p.id+' → '+key)
+ for(const section of r.sections)assert.ok(section.title&&section.period&&section.body.length&&section.body.join('').length>=90&&section.refs.length&&section.refs.every(n=>r.sources[n-1]),p.id+' / '+section.title)
+}
+for(const f of ['borders','empires'])require('../data/'+f+'.js')
+const supplements={...BORDER_TEXT,...EMPIRE_TEXT}
+assert.equal(Object.keys(supplements).length,6)
+for(const [key,s] of Object.entries(supplements)){
+ assert.ok(companion.some(c=>c.id===key)&&s.title&&s.paragraphs.length>=2,key)
+ for(const [t,u] of [s.source,...(s.moreSources||[])])assert.ok(t&&/^https?:$/.test(new URL(u).protocol),key)
+}
+console.log('新编人物传记',extraLives.length,'篇',extraLives.flatMap(p=>p.record.sections).length,'节',extraLives.flatMap(p=>p.record.ties).length,'条关系，国际史补叙',Object.keys(supplements).length,'节')
 global.LIVES=[]
 for(const [,file] of fs.readFileSync('people.html','utf8').matchAll(/src="(data\/lives-\w+\.js)"/g))require('../'+file)
 assert.equal(new Set(LIVES.map(p=>p.id)).size,7)
