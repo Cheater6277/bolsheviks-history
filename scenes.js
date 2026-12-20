@@ -73,7 +73,7 @@
  }
  function pairView(s){
   return '<div class="scn-match">'+join(s.stages,([year,_,pair],i)=>'<div class="scn-pair" data-scn-frame="'+i+'" aria-hidden="'+!!i+'">'+join(pair,p=>
-   '<a href="#'+p.key+'/'+p.n+'"><img loading="lazy" alt="" width="110" height="130" src="'+esc(p.src)+'">'+label(p.name+' ↗')+'</a>')+label(year)+'</div>')+'</div>'
+   '<a href="#'+p.key+'/'+p.n+'"><img '+bookImage(p.src)+' alt="" width="110" height="130">'+label(p.name+' ↗')+'</a>')+label(year)+'</div>')+'</div>'
  }
  function bibliography(s,i){
   const row=s.stages[i]

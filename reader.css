@@ -1,3 +1,16 @@
+/* Slow-start status has no effect on page geometry or keyboard focus. */
+#readingStatus{position:fixed;bottom:18%;left:50%;transform:translateX(-50%);z-index:1010;width:max-content;max-width:86vw;box-sizing:border-box;font:15px/1.65 system-ui,sans-serif;padding:8px 16px;background:#211e1a;color:#fff8e9;box-shadow:0 4px 22px #0003;border-left:3px solid #dd4529}
+#readingStatus button{font:inherit;color:#fff3d6;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:5px 8px;background:none;border:0;cursor:pointer}
+#readingStatus.booting{animation:readingStart .18s .6s backwards;border:0}
+#readingStatus.booting:after{position:absolute;content:"";height:3px;background:#ec6143;bottom:0;left:0;right:0;transform-origin:left;transform:scaleX(var(--loaded,.02));transition:transform .2s}
+@keyframes readingStart{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+.dataControls{font:15px/1.6 system-ui,sans-serif;margin-top:18px;padding-top:15px;border-top:1px solid #8886}
+.dataControls>div{display:flex;align-items:center;gap:6px}
+.dataControls b{flex:0 0 20%;font-weight:500}
+.dataControls button{flex:1;background:transparent;padding:6px;min-height:44px;color:inherit;cursor:pointer;border:1px solid #8887;font:inherit}
+.dataControls button[aria-pressed=true]{background:#a93725;color:#fff;border-color:#a93725}
+.dataControls p{font:14px/1.65 system-ui,sans-serif;opacity:.84;margin:10px 0 2px}
+.dataControls button[data-cache-link]{border:none;text-decoration:underline;text-underline-offset:5px;padding-inline:0}
 /* 翻章、随文注与别册共用的纸面样式 */
 :root{--note-flare:#f48871;--note-paper:#20201d;--note-ink:#eee9de;--note-dim:#bdb8aa;--note-line:#ffffff29}
 :root.paperReader:has(body.inArticle),:root:has(.mast):not(.night){--note-flare:#a13021;--note-paper:#f7f2e6;--note-ink:#2a241d;--note-dim:#675d4e;--note-line:#33271033}

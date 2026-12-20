@@ -207,7 +207,7 @@
   if(maps[id]&&charts[id])return [map(id),chart(id)]
   if(id==='diplomacy6')return ['',chart(id)]
   if(id==='diplomacy2')return [chart('credit'),chart(id)]
-  return [pic?`<figure class="streetImage"><a href="${nodeUrl(pic)}"><img loading="lazy" src="${pic.src}" alt="${esc(pic.title)}"><figcaption>时代资料　/　${esc(pic.title)}　·　${esc(pic.date)}　查图源 ↗</figcaption></a></figure>`:'',maps[id]?map(id):charts[id]?chart(id):'']
+  return [pic?`<figure class="streetImage"><a href="${nodeUrl(pic)}"><img ${bookImage(pic.src,'figure')} alt="${esc(pic.title)}"><figcaption>时代资料　/　${esc(pic.title)}　·　${esc(pic.date)}　查图源 ↗</figcaption></a></figure>`:'',maps[id]?map(id):charts[id]?chart(id):'']
  }
  const idForConvoy=(b,j,p)=>b.id==='diplomacy'&&j===3&&p.startsWith('另一张照片里')
  function content(b,s,j){
@@ -223,8 +223,8 @@
   return jumps+link+pars.map((p,i)=>{
    const heading=breaks.indexOf(i)
    const node=heading>=0?`<h3>${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`
-   const image=print&&p.startsWith(print[4])?`<figure class="streetImage"><a href="${esc(print[3])}" target="_blank" rel="noopener noreferrer"><img src="assets/social-${print[0]}.jpg" loading="lazy" alt="${print[1]}"><figcaption>${print[1]}　/　${print[2]}　公有领域 · 图源 ↗</figcaption></a></figure>`:''
-   const convoy=idForConvoy(b,j,p)?'<figure class="streetImage"><a href="volume-4.html#trail/whitepaint"><img loading="lazy" src="assets/sides/whitepaint.jpg" alt="船员给船身刷上白漆"><figcaption>1942 年七月　/　霍华德·卡拉韦摄，美国海军 NH 61807。查看原图与三封电文 ↗</figcaption></a></figure>':''
+   const image=print&&p.startsWith(print[4])?`<figure class="streetImage"><a href="${esc(print[3])}" target="_blank" rel="noopener noreferrer"><img ${bookImage('assets/social-'+print[0]+'.jpg','figure')} alt="${print[1]}"><figcaption>${print[1]}　/　${print[2]}　公有领域 · 图源 ↗</figcaption></a></figure>`:''
+   const convoy=idForConvoy(b,j,p)?'<figure class="streetImage"><a href="volume-4.html#trail/whitepaint"><img '+bookImage('assets/sides/whitepaint.jpg','figure')+' alt="船员给船身刷上白漆"><figcaption>1942 年七月　/　霍华德·卡拉韦摄，美国海军 NH 61807。查看原图与三封电文 ↗</figcaption></a></figure>':''
    return convoy+image+(i===position(.34)?media[0]:'')+(i===position(.68)?media[1]:'')+node
   }).join('')
  }

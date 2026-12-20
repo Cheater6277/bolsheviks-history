@@ -1,7 +1,7 @@
 'use strict'
 function sixthCover(last){
  return `<section class="hero postHero sixHero">
- <div class="art" aria-hidden="true"><img src="assets/v6/50.jpg" alt="" fetchpriority="high"></div>
+ <div class="art" aria-hidden="true"><img ${bookImage('assets/v6/50.jpg','hero')} alt=""></div>
  <div class="wrap heroIn"><div class="heroText">
  <div class="kicker"><b>第六卷</b><i></i><span>1954 — 1964</span></div>
  <h1>解冻与权力</h1><h2>赫鲁晓夫的十年</h2>
@@ -26,7 +26,7 @@ function sixthNotes(){
 function sixthClosing(){
  return `<section class="wrap postTail"><div><small>1914 至今　/　全书终章</small><h2>谁有权代表劳动者</h2>
  <p>矿工退出了工人大会，又在市委门前选出一名共产党员领导罢工。一个人要怎样获得另一份授权，才有可能反对以自己名义作出的决定？</p>
- <a href="#chapter/51">从罢工那天读起 ${icon('next',20)}</a></div>${poster('v6-plate-51')}</section>`
+ <a href="#chapter/51">从罢工那天读起 ${icon('next',20)}</a></div>${poster('v6-plate-51','figure')}</section>`
 }
 const sixthDesks={
  44:[2,'同一人，三种记录','翻阅埃赫的卷宗',[

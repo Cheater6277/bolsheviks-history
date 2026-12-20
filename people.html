@@ -7,7 +7,11 @@
 <title>时代人物志 · 布尔什维克人物传记</title>
 <meta name="description" content="五篇第二国际人物长传与德俄革命比较史。读普列汉诺夫、伯恩施坦、考茨基、卢森堡、李卜克内西的著作、书信与论战。">
 <link rel="icon" href="assets/star.svg">
-<link rel="stylesheet" href="assets/fonts/index.css">
+<script>
+if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
+ window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
+</script>
+<script defer src="data/open-reader.js"></script>
 <link rel="stylesheet" href="music.css">
 <link rel="stylesheet" href="world.css">
 <link rel="stylesheet" href="reader.css">
@@ -42,6 +46,10 @@
 </dialog>
 <noscript>请启用 JavaScript 以阅读传记、人物小传和关系图谱。</noscript>
 <script>window.LIVES=[]</script>
+<div id="readingStatus" role="status" class="booting"><span>正在打开《时代人物志》…</span> <button type="button" onclick="location.reload()">重试</button></div>
+<template id="readingFiles">
+<script src="data/previews.js"></script>
+<script src="data/pictures.js"></script>
 <script src="data/people-index.js"></script>
 <script src="data/lives-revolution.js"></script>
 <script src="data/lives-state.js"></script>
@@ -71,5 +79,5 @@
 <script src="data/songs-vocal.js"></script>
 <script src="music.js"></script>
 <script src="people.js"></script>
-</body>
-</html>
+</template>
+</body></html>

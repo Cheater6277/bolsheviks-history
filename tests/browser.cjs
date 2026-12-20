@@ -7,7 +7,7 @@ const third=process.argv.includes('--third')
 const fourth=process.argv.includes('--fourth')
 assert.ok([second,third,fourth].filter(Boolean).length<=1,'一次仅验收一卷')
 const volume=fourth?4:third?3:second?2:1
-const files=['index.html','volume-2.html','volume-3.html','volume-4.html']
+const {pages:files}=require('./build-index.cjs')
 const titles=['革命与生存','一国与世界','钢铁与面包','人民与祖国']
 const file=files[volume-1]
 const home=pathToFileURL(process.cwd()+'/'+file).href
@@ -69,7 +69,8 @@ async function check(browser,width) {
  }
  await click('.heroActions a');await waitFor('.reading')
  await click('.actions .save');await p.reload();await waitFor('.save[aria-pressed=true]')
- await click('[data-action=saved]');await waitFor('.result')
+ if(!await p.locator('#header [data-action=saved]').isVisible())await click('#header [data-action=menu]')
+ await click('[data-action=saved]:visible');await waitFor('.result')
  await click('.result .save');await waitFor('.empty');await p.keyboard.press('Escape')
  if(third||fourth){
   const expected={
@@ -294,6 +295,10 @@ async function check(browser,width) {
    const set=new Set(['guide','research',...RESEARCH_READINGS.map((_,i)=>'research/'+(i+1)),'sound','explore','home','people','archive','events','essays','archive/photos','archive/refs',...available.filter(t=>t.type!=='world').map(t=>t.key),...[...PAIRS,...bridges].map(p=>'archive/compare/'+p.slice(0,2).join('/'))])
   set.add('society')
   for(let n=1;n<=4;n++)set.add('society/shelf/'+n)
+  // The exhaustive link walk needs every on-demand chapter and campaign.
+  if(window.battleLinks)await Promise.all([readerParts.part('coast'),readerParts.part('battle')])
+  await Promise.all(streetBook.books.map(b=>streetBook.prepare(b.id)))
+  if(SOCIAL_BOOK.length!==streetBook.books.length)issues.push('分册未全部加载')
   for(const b of SOCIAL_BOOK){
    set.add('society/'+b.id)
    b.sections.forEach((s,i)=>set.add('society/'+b.id+'/'+(s.anchor||i+1)))

@@ -1,6 +1,6 @@
 /* 前景使用莫斯科女工合影的原比例剪影，背景和前景分别在图录中展示。 */
 .fourthHero .art{--axis:var(--middle);--portrait:min(82.5vw,calc(1035 * var(--size)));background:linear-gradient(105deg,#151513 18%,#514e48 78%,#2d2b27)}
-.fourthHero .sky{background:url(assets/v4/archive/march.jpg) no-repeat right 48%/69% auto;filter:grayscale(1) sepia(.27) contrast(1.15);mask-image:linear-gradient(90deg,transparent 29%,#000 67%);opacity:.48}
+.fourthHero .sky{background:url(assets/v4/archive/march.jpg) no-repeat right 48%/69% auto;background-image:image-set(url(assets/thumbs/480/v4/archive/march.webp) type("image/webp"),url(assets/v4/archive/march.jpg));filter:grayscale(1) sepia(.27) contrast(1.15);mask-image:linear-gradient(90deg,transparent 29%,#000 67%);opacity:.48}
 .fourthHero .workers{position:absolute;top:13%;left:var(--axis);width:var(--portrait);height:auto;max-width:none;transform:translate(-65%,-13.4%);clip-path:url(#workers);filter:grayscale(1) sepia(.28) contrast(1.04) brightness(1.13);mask-image:linear-gradient(90deg,transparent 17%,#000 43%,#000 96%,transparent)}
 .fourthHero .sun{height:85%;left:var(--axis);top:6%}
 .fourthHero .fade{background:linear-gradient(90deg,#151513 7%,#151513f5 25%,#151513a8 41%,transparent 56%,transparent 89%,#15151340),linear-gradient(0deg,var(--ink),#141412b5 8%,transparent 36%)}

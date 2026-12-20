@@ -12,7 +12,7 @@ const storyUrl=t=>dest(t.vol,'trail/'+t.id)
 const nodeUrl=t=>dest(t.vol,t.type+'/'+t.id)
 const nodeFrom=key=>findEntry(...key.split('/'))
 const listUnique=a=>[...new Set(a)]
-const openEntry=(item,label='',thumb='')=>`<a class="nodeLink" href="${nodeUrl(item)}">${thumb?`<img src="${thumb}" loading="lazy" alt="">`:''}<span><small>${label||labels[item.type]}${item.date?'　'+item.date:''}</small><b>${esc(item.title)}</b>${item.role?`<em>${esc(item.role)}</em>`:''}</span>${icon('forward',16)}</a>`
+const openEntry=(item,label='',thumb='')=>`<a class="nodeLink" href="${nodeUrl(item)}">${thumb?`<img ${bookImage(thumb)} alt="">`:''}<span><small>${label||labels[item.type]}${item.date?'　'+item.date:''}</small><b>${esc(item.title)}</b>${item.role?`<em>${esc(item.role)}</em>`:''}</span>${icon('forward',16)}</a>`
 function sceneLink(no){
  const item=chapterEntry(no)
  return openEntry(item,'第 '+pad(no)+' 章',item.src)
@@ -31,9 +31,9 @@ function argumentHome(){
 function secondaryGateways(){
  const faces=['lenin','kollontai','v3-stalin','v4-zhukov'].map(id=>findEntry('person',id))
  return `<section class="wrap secondaryGateways"><div>
- <a class="collectionEntry" href="people.html"><div class="faceStrip">${join(faces,p=>`<img src="${p.src}" alt="${p.title}" loading="lazy">`)}</div>
+ <a class="collectionEntry" href="people.html"><div class="faceStrip">${join(faces,p=>`<img ${bookImage(p.src)} alt="${p.title}">`)}</div>
  <small>人物传记 · 书信、日记与回忆</small><h2>时代人物志 ${icon('open',22)}</h2><p>从普列汉诺夫到曼纳海姆，从矿工到守楼的军士。沿着一场争论、一座城市或一次战役，读同时代人的不同经历。</p></a></div><div>
- <a class="collectionEntry" href="world.html"><div class="faceStrip"><img src="assets/world/rapallo.jpg" alt="拉巴洛会议" loading="lazy"></div>
+ <a class="collectionEntry" href="world.html"><div class="faceStrip"><img ${bookImage('assets/world/rapallo.jpg')} alt="拉巴洛会议"></div>
  <small>国际史别册 · 1917 — 1949</small><h2>世界与苏联 ${icon('open',22)}</h2><p>十章专题与十二篇国别史，从基辅、华沙、贝尔格莱德和广州观察革命与国家的选择。</p></a><a class="atlasInvite" href="world.html#countries">国别史　${icon('open',16)}</a> <a class="atlasInvite" href="world.html#routes">外交地图　${icon('open',16)}</a> <a class="atlasInvite" href="${current.no===4?'volume-4.html#chapter/29/map/barbarossa':'index.html#chapter/5/map/east'}">战役地图　${icon('open',16)}</a></div>
  <nav><a href="#society">民间史专题 ↗</a><a href="people.html">人物传记 ${icon('next',17)}</a><a href="world.html">国际史别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a><a href="#people">本卷人物 ${icon('people',17)}</a><a href="#essays">思想专题 ${icon('idea',17)}</a><a href="#archive">原始文献 ${icon('book',17)}</a><a href="#archive/photos">图像档案 ${icon('photo',17)}</a></nav></section>`
 }
@@ -111,7 +111,7 @@ function pathCard(t){
 }
 function tripHome(){
  
- return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img src="${chapterEntry(n).src}" alt="">`).join("")}</div><div><small>六卷导读　 /　1914 — 1964</small><strong>六次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1945</small><strong>六卷导读</strong><p>四次转折，读懂历史主线</p></div>${icon('next',19)}</a>
+ return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img ${bookImage(chapterEntry(n).src)} alt="">`).join("")}</div><div><small>六卷导读　 /　1914 — 1964</small><strong>六次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1945</small><strong>六卷导读</strong><p>四次转折，读懂历史主线</p></div>${icon('next',19)}</a>
  <a href="#explore"><span class="atlasIcon">${icon('fork',24)}</span><div><small>从兴趣出发</small><strong>探索支线</strong><p>从人物、外交到日常生活</p></div>${icon('next',19)}</a>
  <button data-action="music"><span class="vinylMark"></span><div><small>听见俄罗斯</small><strong>民歌唱片</strong><p>边读边听，了解曲中故事</p></div>${icon('play',19)}</button></section>`
 }
@@ -131,7 +131,7 @@ function guide(){
 }
 function eraBody(i){
  const e=digests[i],v=volumes[i],img=chapterEntry(e.photo),p=findEntry('person',e.person)
- return `<div class="panorama"><a href="${nodeUrl(img)}" class="panPhoto"><img src="${img.src}" alt=""><div><small>第${numeral[i+1]}卷　/　${v.period}</small><h2>${e.title}</h2><span>${icon('book',16)} 第${pad(img.id)}章 · ${img.title}</span></div></a>
+ return `<div class="panorama"><a href="${nodeUrl(img)}" class="panPhoto"><img ${bookImage(img.src,'figure')} alt=""><div><small>第${numeral[i+1]}卷　/　${v.period}</small><h2>${e.title}</h2><span>${icon('book',16)} 第${pad(img.id)}章 · ${img.title}</span></div></a>
  <section class="panText"><h2 aria-live="polite">${e.hook}</h2><p>${e.lead}</p><p>${e.turn}</p><p>${e.after}</p>
  <div class="panBottom"><a href="${dest(v.no)}">读第${numeral[i+1]}卷 ${icon('open',16)}</a>${i<volumes.length-1?`<button data-next-era="${i+1}">${volumes[i+1].period.slice(0,4)} 年以后 ${icon('next',18)}</button>`:'<a href="#explore">按兴趣探索 '+icon('next',17)+'</a>'}</div></section></div>
  <div class="panEvidence">${openEntry(p,'从人物读',p.src)}${openEntry(findEntry('event',e.event),'一次转折')}${openEntry(findEntry('doc',e.doc),'一份史料')}</div>
@@ -141,7 +141,7 @@ function storyCard(t){
  const picItem=findEntry('photo',t.photo)
  const first=window.SIDE_VIEWS[t.id]?.[0]
  const preview=t.id==='odessa'?'assets/sides/boots.jpg':first&&t.id!=='ticket'?'assets/sides/'+first[0]+'.jpg':picItem.src
- return `<a class="trailCard" href="${storyUrl(t)}"><div class="trailPic"><img src="${preview}" alt="" loading="lazy"><span>${shortVol(t.vol)}　/　${t.tag}</span></div><h3>${t.title} ${icon('open',17)}</h3><p>${t.lead}</p></a>`
+ return `<a class="trailCard" href="${storyUrl(t)}"><div class="trailPic"><img ${bookImage(preview)} alt=""><span>${shortVol(t.vol)}　/　${t.tag}</span></div><h3>${t.title} ${icon('open',17)}</h3><p>${t.lead}</p></a>`
 }
 function explore(){
  return `<article class="wrap atlasPage">${introTop('跨卷探索')}<h1>从一件小事读起</h1>
@@ -158,15 +158,15 @@ function pathScreen(t){
  <div class="pathIntro"><div class="stampArt">${motif(t.motif)}</div><small>跨卷路线　·　${t.tag}</small><h1>${t.title}</h1><p>${t.lead}</p></div>
  <div class="routeLine">${join(t.steps,([name,ch,story,key],i)=>{
  const entry=chapterEntry(ch),node=nodeFrom(key)
- return `<section class="waypoint"><i>${numeral[i+1]}</i><small>${volumes[i].period}</small><h2>${name}</h2><div class="wayRow"><a href="${nodeUrl(entry)}"><img src="${entry.src}" alt="" loading="lazy"><span>第 ${pad(ch)} 章 ${icon('open',15)}</span></a><p>${story}</p></div>${openEntry(node,'接着读 · '+labels[node.type])}</section>`
+ return `<section class="waypoint"><i>${numeral[i+1]}</i><small>${volumes[i].period}</small><h2>${name}</h2><div class="wayRow"><a href="${nodeUrl(entry)}"><img ${bookImage(entry.src)} alt=""><span>第 ${pad(ch)} 章 ${icon('open',15)}</span></a><p>${story}</p></div>${openEntry(node,'接着读 · '+labels[node.type])}</section>`
  })}</div><div class="routeEnd"><a href="#explore">${icon('back',16)} 全部路线</a>${pathCard(trips[(seq+1)%trips.length])}</div></article><div id="progress"></div>`
 }
 function storyScreen(t){
  const sheet=window.SIDE_VIEWS[t.id]
  const art=sheet?.[t.id==='odessa'?1:0]
- const imageTitle=art?`<div class="readHead"><img src="assets/sides/${art[0]}.jpg" alt="${art[1]}"><div><small>${volumeName}　/　${t.tag}支线</small><h1>${t.title}</h1></div></div>
+ const imageTitle=art?`<div class="readHead"><img ${bookImage('assets/sides/'+art[0]+'.jpg','hero')} alt="${art[1]}"><div><small>${volumeName}　/　${t.tag}支线</small><h1>${t.title}</h1></div></div>
  <div class="plateCredit"><button data-hop=".imageDesk">${icon('photo',15)} ${art[1]} · 裁切预览 ${icon('down',14)}</button>${t.id==='ticket'?ext('https://www.mos.ru/news/item/123641073/','Mos.ru')+'　'+ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0'):''}</div>`:''
- return `<article class="wrap detail feature">${topActions('trail',t)}${imageTitle||`<div class="readHead">${poster(t.photo,'',false)}<div><small>${volumeName}　/　${t.tag}支线</small><h1>${t.title}</h1></div></div>
+ return `<article class="wrap detail feature">${topActions('trail',t)}${imageTitle||`<div class="readHead">${poster(t.photo,'hero')}<div><small>${volumeName}　/　${t.tag}支线</small><h1>${t.title}</h1></div></div>
  <a class="readCredit" href="#photo/${t.photo}">${icon('photo',14)} 背景图 · ${pic(t.photo).title}　${pic(t.photo).date}</a>`}
  <p class="lead">${t.lead}</p>${paperItem(t)}${imageDesk(t)}<div class="trailParts">${join(t.parts,([title,...lines],i)=>`<details ${!i?'open':''}><summary><span>${pad(i+1)}</span><h2>${title}</h2>${icon('down',19)}</summary><div class="prose">${pp(lines)}${i<t.parts.length-1?`<button class="follow" data-part="${i+1}">继续追问 ${icon('down',16)}</button>`:''}</div></details>`)}</div>
  ${relationTree('trail',t)}
@@ -235,8 +235,8 @@ function relationTree(type,t){
 }
 function dossier(type,t){
  const isP=type==='person',chapters=isP?t.chapters:[t.chapter]
- const title=isP?`<div class="biog"><figure><a href="${esc(t.photoUrl)}" target="_blank" rel="noopener noreferrer"><img alt="${t.name}" src="${t.src}">${icon('open',16)}</a><figcaption>${t.credit}</figcaption></figure><div><small>${t.group}　/　${t.role}</small><h1>${t.name}</h1><h3>${t.full}</h3><p lang="ru">${t.ru}</p><time>${t.years}</time></div></div>`:
- `<div class="readHead">${poster(t.photo,'',false)}<div><small>${t.date}　${t.old||''}　/　${t.place}</small><h1>${t.title}</h1></div></div><a class="readCredit" href="#photo/${t.photo}">${icon('photo',14)} 关联图像 · ${pic(t.photo).title}　${pic(t.photo).date}</a>`
+ const title=isP?`<div class="biog"><figure><a href="${esc(t.photoUrl)}" target="_blank" rel="noopener noreferrer"><img alt="${t.name}" ${bookImage(t.src,'portrait')}>${icon('open',16)}</a><figcaption>${t.credit}</figcaption></figure><div><small>${t.group}　/　${t.role}</small><h1>${t.name}</h1><h3>${t.full}</h3><p lang="ru">${t.ru}</p><time>${t.years}</time></div></div>`:
+ `<div class="readHead">${poster(t.photo,'hero')}<div><small>${t.date}　${t.old||''}　/　${t.place}</small><h1>${t.title}</h1></div></div><a class="readCredit" href="#photo/${t.photo}">${icon('photo',14)} 关联图像 · ${pic(t.photo).title}　${pic(t.photo).date}</a>`
  return `<article class="wrap detail dossier">${topActions(type,t)}${title}
  <div class="jumpNav">${isP?`<a href="people.html#${t.id.replace(/^v\d-/,'')}">人物传记 ${icon('open',16)}</a>`:''}<button data-hop=".clue">${icon('book',16)} 读一份档案</button><button data-hop=".tree">${icon('fork',16)} 展开线索</button>${isP&&neighbors(type,t).other.length?'<button data-hop=".personThread">跨卷经历 '+icon('next',15)+'</button>':''}</div>
  <div class="prose"><h2>${t.question}</h2>${pp(t.body)}</div>
@@ -298,6 +298,7 @@ function typePanel(){
  showPanel('阅读设置',`<div class="typeDemo"><p>${esc($('.lead,.dossier .prose p,.prose p,.waypoint p,.original blockquote')?.textContent.slice(0,58)||'在一张纸上，读出普通人的选择和一个时代的处境。')}</p></div>
  <div class="adjust"><b>字号</b><div>${join([16,18,20,22,24],(n,i)=>`<button data-size="${i}" aria-pressed="${s.size===i}">${n}</button>`)}</div></div>
  ${join(switches,([key,title,a,b])=>`<div class="adjust"><b>${title}</b><div><button data-set="${key}" data-val="0" aria-pressed="${!s[key]}">${a}</button><button data-set="${key}" data-val="1" aria-pressed="${s[key]}">${b}</button></div></div>`)}
+ ${readerLayout.networkOptions()}
  <button data-action="close" class="primary">完成</button>`,'typeset')
 }
 function typeChange(b){
@@ -410,7 +411,7 @@ function discoveryClick(e){
  if(d.pin!==undefined)showPin(b.closest('.study'),+d.pin)
  if(d.magnify!==undefined){
   const img=$('img',b.closest('.plate'))
-  showPanel('查看原图',`<button data-action="toggleZoom" aria-label="切换原始大小"><img src="${img.src}" alt="${esc(img.alt)}"></button>`,'zoom')
+  showPanel('查看原图',`<button data-action="toggleZoom" aria-label="切换原始大小"><img ${bookImage(img.src,'original')} alt="${esc(img.alt)}"></button>`,'zoom')
  }
  if(d.listen!==undefined)window.historyMusic.open(+d.listen)
  if(d.leaf!==undefined){
@@ -544,7 +545,7 @@ function choosePiece(index){
 function imageDesk(t){
  const sides=window.SIDE_VIEWS[t.id]
  if(!sides)return t.id==='megaphone'?`<div class="seePlate">${ext(t.refs[0][1],'看俄罗斯国家电子图书馆的海报原件')}</div>`:''
- return `<details class="imageDesk"><summary>${icon("photo",18)} ${sides.length===2?"对照两幅图，找到画面里的细节":"放大原图，找到画面里的细节"} ${icon("down",16)}</summary>${join(sides,([file,label,credit,url,pins])=>`<figure class="study" data-plate="${file}"><div class="plate"><img loading="lazy" src="assets/sides/${file}.jpg" alt="${label}"><i hidden></i><button data-magnify aria-label="放大原图">${icon('expand',18)}</button></div>
+ return `<details class="imageDesk"><summary>${icon("photo",18)} ${sides.length===2?"对照两幅图，找到画面里的细节":"放大原图，找到画面里的细节"} ${icon("down",16)}</summary>${join(sides,([file,label,credit,url,pins])=>`<figure class="study" data-plate="${file}"><div class="plate"><img ${bookImage('assets/sides/'+file+'.jpg','figure')} alt="${label}"><i hidden></i><button data-magnify aria-label="放大原图">${icon('expand',18)}</button></div>
  <div class="glass" aria-label="选择观察点"><button data-pin="-1" aria-pressed="true">原图</button>${join(pins,([label],i)=>`<button data-pin="${i}" aria-pressed="false">${label}</button>`)}</div><p aria-live="polite"></p><figcaption>${ext(url,label)}<br>${credit}${file==='ticket'?'　'+ext('https://www.mos.ru/news/item/123641073/','Mos.ru')+'　'+ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0'):''}${file==='whitepaint'?'　'+ext('https://www.history.navy.mil/about-us/services-and-policies/scan-copyright.html','使用说明'):''}</figcaption></figure>`)}</details>`
 }
 function showPin(el,i){

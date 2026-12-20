@@ -22,36 +22,8 @@ window.battleReader=(()=>{
  root.setAttribute('aria-labelledby','battleLabel')
  document.body.appendChild(root)
  const q=sel=>root.querySelector(sel)
- const launch=(id)=>{
-  const group=forChapter(id)
-  if(!group.length)return ''
-  const first=group[0]
-  const title=({5:'从伏尔加河到克里米亚',34:'斯大林格勒与库尔斯克',36:'从白俄罗斯到柏林'})[id]||first.name
-  return `<section class="battleInvite">
-   <a class="battleEntry" href="${url(id,first)}" data-battle-link>
-    <div><small>${mapSymbol} 战役地图　/　${group.reduce((n,c)=>n+c.frames.length,0)} 个阶段</small>
-     <h2>${clean(title)}</h2><span>${window.OPERATIONS?.[first.id]?'沿时间轴追踪战线，点番号查部队档案':'拖动时间轴，查看部队调动'}　↗</span>
-    </div><canvas data-sketch="${first.id}" aria-hidden="true"></canvas>
-   </a>
-   ${group.length>1?`<nav aria-label="选择本章战场">${group.map(c=>`<a href="${url(id,c)}" data-battle-link>${clean(c.name)} ↗</a>`).join('')}</nav>`:''}
-  </section>`
- }
- // Reading links follow the actual section order of each chapter.
- const related={
-  1:{7:['retreat']},4:{4:['brest']},5:{1:['east'],3:['east','south','petrograd'],5:['warsaw','crimea']},
-  8:{1:['warsaw'],3:['primorye']},28:{4:['winter-war']},
-  29:{4:['barbarossa'],5:['barbarossa']},30:{4:['moscow'],5:['moscow']},31:{1:['barbarossa','moscow']},
-  32:{1:['leningrad'],4:['leningrad'],5:['leningrad']},33:{1:['barbarossa']},34:{2:['stalingrad'],4:['stalingrad'],5:['kursk'],6:['kursk']},36:{1:['bagration'],2:['bagration'],3:['berlin'],4:['berlin'],5:['berlin']}
- }
- const phaseAt={'5/3/east':3,'5/5/warsaw':4,'8/1/warsaw':4,'8/3/primorye':3,'29/4/barbarossa':2,'29/5/barbarossa':3,
-  '30/4/moscow':2,'30/5/moscow':4,'31/1/barbarossa':3,'32/1/leningrad':2,'32/4/leningrad':3,'32/5/leningrad':5,
-  '33/1/barbarossa':5,'34/2/stalingrad':2,'34/4/stalingrad':3,'34/6/kursk':3,'36/2/bagration':5,'36/4/berlin':4,'36/5/berlin':5}
- const passage=(chapter,n)=>{
-  const list=(related[chapter]?.[n]||[]).map(find).filter(Boolean)
-  return list.length?`<nav class="battleHere" aria-label="相关战役">${list.map(c=>`<a href="${url(chapter,c,(phaseAt[chapter+'/'+n+'/'+c.id]||1)-1)}" data-battle-link>${mapSymbol} ${clean(c.name)}　↗</a>`).join('')}</nav>`:''
- }
  let chapter,book,index=0,chosen=-1,highlight=-1,prior=false,timer=0,running=false,request=0,paintRequest=0
- let width=0,height=0,camera,home,elapsed=1,previousHash,backLink,locked=false
+ let width=0,height=0,camera,home,elapsed=1,backLink,locked=false
  const atlas=window.operationAtlas,off=new Set()
  let op,state,manual=false,playRequest,feature,cityHits=[]
  const current=()=>state?.frame||book.frames[index]
@@ -662,27 +634,21 @@ window.battleReader=(()=>{
   }
  })
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
- document.addEventListener('click',ev=>{
-  if(!ev.ctrlKey&&!ev.shiftKey&&!ev.metaKey&&ev.target.closest('[data-battle-link]'))previousHash=location.hash
- },true)
  function mount(id){
   leave()
-  const sk=document.querySelector('[data-sketch]')
-  if(sk)chart.thumbnail(sk,find(sk.dataset.sketch).frames[0])
+  const previousHash=window.battleLinks.from()
   const [,part,,key,n,date]=location.hash.split('/')
   if(!id||+part!==id||location.hash.split('/')[2]!=='map'){
-   previousHash=null
    return
   }
   const item=find(key)||forChapter(id)[0]
   if(!item)return
   backLink=previousHash?.startsWith('#chapter/'+id)||false
-  previousHash=null
   chapter=id
   root.showModal()
   root.scrollTop=0
   selectCampaign(item,Math.trunc(+n||1)-1,date)
   observer.observe(surf)
  }
- return {launch,passage,mount,leave}
+ return {mount,leave}
 })()

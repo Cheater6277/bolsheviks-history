@@ -1,6 +1,16 @@
 'use strict'
 window.territoryReader=function({esc,external}){
- const {books,shapes}=window.TERRITORY_STAGES,docs=window.TERRITORY_DOCS
+ let books,shapes,docs,rivers
+ function prepare(){
+  if(books)return null
+  return readerParts.part('territory').then(()=>{
+   if(books)return
+   books=window.TERRITORY_STAGES.books
+   shapes=window.TERRITORY_STAGES.shapes
+   docs=window.TERRITORY_DOCS
+   rivers=outline(window.TERRITORY_BASE.water)
+  })
+ }
  const coast=new Path2D(window.MAP_COASTLINE)
  const month=n=>Math.floor(n/100)+' 年 '+n%100+' 月'
  const short=n=>Math.floor(n/100)+'.'+String(n%100).padStart(2,'0')
@@ -26,10 +36,9 @@ window.territoryReader=function({esc,external}){
   }
   paths.set(key,path);return path
  }
- const rivers=outline(window.TERRITORY_BASE.water)
- const valid=k=>!!books[k]&&!!docs[k]?.length
+ const valid=k=>Object.hasOwn(names,k)
  function index(){
-  return `<nav class="taIndex" aria-label="历史地图"><strong>边界变迁图</strong>${rows(Object.keys(books).filter(valid),k=>`<a href="${link(k)}">${names[k]} ↗</a>`)}</nav>`
+  return `<nav class="taIndex" aria-label="历史地图"><strong>边界变迁图</strong>${rows(Object.keys(names),k=>`<a href="${link(k)}">${names[k]} ↗</a>`)}</nav>`
  }
  const title=k=>k==='china'?'铁路、港口与驻军':'领土与实际控制'
  function shortcuts(c,n){
@@ -39,7 +48,7 @@ window.territoryReader=function({esc,external}){
   return `<div class="taLinked">地图档案 ${rows(sites,p=>`<a href="${link(c.country,p.entries[0].at,p.id)}">${esc(p.name)} ↗</a>`)}</div>`
  }
  function search(term){
-  if(!term)return []
+  if(!term||!books)return []
   return Object.keys(books).filter(valid).flatMap(k=>docs[k].flatMap(p=>p.entries.flatMap(e=>{
    const hit=[p.name,e.title,e.story,e.control,e.claims,...e.docs.flatMap(d=>[d.name,d.text,d.zh,d.note])].find(s=>s?.toLowerCase().includes(term))
    if(!hit)return []
@@ -382,5 +391,5 @@ window.territoryReader=function({esc,external}){
    narrow.removeEventListener('change',fitDate);observer.disconnect();pause();cancelAnimationFrame(queued)
   }
  }
- return {mount,build,index,search,link,close,valid,shortcuts,route:hash=>route(hash)}
+ return {prepare,ready:()=>!!books,mount,build,index,search,link,close,valid,shortcuts,route:hash=>route(hash)}
 }

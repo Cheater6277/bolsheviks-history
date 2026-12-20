@@ -112,7 +112,7 @@
 - 从[算一次月薪](index.html#trail/calendar)、[比较两个译词](volume-2.html#trail/oneword)、[查看地铁票的打孔](volume-3.html#trail/ticket)或[对照北极海上的三封电报](volume-4.html#trail/whitepaint)开始。点题图下的注记可展开对应图版。看图时选一个观察点，再选「原图」隐藏标记。照片、画格、海报与示意票据的来源分别标注。
 - 手机底栏提供导读、探索、听歌和收藏。进入正文后，底栏可返回、跳到本页某一节、调整排版、听歌或收藏。支持 16 到 24 像素的五档正文字号、两种行距与字体及深浅底色。动画遵循设备的减少动态效果偏好。
 - 六卷首页新开时以 15% 音量尝试播放《国际歌》。直接打开某章时，唱片机按阅读主题选曲。浏览器限制自动播放时，点页首的播放键。选定曲目后可以跨章续听，开启「跟随章节」即可恢复自动选曲。暂停、静音和关闭在本次会话里保留。
-- [声音档案](index.html#sound)的 49 首曲目均含本地 MP3。可连播 20 首「原声精选」、34 首「MIDI 器乐」或 8 首「手风琴」。手风琴使用按钮手风琴单音采样重新编配，与钢琴、合奏之间切换时保留进度。《夜莺》为开头选段。参见[手风琴采样与八首导听](notes/手风琴.md)。全库有 27 份演唱，14 首可直接切换器乐与人声，34 首可切换合奏与钢琴。带唱针声的《夜莺》《卡林卡》初听默认使用器乐。详见[演唱原声与片源](notes/演唱录音.md)。见[录音与编配](notes/录音与编配.md)、[民歌复核](notes/民歌复核.md)与[旋律复核](notes/旋律复核.md)。联网时在唱片机点「离线保存」→「保存到此设备」，进度完成后可在此浏览器断网重访。电脑也可[下载整站 ZIP](https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip)，解压后打开 `index.html`。进入[列宁的声音](people.html#lenin/recordings)或[斯大林的声音](people.html#stalin/recordings)，展开唱片和广播记录。参见[听歌说明](notes/听歌说明.md)和[原声档案](notes/原声档案.md)。
+- [声音档案](index.html#sound)的 49 首曲目均含本地 MP3。可连播 20 首「原声精选」、34 首「MIDI 器乐」或 8 首「手风琴」。手风琴使用按钮手风琴单音采样重新编配，与钢琴、合奏之间切换时保留进度。《夜莺》为开头选段。参见[手风琴采样与八首导听](notes/手风琴.md)。全库有 27 份演唱，14 首可直接切换器乐与人声，34 首可切换合奏与钢琴。带唱针声的《夜莺》《卡林卡》初听默认使用器乐。详见[演唱原声与片源](notes/演唱录音.md)。见[录音与编配](notes/录音与编配.md)、[民歌复核](notes/民歌复核.md)与[旋律复核](notes/旋律复核.md)。联网时在唱片机点「缓存与离线」→「保存完整离线版」，进度完成后可在此浏览器断网重访。电脑也可[下载整站 ZIP](https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip)，解压后打开 `index.html`。进入[列宁的声音](people.html#lenin/recordings)或[斯大林的声音](people.html#stalin/recordings)，展开唱片和广播记录。参见[听歌说明](notes/听歌说明.md)和[原声档案](notes/原声档案.md)。
 - 51 章主线、10 章国际史和 12 篇人物长传共有 73 组图解。例如在[西班牙与反法西斯阵线](world.html#fascism-spain/scene)切换欧洲城市，在[斯大林生平对读](people.html#stalin/parallel)点肖像打开同年事迹。地理示意据 Natural Earth 海岸线与城市点位绘制，文献见每组「图解依据」。
 - 搜索可切换「本卷全文」与「六卷索引」。前者包括当卷正文和支线，后者检索题名、人名、日期、地点等索引项。阅读位置、收藏和设置保存在本机浏览器。手机若仅用文件管理器预览单个 HTML，可能无法执行脚本或读取相邻文件。请使用支持本地网站的浏览器或将完整网站按静态文件方式提供给手机。
 
@@ -209,7 +209,9 @@
 | data/case-reader.js、data/party-debate.js、data/empires.js、data/borders.js | 章节插页、事件对读和国际史补叙 |
 | data/world-cases.js、tools/coast.cjs | 国际史十份材料与海岸线图制作脚本 |
 | music.js、music.css、data/songs*.js、assets/music/、assets/vocals/、assets/piano/ | 随章歌单、本地音频、导听和演奏资料 |
-| sw.js、offline.json | 按读者选择保存全书，在浏览器断网重访时读取缓存并支持音频快进 |
+| sw.js、data/edition.json、offline.json | 已读资源自动缓存、后台版本检查、可暂停的整书保存和音频快进 |
+| data/open-reader.js、data/shelf-index.js | 主线与支线分开加载，阅读分册、全文检索或打开战役图后取用相应资料 |
+| data/pictures.js、data/previews.js、assets/thumbs/ | 书架小图、正文选图和原片入口 |
 | listening.js、listening.css、data/voices.js、assets/voices/ | 原声档案、章末选听及语音与音乐的切换 |
 | scenes.js、scenes.css、data/scenes.js | 统计、地图、生平与社会生活图解 |
 | reader.js、reader.css | 六卷和两册共用的随文注、正文阅读样式、章节导航 |
@@ -220,6 +222,16 @@
 | assets/fonts | 本地 Noto Serif SC 可变字体，来自 Fontsource 5.3.2，授权见 LICENSE |
 
 ## 维护与验收
+
+### 弱网阅读与本机缓存
+
+在网页的「排版」或「Aa」里可以选择「自动」或「省流」。浏览器报告慢速连接或已开启节省流量时，自动模式会使用小图和系统字体，并等待点播音乐。手动选择在各册间通用。新打开的文章采用当前图片设置，刷新后切换字体。点图放大仍可查看原片。
+
+HTTPS 或 localhost 上，支持 Service Worker 和 Cache Storage 的浏览器会自动保存读过的页面、图像、脚本、字体以及完整加载的曲目。后台用一份文件指纹表检查版本变化，同一工作线程五分钟内不重复检查。打开页面时优先读取本地内容，更新完成后下次打开可见新版本。未读内容和外站史料仍需要网络。系统清理空间或清除站点数据时可能移除此缓存。
+
+在「阅读设置 → 管理缓存与离线读本」或「唱片机 → 缓存与离线」中可单独清理浏览缓存、保存整书或删除完整离线版。完整离线版包含各清晰度的图片和各版本音乐，建议使用 Wi-Fi。暂停后再次保存，会跳过已存好的同版本文件。用 ZIP 直接打开时从本机读文件，不需要站点缓存。
+
+开发时，替换档案图片后用带 libwebp 的 FFmpeg 和 ffprobe 执行 `node tests/previews.cjs`。修改战役首帧后用 `node tests/sketches.cjs` 更新章内战图缩略图。改动任何站点文件后都要运行 `npm run index` 重新生成检索、分册目录、离线清单和版本指纹。运行 `npm run test:performance` 比较首访、清空 HTTP 缓存后的重访、3G 网络提示及延迟图片场景。运行 `npm run test:cache` 复测增量更新、续传、旧缓存升级及音频请求。
 
 网页可直接打开。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时执行 `npm test` 校验条目、图片、引用、图解与章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。
 

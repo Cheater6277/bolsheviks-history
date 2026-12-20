@@ -1,6 +1,6 @@
 /* 前景按合影真实比例锚定，原图另页保存。 */
 .secondHero .art{--portrait:min(61vw,calc(810 * var(--size)));--axis:var(--middle);background:linear-gradient(100deg,#151513 20%,#37352f 70%,#24221d)}
-.secondHero .sky{background:url(assets/v2/archive/full-construction.jpg) 110% 48%/78% auto no-repeat;filter:grayscale(1) sepia(.23) contrast(1.15);mask-image:linear-gradient(90deg,transparent 33%,#000 62%);opacity:.38;transform:scale(1.13)}
+.secondHero .sky{background:url(assets/v2/archive/full-construction.jpg) 110% 48%/78% auto no-repeat;background-image:image-set(url(assets/thumbs/480/v2/archive/full-construction.webp) type("image/webp"),url(assets/v2/archive/full-construction.jpg));filter:grayscale(1) sepia(.23) contrast(1.15);mask-image:linear-gradient(90deg,transparent 33%,#000 62%);opacity:.38;transform:scale(1.13)}
 .secondHero .garden{position:absolute;width:var(--portrait);max-width:none;top:10%;height:auto;left:var(--axis);transform:translate(-53%,-41.75%);clip-path:url(#garden);filter:grayscale(1) sepia(.25) contrast(1.04) brightness(.96);mask-image:linear-gradient(90deg,transparent 2%,#000 26%,black 93%,transparent)}
 .secondHero .sun{height:86%;left:var(--axis);top:7%}
 .secondHero .fade{background:linear-gradient(90deg,#151513 4%,#151513ed 25%,#1515136b 46%,transparent 59%,transparent 89%,#15151366),linear-gradient(0deg,var(--ink),#141412a8 7%,transparent 33%)}

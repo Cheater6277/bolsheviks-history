@@ -59,7 +59,7 @@
    <div class="pdTopic"><small>${entry.place}</small><h3>${entry.title}</h3><p>${entry.prompt}</p></div>
    <div class="pdChoices"><div role="group" aria-label="切换人物立场">${entry.sides.map(([id,name],i)=>{
     const photo=window.CROSS_PEOPLE.find(p=>p.id===id)?.src
-    return `<button type="button" data-debate-side="${i}" aria-pressed="${i===0}">${photo?`<img src="${photo}" alt="" loading="lazy">`:''}${name}</button>`
+    return `<button type="button" data-debate-side="${i}" aria-pressed="${i===0}">${photo?`<img ${bookImage(photo)} alt="">`:''}${name}</button>`
    }).join('')}</div>
    <div class="pdStatement" aria-live="polite">${statement(entry,0)}</div></div>
   </div><details class="pdOutcome"><summary>${entry.result}</summary>${tally(entry.tally)}<p>${entry.note}</p>

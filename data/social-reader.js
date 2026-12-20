@@ -7,8 +7,47 @@
   ['战线与国界','army navy air mobilization diplomacy comintern']
  ]
  const images={housing:'v4-water',women:'v3-weaver',school:'v2-books',food:'v2-market',civil:'v2-union',refugees:'famine',agriculture:'v3-wagon',tax:'v2-grain',industry:'v3-tractor',science:'v2-exhibition',party:'v2-protest',justice:'v3-troika',intel:'v4-radio',language:'v4-exile',ideology:'v3-tent',cinema:'red',army:'soldiers',navy:'v4-lake',air:'v4-minsk',mobilization:'v4-nurse',diplomacy:'v4-convoy',comintern:'v2-trotsky'}
- const lookup=new Map(window.SOCIAL_BOOK.map(t=>[t.id,t]))
+ window.SOCIAL_BOOK=[]
+ const lookup=new Map(window.SOCIAL_SHELF.map(t=>[t.id,t]))
  const books=shelves.flatMap(([,ids],i)=>ids.split(' ').map(k=>lookup.get(k)).filter(Boolean).map(b=>({...b,shelf:i})))
+ // Keep the short chapter inserts and shelf titles in the base reader.
+ // The searchable full text arrives one subject group at a time.
+ function load(group){
+  return readerParts.part('social-'+group).then(()=>{
+   for(const source of window.SOCIAL_BOOK){
+    const book=books.find(b=>b.id===source.id)
+    if(book&&!book.sources)Object.assign(book,source)
+   }
+  })
+ }
+ function prepare(id){
+  const book=books.find(b=>b.id===id)
+  if(!book||book.sources&&window.streetPlates)return null
+  return Promise.all([load(book.group),readerParts.part('coast'),readerParts.part('plates')])
+ }
+ let timer
+ function searchMore(onLoad){
+  clearTimeout(timer)
+  const missing=new Set(books.filter(b=>!b.sources).map(b=>b.group))
+  if(!missing.size)return
+  const hint=document.createElement('p')
+  hint.style.cssText='font:14px/1.6 system-ui;padding:10px 0;opacity:.8'
+  hint.setAttribute('role','status')
+  hint.textContent='正在检索《人间苏联》全文…'
+  document.querySelector('#results')?.prepend(hint)
+  timer=setTimeout(async()=>{
+   if(!hint.isConnected)return
+   const results=await Promise.allSettled(Array.from(missing,load))
+   if(!hint.isConnected)return
+   if(results.some(r=>r.status==='rejected')){
+    hint.textContent='网络中断，当前结果仅含已载入的内容。'
+    const retry=document.createElement('button')
+    retry.textContent='重试'
+    retry.onclick=onLoad
+    hint.append(retry)
+   }else onLoad()
+  },250)
+ }
  const traces=books.flatMap(book=>book.traces.map(t=>({...t,book})))
  const forChapter=n=>traces.filter(t=>t.chapter===n)
  const url=(b,i)=>'#society/'+b.id+(i?'/'+i:'')
@@ -16,13 +55,13 @@
  const results=q=>!q.trim()?[]:books.map(b=>{
   const words=q.trim().toLowerCase().split(/\s+/)
   const found=b.sections.findIndex(s=>{
-   const text=[s.date,s.title,...s.body,...s.refs.map(i=>b.sources[i-1][0])].join(' ').toLowerCase()
+   const text=[s.date,s.title,...(s.body||[]),...(s.refs||[]).map(i=>b.sources[i-1][0])].join(' ').toLowerCase()
    return words.every(w=>text.includes(w))
   })
   return {...b,found}
  }).filter(b=>{
   if(b.found>=0)return true
-  const text=[b.name,b.title,b.lead,...b.sections.flatMap(s=>[s.date,s.title,...s.body]),...b.traces.flatMap(t=>[t.title,t.body])].join(' ').toLowerCase()
+  const text=[b.name,b.title,b.lead,...b.sections.flatMap(s=>[s.date,s.title,...(s.body||[])]),...b.traces.flatMap(t=>[t.title,t.body])].join(' ').toLowerCase()
   return q.trim().toLowerCase().split(/\s+/).every(w=>text.includes(w))
  })
  const hits=list=>list.map(b=>`<div class="result"><a href="${url(b)}"><span>民间史</span><div><b>${esc(b.title)}</b><p>${esc(b.name)}</p></div>↗</a>${b.found>=0?`<a class="streetHit" href="${url(b,b.sections[b.found].anchor||b.found+1)}"><span>第 ${pad(b.found+1)} 章</span><div>${esc(b.sections[b.found].title)}</div>→</a>`:''}</div>`).join('')
@@ -30,10 +69,10 @@
   const show=['school','tax','industry','housing','science','party'][current.no-1],b=lookup.get(show)
   return `<div class="wrap streetGate">
     <a href="#society"><span>跨卷专题　/　${books.length} 册</span><h2>人间苏联　↗</h2><p>日记、家书、口述与地方档案</p></a>
-    <a href="${url(b)}"><img src="${photo(b).src}" alt="" loading="lazy"><div><span>本卷选读　/　${b.name}</span><h3>${esc(b.title)}</h3></div></a>
+    <a href="${url(b)}"><img ${bookImage(photo(b).src)} alt=""><div><span>本卷选读　/　${b.name}</span><h3>${esc(b.title)}</h3></div></a>
    </div>`
  }
- const atlas=(id='detail-kursk')=>`<a class="fieldCover" href="data/field.html#${id}"><div><small>1915 — 1945　/　20 组交互战图</small><b>战地地图室</b><small>沿时间轴追踪战线、番号与补给</small></div><i>↗</i></a>`
+ const atlas=(id='detail-kursk')=>`<a class="fieldCover" href="data/field.html#${id}"><img ${bookImage('assets/social-berlin.jpg')} alt=""><div><small>1915 — 1945　/　20 组交互战图</small><b>战地地图室</b><small>沿时间轴追踪战线、番号与补给</small></div><i>↗</i></a>`
  function index(group){
   const i=Number(group)-1, selection=shelves[i]?books.filter(b=>b.shelf===i):books
   const cover=findEntry('photo','v4-water')
@@ -42,10 +81,10 @@
    <header><div><span>社会生活史　/　${books.length} 册 · ${books.reduce((n,b)=>n+b.sections.length,0)} 章</span><h1>人间苏联</h1>
     <p>列宁格勒解围以后，妮娜回到家门前。房里已经住进了别人。她的妹妹塔尼娅留下过一本日记，市里还留着一本住户登记簿。两本册子记下了这个家不同的结局。</p>
     <a href="#society/housing">从这间房读起　→</a></div>
-    <a href="${nodeUrl(cover)}"><img src="${cover.src}" alt="${esc(cover.title)}"><small>${esc(cover.title)}　·　${esc(cover.date)} ↗</small></a></header>
+    <a href="${nodeUrl(cover)}"><img ${bookImage(cover.src,'hero')} alt="${esc(cover.title)}"><small>${esc(cover.title)}　·　${esc(cover.date)} ↗</small></a></header>
    ${!shelves[i]||i===3?atlas():''}
    <nav aria-label="按题材选择">${['全部',...shelves.map(s=>s[0])].map((s,j)=>`<a ${(shelves[i]?i+1:0)===j?'aria-current="page"':''} href="#society${j?'/shelf/'+j:''}">${s}</a>`).join('')}</nav>
-   <div class="streetList">${selection.map(b=>`<a href="${url(b)}"><img alt="" loading="lazy" src="${photo(b).src}"><div><span>${pad(books.indexOf(b)+1)}　/　${b.name}　·　${b.sections.length} 章</span><h2>${esc(b.title)}</h2><p>${esc(b.lead)}</p></div></a>`).join('')}</div></div>`
+   <div class="streetList">${selection.map(b=>`<a href="${url(b)}"><img ${bookImage(photo(b).src)} alt=""><div><span>${pad(books.indexOf(b)+1)}　/　${b.name}　·　${b.sections.length} 章</span><h2>${esc(b.title)}</h2><p>${esc(b.lead)}</p></div></a>`).join('')}</div></div>`
  }
  const sources=(b,s)=>`<details class="streetDocs"><summary>本章依据　${s.refs.length} 项</summary>${s.refs.map(i=>{
   const [title,href,why]=b.sources[i-1]
@@ -96,7 +135,7 @@
     <nav class="streetTop"><a href="#society">← 人间苏联</a><button data-action="sections">分章目录</button><button data-annotations hidden>随文注解</button></nav>
     <header><span>${pad(i+1)}　/　${b.name}　·　${b.sections.length} 章　·　约 ${Math.ceil(b.sections.flatMap(s=>s.body).join('').length/280)} 分钟</span><h1>${esc(b.title)}</h1></header>
     <p class="lead">${esc(b.lead)}</p>
-    <figure><a href="${nodeUrl(pic)}"><img src="${pic.src}" alt="${esc(pic.title)}"><figcaption>资料图　/　${esc(pic.title)}　${esc(pic.date)}　↗</figcaption></a></figure>
+    <figure><a href="${nodeUrl(pic)}"><img ${bookImage(pic.src,'figure')} alt="${esc(pic.title)}"><figcaption>资料图　/　${esc(pic.title)}　${esc(pic.date)}　↗</figcaption></a></figure>
     ${['army','navy','air','mobilization'].includes(b.id)?atlas(({navy:'detail-ladoga',air:'stalingrad',mobilization:'barbarossa'})[b.id]):''}
     <nav class="streetContents" aria-label="本册目录"><b>本册目录</b>${toc}</nav>
     ${streetPlates.land(b)}${b.sections.map(chapter).join('')}
@@ -122,5 +161,5 @@
   const y=scrollY
   document.fonts.ready.then(()=>{if(target.isConnected&&Math.abs(scrollY-y)<5)target.scrollIntoView()})
  }
- window.streetBook={books,invite,article,insert,locate,forChapter,results,hits}
+ window.streetBook={prepare,searchMore,books,invite,article,insert,locate,forChapter,results,hits}
 })()

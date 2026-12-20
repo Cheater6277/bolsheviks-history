@@ -2,7 +2,7 @@
 function volumeHero(last){
  if(current.no===6)return sixthCover(last)
  return `<section class="hero postHero">
- <div class="art" aria-hidden="true"><img src="assets/v5/37.jpg" fetchpriority="high" alt=""></div>
+ <div class="art" aria-hidden="true"><img ${bookImage('assets/v5/37.jpg','hero')} alt=""></div>
  <div class="wrap heroIn"><div class="heroText">
  <div class="kicker"><b>第五卷</b><i></i><span>1945 — 1954</span></div>
  <h1>胜利以后</h1><h2>从复员列车到核电站</h2>
@@ -29,7 +29,7 @@ function debate(){
  if(current.no===6)return sixthClosing()
  return `<section class="wrap postTail"><div><small>1954 — 1964　/　第六卷</small><h2>解冻与权力</h2>
  <p>赫鲁晓夫让全党听到了关于大清洗的秘密报告。若能追究一个已故领袖的责任，能否追究在任领导人的责任？</p>
- <a href="volume-6.html">进入第六卷 ${icon('next',20)}</a></div><img src="assets/v6/50.jpg" alt="赫鲁晓夫与航天员，1963 年" loading="lazy"></section>`
+ <a href="volume-6.html">进入第六卷 ${icon('next',20)}</a></div><img ${bookImage('assets/v6/50.jpg','figure')} alt="赫鲁晓夫与航天员，1963 年"></section>`
 }
 function currentChoices(){return document.querySelector('[data-hours]')?.value}
 function restoreChoices(value){
@@ -73,7 +73,7 @@ function afterReading(c){
  }
  return `<article class="reading wrap postRead">
  ${topActions('chapter',c)}
- <div class="readHead">${poster(c.photo,'',false)}<div><small><b>第${id}章</b><i>${c.range}</i><span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question}</p></div></div>
+ <div class="readHead">${poster(c.photo,'hero')}<div><small><b>第${id}章</b><i>${c.range}</i><span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question}</p></div></div>
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
  <div class="measure"><nav class="pageTurns" aria-label="翻章"><a href="${prev}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="本章小节目录"><span>第 ${id} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextURL}">${nextLabel}${icon('next',16)}</a></nav>
  <p class="lead">${postText(c,c.lead)}</p>
@@ -84,7 +84,7 @@ function afterReading(c){
  <section class="related">${headLine('本章文献','<a class="moreLink" href="#archive/compare/'+c.docs.slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}
  ${join(c.docs.map(k=>get('doc',k)),docRow)}
  ${join(bridges.filter(b=>b[4]===id),([a,b,q])=>`<a class="inlineLink across" href="#archive/compare/${a}/${b}"><span>跨卷对读</span>${q}${icon('next',17)}</a>`)}</section>
- <section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(k=>get('person',k)),p=>`<a href="#person/${p.id}"><img src="${p.src}" alt="">${p.name}</a>`)}</div></section>
+ <section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(k=>get('person',k)),p=>`<a href="#person/${p.id}"><img ${bookImage(p.src)} alt="">${p.name}</a>`)}</div></section>
  <section class="related">${headLine('本章事件')}${join(EVENTS.filter(e=>e.chapter===id),eventRow)}</section>
  ${topics.length?'<section class="related">'+headLine('相关专题')+join(topics,e=>`<a class="inlineLink" href="#essay/${e.id}"><span>${e.tag}</span>${e.title}${icon('next',17)}</a>`)+'</section>':''}
  ${chapterFork(c)}

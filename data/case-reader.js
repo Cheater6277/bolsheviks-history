@@ -57,7 +57,7 @@
  const shortTopics={1:'战争拨款',3:'大会退席',4:'布列斯特和约',5:'乌法战役',8:'波苏战争',12:'德国革命',18:'女拖拉机队',22:'采煤纪录',26:'希特勒上台',27:'瓜分波兰',28:'芬苏谈判',29:'日本的北进计划',30:'珍珠港',31:'工业东迁',34:'守卫住宅楼',36:'盟军登陆'}
  const stories=rows.slice().sort((a,b)=>parseInt(a[1])-parseInt(b[1])||a[0]-b[0])
  const people=ids=>ids.split(' ').map(k=>persons.get(k)).filter(Boolean)
- const link=p=>'<a class="caseLink" href="people.html#'+p.id+'"><img loading="lazy" src="'+p.src+'" alt=""><span>'+esc(p.name)+'</span><i>↗</i></a>'
+ const link=p=>'<a class="caseLink" href="people.html#'+p.id+'"><img '+bookImage(p.src)+' alt=""><span>'+esc(p.name)+'</span><i>↗</i></a>'
  const audioIds=n=>({4:['lenin-3rd-international'],5:['lenin-red-army'],12:['lenin-bela-kun'],31:['zhukov-parade']})[n]||(byId.get(n)?.[6]?[byId.get(n)[6]]:[])
  const voices=(ids)=>ids.map(id=>window.historyVoices.excerpt(id)).join('')
  function content(r,home){
@@ -73,7 +73,7 @@
  }
  function picture(r){
   const team=people(r[5]).slice(0,2)
-  return `<div class="casePrints" aria-hidden="true">${team.map(p=>'<figure><img src="'+p.src+'" alt=""><figcaption>'+esc(p.imageLabel||p.name)+'</figcaption></figure>').join('')}<time>${r[1].slice(0,4)}</time></div>`
+  return `<div class="casePrints" aria-hidden="true">${team.map(p=>'<figure><img '+bookImage(p.src)+' alt=""><figcaption>'+esc(p.imageLabel||p.name)+'</figcaption></figure>').join('')}<time>${r[1].slice(0,4)}</time></div>`
  }
  function deck(){
   const r=byId.get(22)

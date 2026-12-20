@@ -4,7 +4,7 @@ function volumeHero(last){
  return `<section class="hero secondHero">
  <div class="art" aria-hidden="true">
    <div class="sky"></div><div class="sun"></div>
-   <img class="garden" src="assets/v2/archive/gorki.jpg" alt="" fetchpriority="high">
+   <img class="garden" ${bookImage('assets/v2/archive/gorki.jpg','hero')} alt="">
    <div class="fade"></div>
  </div>
  <div class="wrap heroIn">
@@ -69,7 +69,7 @@ function debateView(which){
  return `<div class="issue"><small>${item.years}</small><h3>${item.ask}</h3>
  <div class="voices">${join(item.sides,([stand,argument,refs],i)=>{
    const author=get('person',i?'v2-trotsky':'v2-stalin')
-   return `<section><a class="voice" href="#person/${author.id}"><img src="${author.src}" alt="" loading="lazy"><span>${author.name} ${icon('open',15)}</span></a>
+   return `<section><a class="voice" href="#person/${author.id}"><img ${bookImage(author.src)} alt=""><span>${author.name} ${icon('open',15)}</span></a>
    <div><h4>${stand}</h4><p>${argument}</p>${sources(refs)}</div></section>`
  })}</div><div class="ruling"><p>${item.note}</p><a class="moreLink" href="#chapter/${item.chapter}">读第${numeral[item.chapter]}章 ${icon('next',17)}</a></div></div>`
 }

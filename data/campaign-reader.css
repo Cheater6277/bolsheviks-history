@@ -3,7 +3,7 @@
 .reading .battleInvite{margin:0 0 2.1em;isolation:isolate;overflow:hidden;color:var(--war-paper);background:#223832 url(../assets/grain.svg);background-blend-mode:multiply;border:1px solid #95a59348}
 .battleEntry{display:grid;grid-template-columns:1fr 30%;align-items:stretch;gap:8px;color:inherit}
 .battleEntry>div{padding:21px 12px 21px 25px}
-.battleEntry canvas{width:100%;height:100%;min-height:115px;max-height:175px}
+.battleEntry img{object-fit:cover;width:100%;height:100%;min-height:115px;max-height:175px}
 .battleEntry small,.battleHere a,.battleInvite nav,.battleBar,.battleBar>*:not(select),.battleClock,.battleClock>div,.battleStrip,.btLegend,.btTools,.battleTimeline,.btTargets,.btRoutes,.btCase{display:flex;align-items:center}
 .battleEntry small{font:650 13px/1.6 var(--sans,system-ui);gap:9px;letter-spacing:.09em;color:var(--war-gold)}
 .reading .battleInvite h2{font:750 clamp(20px,2.6vw,25px)/1.5 var(--song);letter-spacing:.02em;margin:9px 0;color:#fff6df;text-wrap:balance}

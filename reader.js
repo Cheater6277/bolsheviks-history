@@ -65,7 +65,7 @@
    content.append(list)
   }else{
    const meta=create('div',null,{class:'noteHeading'})
-   if(n.src)meta.append(create('img',null,{src:n.src,alt:n.title}))
+   if(n.src)meta.append(create('img',null,{...bookImage.attrs(n.src),alt:n.title}))
    const caption=create('div')
    caption.append(create('small',[n.kind,n.date].filter(Boolean).join('　/　')),title)
    if(n.sub)caption.append(create('div',n.sub))
@@ -219,5 +219,33 @@
    if(name.dataset.position!==position)name.dataset.position=position
   }else delete name.dataset.position
  }
- window.readerLayout={keepPlace,markMenu,mastProgress}
+ function networkOptions(){
+  if(location.protocol==='file:'||!window.readerNetwork)return ''
+  const fixed=readerNetwork.manual
+  return `<section class="dataControls" aria-label="网络和存储"><div><b>流量</b>
+   <button type="button" data-light="0" aria-pressed="${!fixed}">自动</button>
+   <button type="button" data-light="1" aria-pressed="${fixed}">省流</button></div>
+   <p aria-live="polite">${fixed?'省流模式已开启。':readerNetwork.limited?'检测到低速网络，已自动省流。':'网络较慢时自动省流。'}省流时使用小图和系统字体，音乐点播。</p>
+   <button type="button" data-cache-link>管理缓存与离线读本 ↗</button></section>`
+ }
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('.dataControls button')
+  if(!btn)return
+  const panel=btn.closest('.dataControls')
+  if(btn.hasAttribute('data-cache-link')){
+   btn.closest('dialog')?.close()
+   window.historyMusic.open()
+   const group=document.querySelector('.gramOffline')
+   if(group){
+    group.open=true
+    group.querySelector('summary').focus({preventScroll:true})
+    requestAnimationFrame(()=>group.scrollIntoView({block:'center'}))
+   }
+   return
+  }
+  const stored=readerNetwork.change(btn.dataset.light==='1')
+  for(const b of panel.querySelectorAll('[data-light]'))b.setAttribute('aria-pressed',String(b===btn))
+  panel.querySelector('p').textContent=(stored?'设置已保存。':'仅本页生效。')+'下一篇使用新的图片设置，重新打开页面后切换字体。'
+ })
+ window.readerLayout={keepPlace,markMenu,mastProgress,networkOptions}
 })()

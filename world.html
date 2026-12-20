@@ -7,7 +7,11 @@
 <title>世界与苏联 · 布尔什维克国际史别册</title>
 <meta name="description" content="从魏玛德国到战时中国，从波斯走廊到列宁格勒，十章通史与十二篇国别史追问世界革命、国家安全和普通人的生活如何彼此改变。">
 <link rel="icon" href="assets/star.svg">
-<link rel="stylesheet" href="assets/fonts/index.css">
+<script>
+if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
+ window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
+</script>
+<script defer src="data/open-reader.js"></script>
 <link rel="stylesheet" href="music.css">
 <link rel="stylesheet" href="world.css">
 <link rel="stylesheet" href="data/map-reader.css">
@@ -68,7 +72,7 @@
      </g>
      <path fill="currentColor" d="M25 530 1200 164V230L224 530Z"/><path fill="#cf3624" d="M361 530 1200 280V292L403 530Z"/>
      <g transform="translate(-350 -190) scale(.391)" clip-path="url(#statue)">
-      <image href="assets/v3/archive/paris.jpg" width="2524" height="3461" style="filter:contrast(1.28)"/>
+      <image data-art-src="assets/thumbs/1280/v3/archive/paris.webp" width="2524" height="3461" style="filter:contrast(1.28)"/>
       <path fill="url(#print)" d="M1100 500H2210V2100H1100Z"/>
      </g>
     </svg>
@@ -114,6 +118,10 @@
 </dialog>
 <noscript>请启用 JavaScript 以阅读十章正文及史料。</noscript>
 <script>window.ATLAS=[]</script>
+<div id="readingStatus" role="status" class="booting"><span>正在打开《世界与苏联》…</span> <button type="button" onclick="location.reload()">重试</button></div>
+<template id="readingFiles">
+<script src="data/previews.js"></script>
+<script src="data/pictures.js"></script>
 <script src="data/atlas-west.js"></script>
 <script src="data/atlas-atlantic.js"></script>
 <script src="data/atlas-asia.js"></script>
@@ -146,13 +154,13 @@
 <script src="data/countries-west.js"></script>
 <script src="data/countries-baltic.js"></script>
 <script src="data/countries-straits.js"></script>
-<script src="data/territory-base.js"></script>
-<script src="data/territory-stages.js"></script>
-<script src="data/territory-parties.js"></script>
-<script src="data/territory-poland.js"></script>
-<script src="data/territory-ukraine.js"></script>
+<script src="data/territory-base.js" data-part="territory"></script>
+<script src="data/territory-stages.js" data-part="territory"></script>
+<script src="data/territory-parties.js" data-part="territory"></script>
+<script src="data/territory-poland.js" data-part="territory"></script>
+<script src="data/territory-ukraine.js" data-part="territory"></script>
 <script src="data/territory-reader.js"></script>
 <script src="data/countries-reader.js"></script>
 <script src="world.js"></script>
-</body>
-</html>
+</template>
+</body></html>
