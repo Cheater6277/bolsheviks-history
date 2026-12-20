@@ -257,3 +257,17 @@ dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px 
  .gram .gramEditions button{min-width:50px;padding-inline:6px}
  .gramVolume span{font-size:12px;max-width:6em}
 }
+.gramEditionTip{font:400 13px/1.55 var(--sans,sans-serif);color:var(--gram-dim);margin:0 0 6px}
+.gramEditions button[data-version=mix]{white-space:nowrap}
+.gramFooter button[data-tune=midi],.gramFooter button[data-tune=vocals]{color:#edc9a2}
+@media(max-width:480px){
+ .gramSettings:has(.gramEditions button:nth-child(3)){flex-wrap:wrap;gap:0}
+ .gramEditions button{padding-inline:8px;min-width:54px}
+ .gramEditionTip{font-size:12px}
+ .gramVolume input[type=range]{width:70px}
+}
+@media(max-width:355px){
+ .gramFooter button{font-size:13px;gap:2px}
+ .gramEditions:has(button:nth-child(3)) button{min-width:44px;padding-inline:5px;font-size:13px}
+ .gramSettings:has(.gramEditions button:nth-child(3)) .gramVolume input[type=range]{width:46px}
+}
