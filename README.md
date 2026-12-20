@@ -2,15 +2,23 @@
 
 **[在线阅读](https://cheater6277.github.io/bolsheviks-history/)　·　[四卷导读](https://cheater6277.github.io/bolsheviks-history/#guide)　·　[按兴趣探索](https://cheater6277.github.io/bolsheviks-history/#explore)**
 
-[第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)
+[第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
-<img src="notes/预览/第二卷首页.jpg" width="30%" alt="第二卷手机封面"> <img src="notes/预览/人物支线.jpg" width="30%" alt="从列宁的生平追踪相关事件"> <img src="notes/预览/听歌.jpg" width="30%" alt="俄罗斯民歌曲目与唱片机">
+<img src="notes/预览/人物册.jpg" width="24%" alt="时代人物志手机封面"> <img src="notes/预览/关系图谱.jpg" width="24%" alt="对读斯大林与托洛茨基的经历"> <img src="notes/预览/史料地图.jpg" width="24%" alt="国际史的地点与原件索引"> <img src="notes/预览/唱片机.jpg" width="24%" alt="唱片机和开场曲">
 
 下文的章节与资料链接供离线阅读时使用。在 GitHub 源码页可用上方的在线入口，直接进入网页。
+
+## [时代人物志 · 人物传记](https://cheater6277.github.io/bolsheviks-history/people.html)
+
+人物索引将原来四卷的 63 份人物记录合并为 45 人。七篇长传分别写[列宁](people.html#lenin)、[克鲁普斯卡娅](people.html#krupskaya)、[托洛茨基](people.html#trotsky)、[科伦泰](people.html#kollontai)、[斯大林](people.html#stalin)、[布哈林](people.html#bukharin)、[朱可夫](people.html#zhukov)。各篇按生平分节，超出 1949 年的部分随传主经历延伸。可从[人物关系图](people.html#stalin/ties)进入当事人的记载，也可读[俄文原录和中译](people.html#kollontai/voice)。
+
+另有 38 篇独立小传。12 篇补写了早年生活，包括[施略普尼柯夫](people.html#shliapnikov)、[莫洛托夫](people.html#molotov)和[塔尼娅·萨维切娃](people.html#savicheva)。小传侧重各人在四卷所涉事件中的经历。每份史料保留原出处，回忆中的叙述与当时的档案在注释里分列。
 
 ## [世界与苏联 · 国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
 十章可单独阅读，时间从 1917 年延伸至 1949 年。打开本地 [world.html](world.html)，可以从德国工兵委员会读到苏联的车间和音乐厅，也可以从 [中国与远东](world.html#china-japan)、[苏维埃中亚](world.html#central-asia) 或 [伊朗、阿拉伯半岛与巴勒斯坦](world.html#iran-middle-east) 进入。各节附资料说明，章末两份材料为中文转述。旧的四卷 `#world/主题名` 链接会进入新册对应章节。
+
+[地图上的十份史料](world.html#routes)可以按地名选读。条约、信件和亲历者回忆均附文字出处，点击「回到第几节」可查上下文。底图采用 [Natural Earth 的公有领域陆地轮廓](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)，地点与莫斯科的弧线表示叙事联系。地图省略政治边界和具体行程。
 
 独立页正文在 `data/atlas-*.js`。修改章名、小标题或关联主线章节后，请运行 `npm run index` 同步四卷简目。封面以荷兰国家档案馆编号 254-2674 的照片制作拼贴，第一、三、四章新增照片的馆藏与授权见各章图注。图录保留原署名，页面按版面显示局部，点开可查看全幅。字号、夜读模式和阅读位置只保存在当前浏览器。
 
@@ -25,7 +33,7 @@
 - 打开[第二卷的列宁](volume-2.html#person/v2-lenin)，选择「跨卷经历」或「展开线索」。人物、事件、文献和支线都有可以展开的关联内容。同章背景不意味着同一时刻在场。打开一条支线，再用「返回」可以恢复原来的位置和展开项。
 - 从[算一次月薪](index.html#trail/calendar)、[比较两个译词](volume-2.html#trail/oneword)、[查看地铁票的打孔](volume-3.html#trail/ticket)或[对照北极海上的三封电报](volume-4.html#trail/whitepaint)开始。点题图下的注记可展开对应图版。看图时选一个观察点，再选「原图」隐藏标记。照片、画格、海报与示意票据的来源分别标注。
 - 手机底栏提供导读、探索、听歌和收藏。进入正文后，底栏可返回、跳到本页某一节、调整排版、听歌或收藏。支持 16 到 24 像素的五档正文字号、两种行距与字体及深浅底色。动画遵循设备的减少动态效果偏好。
-- 选择「听歌」打开曲目和故事，需手动播放。[声音档案](index.html#sound)有九首站内曲目，包括《货郎》《黑眼睛》《华沙歌》《天佑沙皇》的器乐编配，以及托斯卡尼尼指挥的 1944 年电影合唱《国际歌》。亚历山德罗夫红旗歌舞团馆藏唱片另附外链。同卷阅读、检索和翻页可连续播放。切换卷次会关闭原页面并停止播放。音源版本与许可见[听歌说明](notes/听歌说明.md)。
+- 新会话尝试以 15% 音量播放托斯卡尼尼指挥的 1944 年合唱《国际歌》。浏览器限制播放时，点页首的「播放《国际歌》」。同一标签页跨卷可续听，跳转时有短暂停顿。主动暂停、静音和关闭都会在本次会话保留。[声音档案](index.html#sound)共 14 首站内曲目，另附亚历山德罗夫红旗歌舞团的导听资料。音源版本、编配与许可见[听歌说明](notes/听歌说明.md)。
 - 搜索可切换「本卷全文」与「四卷索引」。前者包括当卷正文和支线，后者检索题名、人名、日期、地点等索引项。阅读位置、收藏和设置保存在本机浏览器。手机若仅用文件管理器预览单个 HTML，可能无法执行脚本或读取相邻文件。请使用支持本地网站的浏览器或将完整网站按静态文件方式提供给手机。
 
 [资料复核记录](notes/四卷资料复核.md)说明人物、文献与事件之间的关系及目前局限。[支线取材说明](notes/支线取材.md)列出支线资料和补图的出处。
@@ -112,17 +120,20 @@
 | experience.js、experience.css | 四卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
 | data/guide.js、data/trails.js | 导读、4 条路线、17 篇支线和补充图像的题录及标记 |
 | data/directory.js | 由四卷生成的跨卷目录，正文仍以原卷数据为准 |
-| music.js、music.css、assets/music/ | 本地播放器、乐句试听和九首 MP3 |
-| reader.js、reader.css | 四卷和国际史别册的随文注、正文阅读样式、章节导航 |
+| people.html、people.js、people.css | 人物索引、传记、关系图与互读 |
+| data/lives-*.js、data/people-index.js | 七篇人物长传、十二篇成长短章和从四卷生成的人物索引 |
+| data/world-cases.js、tools/coast.cjs | 国际史十份材料与海岸线图制作脚本 |
+| music.js、music.css、assets/music/ | 本地播放器、乐句试听和 14 首 MP3 |
+| reader.js、reader.css | 四卷和两册共用的随文注、正文阅读样式、章节导航 |
 | data/notes.js、data/atlas-notes.js、data/war-notes.js | 随文注与跨卷跳转目标，含同名人物的完整词形 |
 | data/core.js | 四卷总论、研究对读与四组档案的日期和出处 |
-| tools/arrange.cjs | 新增器乐曲的编配与合成脚本，录音和谱本的关系见听歌说明 |
+| tools/arrange.cjs、tools/ensemble.cjs | 新增器乐曲的编配与合成脚本，录音和谱本的关系见听歌说明 |
 | assets/sides/ | 六件支线补图，单独列入支线取材说明 |
 | assets/fonts | 本地 Noto Serif SC 可变字体，来自 Fontsource 5.3.2，授权见 LICENSE |
 
 ## 维护与验收
 
-网页本身没有运行时依赖。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时可用 Node.js 执行 `npm test` 校验条目、图片、引用和章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。另可执行 `npm run test:mobile`，在触控模拟视口复测跨卷返回、续读、排版调整、支线选择、图片观察点及本地音乐。外部链接的目标内容不属于网页自动化测试范围。
+网页本身没有运行时依赖。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时可用 Node.js 执行 `npm test` 校验条目、图片、引用和章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。另可执行 `npm run test:mobile`，在触控模拟视口复测跨卷返回、续读、排版调整、支线选择、图片观察点及本地音乐。执行 `npm run test:people` 可单独复测 45 位人物的移动与桌面布局、关系跳转、跨册地图及浏览器允许自动播放和要求点击时的操作。外部链接的目标内容不属于网页自动化测试范围。
 
 ## 发布到 GitHub Pages
 

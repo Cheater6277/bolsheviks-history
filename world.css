@@ -136,6 +136,91 @@ mark{background:#f4cc7d;color:#271b14}
  #chapters a:hover img{filter:none}
  .refs a:hover{text-decoration:underline}
 }
+/* 国际史别册 · 地名索引与原件细读 */
+.mapJump{display:inline-block;color:var(--red);font:650 14px var(--sans);border-bottom:1px solid;padding-block:8px;margin-top:14px}
+#routes{background:#172c2d;color:#f8f0da;scroll-margin-top:68px;isolation:isolate;position:relative;padding:1px 0 42px}
+#routes:before{position:absolute;inset:0;content:"";pointer-events:none;background:url(assets/grain.svg);opacity:.18;z-index:-1}
+#routes .directoryTitle{margin-top:0;padding-top:38px;border-color:#b3c4b855;border-width:1px}
+#routes button,#routes a{color:#fcdaa5}
+.atlasGrid{display:grid;grid-template-columns:1.9fr 1fr;gap:32px 4%;align-items:center;margin-top:30px}
+.landscape{min-width:0}
+.landscape small{display:block;font:12px/1.6 var(--sans);margin-top:12px;color:#bfd1c6}
+#land{position:relative;isolation:isolate;aspect-ratio:960/380;background:url(assets/world/land.svg) center/100% 100% no-repeat,#102526;box-shadow:inset 0 0 0 1px #f9f0d21a}
+#land:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#c1e6d920 1px,transparent 1px),linear-gradient(90deg,#c1e6d920 1px,transparent 1px);background-size:8.33% 16.66%}
+#land strong,#land .moscow{position:absolute;font:bold clamp(12px,1.12vw,16px) var(--song);padding:2px 6px;white-space:nowrap;transform:translate(-50%,min(1.5vw,16px));background:#a93624;color:#fff3d9}
+#land .moscow{left:59.4%;top:39.7%;background:transparent;transform:translate(-45%,-150%);font-weight:600;text-shadow:0 1px 5px #192625,0 1px 5px #192625}
+#dispatch small{font:500 14px var(--sans);letter-spacing:.09em;color:#f8c486}
+#dispatch h3{font-size:clamp(21px,2vw,29px);margin:12px 0;line-height:1.5}
+#dispatch p{font:500 16px/1.9 var(--song);color:#d9dfd6}
+#dispatch>div{display:flex;gap:18px;margin-top:14px;align-items:center}
+#dispatch a{font:600 14px var(--sans);padding:12px 0}
+#dispatch a:first-child{background:#eed4a5;color:#192d2a;padding:12px 16px}
+#cities{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-top:1px solid #d6d9b34a}
+#routes #cities button{min-height:60px;padding:8px 0 12px;border-top:3px solid transparent;color:#e6eadf;font:650 15px var(--song)}
+#cities small{display:block;font:italic 17px/1.8 var(--roman);color:#e3bb8d}
+#routes #cities button[aria-pressed=true]{border-color:#f2915e;background:#ffdc9912;color:#ffdb9c}
+#routes #cities button:hover{background:#ffdc9912}
+#contents .directoryTitle span{font:14px var(--sans);color:var(--quiet)}
+#shelves{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0;border-bottom:1px solid var(--rule)}
+#shelves button,.sister a{padding:10px 14px;font-size:14px;border:1px solid var(--rule)}
+#shelves [aria-pressed=true]{background:var(--color);color:var(--paper);border-color:var(--color)}
+.sister{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:38px 0 6px}
+.sister a{flex:1;font:800 19px var(--song);padding:18px}
+.footdoc{display:block;margin-top:10px;border-left:3px solid var(--red);padding:12px 16px;background:var(--shade);font:700 .93em/1.6 var(--song)}
+.footdoc span{display:block;color:var(--red);font:600 13px var(--sans);margin-bottom:6px}
+.documentEssay{margin:40px 0;padding:30px 0 0;border-top:2px solid var(--color)}
+.copy .documentEssay h2{margin:.55em 0 .9em}
+.letter{background:var(--shade);padding:22px 28px;border-left:3px solid var(--red)}
+.letter blockquote{font:italic 1.22em/1.48 var(--roman);margin:0}
+.letter blockquote[lang=zh]{font-family:var(--song);font-style:normal}
+.letter p{font-weight:680;margin:.8em 0;font-size:.97em}
+.letter cite{font:14px/1.8 var(--sans);color:var(--quiet)}
+.essayLinks a{display:block;color:var(--red);padding:8px 0;font:600 15px/1.6 var(--sans)}
+.footpaths{display:flex;justify-content:space-between;gap:18px;align-items:center;border-block:1px solid var(--rule);margin:24px 0 36px;padding:15px 0;font:650 15px/1.65 var(--sans)}
+.footpaths a:last-child{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.footpaths img{width:42px;aspect-ratio:1;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+@media(prefers-reduced-motion:no-preference){
+ #land circle:last-child{animation:locatePlace .38s ease-out both;transform-origin:center;transform-box:fill-box}
+ #land path{stroke-dasharray:800;animation:routeDraw .65s ease-out}
+ @keyframes locatePlace{from{transform:scale(2);opacity:.4}}
+ @keyframes routeDraw{from{stroke-dashoffset:800}to{stroke-dashoffset:0}}
+}
+@media(max-width:930px){
+ .atlasGrid{grid-template-columns:1.4fr 1fr;gap:22px 4%}
+ #cities{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #routes #cities button{padding-block:2px 6px;min-height:44px;font-size:14px}
+ #cities small{font-size:14px}
+ .sister a{font-size:16px}
+}
+@media(max-width:680px){
+ #routes{scroll-margin-top:54px;padding-bottom:28px}
+ #routes .directoryTitle{align-items:baseline;padding-top:26px}
+ #routes h2{font-size:21px}
+ #routes .directoryTitle button{font-size:12px;min-height:34px}
+ .atlasGrid{grid-template-columns:1fr;gap:16px;margin-top:16px}
+ .landscape small{font-size:10px;margin-top:6px}
+ #land .moscow{transform:translate(-28%,-134%)}
+ #land strong{transform:translate(-50%,9px)}
+ #cities{grid-row:2}
+ #routes #cities button{font-size:13px;line-height:1.65}
+ #dispatch{grid-row:3}
+ #dispatch h3{font-size:21px;margin:6px 0}
+ #dispatch>div{margin-top:12px}
+ #shelves{gap:6px}
+ #shelves button{padding:8px 9px;font-size:13px}
+ .sister{gap:8px;padding-top:22px}
+ .sister a{font-size:13px;padding:10px 0;text-align:center}
+ .letter{padding:16px}
+ .footpaths{display:grid;font-size:14px;gap:14px}
+ .documentEssay .folio{font-size:13px}
+ .copy .documentEssay h2{font-size:1.24em}
+}
+@media(max-width:420px){
+ #routes .directoryTitle{display:block}
+ #routes .directoryTitle button{display:block;text-align:left;margin-top:7px}
+}
+@media(max-width:380px){#routes #cities button{font-size:11px}}
+
 @media(min-width:851px) and (prefers-reduced-motion:no-preference){
  .artwork{animation:reveal .65s ease-out}
  .arrow{transition:transform .23s}

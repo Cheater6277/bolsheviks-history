@@ -55,7 +55,37 @@
       question:'美国的战时电影里为什么会响起俄语《国际歌》？',
       story:'意大利指挥家托斯卡尼尼为美国战时情报局的影片《万国颂》指挥威尔第的同名作品。他在原作之外加进《国际歌》和美国国歌，让战时盟国的名字通过曲调被听见。影片在 1944 年问世，恰逢苏联改用亚历山德罗夫作曲的新国歌。银幕上代表苏联的歌，与苏联此后在国家典礼上奏响的歌，就在这一年分开了。',
       note:'演出者为 NBC 交响乐团与威斯敏斯特合唱团。美国政府影片原声选段，取自维基共享资源的 MP3 转码，本站调整响度并重编码。下方另附红旗歌舞团同年录制苏联新国歌的馆藏记录。',
-      links:[['影片原声与公版说明','https://commons.wikimedia.org/wiki/File:Toscanini_-_The_Internationale_(Russian_version,_1944).flac'],['影片背景','https://www.bpb.de/mediathek/reihen/504870/toscanini-hymn-of-the-nations-1944/'],['1944 年红旗歌舞团唱片档案','https://www.prlib.ru/item/1947122']]}
+      links:[['影片原声与公版说明','https://commons.wikimedia.org/wiki/File:Toscanini_-_The_Internationale_(Russian_version,_1944).flac'],['影片背景','https://www.bpb.de/mediathek/reihen/504870/toscanini-hymn-of-the-nations-1944/'],['1944 年红旗歌舞团唱片档案','https://www.prlib.ru/item/1947122']]},
+    {id:'dubinushka',title:'杜宾努什卡',ru:'Дубинушка',
+      credit:'俄罗斯劳动号子 · 本站器乐编配',length:96,cover:'Д',cues:[[1,'大提琴领唱'],[32,'圆号应答'],[49,'单簧管接唱']],
+      question:'劳动号子怎样走上了音乐厅的舞台？',
+      story:'合力抬重物，需要有人先起头，等众人一齐应声才好使劲。十九世纪，博格丹诺夫和奥利欣先后为这支曲调写词，把领唱者的见闻换成了对劳作与不公的控诉。男低音歌手夏里亚宾把它唱给音乐厅里的听众时，副歌仍留下了让全场接唱的位置。',
+      note:'在苏联课本中，第一行上方标着“领唱”，到副歌处才换成“合唱”。这里让大提琴先唱，圆号和小提琴在半分钟后一起答。与第 4 首《伏尔加纤夫歌》对照听，两曲都有劳动时的呼号，旋律却不同。',
+      links:[['俄文曲谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=30'],['歌词和演唱史','https://www.culture.ru/materials/50679/kalinka-malinka-i-drugie-ne-narodnye'],['1917 年在美录音目录','https://www.loc.gov/item/jukebox-22563/']]},
+    {id:'oak',title:'平坦的山谷间',ru:'Среди долины ровные',
+      credit:'梅尔兹利亚科夫词 · 本站器乐编配',length:110,cover:'С',cues:[[1,'大提琴与竖琴'],[37,'单簧管接入'],[71,'高低弦合奏']],
+      question:'山谷中一棵高大的橡树，怎么会让人想起新兵？',
+      story:'俄国诗人梅尔兹利亚科夫先请人远望山坡上枝叶舒展的橡树。到了第二段，旷野里人人都看得见的孤树，成了一个刚入伍、独自站岗的年轻人。太阳出来，树荫给谁乘凉？天气一变，又有谁能替它挡风？这几句在歌本中被反复唱了两遍。',
+      note:'课本把这首歌列在俄罗斯民歌中，也保留了词作者的名字。本站改编保留六八拍的摇曳感，三次陈述同一旋律。竖琴的分解和弦在末段回来，高低两组弦乐隔着八度重叠。',
+      links:[['俄文歌谱和三段歌词','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=42'],['词作者生平与肖像','https://ar.culture.ru/ba/subject/portret-a-f-merzlyakova']]},
+    {id:'khatynka',title:'这是谁家的小屋',ru:'Ой, чия це хатинка',lang:'uk',
+      credit:'乌克兰民歌 · 本站器乐编配',length:78,cover:'О',cues:[[0,'中提琴拨弦'],[19,'长笛变奏'],[70,'器乐尾声']],
+      question:'这本俄文课本里，为什么有一段乌克兰语对唱？',
+      story:'一边问，谁家的小屋还没打扫，谁家的姑娘还没编好辫子？另一边答，小屋总会扫，辫子也总会编。两句共用同一段曲调，换一个词尾，问话就成了回答。1965 年莫斯科出版的《歌唱》教材把这首乌克兰民歌连同原文印进了六年级课本，学生可以从反复的曲调中听出两种说法的差别。',
+      note:'前半段重复的短音由中提琴拨出，第二遍换长笛。四遍旋律之后另写了四小节尾声。这里的乐器分工取意于歌词里的对答，原谱标的是两个声部。',
+      links:[['课本中的乌克兰语原谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=98'],['涅克拉索夫图书馆藏谱','https://music.nekrasovka.ru/notes/1/1470.pdf#page=11']]},
+    {id:'borodino',title:'博罗季诺',ru:'Бородино',
+      credit:'莱蒙托夫诗作 · 本站器乐编配',length:81,cover:'Б',cues:[[0,'圆号发问'],[21,'弦乐应答'],[58,'末段合奏']],
+      question:'歌里讲起 1812 年的老兵，记得哪些事？',
+      story:'博罗季诺一战，俄军同拿破仑的军队血战，随后却让出了莫斯科。这正是莱蒙托夫 1837 年诗中年轻人的疑惑。老兵说起的是连续两天的交火、等着发射霰弹的炮手，还有那位战死的上校。诗人出生在战后。这个老兵的口吻，属于下一代人对战争的想象。',
+      note:'1965 年的学生歌本删去了诗中一些段落，却保留了上校既忠于沙皇、又待兵如子的诗句。这里只取民歌曲调，另写圆号和弦乐的问答。可把诗歌全文与教材第 49 页的选段对读。',
+      links:[['莱蒙托夫原诗','https://www.culture.ru/poems/36608/borodino'],['诗作背景','https://www.culture.ru/materials/206290/mikhail-lermontov-borodino'],['音乐教材节选','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=49']]},
+    {id:'internationale-strings',title:'国际歌 · 弦乐版',ru:'Интернационал',
+      credit:'皮埃尔·狄盖特作曲 · 本站器乐编配',length:179,cover:'И',cues:[[2,'大提琴独奏主题'],[47,'小提琴奏副歌'],[132,'末段副歌']],
+      question:'没有歌词时，怎样听出合唱进来的地方？',
+      story:'十九世纪末，狄盖特为欧仁·鲍狄埃的法文诗谱曲。翻看后来的俄文课本，主歌的长音收住，停顿一下，副歌用两个短音起头，接着才落在下一小节的重拍上。把这两个音和第 9 首战时电影里的合唱对着听，便能听清歌声怎样越过小节线。',
+      note:'供长篇阅读时选听。第一遍由大提琴和竖琴起句，副歌里小提琴和大提琴相隔八度齐奏。第二遍把主旋律交给高弦，末段稍慢。乐谱据苏联六年级教材，伴奏为本站另写。',
+      links:[['俄文歌谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=21'],['词曲作者和 1944 年版本','https://commons.wikimedia.org/wiki/File:Toscanini_-_The_Internationale_(Russian_version,_1944).flac']]}
   ]
 
   const icons = {
@@ -74,85 +104,131 @@
   const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
   const key=(name,label,size)=>`<button type="button" data-tune="${name}" aria-label="${label}" title="${label}">${icon(name,size)}</button>`
   const modes=['播完停止','单曲循环','列表循环']
-  let index=0, mode=0, intended=false, hidden=false, loaded=false, position=0, level=.48
+  const opening=songs.findIndex(s=>s.id==='internationale')
+  const keyName='reader.music.2'
   const audio=new Audio()
   audio.preload='none'
+  let index=opening,mode=2,level=.15,position=0
+  let intent='playing',loaded=false,leaving=false,request=0,checkpoint=-1
+  const now=()=>songs[index]
+  const isOn=()=>intent==='playing'
+  const elapsed=()=>loaded&&audio.readyState?audio.currentTime:position
+  function save(){
+    if(leaving)return
+    try{
+      sessionStorage.setItem(keyName,JSON.stringify({id:now().id,position:elapsed(),mode,intent,level,muted:audio.muted}))
+    }catch{} // Local file readers may disallow storage.
+  }
+  function restore(){
+    let state
+    try{state=JSON.parse(sessionStorage.getItem(keyName))}catch{}
+    if(!state)return
+    const i=songs.findIndex(s=>s.id===state.id)
+    if(i<0)return
+    index=i
+    if(Number.isFinite(state.position)&&state.position>=0&&state.position<now().length)position=state.position
+    if(Number.isInteger(state.mode)&&modes[state.mode])mode=state.mode
+    if(Number.isFinite(state.level)&&state.level>0&&state.level<=1)level=state.level
+    if(['playing','paused','blocked','closed'].includes(state.intent))intent=state.intent
+    audio.muted=state.muted===true
+  }
   const box=document.createElement('dialog')
   box.className='gram'
   box.setAttribute('aria-labelledby','gramTitle')
   box.innerHTML=`<div class="gramInside">
-    <div class="gramHead"><h2 id="gramTitle">唱片机 <span>· ${songs.length} 首</span></h2><button data-tune="hide">收起 ${icon('hide',18)}</button></div>
-    <section class="gramNow" aria-label="当前曲目">
-      <div class="gramDisc" aria-hidden="true"></div>
-      <div aria-live="polite" aria-atomic="true"><h3></h3><p lang="ru"></p><p class="gramCredit"></p></div>
-    </section>
-    <div class="gramSeek"><span>0:00</span><input type="range" aria-label="播放进度" min="0" step="1" value="0"><span></span></div>
-    <div class="gramTransport">${key('prev','上一首',22)}${key('play','播放',22)}${key('next','下一首',22)}</div>
-    <div class="gramSettings"><button data-tune="mode">${icon('loop',17)}<span></span></button>
-      <div class="gramVolume">${key('speaker','静音',18)}<input type="range" min="0" max="100" value="48" aria-label="音乐音量"></div>
+    <div class="gramHead"><h2 id="gramTitle">唱片机 <span>· ${songs.length} 首</span></h2>
+      <button data-tune="hide">收起 ${icon('hide',18)}</button></div>
+    <div class="gramColumns">
+     <div class="gramPanel">
+      <section class="gramNow" aria-label="当前曲目">
+        <div class="gramDisc" aria-hidden="true"><i></i></div>
+        <div aria-live="polite" aria-atomic="true"><h3></h3><p lang="ru"></p><p class="gramCredit"></p></div>
+      </section>
+      <div class="gramSeek"><span>0:00</span><input type="range" aria-label="播放进度" min="0" step="1" value="0"><span></span></div>
+      <div class="gramTransport">${key('prev','上一首',22)}${key('play','播放',22)}${key('next','下一首',22)}</div>
+      <div class="gramSettings"><button data-tune="mode">${icon('loop',17)}<span></span></button>
+        <div class="gramVolume">${key('speaker','静音',18)}<input type="range" min="0" max="100" value="15" aria-label="音乐音量"></div>
+      </div>
+      <p class="gramError" role="status"></p>
+      <details class="gramStory"><summary></summary><p></p><div class="gramCues"></div><p></p><div class="gramLinks"></div></details>
+     </div>
+     <div class="gramList" role="group" aria-label="选曲">${songs.map((s,i)=>`<button data-song="${i}"><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}<small lang="${s.lang||'ru'}">${s.ru}</small></span><span>${clock(s.length)}</span></button>`).join('')}</div>
     </div>
-    <p class="gramError" role="status"></p>
-    <details class="gramStory"><summary></summary><p></p><div class="gramCues"></div><p></p><div class="gramLinks"></div></details>
-    <div class="gramList" role="group" aria-label="选曲">${songs.map((s,i)=>`<button data-song="${i}"><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}</span><span>${clock(s.length)}</span></button>`).join('')}</div>
+    <div class="gramFooter"><span>本次阅读可跨卷续听</span><button data-tune="close">${icon('close',15)} 关闭音乐</button></div>
   </div>`
   const mini=document.createElement('aside')
   mini.className='gramMini'
-  mini.hidden=true
-  mini.setAttribute('aria-label','正在播放')
-  mini.innerHTML=`<button data-tune="expand" title="展开音乐"><i aria-hidden="true"><b></b><b></b><b></b></i><span></span></button>${key('pause','暂停音乐',16)}${key('close','隐藏播放条，继续播放',16)}`
-  document.body.append(mini)
+  mini.setAttribute('aria-label','背景音乐')
+  mini.innerHTML=`<div>
+    <button type="button" data-tune="resume"><i></i><span></span></button>
+    <button type="button" data-tune="expand">${icon('speaker',16)} 唱片机</button>
+    ${key('close','关闭背景音乐',16)}
+  </div>`
+  // The bar occupies a line of its own. Scrolling never pins it over a paragraph.
+  const header=document.getElementById('header')
+  if(header)header.after(mini)
+  else document.body.prepend(mini)
   const el=s=>box.querySelector(s)
   const range=el('.gramSeek input')
   const levelBar=el('.gramVolume input')
   const play=el('[data-tune="play"]')
   const speaker=el('[data-tune="speaker"]')
   const error=el('.gramError')
-  const showSong=()=>{
-    const s=songs[index]
-    el('.gramDisc').textContent=s.cover
+  const list=el('.gramList')
+  const transport=mini.querySelector('[data-tune="resume"]')
+  function showSong(){
+    const s=now()
+    el('.gramDisc i').textContent=s.cover
     el('h3').textContent=s.title
-    el('[lang="ru"]').textContent=s.ru
+    const original=el('.gramNow p[lang]')
+    original.lang=s.lang||'ru'
+    original.textContent=s.ru
     el('.gramCredit').textContent=s.credit
     el('summary').textContent=s.question
     el('.gramStory p').textContent=s.story
     el('.gramStory p:last-of-type').textContent=s.note
     el('.gramCues').innerHTML=s.cues.map(([sec,label])=>`<button type="button" data-seconds="${sec}" aria-label="从 ${clock(sec)} 播放，${label}">${icon('play',13)} ${clock(sec)}　${label}</button>`).join('')
     el('.gramLinks').innerHTML=s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
-    mini.querySelector('span').textContent=s.title
-    mini.querySelector('[data-tune="expand"]').setAttribute('aria-label','展开音乐，'+s.title)
-    box.querySelectorAll('[data-song]').forEach((b,i)=>{
-      b.setAttribute('aria-pressed',String(i===index))
-    })
+    for(const [i,b] of [...list.children].entries())b.setAttribute('aria-pressed',String(i===index))
     error.textContent=''
     refreshTime()
   }
   function refreshTime(){
-    const d=loaded&&isFinite(audio.duration)?audio.duration:songs[index].length
-    const t=loaded?audio.currentTime:position
+    const d=loaded&&isFinite(audio.duration)?audio.duration:now().length
+    const t=elapsed()
     range.max=Math.ceil(d)
     range.value=Math.floor(t)
     range.setAttribute('aria-valuetext',clock(t)+'，共 '+clock(Math.round(d)))
     range.style.setProperty('--gram-fill',Math.min(100,t/d*100)+'%')
     el('.gramSeek span').textContent=clock(t)
     el('.gramSeek span:last-child').textContent=clock(Math.round(d))
+    if(Math.floor(t)!==checkpoint){checkpoint=Math.floor(t);save()}
   }
   function headers(){
-    const playing=!audio.paused&&!audio.ended
+    const playing=isOn()&&!audio.paused&&!audio.ended
     for(const b of document.querySelectorAll('[data-action="music"]')){
       b.classList.toggle('playing',playing)
       b.classList.toggle('played',playing)
-      b.setAttribute('aria-label',playing?'正在播放，'+songs[index].title+'，打开音乐':'打开唱片机')
+      b.setAttribute('aria-label',playing?'正在播放，'+now().title+'，打开音乐':'打开唱片机')
     }
   }
   function paint(){
-    const playing=!audio.paused&&!audio.ended
-    const on=playing||intended
-    play.setAttribute('aria-label',on?'暂停':'播放')
-    play.title=on?'暂停':'播放'
-    play.innerHTML=icon(on?'pause':'play',22)
+    const playing=isOn()&&!audio.paused&&!audio.ended
+    const label=isOn()?'暂停':intent==='paused'&&elapsed()>0?'续播':'播放'
+    const text=label+'《'+now().title+'》'
+    play.setAttribute('aria-label',isOn()?'暂停':'播放')
+    play.title=play.getAttribute('aria-label')
+    play.innerHTML=icon(isOn()?'pause':'play',22)
     box.classList.toggle('isPlaying',playing)
-    mini.hidden=!playing||box.open||hidden
+    mini.hidden=intent==='closed'
+    mini.classList.toggle('isBlocked',intent==='blocked')
+    mini.classList.toggle('isPlaying',playing)
+    transport.setAttribute('aria-label',text+(audio.muted?'，当前静音':''))
+    transport.querySelector('i').innerHTML=icon(isOn()?'pause':'play',15)
+    transport.querySelector('span').textContent=text
+    mini.querySelector('[data-tune=expand]').innerHTML=icon(audio.muted?'mute':'speaker',16)+' 唱片机'
     headers()
+    save()
   }
   function modeText(){
     el('[data-tune="mode"] span').textContent=modes[mode]
@@ -168,64 +244,78 @@
     speaker.title=label
     speaker.innerHTML=icon(muted?'mute':'speaker',18)
   }
+  function followSong(){
+    if(!box.open||list.clientHeight>=list.scrollHeight)return
+    const b=list.children[index]
+    if(b.offsetTop<list.scrollTop||b.offsetTop+b.offsetHeight>list.scrollTop+list.clientHeight)
+      list.scrollTop=list.children[Math.max(0,index-Math.floor(list.clientHeight/b.offsetHeight/2))].offsetTop
+  }
   function open(target){
     if(typeof target==='string')target=songs.findIndex(song=>song.id===target)
     if(Number.isInteger(target)&&songs[target]&&target!==index)select(target,false)
-    hidden=false
     if(!box.isConnected)document.body.append(box)
     if(!box.open)box.showModal()
     box.scrollTop=0
+    followSong()
     play.focus({preventScroll:true})
     paint()
   }
-  function pause(){
-    intended=false
+  function pause(next='paused'){
+    request++
+    intent=next
     audio.pause()
     paint()
   }
   function select(i,resume){
     if(i===index)return
-    pause()
+    request++
+    intent='paused'
     loaded=false
     position=0
+    audio.pause()
     audio.removeAttribute('src')
     audio.load()
     index=i
     showSong()
+    followSong()
     if(resume)start()
+    else paint()
   }
   function start(){
     error.textContent=''
     if(!loaded||audio.error){
-      audio.src='assets/music/'+songs[index].id+'.mp3'
+      audio.src='assets/music/'+now().id+'.mp3'
       loaded=true
       if(position)audio.currentTime=position
     }else if(audio.ended)audio.currentTime=0
-    intended=true
-    const song=index
+    const attempt=++request
+    intent='playing'
     audio.play().catch(err=>{
-      if(err.name==='AbortError'||!intended||index!==song)return
-      fail(err.name==='NotAllowedError'?'浏览器需要你再按一次播放。':'未能播放。请检查是否已完整解压音乐文件，或选另一首。')
+      if(leaving||attempt!==request)return
+      if(err.name==='NotAllowedError')pause('blocked')
+      else if(err.name==='AbortError')pause()
+      else fail()
     })
     paint()
   }
-  function fail(message){
+  function fail(){
     pause()
-    error.textContent=message
+    error.textContent='音乐文件未能打开。请检查网络或离线包，也可改听下一首。'
   }
-  audio.addEventListener('error',()=>{
-    if(loaded&&audio.error)fail('音乐文件无法打开。请检查离线包是否已完整解压。')
+  audio.addEventListener('error',()=>{if(!leaving&&loaded&&audio.error)fail()})
+  audio.addEventListener('playing',paint)
+  audio.addEventListener('pause',()=>{
+    if(!leaving&&isOn()&&audio.paused&&!audio.ended)pause()
   })
-  audio.addEventListener('playing',()=>{intended=false;paint()})
-  audio.addEventListener('pause',()=>{if(audio.paused){intended=false;paint()}})
   audio.addEventListener('ended',()=>{
+    if(!isOn()||leaving)return
     if(mode===2)select((index+1)%songs.length,true)
     else if(mode===1)start()
-    else{position=0;audio.currentTime=0;paint()}
+    else{position=0;audio.currentTime=0;pause();refreshTime()}
   })
   audio.addEventListener('loadedmetadata',refreshTime)
   audio.addEventListener('timeupdate',refreshTime)
-  audio.addEventListener('volumechange',levelText)
+  audio.addEventListener('volumechange',()=>{levelText();paint()})
   range.addEventListener('input',()=>{
     position=+range.value
     if(loaded)audio.currentTime=Math.min(position,isFinite(audio.duration)?audio.duration:position)
@@ -237,12 +327,8 @@
     audio.muted=!value
     audio.volume=value
     levelText()
+    save()
   })
-  if(audio.volume!==level)audio.volume=level
-  if(Math.abs(audio.volume-level)>.01){
-    levelBar.hidden=true
-    levelBar.insertAdjacentHTML('afterend','<span>用设备调音量</span>')
-  }
   function action(e){
     if(e.target===box){box.close();return}
     const b=e.target.closest('button')
@@ -250,43 +336,33 @@
     if(b.hasAttribute('data-seconds')){
       position=+b.dataset.seconds
       if(loaded)audio.currentTime=position
-      if(audio.paused)start()
+      if(!isOn())start()
       refreshTime();return
     }
     if(b.hasAttribute('data-song')){
-      select(+b.dataset.song,!audio.paused)
+      select(+b.dataset.song,isOn())
       if(box.scrollTop>0){box.scrollTop=0;play.focus({preventScroll:true})}
       return
     }
     switch(b.dataset.tune){
       case 'hide':box.close();break
       case 'expand':open();break
-      case 'close':hidden=true;paint();break
-      case 'mode':mode=(mode+1)%modes.length;modeText();break
+      case 'close':pause('closed');if(box.open)box.close();break
+      case 'mode':mode=(mode+1)%modes.length;modeText();save();break
       case 'speaker':
         if(audio.muted||!audio.volume){audio.muted=false;audio.volume=level}
         else audio.muted=true
-        levelText();break
-      case 'play':if(!audio.paused||intended)pause();else start();break
-      case 'pause':pause();break
-      case 'prev':select((index+songs.length-1)%songs.length,!audio.paused);break
-      case 'next':select((index+1)%songs.length,!audio.paused);break
+        levelText();save();break
+      case 'resume':
+      case 'play':if(isOn())pause();else start();break
+      case 'prev':select((index+songs.length-1)%songs.length,isOn());break
+      case 'next':select((index+1)%songs.length,isOn());break
     }
   }
-  let fold
-  function foldOnRead(){
-    if(!mini.hidden&&!mini.matches(':focus-within')&&matchMedia('(max-width:1170px)').matches){
-      hidden=true
-      mini.hidden=true
-    }
-  }
-  addEventListener('scroll',foldOnRead,{passive:true})
   box.addEventListener('close',()=>{
     if(box.open)return
     box.remove()
     paint()
-    clearTimeout(fold)
-    if(!mini.hidden)fold=setTimeout(foldOnRead,4800)
   })
   el('.gramStory').addEventListener('toggle',e=>{
     if(e.target.open&&box.open)el('.gramStory').scrollIntoView({block:'nearest'})
@@ -294,16 +370,44 @@
   box.addEventListener('click',action)
   box.addEventListener('keydown',e=>e.stopPropagation())
   mini.addEventListener('click',action)
-  addEventListener('pagehide',()=>{pause();if(box.open)box.close()})
-  addEventListener('hashchange',()=>{if(box.open)box.close();headers();foldOnRead()})
+  function enter(){
+    restore()
+    leaving=false
+    audio.volume=level
+    const deviceControls=Math.abs(audio.volume-level)>.01
+    if(deviceControls&&!levelBar.hidden){
+      levelBar.hidden=true
+      levelBar.insertAdjacentHTML('afterend','<span>用设备调音量</span>')
+    }
+    // If device volume cannot be lowered, leave the first play to the reader.
+    if(isOn()&&deviceControls)intent='blocked'
+    showSong()
+    modeText()
+    levelText()
+    if(isOn())start()
+    else paint()
+  }
+  addEventListener('pagehide',()=>{
+    save()
+    leaving=true
+    request++
+    audio.pause()
+    if(box.open)box.close()
+  })
+  addEventListener('pageshow',e=>{
+    if(!e.persisted)return
+    loaded=false
+    audio.removeAttribute('src')
+    audio.load()
+    enter()
+  })
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})
+  addEventListener('hashchange',()=>{if(box.open)box.close();headers()})
   const changed=new MutationObserver(headers)
   for(const area of document.querySelectorAll('#header,#panel,#readDock'))changed.observe(area,{childList:true,subtree:true})
   const main=document.getElementById('main')
   if(main)changed.observe(main,{childList:true})
-  showSong()
-  modeText()
-  levelText()
-  headers()
-  window.historyMusic={open,songs}
+  enter()
+  window.historyMusic={open,songs,get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode}}}
   window.dispatchEvent(new Event('historymusicready'))
 })()

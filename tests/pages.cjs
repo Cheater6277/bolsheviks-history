@@ -3,7 +3,8 @@ const {execFileSync}=require('node:child_process')
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
 const allowed=['.nojekyll','index.html','volume-2.html','volume-3.html','volume-4.html','world.html','world.js','world.css','data','assets',
  'style.css','volume.css','volume3.css','volume4.css','experience.css','music.css','reader.css','reader.js',
- 'app.js','volume.js','volume3.js','volume4.js','experience.js','music.js']
+ 'app.js','volume.js','volume3.js','volume4.js','experience.js','music.js',
+ 'people.html','people.js','people.css']
 const commit=git('rev-parse','main')
 if(git('status','--porcelain'))throw Error('请先保存并提交要发布的内容。')
 if(git('rev-parse','--abbrev-ref','HEAD')!=='main')throw Error('此脚本从 main 读取网站。')

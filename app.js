@@ -135,6 +135,7 @@ function library(page,detail){
   const selected=items.filter(t=>!filter||filter==='全部'||getFilter(t)===filter)
   return `<div class="wrap library"><div class="kicker"><b>${volumeName}</b><i></i><span>${years}</span></div>
     <h1>${pageNames[page]}</h1><p class="sub">${msg[page]}</p>
+    ${page==='people'?'<a class="pairStart" href="people.html">'+icon('people',19)+' 人物传记 · 跨四卷读人物生平 '+icon('next',16)+'</a>':''}
     ${page==='archive'?`<div class="archiveLinks">${join([['docs','文献摘译',DOCS.length],['photos','图像档案',PHOTOS.length],['refs','参考资料',Object.keys(REFS).length]],([id,label,n])=>`<a class="${key===id?'selected':''}" href="#archive${id==='docs'?'':'/'+id}">${label} <sub>${n}</sub></a>`)}</div>`:''}
     ${key==='docs'?'<a class="pairStart" href="#archive/compare/'+PAIRS[0].slice(0,2).join('/')+'">'+icon('book',19)+' 文献对读 · '+(extended?'跨卷选读':'任选两篇')+' '+icon('next',16)+'</a>':''}
     ${filters.length?`<div class="filters">${join(filters,v=>`<button data-filter="${v}" aria-pressed="${(filter||'全部')===v}">${v}</button>`)}</div>`:''}
@@ -275,7 +276,7 @@ function show(name){
  case 'sections':dossierJump();break
  case 'typeset':typePanel();break
  case 'searchAll':show('search');$('[data-scope=all]',panel).click();break
- case 'menu':showPanel('探索',`<nav>${headNav(activePage)}</nav><button data-action="intro">卷首导言</button><button data-action="saved">我的收藏</button><button data-action="music">唱片机</button>`,'menuPanel');break
+ case 'menu':showPanel('探索',`<nav>${headNav(activePage)}<a href="people.html">人物传记</a></nav><button data-action="intro">卷首导言</button><button data-action="saved">我的收藏</button><button data-action="music">唱片机</button>`,'menuPanel');break
  case 'search':
    searchTerm=''
    showPanel('搜索',`<div class="filters scope"><button data-scope="local" aria-pressed="true">本卷全文</button><button data-scope="all" aria-pressed="false">四卷索引</button></div><label class="query">${icon('search')}<input aria-label="输入关键词" placeholder="搜索人物、事件、章节或俄文原句" type="search"></label><div id="results"></div>`);results(name);$('input',panel).focus();break

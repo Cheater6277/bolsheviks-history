@@ -13,8 +13,35 @@ const groups={people:'PEOPLE',events:'EVENTS',chapters:'CHAPTERS',docs:'DOCS'}
 const check=(book,key,id)=>assert.ok(book[groups[key]].some(t=>t.id===id),key+'/'+id)
 const item=(type,id)=>HISTORY_DIRECTORY.find(e=>e.type===type&&String(e.id)===String(id))
 const companion=atlas()
+require('../data/world-cases.js')
+require('../data/people-index.js')
+const portraits=require('./build-index.cjs').portraits()
+assert.deepEqual(LIFE_INDEX,JSON.parse(JSON.stringify(portraits)),'请先运行 npm run index 同步人物册')
+const ids=new Set(LIFE_INDEX.map(p=>p.id))
+assert.equal(ids.size,45)
+global.LIVES=[]
+for(const [,file] of fs.readFileSync('people.html','utf8').matchAll(/src="(data\/lives-\w+\.js)"/g))require('../'+file)
+assert.equal(new Set(LIVES.map(p=>p.id)).size,7)
+assert.equal(Object.keys(EARLY_LIVES).length,12)
+for(const [id,s] of Object.entries(EARLY_LIVES)){
+ assert.ok(ids.has(id)&&s.period&&s.title&&s.body.length>=2&&s.refs.length>=2,id)
+ for(const ref of s.refs)assert.ok(ref.title&&new URL(ref.url).protocol.startsWith('http'),id)
+}
+for(const b of LIVES){
+ assert.ok(ids.has(b.id)&&b.lead&&b.born&&b.died&&b.place&&b.family&&b.education&&b.interest,b.id)
+ assert.ok(b.sections.length>=6&&b.chapters.every(n=>item('chapter',n)),b.id)
+ assert.ok(b.ties.length>=3&&b.voice.ru&&b.voice.zh&&b.voice.note&&b.sources[b.voice.ref-1],b.id)
+ for(const [id,label,note,n] of b.ties)assert.ok(ids.has(id)&&id!==b.id&&label&&note&&b.sources[n-1],id)
+ for(const [name,link,note] of b.sources)assert.ok(name&&note&&/^https?:$/.test(new URL(link).protocol))
+ for(const part of b.sections)assert.ok(part.title&&part.period&&part.paragraphs.length>=2&&part.refs.length&&part.refs.every(i=>b.sources[i-1]),b.id)
+}
+console.log('人物册',ids.size,'人',LIVES.length,'部长传',LIVES.flatMap(b=>b.sections).length,'节',LIVES.flatMap(b=>b.ties).length,'条人物关系记录')
 assert.deepEqual(companion.map(c=>c.id),['rapallo','east-europe','hungary-balkans','fascism-spain','collective-security','united-states','china-japan','central-asia','iran-middle-east','culture-everyday'])
 for(const c of companion){
+ const d=WORLD_CASES[c.id]
+ assert.ok(d.city&&d.xy.length===2&&d.title&&d.quote&&d.translation&&d.paragraphs.length===2,c.id)
+ assert.ok(c.sections[d.at-1]&&c.sources[d.ref-1]&&ids.has(d.person),c.id)
+ if(d.more)assert.equal(new URL(d.more[1]).protocol,'https:')
  assert.ok(c.title&&c.question&&c.lead&&c.closing&&c.sections.length>=4)
  assert.equal(c.voices.length,2)
  assert.ok(c.chapters.length&&c.chapters.every(n=>item('chapter',n)))
@@ -59,7 +86,7 @@ for(const [id,plates] of Object.entries(SIDE_VIEWS)){
   for(const [what,x,y,intro] of dots)assert.ok(what&&intro&&x>0&&y>0&&x<100&&y<100)
  }
 }
-const tracks=['birch','kalinka','razin','boat','pedlars','eyes','warsaw','tsar','internationale']
+const tracks=['birch','kalinka','razin','boat','pedlars','eyes','warsaw','tsar','internationale','dubinushka','oak','khatynka','borodino','internationale-strings']
 for(const file of tracks)assert.ok(fs.statSync('assets/music/'+file+'.mp3').size>100000)
 for(const [,file] of fs.readFileSync('world.html','utf8').matchAll(/src="(data\/(?:[a-z]+-)?notes\.js)"/g))require('../'+file)
 const variants=new Set(HISTORY_DIRECTORY.filter(t=>t.type==='person').map(t=>t.title))

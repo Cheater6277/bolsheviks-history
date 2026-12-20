@@ -29,7 +29,13 @@ function argumentHome(){
  return `<section class="wrap coreArgument"><div class="coreEyebrow">本卷论题 · ${years}</div><h2>${v.title}</h2><p class="coreThesis">${v.thesis}</p><p>${v.turn}</p><div class="coreActions"><a href="#guide">先读四卷总论 ${icon('next',17)}</a><a href="#chapter/${current.first}">进入本卷第一章 ${icon('next',17)}</a></div></section>`
 }
 function secondaryGateways(){
- return `<section class="wrap secondaryGateways"><div><small>国际史别册 · 1917 — 1949</small><h2><a href="world.html">世界与苏联 ${icon('open',22)}</a></h2><p>从德国秘密航空学校到苏联援华航线，追寻苏联与邻国的相互影响。</p></div><nav><a href="world.html">进入别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a><a href="#people">历史人物 ${icon('people',17)}</a><a href="#essays">思想专题 ${icon('idea',17)}</a><a href="#archive">原始文献 ${icon('book',17)}</a><a href="#archive/photos">图像档案 ${icon('photo',17)}</a></nav></section>`
+ const faces=['lenin','kollontai','v3-stalin','v4-zhukov'].map(id=>findEntry('person',id))
+ return `<section class="wrap secondaryGateways"><div>
+ <a class="collectionEntry" href="people.html"><div class="faceStrip">${join(faces,p=>`<img src="${p.src}" alt="${p.title}" loading="lazy">`)}</div>
+ <small>人物传记 · 书信、日记与回忆</small><h2>时代人物志 ${icon('open',22)}</h2><p>从一个人的童年读到晚年，循着亲友、同事与论敌的回忆，了解他们在革命中的分歧。</p></a></div><div>
+ <a class="collectionEntry" href="world.html"><div class="faceStrip"><img src="assets/world/rapallo.jpg" alt="拉巴洛会议" loading="lazy"></div>
+ <small>国际史别册 · 1917 — 1949</small><h2>世界与苏联 ${icon('open',22)}</h2><p>从德国秘密航空学校到苏联援华航线，追寻苏联与邻国的相互影响。</p></a></div>
+ <nav><a href="people.html">人物传记 ${icon('next',17)}</a><a href="world.html">国际史别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a><a href="#people">本卷人物 ${icon('people',17)}</a><a href="#essays">思想专题 ${icon('idea',17)}</a><a href="#archive">原始文献 ${icon('book',17)}</a><a href="#archive/photos">图像档案 ${icon('photo',17)}</a></nav></section>`
 }
 function paperTrail(ch,part){
  const t=window.PAPER_TRAILS[ch]
@@ -90,7 +96,7 @@ function soundArchive(){
 function renderTracks(){
  const root=document.querySelector('#soundTracks'),tracks=window.historyMusic?.songs
  if(!root||!tracks)return
- root.innerHTML=`<h2 class="soundHeading">站内曲库　·　${tracks.length} 首</h2>`+join(tracks,(t,i)=>`<button class="soundTrack" data-listen="${i}" aria-label="在唱片机打开${esc(t.title)}"><i>${pad(i+1)}</i><span><b>${esc(t.title)}</b><em lang="ru">${esc(t.ru)}</em><span>${esc(t.credit)}</span></span><time>${Math.floor(t.length/60)}:${pad(t.length%60)}</time>${icon('music',19)}</button>`)
+ root.innerHTML=`<h2 class="soundHeading">站内曲库　·　${tracks.length} 首</h2>`+join(tracks,(t,i)=>`<button class="soundTrack" data-listen="${i}" aria-label="在唱片机打开${esc(t.title)}"><i>${pad(i+1)}</i><span><b>${esc(t.title)}</b><em lang="${t.lang||'ru'}">${esc(t.ru)}</em><span>${esc(t.credit)}</span></span><time>${Math.floor(t.length/60)}:${pad(t.length%60)}</time>${icon('music',19)}</button>`)
 }
 window.addEventListener('historymusicready',renderTracks)
 function pathCard(t){
@@ -225,7 +231,7 @@ function dossier(type,t){
  const title=isP?`<div class="biog"><figure><a href="${esc(t.photoUrl)}" target="_blank" rel="noopener noreferrer"><img alt="${t.name}" src="${t.src}">${icon('open',16)}</a><figcaption>${t.credit}</figcaption></figure><div><small>${t.group}　/　${t.role}</small><h1>${t.name}</h1><h3>${t.full}</h3><p lang="ru">${t.ru}</p><time>${t.years}</time></div></div>`:
  `<div class="readHead">${poster(t.photo,'',false)}<div><small>${t.date}　${t.old||''}　/　${t.place}</small><h1>${t.title}</h1></div></div><a class="readCredit" href="#photo/${t.photo}">${icon('photo',14)} 关联图像 · ${pic(t.photo).title}　${pic(t.photo).date}</a>`
  return `<article class="wrap detail dossier">${topActions(type,t)}${title}
- <div class="jumpNav"><button data-hop=".clue">${icon('book',16)} 读一份档案</button><button data-hop=".tree">${icon('fork',16)} 展开线索</button>${isP&&neighbors(type,t).other.length?'<button data-hop=".personThread">跨卷经历 '+icon('next',15)+'</button>':''}</div>
+ <div class="jumpNav">${isP?`<a href="people.html#${t.id.replace(/^v\d-/,'')}">人物传记 ${icon('open',16)}</a>`:''}<button data-hop=".clue">${icon('book',16)} 读一份档案</button><button data-hop=".tree">${icon('fork',16)} 展开线索</button>${isP&&neighbors(type,t).other.length?'<button data-hop=".personThread">跨卷经历 '+icon('next',15)+'</button>':''}</div>
  <div class="prose"><h2>${t.question}</h2>${pp(t.body)}</div>
  ${isP?volumeLine(t):''}${clueCard(type,t)}
  <a class="quickExit" href="#chapter/${chapters[0]}">${icon('book',18)} 回到主线 · ${get('chapter',chapters[0]).title}${icon('next',17)}</a>

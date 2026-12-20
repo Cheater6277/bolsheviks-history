@@ -44,10 +44,30 @@ function worldDirectory(){
   id,title,region,date:period,chapters,question,order:i+1,topic:region,headings:sections.map(s=>s.title)
  }))
 }
-module.exports={loadVolume,pages,directory,atlas,worldDirectory}
+function portraits(){
+ const people=new Map()
+ for(const [index,page] of pages.entries()){
+  for(const person of loadVolume(page).PEOPLE){
+   const id=person.id.replace(/^v\d-/,'')
+   if(!people.has(id)){
+    const {name,full,ru,years,src,photoUrl,credit}=person
+    people.set(id,{id,name,full,ru,years,src,photoUrl,credit,profiles:[]})
+   }
+   const p=people.get(id)
+   if(p.name!==person.name)throw Error('人物编号冲突 '+id)
+   const {role,chapters,question,body,refs}=person
+   p.profiles.push({id:person.id,vol:index+1,role,chapters,question,body,refs})
+  }
+ }
+ return [...people.values()]
+}
+module.exports={loadVolume,pages,directory,atlas,worldDirectory,portraits}
 if(require.main===module){
  const items=directory()
  const exportList=(name,rows)=>'window.'+name+'=[\n'+rows.map(t=>JSON.stringify(t)).join(',\n')+'\n]\n'
  fs.writeFileSync('data/directory.js','// 生成方式见 tests/build-index.cjs\n'+exportList('HISTORY_DIRECTORY',items)+exportList('WORLD_DOSSIERS',worldDirectory()))
  console.log('跨卷目录共',items.length,'条')
+ const people=portraits()
+ fs.writeFileSync('data/people-index.js','// 由四卷人物条目合编，运行 npm run index 更新\n'+exportList('LIFE_INDEX',people))
+ console.log('人物册共',people.length,'人')
 }
