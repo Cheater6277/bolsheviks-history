@@ -86,8 +86,8 @@ function bibliography(detail){
 }
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
- return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从纤夫的号子到战时银幕上的俄语合唱，曲库收有 40 首录音、演奏和节选。选一首打开唱片机，其中 34 首能在合奏与钢琴独奏之间切换。想带着音乐读完四卷，可以选择“离线保存”。</p>
- <button class="soundOpen" data-action="music">${icon('music',22)} 打开唱片机</button>
+ return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从奥尔洛娃的独唱听起，接着是火车上的三个坦克手、保卫莫斯科的合唱和基辅的《黑眼睛》。18 首演唱录音中有电影里的歌声、留声机唱片，也有街头的合唱。打开曲目简介可查演唱者和录音出处。</p>
+ <div class="soundChoices"><button data-vocal-play>${icon('music',22)} 连播原声演唱</button><button class="soundOpen" data-records="演唱">看演唱歌单</button></div>
  <div class="chapterRecords"><div class="reelTitle">按主题选听</div>
  ${join([['内战','苏俄内战与红军'],['建设','社会主义建设'],['卫国战争','卫国战争与胜利纪念'],['国际','国际主义'],['战后','战后传唱的歌曲']],([era,label])=>`<button data-records="${era}"><i aria-hidden="true">♫</i><span>${label}</span><em>选曲 →</em></button>`)}
  </div>
@@ -100,7 +100,7 @@ function soundArchive(){
 function renderTracks(){
  const root=document.querySelector('#soundTracks'),tracks=window.historyMusic?.songs
  if(!root||!tracks)return
- root.innerHTML=`<h2 class="soundHeading">站内曲库　·　${tracks.length} 首</h2>`+join(tracks,(t,i)=>`<button class="soundTrack" data-listen="${i}" aria-label="在唱片机打开${esc(t.title)}"><i>${pad(i+1)}</i><span><b>${esc(t.title)}</b><em lang="${t.lang||'ru'}">${esc(t.ru)}</em><span>${esc(t.credit)}</span></span><time>${Math.floor(t.length/60)}:${pad(t.length%60)}</time>${icon('music',19)}</button>`)
+ root.innerHTML=`<h2 class="soundHeading">站内曲库　·　${tracks.length} 首</h2>`+join(tracks,(t,i)=>`<button class="soundTrack" data-listen="${i}" aria-label="在唱片机打开${esc(t.title)}"><i>${pad(i+1)}</i><span><b>${esc(t.title)}</b><em lang="${t.lang||'ru'}">${esc(t.ru)}</em><span>${t.vocal?esc(t.vocal)+' · ':''}${esc(t.credit)}</span></span><time>${Math.floor(t.length/60)}:${pad(t.length%60)}</time>${icon('music',19)}</button>`)
 }
 window.addEventListener('historymusicready',renderTracks)
 function pathCard(t){

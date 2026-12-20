@@ -88,7 +88,7 @@ for(const [id,plates] of Object.entries(SIDE_VIEWS)){
 }
 const tracks=['birch','kalinka','razin','boat','pedlars','eyes','warsaw','tsar','internationale','dubinushka','oak','khatynka','borodino','internationale-strings']
 require('../data/songs.js')
-for(const part of ['civil','build','late'])require('../data/songs-'+part+'.js')
+for(const part of ['civil','build','late','vocal'])require('../data/songs-'+part+'.js')
 for(const song of SONGBOOK){
  assert.ok(song.title&&song.ru&&song.credit&&song.story&&song.year&&song.era&&song.links.length,song.id)
  for(const [,url] of song.links)assert.ok(/^https?:/.test(url),song.id+' 资料链接')
@@ -98,8 +98,15 @@ for(const song of SONGBOOK){
  tracks.push(song.id)
 }
 assert.equal(new Set(SONGBOOK.map(s=>s.id)).size,SONGBOOK.length)
-assert.equal(SONGBOOK.length,26)
-assert.equal(tracks.length,40)
+assert.equal(SONGBOOK.length,30)
+assert.equal(tracks.length,44)
+const takes=Object.entries(VOCAL_EDITIONS)
+assert.equal(takes.length,10)
+assert.deepEqual(fs.readdirSync('assets/vocals').filter(f=>f.endsWith('.mp3')).sort(),takes.map(([id])=>id+'.mp3').sort())
+for(const [id,v] of takes){
+ assert.ok(tracks.includes(id)&&v.vocal&&v.credit&&v.note&&v.links[0][1].startsWith('https://'),id)
+ assert.ok(v.cues.every(([at])=>at>=0&&at<v.length),id)
+}
 assert.equal(new Set(tracks).size,tracks.length)
 for(const file of tracks)assert.ok(fs.statSync('assets/music/'+file+'.mp3').size>100000)
 const solo=fs.readdirSync('assets/piano').filter(f=>f.endsWith('.mp3'))

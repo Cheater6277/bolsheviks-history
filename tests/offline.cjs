@@ -71,18 +71,32 @@ async function check(browser,base,width,server){
  await page.locator('.gramFilter select').selectOption('')
  const rows=page.locator('.gramList [data-song]')
  const ids=await rows.evaluateAll(items=>items.map(b=>historyMusic.songs[Number(b.dataset.song)].id))
- assert.equal(ids.length,40,'全曲库数量')
- assert.equal(new Set(ids).size,40,'全曲库曲目重复')
+ assert.equal(ids.length,44,'全曲库数量')
+ assert.equal(new Set(ids).size,44,'全曲库曲目重复')
  const playUntil=async(id,start)=>page.waitForFunction(([id,start])=>{
   const s=historyMusic.state
   return s.id===id&&s.intent==='playing'&&s.position>start+.1
  },[id,start])
- let pianoCount=0
+ let pianoCount=0,recordingCount=0,alternateCount=0
  for(const [i,id] of ids.entries()){
   try{
    await rows.nth(i).tap()
    await playUntil(id,0)
-   assert.equal(await page.locator('.gramDownload[download]').getAttribute('href'),'assets/music/'+id+'.mp3')
+   const href=()=>page.locator('.gramDownload[download]').getAttribute('href')
+   if(await page.evaluate(()=>historyMusic.state.vocal))recordingCount++
+   if(await page.locator('[data-version=vocal]').count()){
+    alternateCount++
+    assert.equal(await href(),'assets/vocals/'+id+'.mp3')
+    await tap('[data-version=mix]')
+    await playUntil(id,0)
+    assert.equal(await href(),'assets/music/'+id+'.mp3')
+    await tap('[data-version=vocal]')
+    await playUntil(id,0)
+    assert.equal(await href(),'assets/vocals/'+id+'.mp3')
+    await tap('[data-version=mix]')
+    await playUntil(id,0)
+   }
+   assert.equal(await href(),'assets/music/'+id+'.mp3')
    const start=await page.evaluate(()=>historyMusic.state.position)
    await playUntil(id,start)
    if(i===0){
@@ -115,7 +129,9 @@ async function check(browser,base,width,server){
    .filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className)),[],'页面横向溢出')
  assert.deepEqual(errors,[])
  assert.equal(pianoCount,34,'独奏切换')
- console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、40 首合奏或原声、34 首钢琴独奏、切换进度及选段跳转通过')
+ assert.equal(recordingCount,18,'人声默认播放')
+ assert.equal(alternateCount,10,'实录和器乐切换')
+ console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、44 首主曲、10 份选配演唱录音、34 首钢琴独奏、切换进度及选段跳转通过')
 }
 
 ;(async()=>{

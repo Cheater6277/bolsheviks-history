@@ -89,15 +89,27 @@
   ]
 
   songs.push(...window.SONGBOOK)
-  const recordings=new Set(['internationale','kalinka','razin','valleys','tomorrow','eh'])
-  const hasPiano=s=>!recordings.has(s.id)
-  let piano=false
-  const solo=s=>piano&&hasPiano(s)
+  // The catalogue describes the default playback. A studio score has its own
+  // cue points and running time, independent of the recorded performance.
+  const studio=new Map()
+  const filmIds=['internationale','valleys','tomorrow','eh']
+  for(const [i,s] of songs.entries()){
+    const take=window.VOCAL_EDITIONS[s.id]
+    if(take){
+      studio.set(s.id,s)
+      songs[i]={...s,...take,alias:[s.alias,s.ru,take.alias].join(' '),links:[...take.links,...s.links]}
+    }else if(filmIds.includes(s.id))s.vocal='电影原声'
+  }
+  const hasPiano=s=>(!s.vocal||studio.has(s.id))&&!['kalinka','razin'].includes(s.id)
+  const solo=s=>piano&&!s.vocal&&hasPiano(s)
+  let piano=false,preferVocal=true
+  const vocalList='enthusiasts tankers moscow eyes yablochko valleys kalinka homeland boat tomorrow bella horses sacred eh dubinushka internationale warsaw tsar'
   const themes=[
+    ['演唱','原声演唱',vocalList],
     ['革命','革命前夜','internationale warsaw dubinushka comrades internationale-strings'],
-    ['内战','苏俄内战','yablochko river red-army shchors valleys tachanka comrades'],
-    ['建设','社会主义建设','enthusiasts smiths tomorrow stalin-march dubinushka boat internationale-strings khatynka oak'],
-    ['卫国战争','卫国战争','tomorrow moscow legend guard nightingales artillery victory people-army'],
+    ['内战','苏俄内战','yablochko river red-army shchors horses valleys tachanka comrades'],
+    ['建设','社会主义建设','enthusiasts tankers homeland smiths tomorrow stalin-march dubinushka boat internationale-strings khatynka oak'],
+    ['卫国战争','卫国战争','sacred moscow tankers tomorrow legend guard nightingales artillery victory people-army'],
     ['国际','国际主义','bella front youth'],
     ['战后','战后传唱','eh pioneer-squads beautiful-future lookout fight-goes-on'],
     ['民歌','民歌与旧俄','birch kalinka razin boat pedlars eyes tsar oak khatynka borodino']
@@ -123,8 +135,8 @@
     const chapterSongs=['','warsaw','comrades','internationale','internationale-strings',
       'red-army','river','comrades','valleys','internationale-strings','dubinushka','boat',
       'internationale-strings','smiths','internationale-strings','boat','smiths','enthusiasts',
-      'boat','dubinushka','khatynka','oak','enthusiasts','internationale-strings','oak','boat','tomorrow',
-      'tomorrow','moscow','moscow','moscow','legend','nightingales','guard','artillery','nightingales','victory']
+      'boat','dubinushka','khatynka','oak','enthusiasts','homeland','oak','boat','tankers',
+      'tomorrow','moscow','sacred','moscow','legend','nightingales','guard','artillery','nightingales','victory']
     return ['chapter/'+n,group,chapterSongs[n]]
   }
   let follow=true,scope='',station='',lastPage=''
@@ -136,7 +148,7 @@
     scope=station=route[1]
     const choice=localIndex(route[2])
     if(choice<0||choice===index)return
-    if(init){index=choice;position=0;return}
+    if(init){index=choice;preferVocal=true;if(songs[index].vocal)piano=false;position=0;return}
     const before=intent
     select(choice,isOn())
     if(before==='blocked'||before==='closed'){intent=before;paint()}
@@ -172,13 +184,13 @@
   audio.preload='none'
   let index=opening,mode=2,level=.15,position=0
   let intent='playing',loaded=false,leaving=false,request=0,checkpoint=-1
-  const now=()=>songs[index]
+  const now=()=>preferVocal?songs[index]:studio.get(songs[index].id)||songs[index]
   const isOn=()=>intent==='playing'
   const elapsed=()=>loaded&&audio.readyState?audio.currentTime:position
   function save(){
     if(leaving)return
     try{
-      sessionStorage.setItem(keyName,JSON.stringify({id:now().id,position:elapsed(),mode,intent,level,muted:audio.muted,follow,station,lastPage,piano}))
+      sessionStorage.setItem(keyName,JSON.stringify({id:now().id,position:elapsed(),mode,intent,level,muted:audio.muted,follow,station,lastPage,piano,preferVocal}))
     }catch{} // Local file readers may disallow storage.
   }
   function restore(){
@@ -188,8 +200,9 @@
     const i=songs.findIndex(s=>s.id===state.id)
     if(i<0)return
     index=i
-    piano=state.piano===true
-    if(Number.isFinite(state.position)&&state.position>=0&&state.position<now().length)position=state.position
+    preferVocal=state.preferVocal!==false
+    piano=state.piano===true&&!now().vocal
+    if(!(studio.has(now().id)&&state.preferVocal===undefined)&&Number.isFinite(state.position)&&state.position>=0&&state.position<now().length)position=state.position
     if(Number.isInteger(state.mode)&&modes[state.mode])mode=state.mode
     if(Number.isFinite(state.level)&&state.level>0&&state.level<=1)level=state.level
     if(['playing','paused','blocked','closed'].includes(state.intent))intent=state.intent
@@ -218,7 +231,7 @@
         <a class="gramDownload" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>MP3</a>
       </div>
       <div class="gramSettings">
-        <div class="gramEditions" role="group" aria-label="选择演奏版本"></div>
+        <div class="gramEditions" role="group" aria-label="选择录音或演奏版本"></div>
         <div class="gramVolume">${key('speaker','静音',18)}<input type="range" min="0" max="100" value="15" aria-label="音乐音量"></div>
       </div>
       <p class="gramError" role="status"></p>
@@ -233,7 +246,7 @@
          ${location.protocol==='file:' ? '<span>本机离线版</span>' : `<details class="gramOffline">
            <summary>离线保存</summary>
            <div>
-             <p>将 ${songs.length} 首音乐、34 份钢琴独奏、正文和图片保存到此浏览器，约 151 MB。请保持本页打开，完成后可断网重访本网址。</p>
+             <p>将 ${songs.length} 首曲目的人声、合奏、钢琴版以及正文和图片保存到此浏览器，约 177 MB。请保持本页打开，完成后可断网重访本网址。</p>
              <p role="status"></p>
              <button type="button" data-offline="save">保存到此设备</button>
              <button type="button" data-offline="clear" hidden>清除缓存</button>
@@ -245,7 +258,7 @@
        <div class="gramList" role="group" aria-label="选曲"></div>
      </div>
     </div>
-    <div class="gramFooter"><button type="button" data-tune="voices">人物原声　${window.HISTORY_VOICES.length}</button><button data-tune="close">${icon('close',15)} 关闭音乐</button></div>
+    <div class="gramFooter"><button type="button" data-tune="vocals">原声演唱 · ${groupSongs('演唱').length}</button><button type="button" data-tune="voices">人物原声</button><button data-tune="close">${icon('close',15)} 关闭音乐</button></div>
   </div>`
   const mini=document.createElement('aside')
   mini.className='gramMini'
@@ -292,7 +305,7 @@
       try{
         const part=await caches.has(bucket)
         const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
-        const old=done&&done.headers.get('X-Reader-Mix')!=='2'
+        const old=done&&done.headers.get('X-Reader-Mix')!=='3'
         if(!saveLocal.disabled){
           status(!!done,part)
           if(old){
@@ -341,7 +354,7 @@
           }
         }
         await Promise.all(Array.from({length:5},download))
-        await cache.put(base+'offline.json',new Response(JSON.stringify(paths),{headers:{'X-Reader-Mix':'2'}}))
+        await cache.put(base+'offline.json',new Response(JSON.stringify(paths),{headers:{'X-Reader-Mix':'3'}}))
         status(true)
       }catch(e){
         controller.abort()
@@ -360,7 +373,7 @@
     }
   }
   const normal=s=>s.toLowerCase().replaceAll('ё','е').replace(/[\s·，,、—！!？?《》]/g,'').replaceAll('的前进','地前进').replaceAll('人们的军队','人民的军队')
-  const songFile=s=>'assets/'+(solo(s)?'piano/':'music/')+s.id+'.mp3'
+  const songFile=s=>'assets/'+(s.vocal&&studio.has(s.id)?'vocals/':solo(s)?'piano/':'music/')+s.id+'.mp3'
   const links=s=>s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
   function updateMode(){
     el('.gramStation span').textContent=themesById.get(station)?.label||'全曲库'
@@ -379,9 +392,9 @@
     }
     search.hidden=false
     const q=normal(search.value)
-    const rows=groupSongs(scope).filter(s=>!q||normal([s.title,s.ru,s.credit,s.year,s.alias].join(' ')).includes(q))
+    const rows=groupSongs(scope).filter(s=>!q||normal([s.title,s.ru,s.credit,s.year,s.alias,s.vocal,studio.get(s.id)?.credit].join(' ')).includes(q))
     el('.gramCount').textContent=`${rows.length} 首　·　${clock(rows.reduce((total,s)=>total+s.length,0))}`
-    list.innerHTML=rows.map((s,i)=>`<button type="button" data-song="${localIndex(s.id)}"><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}<small lang="${s.lang||'ru'}">${s.ru}</small>${s.year?`<small class="gramDate">${s.year}</small>`:''}</span><span>${clock(s.length)}</span></button>`).join('')||'<div class="gramEmpty">没有找到曲目，请试试中文或原文歌名。</div>'
+    list.innerHTML=rows.map((s,i)=>`<button type="button" data-song="${localIndex(s.id)}"><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}${s.vocal?`<em class="gramVocal">${s.vocal}</em>`:''}<small lang="${s.lang||'ru'}">${s.ru}</small>${s.year?`<small class="gramDate">${s.year}</small>`:''}</span><span>${clock(s.length)}</span></button>`).join('')||'<div class="gramEmpty">没有找到曲目，请试试中文或原文歌名。</div>'
     list.scrollTop=0
     updateMode()
   }
@@ -405,12 +418,16 @@
     original.textContent=s.ru
     const download=el('.gramDownload')
     download.setAttribute('href',songFile(s))
-    download.download=s.title+(solo(s)?'（钢琴独奏）':'')+'.mp3'
+    download.download=s.title+(s.vocal?'（'+s.vocal+'）':solo(s)?'（钢琴独奏）':'')+'.mp3'
     download.setAttribute('aria-label','下载当前版本 '+download.download)
     const editions=el('.gramEditions')
-    editions.innerHTML=hasPiano(s)?`<button type="button" data-version="mix" aria-pressed="${!piano}">合奏</button><button type="button" data-version="piano" aria-pressed="${piano}">钢琴</button>`:
-      s.id==='internationale'?'<button type="button" data-version="solo-intro">听钢琴版 →</button>':
-      ['kalinka','razin'].includes(s.id)?'器乐录音':'电影原声'
+    const version=(id,label,selected)=>`<button type="button" data-version="${id}" aria-pressed="${!!selected}">${label}</button>`
+    const both=studio.has(s.id)
+    const picks=[]
+    if(both)picks.push(version('vocal','演唱',s.vocal))
+    if(both||hasPiano(s))picks.push(version('mix',hasPiano(s)?'合奏':'器乐',!s.vocal&&!solo(s)))
+    if(hasPiano(s))picks.push(version('piano','钢琴',solo(s)))
+    editions.innerHTML=picks.join('')||(s.id==='internationale'?'<button type="button" data-version="solo-intro">听钢琴版 →</button>':s.vocal||'器乐录音')
     const brief=s.credit.split(/\s+·\s+/)[0]
     el('.gramCredit').textContent=(s.year?s.year+'　·　':'')+(solo(s)?'钢琴独奏':brief)
     el('.gramSource').textContent=s.credit+(solo(s)?'。正在播放钢琴独奏，下文的乐器说明对应合奏版。':'')
@@ -422,7 +439,7 @@
       return `<button type="button" data-seconds="${sec}" aria-label="从 ${clock(sec)} 播放，${caption}">${icon('play',13)} ${clock(sec)}　${caption}</button>`
     }).join('')
     el('.gramLinks').innerHTML=links(s)
-    if(hasPiano(s))el('.gramLinks').insertAdjacentHTML('beforeend','<small>钢琴采样由 Alexander Holm 录制，取自 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noreferrer noopener">Salamander Grand Piano V3</a>。本站重新调音和编配，采样采用 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer noopener">CC BY 3.0</a> 许可。</small>')
+    if(!s.vocal&&hasPiano(s))el('.gramLinks').insertAdjacentHTML('beforeend','<small>钢琴采样由 Alexander Holm 录制，取自 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noreferrer noopener">Salamander Grand Piano V3</a>。本站重新调音和编配，采样采用 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer noopener">CC BY 3.0</a> 许可。</small>')
     updateMode()
     error.textContent=''
     refreshTime()
@@ -451,7 +468,7 @@
   function paint(){
     const playing=isOn()&&!audio.paused&&!audio.ended
     const label=isOn()?'暂停':intent==='paused'&&elapsed()>0?'续播':'播放'
-    const text=label+'《'+now().title+'》'+(solo(now())?' · 钢琴':'')
+    const text=label+'《'+now().title+'》'+(now().vocal?' · '+now().vocal:solo(now())?' · 钢琴':'')
     play.setAttribute('aria-label',isOn()?'暂停':'播放')
     play.title=play.getAttribute('aria-label')
     play.innerHTML=icon(isOn()?'pause':'play',22)
@@ -508,8 +525,10 @@
     audio.pause()
     paint()
   }
-  function select(i,resume){
-    if(i===index)return
+  function select(i,resume,reset=false){
+    if(i===index&&!reset)return
+    preferVocal=true
+    if(songs[i].vocal)piano=false
     seeking=false
     request++
     intent='paused'
@@ -587,16 +606,20 @@
     if(!b)return
     if(b.dataset.version){
       if(b.dataset.version==='solo-intro'){
-        piano=true
         follow=false
         filter(station='革命')
+        piano=true
         select(localIndex('internationale-strings'),true)
         return
       }
+      if(b.getAttribute('aria-pressed')==='true')return
       const next=b.dataset.version==='piano'
-      if(piano===next)return
+      const toVocal=b.dataset.version==='vocal'
       const resume=isOn()||intent==='blocked'
-      position=elapsed()
+      // Only the piano and the studio arrangement share a score and timeline.
+      position=toVocal||now().vocal?0:elapsed()
+      preferVocal=toVocal
+      seeking=false
       request++
       loaded=false
       intent='paused'
@@ -619,12 +642,14 @@
     if(b.hasAttribute('data-song')){
       follow=false
       station=scope
-      if(+b.dataset.song===index){updateMode();if(!isOn())start();else save()}
+      if(station==='演唱'&&!now().vocal&&+b.dataset.song===index)select(index,true,true)
+      else if(+b.dataset.song===index){updateMode();if(!isOn())start();else save()}
       else select(+b.dataset.song,true)
       if(box.scrollTop>0){box.scrollTop=0;play.focus({preventScroll:true})}
       return
     }
     switch(b.dataset.tune){
+      case 'vocals':filter(scope==='演唱'?'':'演唱');list.scrollIntoView({block:'nearest'});break
       case 'voices':filter(scope==='voices'?station:'voices');list.scrollIntoView({block:'nearest'});break
       case 'follow':
         follow=!follow
@@ -701,9 +726,18 @@
   if(main)changed.observe(main,{childList:true})
   enter()
   document.addEventListener('click',e=>{
-    const command=e.target.closest('[data-hear],[data-records]')
+    const command=e.target.closest('[data-hear],[data-records],[data-vocal-play]')
     if(!command)return
     const id=command.dataset.hear
+    if(command.hasAttribute('data-vocal-play')){
+      follow=false
+      station='演唱'
+      mode=2
+      modeText()
+      select(localIndex(vocalList.split(' ')[0]),true,true)
+      open()
+      return
+    }
     open()
     if(command.dataset.records){filter(command.dataset.records);return}
     if(id==='voices'){filter('voices');list.scrollIntoView({block:'nearest'});return}
@@ -716,6 +750,6 @@
   window.historyMusic={open,songs,catalog:songs,
     pauseForVoice(){if(isOn())pause()},
     resumeAfterVoice(){if(intent==='paused'&&!leaving)start()},
-    get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode,follow,station,piano:solo(now())}}}
+    get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode,follow,station,piano:solo(now()),vocal:!!now().vocal}}}
   window.dispatchEvent(new Event('historymusicready'))
 })()

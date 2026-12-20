@@ -4,9 +4,9 @@ const {execFileSync}=require('node:child_process')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const results=[]
-for(const dir of ['music','piano']){
+for(const dir of ['music','piano','vocals']){
   const files=fs.readdirSync('assets/'+dir).filter(name=>name.endsWith('.mp3'))
-  assert.equal(files.length,dir==='music'?40:34)
+  assert.equal(files.length,{music:44,piano:34,vocals:10}[dir])
   for(const file of files){
     const path=`assets/${dir}/${file}`
     const duration=Number(execFileSync('ffprobe',['-v','error','-of','csv=p=0','-show_entries','format=duration',path]))

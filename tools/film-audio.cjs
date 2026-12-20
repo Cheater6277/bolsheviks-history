@@ -4,6 +4,21 @@
 'use strict'
 const {execFileSync}=require('node:child_process')
 const recordings={
+  tankers:{
+    start:1.55,end:105.23,master:true,
+    filters:'highpass=f=74,afftdn=nr=6:nf=-39:gs=5,equalizer=f=2950:t=q:w=1.25:g=-2.1,afade=in:d=0.07,afade=out:st=103.41:d=0.25',
+    title:'Три танкиста — Трактористы (1939)'
+  },
+  homeland:{
+    start:5237.88,end:5326.32,master:true,
+    filters:'highpass=f=74,afftdn=nr=5:nf=-39:gs=5,equalizer=f=2950:t=q:w=1.25:g=-2.1,afade=in:d=0.07,afade=out:st=88.17:d=0.25',
+    title:'Песня о Родине — Цирк (1936)'
+  },
+  sacred:{
+    start:0,end:178.688,master:true,
+    filters:'highpass=f=74,equalizer=f=2950:t=q:w=1.25:g=-2.1,afade=in:d=0.07,afade=out:st=178.418:d=0.25',
+    title:'Священная война'
+  },
   eh:{
     start:3768.65,end:3829.11,
     filters:'highpass=f=65,afade=in:d=0.15,afade=out:st=59.40:d=1.06',
@@ -21,10 +36,12 @@ const recordings={
   }
 }
 const [, ,id,film]=process.argv
-if(!Object.hasOwn(recordings,id)||!film)throw Error('Specify eh, tomorrow or valleys and a film file. See notes/听歌说明.md.')
+if(!Object.hasOwn(recordings,id)||!film)throw Error('Use an input file and one of '+Object.keys(recordings).join(', '))
 const s=recordings[id]
-const filter=`atrim=start=${s.start}:end=${s.end},asetpts=PTS-STARTPTS,${s.filters},loudnorm=I=-21:TP=-2:LRA=11`
-const tags=s.title?['-metadata','title='+s.title,'-metadata','artist='+s.artist]:[]
+const norm=s.master?'loudnorm=I=-20:TP=-2.7:LRA=13':'loudnorm=I=-21:TP=-2:LRA=11'
+const filter=`atrim=start=${s.start}:end=${s.end},asetpts=PTS-STARTPTS,${s.filters},${norm}`
+const tags=s.master?['-map_metadata','-1','-metadata','title='+s.title]:
+  s.title?['-metadata','title='+s.title,'-metadata','artist='+s.artist]:[]
 execFileSync('ffmpeg',['-loglevel','error','-y','-copyts','-i',film,'-map','0:a:0','-vn','-af',filter,
   '-ar','44100','-ac',s.stereo?'2':'1','-c:a','libmp3lame','-b:a',s.stereo?'128k':'112k',
   ...tags,`assets/music/${id}.mp3`],{stdio:'inherit'})

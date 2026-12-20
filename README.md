@@ -34,7 +34,7 @@
 - 从[算一次月薪](index.html#trail/calendar)、[比较两个译词](volume-2.html#trail/oneword)、[查看地铁票的打孔](volume-3.html#trail/ticket)或[对照北极海上的三封电报](volume-4.html#trail/whitepaint)开始。点题图下的注记可展开对应图版。看图时选一个观察点，再选「原图」隐藏标记。照片、画格、海报与示意票据的来源分别标注。
 - 手机底栏提供导读、探索、听歌和收藏。进入正文后，底栏可返回、跳到本页某一节、调整排版、听歌或收藏。支持 16 到 24 像素的五档正文字号、两种行距与字体及深浅底色。动画遵循设备的减少动态效果偏好。
 - 四卷首页新开时以 15% 音量尝试播放《国际歌》。直接打开某章时，唱片机按阅读主题选曲。浏览器限制自动播放时，点页首的播放键。选定曲目后可以跨章续听，开启「跟随章节」即可恢复自动选曲。暂停、静音和关闭在本次会话里保留。
-- [声音档案](index.html#sound)的 40 首曲目均含本地 MP3，其中 34 首可以在合奏和钢琴独奏之间切换。见[录音与编配](notes/录音与编配.md)、[民歌复核](notes/民歌复核.md)与[旋律复核](notes/旋律复核.md)。联网时在唱片机点「离线保存」→「保存到此设备」，进度完成后可在此浏览器断网重访。电脑也可[下载整站 ZIP](https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip)，解压后打开 `index.html`。进入[列宁的声音](people.html#lenin/recordings)或[斯大林的声音](people.html#stalin/recordings)，展开唱片和广播记录。参见[听歌说明](notes/听歌说明.md)和[原声档案](notes/原声档案.md)。
+- [声音档案](index.html#sound)的 44 首曲目均含本地 MP3。「连播原声演唱」收录 18 份人声，10 首可另选器乐版。34 首器乐作品有合奏和钢琴两种编配。详见[演唱原声与片源](notes/演唱录音.md)。见[录音与编配](notes/录音与编配.md)、[民歌复核](notes/民歌复核.md)与[旋律复核](notes/旋律复核.md)。联网时在唱片机点「离线保存」→「保存到此设备」，进度完成后可在此浏览器断网重访。电脑也可[下载整站 ZIP](https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip)，解压后打开 `index.html`。进入[列宁的声音](people.html#lenin/recordings)或[斯大林的声音](people.html#stalin/recordings)，展开唱片和广播记录。参见[听歌说明](notes/听歌说明.md)和[原声档案](notes/原声档案.md)。
 - 36 章主线、10 章国际史和 7 篇人物长传共有 53 组图解。例如在[西班牙与反法西斯阵线](world.html#fascism-spain/scene)切换欧洲城市，在[斯大林生平对读](people.html#stalin/parallel)点肖像打开同年事迹。地理示意据 Natural Earth 海岸线与城市点位绘制，文献见每组「图解依据」。
 - 搜索可切换「本卷全文」与「四卷索引」。前者包括当卷正文和支线，后者检索题名、人名、日期、地点等索引项。阅读位置、收藏和设置保存在本机浏览器。手机若仅用文件管理器预览单个 HTML，可能无法执行脚本或读取相邻文件。请使用支持本地网站的浏览器或将完整网站按静态文件方式提供给手机。
 
@@ -125,7 +125,7 @@
 | people.html、people.js、people.css | 人物索引、传记、关系图与互读 |
 | data/lives-*.js、data/people-index.js | 七篇人物长传、十二篇成长短章和从四卷生成的人物索引 |
 | data/world-cases.js、tools/coast.cjs | 国际史十份材料与海岸线图制作脚本 |
-| music.js、music.css、data/songs*.js、assets/music/、assets/piano/ | 随章歌单、本地音频、导听和演奏资料 |
+| music.js、music.css、data/songs*.js、assets/music/、assets/vocals/、assets/piano/ | 随章歌单、本地音频、导听和演奏资料 |
 | sw.js、offline.json | 按读者选择保存全书，在浏览器断网重访时读取缓存并支持音频快进 |
 | listening.js、listening.css、data/voices.js、assets/voices/ | 原声档案、章末选听及语音与音乐的切换 |
 | scenes.js、scenes.css、data/scenes.js | 统计、地图、生平与社会生活图解 |
@@ -140,7 +140,7 @@
 
 网页可直接打开。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时执行 `npm test` 校验条目、图片、引用、图解与章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。
 
-执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 74 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
+执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 88 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
 
 ## 发布到 GitHub Pages
 
