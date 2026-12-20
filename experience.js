@@ -26,7 +26,7 @@ const signatures={
 const motif=m=>`<svg class="motif" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${signatures[m]}</svg>`
 function argumentHome(){
  const a=window.CORE_ARGUMENT,v=window.VOLUME_ARGUMENTS[current.no]
- return `<section class="wrap coreArgument"><div class="coreEyebrow">本卷论题 · ${years}</div><h2>${v.title}</h2><p class="coreThesis">${v.thesis}</p><p>${v.turn}</p><div class="coreActions"><a href="#guide">先读五卷总论 ${icon('next',17)}</a><a href="#chapter/${current.first}">进入本卷第一章 ${icon('next',17)}</a></div></section>`
+ return `<section class="wrap coreArgument"><div class="coreEyebrow">本卷论题 · ${years}</div><h2>${v.title}</h2><p class="coreThesis">${v.thesis}</p><p>${v.turn}</p><div class="coreActions"><a href="#guide">先读六卷总论 ${icon('next',17)}</a><a href="#chapter/${current.first}">进入本卷第一章 ${icon('next',17)}</a></div></section>`
 }
 function secondaryGateways(){
  const faces=['lenin','kollontai','v3-stalin','v4-zhukov'].map(id=>findEntry('person',id))
@@ -52,17 +52,17 @@ function paperTrail(ch,part){
 function coreGuide(){
  const a=window.CORE_ARGUMENT
  const cases=[2,4,7,15,19,31]
- return `<article class="wrap coreGuide">${introTop('五卷总论')}
+ return `<article class="wrap coreGuide">${introTop('六卷总论')}
  <h1>${a.title}</h1><p class="coreDek">${a.dek}</p><p class="coreLead">${a.lead}</p>
- <a href="#research" class="studyLink">史学与文献　·　五组对读 ${icon("next",18)}</a>
- <a href="${dest(5,'chapter/44')}" class="studyLink">全书终章　谁有权代表劳动者？ ${icon("next",18)}</a>
+ <a href="#research" class="studyLink">史学与文献　·　六组对读 ${icon("next",18)}</a>
+ <a href="${dest(6,'chapter/51')}" class="studyLink">全书终章　谁有权代表劳动者？ ${icon("next",18)}</a>
  <div class="propositionList">${join(a.propositions,([title,text],i)=>`<section><span>${pad(i+1)}</span><div><h2>${title}</h2><p>${text}</p>${sceneLink(cases[i])}</div></section>`)}</div>
  <section class="prose reckoning"><h2>革命留下了哪些可以继承的经验</h2>
  <p>早年《火星报》要求一家工厂的通讯员向别处的工人解释本地的斗争。到了 1937 年，织工维诺格拉多娃还能在《真理报》上追究纱线和机修的问题，却抱怨厂里不肯把熟悉故障的工人召集起来。两张报纸之间隔着一次革命。把知识从车间送到全国的能力有了长足进步，组织一次本厂讨论竟成了更困难的事。</p>
  <p>从列宁的实践里，可以分别继承两件事。平时要给处境不同的人留下彼此联络、把争论带到本地以外的办法。到了危急时刻，还要敢于承认自己预期的援军没有来，改变原定的纲领和部署。布列斯特的争论之所以值得反复读，也因为主张革命战争、拒签和约和立即签字的三种意见，都曾经有机会争取多数。</p>
  <p>困难在于，临时放弃一项政策，与夺走别人要求改变政策的能力，后果很不一样。1928 年已有地方干部写信反对把不肯卖粮的农户当作投机犯。1933 年也有人把饥饿和外逃的情形报告中央。批评这些政策，无须要求当事人预知几十年后的结局。只要承认同时代的异议也属于当时已经具备的知识，便得追究谁读到了警告、谁有权改变决定、谁被迫承受等待的代价。</p>
  <p>战后，这个问题从车间跟到了复员站、食堂和矿区。一家工厂有责任给退伍军人安排工作，工人却未必有权离开这家工厂。第五卷追究这种不对称怎样影响人们度过饥荒、参与重建和要求改变劳动条件的机会。</p>
- ${sceneLink(22)}${sceneLink(37)}${sceneLink(44)}</section>
+ ${sceneLink(22)}${sceneLink(37)}<p>1956 年的秘密报告承认领导人可能滥权，1964 年的中央全会又让在任第一书记离开了职位。可是，如果一座工厂的工资规定不合理，工人能循着哪一条路去换掉替他们作决定的人？第六卷从这个反差进入解冻年代。</p>${sceneLink(47)}${sceneLink(50)}${sceneLink(51)}</section>
  <aside class="methodNote"><small>阅读方法</small><p>${a.method}</p></aside>
  <div class="volumeArguments">${join(volumes,v=>{const x=window.VOLUME_ARGUMENTS[v.no];return `<a href="${dest(v.no)}"><small>第${numeral[v.no]}卷 · ${v.period}</small><h2>${x.title}</h2><p>${x.thesis}</p><strong>进入本卷 ${icon('open',16)}</strong></a>`})}</div></article><div id="progress"></div>`
 }
@@ -76,15 +76,15 @@ function bibliography(detail){
  const i=Number(detail)-1
  const selected=Number.isInteger(i)&&studies[i]
  const jump=j=>'<a class="studyLink" href="#research/'+(j+1)+'"><small>'+pad(j+1)+'</small><span>'+studies[j].title+'</span>'+icon('next',18)+'</a>'
- return `<article class="wrap coreGuide studyGuide">${introTop('史学与文献')}<h1>${selected?selected.title:'五组史料与研究对读'}</h1>
+ return `<article class="wrap coreGuide studyGuide">${introTop('史学与文献')}<h1>${selected?selected.title:'六组史料与研究对读'}</h1>
  ${selected?`<p class="coreDek">${selected.book}</p><section class="prose">${join(selected.body,p=>'<p>'+p+'</p>')}</section>
  <div class="references"><h3>版本与出处</h3>${join(selected.refs,([label,url])=>ext(url,label))}</div>
  <section class="related">${headLine('回到历史现场')}${join(selected.chapters,sceneLink)}</section>
  <a class="studyLink" href="#research">${icon('prev',18)} 查看全部对读</a>`:`
- <p class="coreLead">在工厂里，政治权力表现为谁可以开除谁。在一支溃退的军队里，权力还取决于撤退的命令能否赶在包围圈合拢以前送到。以下五篇短文从统计表、演说、电报和战役地图出发，讨论历史学家怎样处理同一件事留下的不同证据。</p>
+ <p class="coreLead">在工厂里，政治权力表现为谁可以开除谁。在一支溃退的军队里，权力还取决于撤退的命令能否赶在包围圈合拢以前送到。以下六篇短文从统计表、演说、电报和战役地图出发，讨论历史学家怎样处理同一件事留下的不同证据。</p>
  ${join(studies,(_,j)=>jump(j))}
  <aside class="methodNote"><small>关于版本</small><p>书目链接中分别标出出版社简介、摘要、试读与演讲。文中的案例分析由本站撰写，原始文件、研究者的解释与编者的推论分别交代。俄文译文与原文可在各卷的文献档案中对读。</p></aside>`}
- <a class="studyLink" href="#guide">五卷总论 ${icon('next',18)}</a></article><div id="progress"></div>`
+ <a class="studyLink" href="#guide">六卷总论 ${icon('next',18)}</a></article><div id="progress"></div>`
 }
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
@@ -107,11 +107,11 @@ function renderTracks(){
 window.addEventListener('historymusicready',renderTracks)
 window.addEventListener('musiceditionchange',renderTracks)
 function pathCard(t){
- return `<a class="pathCard" href="#path/${t.id}"><span class="stampArt">${motif(t.motif)}</span><div><small>${t.tag}　 /　跨越五卷</small><h3>${t.title}</h3></div>${icon('next',18)}</a>`
+ return `<a class="pathCard" href="#path/${t.id}"><span class="stampArt">${motif(t.motif)}</span><div><small>${t.tag}　 /　跨越六卷</small><h3>${t.title}</h3></div>${icon('next',18)}</a>`
 }
 function tripHome(){
  
- return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img src="${chapterEntry(n).src}" alt="">`).join("")}</div><div><small>五卷导读　 /　1914 — 1954</small><strong>五次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1945</small><strong>五卷导读</strong><p>四次转折，读懂历史主线</p></div>${icon('next',19)}</a>
+ return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img src="${chapterEntry(n).src}" alt="">`).join("")}</div><div><small>六卷导读　 /　1914 — 1964</small><strong>六次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1945</small><strong>六卷导读</strong><p>四次转折，读懂历史主线</p></div>${icon('next',19)}</a>
  <a href="#explore"><span class="atlasIcon">${icon('fork',24)}</span><div><small>从兴趣出发</small><strong>探索支线</strong><p>从人物、外交到日常生活</p></div>${icon('next',19)}</a>
  <button data-action="music"><span class="vinylMark"></span><div><small>听见俄罗斯</small><strong>民歌唱片</strong><p>边读边听，了解曲中故事</p></div>${icon('play',19)}</button></section>`
 }
@@ -120,11 +120,11 @@ function tripPreview(){
  return `<section class="wrap more">${headLine('另一条路',`<a class="moreLink" href="#explore">探索全部 ${icon('next',18)}</a>`)}<div class="trailGrid">${join(items.slice(0,3),storyCard)}</div></section>`
 }
 function introTop(word){
- return `<div class="kicker"><b>${word}</b><i></i><span>1914 — 1954</span></div>`
+ return `<div class="kicker"><b>${word}</b><i></i><span>1914 — 1964</span></div>`
 }
 function guide(){
- return `<article class="wrap atlasPage">${introTop('五卷导读')}<h1>革命以后，谁做了主人？</h1>
- <p class="atlasSub">从工厂、村庄和战场看五次转折。点选一个时期，或从头读到 1954 年。</p>
+ return `<article class="wrap atlasPage">${introTop('六卷导读')}<h1>革命以后，谁做了主人？</h1>
+ <p class="atlasSub">从工厂、村庄和战场看六次转折。点选一个时期，或从头读到 1964 年。</p>
  <div class="stages" role="group" aria-label="选择时期">${join(volumes,(v,i)=>`<button data-era="${i}" aria-pressed="${!i}"><span>${v.period.slice(0,4)}</span><i></i>${v.title}</button>`)}</div>
  <div id="panorama">${eraBody(0)}</div>
  <section class="more">${headLine('换一条线读')}<div class="pathGrid">${join(trips,pathCard)}</div></section></article>`
@@ -145,7 +145,7 @@ function storyCard(t){
 }
 function explore(){
  return `<article class="wrap atlasPage">${introTop('跨卷探索')}<h1>从一件小事读起</h1>
- <p class="atlasSub">选一件东西，沿着它走过五卷。也可以往下翻，从一场谈判、一段见闻进入历史。</p>
+ <p class="atlasSub">选一件东西，沿着它走过六卷。也可以往下翻，从一场谈判、一段见闻进入历史。</p>
  <div class="pathGrid">${join(trips,pathCard)}</div>
  <div class="twoShelves"><a href="#people">${icon('people')} 本卷人物 ${icon('next',17)}</a><a href="#events">${icon('calendar')} 本卷事件 ${icon('next',17)}</a><button data-action="searchAll">${icon('search')} 搜索四卷</button></div>
  <section class="more">${headLine('时代侧面')}<div class="filters" role="group" aria-label="按兴趣选择">${join(['全部',...new Set(stories.map(t=>t.tag))],(label,i)=>`<button data-genre="${label}" aria-pressed="${!i}">${label}</button>`)}</div>
@@ -352,7 +352,7 @@ function renderBar(page,t){
  dock.innerHTML=isRead?
  btn('return','返回','back')+(page==='chapter'?btn('toc','章节','list'):btn('sections','目录','list'))+btn('typeset','排版','type')+btn('music','听歌','music')+
  (t?`<button data-action="quickSave" aria-pressed="${favorites.includes(page+'/'+t.id)}">${icon('bookmark',21)}收藏</button>`:btn('saved','收藏','bookmark')):
- go('home','本卷','book')+go('guide','五卷导读','map')+go('explore','探索','idea')+btn('music','听歌','music')+btn('saved','收藏','bookmark')
+ go('home','本卷','book')+go('guide','六卷导读','map')+go('explore','探索','idea')+btn('music','听歌','music')+btn('saved','收藏','bookmark')
 }
 let trackHome=false
 function jumpBack(){
@@ -397,7 +397,7 @@ function searchOutside(){
  const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
  const social=streetBook.results(searchTerm)
  const hits=streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>五卷索引与人物册 · ${items.length+social.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">五卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>六卷索引与人物册 · ${items.length+social.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">六卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')
@@ -459,7 +459,7 @@ function prepareExperience(){
   const href=a.getAttribute('href')||''
   if(href.startsWith('#')&&a.hash!==location.hash){
    trackHome=true;markChapter()
-  }else if(/^(index|volume-[2345])\.html(#|$)/.test(href)&&!e.defaultPrevented){
+  }else if(/^(index|volume-[23456])\.html(#|$)/.test(href)&&!e.defaultPrevented){
    markChapter()
    e.preventDefault()
    location.assign(href+(href.includes('#')?'':'#home')+'?via=book')
@@ -500,6 +500,10 @@ function initialPhotoChapters(t){
 
 // 支线的案头小件是据本篇文末来源绘制的读法示意，不冒充历史原件。
 const objects={
+ 'congress-hall':['1956','一次发言的去向',['发言','实验室里的问题','把报告的推论延伸到现任干部身上，发言的性质就发生了变化。'],['上报','谁摘录，谁定性','口头谈话进入书面报告时，记录者也在选择重音。'],['回忆','多年以后怎样理解','亲历者能补回现场感受，叙述的时间也会改变他对往事的解释。']],
+ 'farm-sale':['1958','接收一台机器',['购买','谁来挑选','国营站的机器转手，农庄须看成色，还要看自己能付多少钱。'],['使用','谁来掌握农时','谁开拖拉机，与什么时候能用上它，同样决定产量。'],['修理','谁还握着零件','机器已经归了农庄，零件和大修却要靠别的组织。']],
+ 'plant-gate':['1962','从厂区到市中心',['夜班','过河上班','住宅、工厂与市中心被河隔开，夜班工人要仰仗过河的交通。'],['桥面','一条通勤线','工人走向市中心时，桥梁也成为军队可以把守的要道。'],['广场','进城以后找谁','一次车间里的工资争议，走到这里已经成了要求政府当面作答的政治行动。']],
+ 'missile-letter':['1962','不留在收件人手中的信',['口头','保密的交换','谈判者口头说明涉及土耳其的安排，不愿把它列入公开条件。'],['落笔','留下承诺','把口头谅解写在纸上，也会改变日后当事人否认这笔交易的余地。'],['退信','谁能保留证据','十月三十日，罗伯特·肯尼迪退回私信。信件的去向本身也是谈判的一部分。']],
  birdwatch:['1915','翻看会议的两个名字',['对外','鸟类学会','先让来自交战国的人，能够平安坐在同一间客栈。'],['对内','反战社会主义者会议','代表们能同意要求和平，是否也赞成立即把战争变成革命？']],
  carriage:['1917','一趟列车，三种角色',['交涉','格里姆','瑞士社会民主党人参与谈判。'],['守门','普拉滕','能不能上车，须经负责这趟行程的普拉滕许可。'],['回国后','车上乘客','他们同意为交换相应人数的被拘禁者奔走。这项承诺还得有人去实现。']],
  calendar:['1918','试算改历当月的薪水',...[30,60,90].map(n=>[n+' 卢布',n*17/30+' 卢布','以月末发薪为例，月薪 '+n+' 卢布，扣去全额的 13/30，也就是 '+(n*13/30)+' 卢布。金额是算例。'])],

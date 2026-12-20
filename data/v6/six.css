@@ -1,0 +1,37 @@
+.sixHero .art{inset:0 0 0 33%;background:#191919}
+.sixHero .art img{object-position:66% 56%}
+.sixHero .art:after{background:linear-gradient(90deg,#171614,rgba(23,22,20,.87) 7%,transparent 48%),linear-gradient(0deg,rgba(15,14,13,.72),transparent 25%)}
+.sixHero h1{font-size:clamp(63px,6vw,106px);letter-spacing:.035em}
+.sixHero .heroText p{max-width:25em}
+.sixth .postRead .readHead img[src$="/44.jpg"]{object-position:center 28%}
+.sixth .postRead .readHead img[src$="/50.jpg"]{object-position:center 48%}
+.sixDesk{margin:2em 0 3em;padding:clamp(17px,3.5vw,42px);background:#232321;border-top:3px solid #c74937}
+.sixDesk small{color:#fb947d;font-size:14px;letter-spacing:.05em}
+.sixDesk h2{font-size:clamp(23px,2.2vw,32px);margin:.45em 0 .8em}
+.deskTabs{display:flex;flex-wrap:wrap;gap:6px}
+.deskTabs button{padding:8px 13px;border:1px solid #fff4;min-height:43px;color:#ddd6cc;font-size:16px}
+.deskTabs button[aria-pressed=true]{background:#ae3827;border-color:#ae3827;color:white}
+.deskTabs button:hover{border-color:#ff8b72}
+.deskResult{margin-top:1.2em}
+.deskResult strong{display:block;font:700 1.25em/1.55 var(--song);margin-bottom:.48em}
+.deskResult p{font:var(--body-size,19px)/1.9 var(--song);color:#e2d9cc}
+.seatSheet{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;max-width:26em;margin:1em 0 1.4em}
+.seatSheet i{background:#b4ad9e;aspect-ratio:5/3;border-radius:4px 4px 0 0}
+.seatSheet i.newSeat{background:#e46851}
+@media(max-width:920px){.sixHero .heroText{width:60%}.sixHero .art:after{background:linear-gradient(90deg,#171614,rgba(23,22,20,.77) 20%,transparent 73%),linear-gradient(0deg,#171614,transparent 28%)}}
+@media(max-width:680px){
+ .sixHero .art{inset:0 0 auto;height:clamp(260px,76vw,390px)}
+ .sixHero .art img{object-position:center 53%}
+ .sixHero .art:after{background:linear-gradient(0deg,#171614 2%,rgba(23,22,20,.78) 20%,transparent 51%)}
+ .sixHero .heroText{width:100%}
+ .sixHero h1{font-size:clamp(43px,12vw,72px)}
+ .sixHero .heroText p{font-size:16px;line-height:1.85}
+ .deskTabs button{padding:6px 9px;font-size:14px}
+ .deskResult strong{font-size:19px}
+ .seatSheet{gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .deskResult strong{animation:deskShow .24s ease-out}
+ .seatSheet i{transition:background .28s}
+ @keyframes deskShow{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+}

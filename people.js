@@ -5,7 +5,7 @@
  const list=(arr,f)=>arr.map(f).join('')
  const ext=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
  const number=n=>String(n).padStart(2,'0')
- const volume=['','第一卷','第二卷','第三卷','第四卷','第五卷']
+ const volume=['','第一卷','第二卷','第三卷','第四卷','第五卷','第六卷']
  const people=new Map(LIFE_INDEX.map(p=>[p.id,p]))
  const longReads=['lenin','krupskaya','trotsky','kollontai','stalin','bukharin','zhukov',...window.SECOND_INTERNATIONAL.five]
  const stories=longReads.map(id=>LIVES.find(b=>b.id===id)).filter(Boolean)
@@ -150,11 +150,11 @@
   <section class="frame" id="portraits"><div class="lifeHeading"><h2>人物长传</h2><span>十二篇　/　俄德原文与中译</span></div>
   <div class="featured">${list(stories,entry)}</div></section>
   <section class="frame" id="index"><div class="lifeHeading"><h2>人物索引</h2><button data-action="search">查找人物　⌕</button></div>
-  <div class="filters">${list(['全部','革命与内战','新经济政策','工业化与清洗','卫国战争','战后重建','人物小传',...shelves],(s,i)=>`<button data-filter="${i}">${s}</button>`)}</div>
+  <div class="filters">${list(['全部','革命与内战','新经济政策','工业化与清洗','卫国战争','战后重建','解冻年代','人物小传',...shelves],(s,i)=>`<button data-filter="${i}">${s}</button>`)}</div>
   <div id="faceResult" aria-live="polite"></div><div id="faces"></div></section>`
  }
  function showFaces(){
-  const filtered=LIFE_INDEX.filter(p=>!filter||(filter>6?p.record?.group===recordGroups[filter-7]:filter===6?!p.bio:
+  const filtered=LIFE_INDEX.filter(p=>!filter||(filter>7?p.record?.group===recordGroups[filter-8]:filter===7?!p.bio:
    p.profiles.some(t=>t.vol===filter)||p.record?.chapters.some(n=>chapters.get(n)?.vol===filter)))
   $('#faceResult').textContent=filter?'本组 '+filtered.length+' 人':''
   $('#faces').innerHTML=list(filtered,tile)
@@ -189,7 +189,7 @@
  }
  function chapterLinks(p){
   const ids=[...new Set([...(bioOf(p)?.chapters||[]),...p.profiles.flatMap(e=>e.chapters)])].sort((a,b)=>a-b)
-  return `<details class="also"><summary>对照五卷主线 · ${ids.length} 章</summary>${list(ids,id=>{
+  return `<details class="also"><summary>对照六卷主线 · ${ids.length} 章</summary>${list(ids,id=>{
    const ch=chapters.get(id)
    return `<a href="${url(ch.vol,'chapter',id)}"><span>${number(id)}</span>${esc(ch.title)} ↗</a>`
   })}</details>`
@@ -277,7 +277,7 @@
   modal('阅读设置',`<div class="option"><h3>正文字号</h3>${list([16,17,19,21,24],n=>choice('size',n,n,size===n))}<h3>纸张</h3>${choice('night',0,'浅色',!night)+choice('night',1,'夜读',night)}</div><p class="sample">沿着书信与回忆，走进他们还不知道自己将成为谁的年代。</p>`)
  }
  function contents(){
-  modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#international">第二国际的分裂 · 德俄革命比较史</a><a href="#meetings">同时代的人　·　事件对读</a><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">五卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`)
+  modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#international">第二国际的分裂 · 德俄革命比较史</a><a href="#meetings">同时代的人　·　事件对读</a><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">六卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`)
   window.readerLayout.markMenu(panel,root.querySelector('.chapternav .current'))
  }
  function select(i){

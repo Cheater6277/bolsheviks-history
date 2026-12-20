@@ -1,4 +1,4 @@
-// 检查五卷的交叉导航及支线数据，不发起网络请求。
+// 检查六卷的交叉导航及支线数据，不发起网络请求。
 const {loadVolume,directory,pages,atlas,worldDirectory}=require('./build-index.cjs')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
@@ -117,8 +117,8 @@ for(const path of HISTORY_PATHS){
   assert.equal(item(...key.split('/')).vol,i+1)
  })
 }
-const postwar=books[4]
-assert.deepEqual(Array.from(postwar.CHAPTERS,c=>c.id),[37,38,39,40,41,42,43,44])
+for(const [n,postwar] of [[5,books[4]],[6,books[5]]]){
+assert.deepEqual(Array.from(postwar.CHAPTERS,c=>c.id),n===5?[37,38,39,40,41,42,43]:[44,45,46,47,48,49,50,51])
 for(const c of postwar.CHAPTERS){
  const used=new Set()
  for(const p of [c.lead,...c.sections.flatMap(s=>s.body)]){
@@ -145,11 +145,12 @@ for(const c of postwar.CHAPTERS){
  })
  assert.ok(fs.existsSync(postwar.PHOTOS.find(f=>f.id===c.photo).src))
 }
-for(const [a,b,title,guide,n] of postwar.VOL5_BRIDGES){
- assert.ok(item('doc',a).vol<5&&item('doc',b).vol===5&&title&&guide)
- assert.ok(postwar.CHAPTERS.find(c=>c.id===n).docs.includes(b))
+for(const [a,b,title,guide,chapter] of postwar['VOL'+n+'_BRIDGES']){
+ assert.ok(item('doc',a).vol<n&&item('doc',b).vol===n&&title&&guide)
+ assert.ok(postwar.CHAPTERS.find(c=>c.id===chapter).docs.includes(b))
 }
-console.log('第五卷',postwar.CHAPTERS.length,'章',postwar.DOCS.length,'份文献，逐段引注与跨卷对读通过检查')
+console.log('第'+n+'卷',postwar.CHAPTERS.length,'章',postwar.DOCS.length,'份文献，逐段引注与跨卷对读通过检查')
+}
 for(const t of HISTORY_TRAILS){
  assert.ok(!know.has(t.id));know.add(t.id)
  const b=books[t.vol-1]
@@ -202,6 +203,7 @@ for(const v of HISTORY_VOICES){
  if(v.src)assert.ok(v.src.startsWith('assets/voices/')&&fs.statSync(v.src).size>10000&&v.ru&&v.zh&&v.license,v.id)
 }
 require('../data/scenes.js')
+historySceneData.addChapterScenes(books[5].CHAPTERS)
 const {sheets,parallels}=historySceneData
 const byPerson=new Map(LIVES.map(b=>[b.id,b.sections]))
 const linked=new Set()
@@ -249,4 +251,4 @@ for(const [id,t] of Object.entries(books[0].PAPER_TRAILS)){
   else check(curr,'events',source)
  }
 }
-console.log(READING_NOTES.length,'条随文注解，五组研究对读、跨卷路线、支线、',tracks.length,'首音乐及',HISTORY_DIRECTORY.length,'条检索数据通过检查')
+console.log(READING_NOTES.length,'条随文注解，六组研究对读、跨卷路线、支线、',tracks.length,'首音乐及',HISTORY_DIRECTORY.length,'条检索数据通过检查')
