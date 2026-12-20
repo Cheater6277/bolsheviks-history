@@ -26,7 +26,7 @@ const signatures={
 const motif=m=>`<svg class="motif" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${signatures[m]}</svg>`
 function argumentHome(){
  const a=window.CORE_ARGUMENT,v=window.VOLUME_ARGUMENTS[current.no]
- return `<section class="wrap coreArgument"><div class="coreEyebrow">本卷论题 · ${years}</div><h2>${v.title}</h2><p class="coreThesis">${v.thesis}</p><p>${v.turn}</p><div class="coreActions"><a href="#guide">先读四卷总论 ${icon('next',17)}</a><a href="#chapter/${current.first}">进入本卷第一章 ${icon('next',17)}</a></div></section>`
+ return `<section class="wrap coreArgument"><div class="coreEyebrow">本卷论题 · ${years}</div><h2>${v.title}</h2><p class="coreThesis">${v.thesis}</p><p>${v.turn}</p><div class="coreActions"><a href="#guide">先读五卷总论 ${icon('next',17)}</a><a href="#chapter/${current.first}">进入本卷第一章 ${icon('next',17)}</a></div></section>`
 }
 function secondaryGateways(){
  const faces=['lenin','kollontai','v3-stalin','v4-zhukov'].map(id=>findEntry('person',id))
@@ -52,15 +52,17 @@ function paperTrail(ch,part){
 function coreGuide(){
  const a=window.CORE_ARGUMENT
  const cases=[2,4,7,15,19,31]
- return `<article class="wrap coreGuide">${introTop('四卷总论')}
+ return `<article class="wrap coreGuide">${introTop('五卷总论')}
  <h1>${a.title}</h1><p class="coreDek">${a.dek}</p><p class="coreLead">${a.lead}</p>
- <a href="#research" class="studyLink">史学与文献　·　四组对读 ${icon("next",18)}</a>
+ <a href="#research" class="studyLink">史学与文献　·　五组对读 ${icon("next",18)}</a>
+ <a href="${dest(5,'chapter/44')}" class="studyLink">全书终章　谁有权代表劳动者？ ${icon("next",18)}</a>
  <div class="propositionList">${join(a.propositions,([title,text],i)=>`<section><span>${pad(i+1)}</span><div><h2>${title}</h2><p>${text}</p>${sceneLink(cases[i])}</div></section>`)}</div>
  <section class="prose reckoning"><h2>革命留下了哪些可以继承的经验</h2>
  <p>早年《火星报》要求一家工厂的通讯员向别处的工人解释本地的斗争。到了 1937 年，织工维诺格拉多娃还能在《真理报》上追究纱线和机修的问题，却抱怨厂里不肯把熟悉故障的工人召集起来。两张报纸之间隔着一次革命。把知识从车间送到全国的能力有了长足进步，组织一次本厂讨论竟成了更困难的事。</p>
  <p>从列宁的实践里，可以分别继承两件事。平时要给处境不同的人留下彼此联络、把争论带到本地以外的办法。到了危急时刻，还要敢于承认自己预期的援军没有来，改变原定的纲领和部署。布列斯特的争论之所以值得反复读，也因为主张革命战争、拒签和约和立即签字的三种意见，都曾经有机会争取多数。</p>
  <p>困难在于，临时放弃一项政策，与夺走别人要求改变政策的能力，后果很不一样。1928 年已有地方干部写信反对把不肯卖粮的农户当作投机犯。1933 年也有人把饥饿和外逃的情形报告中央。批评这些政策，无须要求当事人预知几十年后的结局。只要承认同时代的异议也属于当时已经具备的知识，便得追究谁读到了警告、谁有权改变决定、谁被迫承受等待的代价。</p>
- ${sceneLink(22)}</section>
+ <p>战后，这个问题从车间跟到了复员站、食堂和矿区。一家工厂有责任给退伍军人安排工作，工人却未必有权离开这家工厂。第五卷追究这种不对称怎样影响人们度过饥荒、参与重建和要求改变劳动条件的机会。</p>
+ ${sceneLink(22)}${sceneLink(37)}${sceneLink(44)}</section>
  <aside class="methodNote"><small>阅读方法</small><p>${a.method}</p></aside>
  <div class="volumeArguments">${join(volumes,v=>{const x=window.VOLUME_ARGUMENTS[v.no];return `<a href="${dest(v.no)}"><small>第${numeral[v.no]}卷 · ${v.period}</small><h2>${x.title}</h2><p>${x.thesis}</p><strong>进入本卷 ${icon('open',16)}</strong></a>`})}</div></article><div id="progress"></div>`
 }
@@ -74,15 +76,15 @@ function bibliography(detail){
  const i=Number(detail)-1
  const selected=Number.isInteger(i)&&studies[i]
  const jump=j=>'<a class="studyLink" href="#research/'+(j+1)+'"><small>'+pad(j+1)+'</small><span>'+studies[j].title+'</span>'+icon('next',18)+'</a>'
- return `<article class="wrap coreGuide studyGuide">${introTop('史学与文献')}<h1>${selected?selected.title:'四组史料与研究对读'}</h1>
+ return `<article class="wrap coreGuide studyGuide">${introTop('史学与文献')}<h1>${selected?selected.title:'五组史料与研究对读'}</h1>
  ${selected?`<p class="coreDek">${selected.book}</p><section class="prose">${join(selected.body,p=>'<p>'+p+'</p>')}</section>
  <div class="references"><h3>版本与出处</h3>${join(selected.refs,([label,url])=>ext(url,label))}</div>
  <section class="related">${headLine('回到历史现场')}${join(selected.chapters,sceneLink)}</section>
  <a class="studyLink" href="#research">${icon('prev',18)} 查看全部对读</a>`:`
- <p class="coreLead">在工厂里，政治权力表现为谁可以开除谁。在一支溃退的军队里，权力还取决于撤退的命令能否赶在包围圈合拢以前送到。以下四篇短文从统计表、演说、电报和战役地图出发，讨论历史学家怎样处理同一件事留下的不同证据。</p>
+ <p class="coreLead">在工厂里，政治权力表现为谁可以开除谁。在一支溃退的军队里，权力还取决于撤退的命令能否赶在包围圈合拢以前送到。以下五篇短文从统计表、演说、电报和战役地图出发，讨论历史学家怎样处理同一件事留下的不同证据。</p>
  ${join(studies,(_,j)=>jump(j))}
  <aside class="methodNote"><small>关于版本</small><p>书目链接中分别标出出版社简介、摘要、试读与演讲。文中的案例分析由本站撰写，原始文件、研究者的解释与编者的推论分别交代。俄文译文与原文可在各卷的文献档案中对读。</p></aside>`}
- <a class="studyLink" href="#guide">四卷总论 ${icon('next',18)}</a></article><div id="progress"></div>`
+ <a class="studyLink" href="#guide">五卷总论 ${icon('next',18)}</a></article><div id="progress"></div>`
 }
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
@@ -105,11 +107,11 @@ function renderTracks(){
 window.addEventListener('historymusicready',renderTracks)
 window.addEventListener('musiceditionchange',renderTracks)
 function pathCard(t){
- return `<a class="pathCard" href="#path/${t.id}"><span class="stampArt">${motif(t.motif)}</span><div><small>${t.tag}　 /　跨越四卷</small><h3>${t.title}</h3></div>${icon('next',18)}</a>`
+ return `<a class="pathCard" href="#path/${t.id}"><span class="stampArt">${motif(t.motif)}</span><div><small>${t.tag}　 /　跨越五卷</small><h3>${t.title}</h3></div>${icon('next',18)}</a>`
 }
 function tripHome(){
  
- return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img src="${chapterEntry(n).src}" alt="">`).join("")}</div><div><small>四卷导读　 /　1914 — 1945</small><strong>四次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1945</small><strong>四卷导读</strong><p>四次转折，读懂历史主线</p></div>${icon('next',19)}</a>
+ return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img src="${chapterEntry(n).src}" alt="">`).join("")}</div><div><small>五卷导读　 /　1914 — 1954</small><strong>五次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1945</small><strong>五卷导读</strong><p>四次转折，读懂历史主线</p></div>${icon('next',19)}</a>
  <a href="#explore"><span class="atlasIcon">${icon('fork',24)}</span><div><small>从兴趣出发</small><strong>探索支线</strong><p>从人物、外交到日常生活</p></div>${icon('next',19)}</a>
  <button data-action="music"><span class="vinylMark"></span><div><small>听见俄罗斯</small><strong>民歌唱片</strong><p>边读边听，了解曲中故事</p></div>${icon('play',19)}</button></section>`
 }
@@ -118,11 +120,11 @@ function tripPreview(){
  return `<section class="wrap more">${headLine('另一条路',`<a class="moreLink" href="#explore">探索全部 ${icon('next',18)}</a>`)}<div class="trailGrid">${join(items.slice(0,3),storyCard)}</div></section>`
 }
 function introTop(word){
- return `<div class="kicker"><b>${word}</b><i></i><span>1914 — 1945</span></div>`
+ return `<div class="kicker"><b>${word}</b><i></i><span>1914 — 1954</span></div>`
 }
 function guide(){
- return `<article class="wrap atlasPage">${introTop('四卷导读')}<h1>革命以后，谁做了主人？</h1>
- <p class="atlasSub">从工厂、村庄和战场看四次转折。点选一个时期，或从头读到 1945 年。</p>
+ return `<article class="wrap atlasPage">${introTop('五卷导读')}<h1>革命以后，谁做了主人？</h1>
+ <p class="atlasSub">从工厂、村庄和战场看五次转折。点选一个时期，或从头读到 1954 年。</p>
  <div class="stages" role="group" aria-label="选择时期">${join(volumes,(v,i)=>`<button data-era="${i}" aria-pressed="${!i}"><span>${v.period.slice(0,4)}</span><i></i>${v.title}</button>`)}</div>
  <div id="panorama">${eraBody(0)}</div>
  <section class="more">${headLine('换一条线读')}<div class="pathGrid">${join(trips,pathCard)}</div></section></article>`
@@ -131,7 +133,7 @@ function eraBody(i){
  const e=digests[i],v=volumes[i],img=chapterEntry(e.photo),p=findEntry('person',e.person)
  return `<div class="panorama"><a href="${nodeUrl(img)}" class="panPhoto"><img src="${img.src}" alt=""><div><small>第${numeral[i+1]}卷　/　${v.period}</small><h2>${e.title}</h2><span>${icon('book',16)} 第${pad(img.id)}章 · ${img.title}</span></div></a>
  <section class="panText"><h2 aria-live="polite">${e.hook}</h2><p>${e.lead}</p><p>${e.turn}</p><p>${e.after}</p>
- <div class="panBottom"><a href="${dest(v.no)}">读第${numeral[i+1]}卷 ${icon('open',16)}</a>${i<3?`<button data-next-era="${i+1}">${volumes[i+1].period.slice(0,4)} 年以后 ${icon('next',18)}</button>`:'<a href="#explore">按兴趣探索 '+icon('next',17)+'</a>'}</div></section></div>
+ <div class="panBottom"><a href="${dest(v.no)}">读第${numeral[i+1]}卷 ${icon('open',16)}</a>${i<volumes.length-1?`<button data-next-era="${i+1}">${volumes[i+1].period.slice(0,4)} 年以后 ${icon('next',18)}</button>`:'<a href="#explore">按兴趣探索 '+icon('next',17)+'</a>'}</div></section></div>
  <div class="panEvidence">${openEntry(p,'从人物读',p.src)}${openEntry(findEntry('event',e.event),'一次转折')}${openEntry(findEntry('doc',e.doc),'一份史料')}</div>
  <details class="guideNotes"><summary>${icon('list',18)} 本段涉及的章节 <span>${e.chapters.length}</span>${icon('down',16)}</summary><div class="branches">${join(e.chapters,sceneLink)}</div></details>`
 }
@@ -143,7 +145,7 @@ function storyCard(t){
 }
 function explore(){
  return `<article class="wrap atlasPage">${introTop('跨卷探索')}<h1>从一件小事读起</h1>
- <p class="atlasSub">选一件东西，沿着它走过四卷。也可以往下翻，从一场谈判、一段见闻进入历史。</p>
+ <p class="atlasSub">选一件东西，沿着它走过五卷。也可以往下翻，从一场谈判、一段见闻进入历史。</p>
  <div class="pathGrid">${join(trips,pathCard)}</div>
  <div class="twoShelves"><a href="#people">${icon('people')} 本卷人物 ${icon('next',17)}</a><a href="#events">${icon('calendar')} 本卷事件 ${icon('next',17)}</a><button data-action="searchAll">${icon('search')} 搜索四卷</button></div>
  <section class="more">${headLine('时代侧面')}<div class="filters" role="group" aria-label="按兴趣选择">${join(['全部',...new Set(stories.map(t=>t.tag))],(label,i)=>`<button data-genre="${label}" aria-pressed="${!i}">${label}</button>`)}</div>
@@ -350,7 +352,7 @@ function renderBar(page,t){
  dock.innerHTML=isRead?
  btn('return','返回','back')+(page==='chapter'?btn('toc','章节','list'):btn('sections','目录','list'))+btn('typeset','排版','type')+btn('music','听歌','music')+
  (t?`<button data-action="quickSave" aria-pressed="${favorites.includes(page+'/'+t.id)}">${icon('bookmark',21)}收藏</button>`:btn('saved','收藏','bookmark')):
- go('home','本卷','book')+go('guide','四卷导读','map')+go('explore','探索','idea')+btn('music','听歌','music')+btn('saved','收藏','bookmark')
+ go('home','本卷','book')+go('guide','五卷导读','map')+go('explore','探索','idea')+btn('music','听歌','music')+btn('saved','收藏','bookmark')
 }
 let trackHome=false
 function jumpBack(){
@@ -395,7 +397,7 @@ function searchOutside(){
  const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
  const social=streetBook.results(searchTerm)
  const hits=streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>四卷索引与人物册 · ${items.length+social.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">四卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>五卷索引与人物册 · ${items.length+social.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">五卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')
@@ -457,7 +459,7 @@ function prepareExperience(){
   const href=a.getAttribute('href')||''
   if(href.startsWith('#')&&a.hash!==location.hash){
    trackHome=true;markChapter()
-  }else if(/^(index|volume-[234])\.html(#|$)/.test(href)&&!e.defaultPrevented){
+  }else if(/^(index|volume-[2345])\.html(#|$)/.test(href)&&!e.defaultPrevented){
    markChapter()
    e.preventDefault()
    location.assign(href+(href.includes('#')?'':'#home')+'?via=book')
@@ -514,6 +516,10 @@ const objects={
  airmail:['1939','两张不同的运输单',['航空邮件','哈密与阿拉木图','邮政通告说明可以邮寄什么、怎样付费。它能证明民用航空业务。'],['军用物资','霍尔果斯一线','一部分物资经陆路入境。研究军援的实际运输，还得另查交通线和交货记录。']],
  whitepaint:['1942','7 月 4 日 · 按发报时间看',['21:11','巡洋舰向西','命令巡洋舰队高速西撤。'],['21:23','商船分散','十二分钟后，要求商船分散前往苏联港口。'],['21:36','催促散开','从第一封到这里过了二十五分钟。刷白船身的照片只标到月，不能排进这个分钟表。']],
  score:['1942','一张海报之前',['7 月 2 日','总谱抵城','乐谱靠飞机运进城。把五线谱变成声音，接下来要找到能演奏的人。'],['7 月 10 日','广播预告','别尔戈利茨请听众等一等，演出海报会贴上街头。'],['8 月 9 日','列宁格勒首演','这是这座城市第一次听到本地乐团演奏这部交响曲。']],
+ 'pavlov-wall':['1943—1946','怎样让一幢楼重新住人',['墙面','改写墙上的字','战时的守城标语成了重建的起点。'],['砖块','挑出能用的旧砖','在资源不足时，清理废墟也是寻找建材。'],['工时','星期日的劳动','重建者把本来可以休息的时间留在了工地上。']],
+ 'bread-counter':['1947','核对柜台两边的账',['配给','纸上的一格','票面规定了领购的日期，柜台上还得有货。'],['换币','钞票和存折','同样的旧卢布按不同办法折算，手里的现金和储蓄不能相加后再折算。'],['排队','火车到站以后','车站旁的商店还要为外地来客供货。观察一天之中队伍最长的时候。']],
+ 'port-railway':['1950—1954','一条支线与两个期限',['协定','铁路和军港','中苏最初在同一份协定里写下两种交接。'],['照会','要求延长驻军','1952 年中方提出延长驻军，援引了日本与美国等国的单独媾和。'],['移交','开到旅顺的列车','铁路管理权转交中国，旅顺的基地仍有苏军。']],
+ 'east-berlin-wages':['1953','定额怎样进了工资袋',['工地','工长先计算','工长按原来的定额列出工资。'],['工资科','再扣一成','据代表的说法，结算时重新扣减。工人从工资袋里才感受到新定额。'],['秘书处','谁能改回来','秘书处听取意见。工人需要的还有能让工资科重新结算的人。']],
  seats:['1945','一把椅子，三道手续',['承诺','支持创始会员资格','英美答应支持乌克兰和白俄罗斯两个加盟共和国取得创始会员资格。'],['邀请','能否预先与会','支持会员资格，是否等于已经邀请它们出席旧金山会议？看看美国外交官怎样区别这件事。'],['入场','4 月 30 日','会议开幕后，代表团主席会议的报告建议准许两个共和国的代表入席。']]
 }
 function paperItem(t,index=0){
