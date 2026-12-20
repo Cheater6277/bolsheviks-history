@@ -1,0 +1,119 @@
+// node tests/offline.cjs [file:///path/to/extracted/book/] [--width=390]
+// Without a file URL, install from a fresh HTTP origin served beneath /book/.
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const http=require('node:http')
+const {readFile}=require('node:fs/promises')
+const {resolve,extname,sep}=require('node:path')
+
+const root=resolve(__dirname,'..')
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json',
+ '.mp3':'audio/mpeg','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml',
+ '.woff2':'font/woff2','.mid':'audio/midi','.txt':'text/plain'}
+
+// Disable the browser's ordinary HTTP cache. Offline reload must use the book's SW.
+async function serve(){
+ const server=http.createServer(async(req,res)=>{
+  try{
+   const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname)
+   const name=path.slice('/book/'.length)||'index.html'
+   const file=resolve(root,name)
+   if(!path.startsWith('/book/')||!file.startsWith(root+sep)||! /^(?:assets\/|data\/|[^/\\]+\.(?:html|css|js|json)$)/.test(name))throw Error()
+   const bytes=await readFile(file)
+   res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream',
+     'Content-Length':bytes.length,'Cache-Control':'no-store'})
+   res.end(bytes)
+  }catch{res.writeHead(404).end()}
+ })
+ await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok))
+ return {url:'http://127.0.0.1:'+server.address().port+'/book/',
+  close(){if(server.listening){server.close();server.closeAllConnections()}}}
+}
+
+async function check(browser,base,width,server){
+ const context=await browser.newContext({viewport:{width,height:830},isMobile:width<600,hasTouch:true,reducedMotion:'reduce'})
+ const page=await context.newPage()
+ const errors=[]
+ page.setDefaultTimeout(10000)
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('request',req=>{
+  if(/^https?:/.test(req.url())&&!req.url().startsWith(base))errors.push('站外请求 '+req.url())
+ })
+ const tap=selector=>page.locator(selector).first().tap()
+ const opening=async()=>{
+  await page.waitForFunction(()=>window.historyMusic&&document.querySelector('.reading h1'))
+  assert.match(await page.locator('.reading h1').innerText(),/红军与白军/)
+ }
+ if(!server)await context.setOffline(true)
+ await page.goto(base+'index.html#chapter/5',{waitUntil:'domcontentloaded'})
+ await opening()
+ if(server){
+  await page.evaluate(()=>historyMusic.open())
+  await tap('.gramOffline summary')
+  await tap('[data-offline=save]')
+  try{await page.locator('.gramOffline[data-ready=yes]').waitFor({state:'attached',timeout:120000})}
+  catch(e){throw Error('离线保存超时 · '+await page.locator('.gramOffline').innerText(),{cause:e})}
+  console.log('已保存离线读本，关闭 /book/ 服务器')
+  await context.setOffline(true)
+  server.close()
+ }
+ const reload=await page.reload({waitUntil:'domcontentloaded'})
+ if(server)assert.ok(reload?.fromServiceWorker(),'第一卷未从离线缓存加载')
+ await opening()
+ assert.equal(await page.evaluate(()=>navigator.onLine),false)
+ const [volume]=await Promise.all([
+  page.waitForResponse(r=>r.request().isNavigationRequest()&&r.url().endsWith('/volume-4.html')),
+  tap('#header .switchVolume[href="volume-4.html"]')
+ ])
+ if(server)assert.ok(volume.fromServiceWorker(),'第四卷未从离线缓存加载')
+ await page.waitForFunction(()=>window.historyMusic&&document.querySelector('.fourthHero h1'))
+ await page.evaluate(()=>historyMusic.open())
+ await page.locator('.gramFilter select').selectOption('')
+ const rows=page.locator('.gramList [data-song]')
+ const ids=await rows.evaluateAll(items=>items.map(b=>historyMusic.songs[Number(b.dataset.song)].id))
+ assert.equal(ids.length,40,'全曲库数量')
+ assert.equal(new Set(ids).size,40,'全曲库曲目重复')
+ const playUntil=async(id,start)=>page.waitForFunction(([id,start])=>{
+  const s=historyMusic.state
+  return s.id===id&&s.intent==='playing'&&s.position>start+.1
+ },[id,start])
+ for(const [i,id] of ids.entries()){
+  try{
+   await rows.nth(i).tap()
+   await playUntil(id,0)
+   assert.equal(await page.locator('.gramDownload[download]').getAttribute('href'),'assets/music/'+id+'.mp3')
+   const start=await page.evaluate(()=>historyMusic.state.position)
+   await playUntil(id,start)
+   if(i===0){
+    await tap('.gramStory summary')
+    const cue=page.locator('.gramCues [data-seconds]').last()
+    const at=Number(await cue.getAttribute('data-seconds'))
+    assert.ok(at>start+2,'首曲缺少可跳转的导听点')
+    await cue.tap()
+    await playUntil(id,at)
+    assert.ok(await page.evaluate(()=>historyMusic.state.position)<at+3,'跳转超出选定段落')
+    await tap('.gramStory summary')
+   }
+  }catch(e){
+   const state=await page.evaluate(()=>historyMusic.state)
+   throw Error('离线试听失败 '+id+' '+JSON.stringify(state),{cause:e})
+  }
+ }
+ assert.deepEqual(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],.gramList')]
+   .filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className)),[],'页面横向溢出')
+ assert.deepEqual(errors,[])
+ console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、40 首播放进度及选段跳转通过')
+}
+
+;(async()=>{
+ const args=process.argv.slice(2)
+ const file=args.find(s=>s.startsWith('file:'))
+ const width=Number(args.find(s=>s.startsWith('--width='))?.split('=')[1]||390)
+ const server=file?null:await serve()
+ let browser
+ try{
+  const base=file?new URL(file.endsWith('/')?file:file+'/').href:server.url
+  browser=await chromium.launch({channel:process.env.TEST_BROWSER||'chrome',args:['--autoplay-policy=user-gesture-required']})
+  await check(browser,base,width,server)
+ }finally{server?.close();await browser?.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

@@ -6,19 +6,11 @@
 .chapterRecords small,.chapterRecords em{display:block;font:400 14px/1.6 var(--sans,sans-serif);opacity:.85}
 .chapterRecords em{margin-left:auto;flex:none}
 .chapterRecords button:hover span{text-decoration:underline;text-underline-offset:4px}
-.gramStory .gramLinks button{color:var(--gram-accent);min-height:44px;font-size:14px}
 .recordCabinet .soundReel{margin:0;padding:0;border:0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
 .soundReel>summary{position:relative;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 0;list-style:none;line-height:1.55}
 .soundReel summary::-webkit-details-marker{display:none}
 .recordCabinet .soundReel>summary{width:100%;color:inherit}
 .recordCabinet,.chapterRecords,.scn-block{scroll-margin-top:100px}
-.listenInline{display:grid;gap:10px;margin-block:15px;font:400 14px/1.7 var(--sans,sans-serif)}
-.listenInline iframe{border:none;width:100%;max-width:600px;height:165px;border-radius:10px}
-.listenInline a{font:500 15px/1.65 var(--sans,sans-serif);text-decoration:underline;text-underline-offset:5px;padding:8px 0}
-.chapterRecords>div:has(>button+button){display:flex;gap:12px;align-items:center;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
-.chapterRecords>div:has(>button+button) button{border:0}
-.chapterRecords .hearOnline{flex:0 0 auto;width:auto;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
-.chapterRecords button[aria-expanded="true"]{color:var(--red,#b44231)}
 .soundReel summary:after{margin-left:auto;content:'＋';font-size:17px}
 .soundReel[open] summary:after{content:'−'}
 .soundReel time,.soundReel b,.soundReel small{display:block}

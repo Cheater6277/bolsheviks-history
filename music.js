@@ -88,20 +88,18 @@
       links:[['俄文歌谱','https://api.unilibrary.uz/storage/PublisherResourceFile/260060/images/1679563273.pdf#page=21'],['词曲作者和 1944 年版本','https://commons.wikimedia.org/wiki/File:Toscanini_-_The_Internationale_(Russian_version,_1944).flac']]}
   ]
 
-  const extra=window.SONGBOOK
-  const catalog=[...songs,...extra]
-  songs.push(...extra.filter(s=>s.length))
+  songs.push(...window.SONGBOOK)
   const themes=[
     ['革命','革命前夜','internationale warsaw dubinushka comrades internationale-strings'],
-    ['内战','苏俄内战','yablochko river red-army comrades'],
-    ['建设','社会主义建设','enthusiasts smiths dubinushka boat internationale-strings khatynka oak'],
-    ['卫国战争','卫国战争','moscow legend guard'],
+    ['内战','苏俄内战','yablochko river red-army shchors valleys tachanka comrades'],
+    ['建设','社会主义建设','enthusiasts smiths tomorrow stalin-march dubinushka boat internationale-strings khatynka oak'],
+    ['卫国战争','卫国战争','tomorrow moscow legend guard nightingales artillery victory people-army'],
     ['国际','国际主义','bella front youth'],
-    ['战后','战后传唱',''],
+    ['战后','战后传唱','eh pioneer-squads beautiful-future lookout fight-goes-on'],
     ['民歌','民歌与旧俄','birch kalinka razin boat pedlars eyes tsar oak khatynka borodino']
   ]
   const themesById=new Map(themes.map(([key,label,ids])=>[key,{label,ids:ids.split(' ').filter(Boolean)}]))
-  const inGroup=(s,group)=>!group||s.era===group||themesById.get(group)?.ids.includes(s.id)
+  const groupSongs=group=>themesById.get(group)?.ids.map(id=>songs[localIndex(id)]).filter(Boolean)||songs
   const localIndex=id=>songs.findIndex(s=>s.id===id)
   const context=()=>{
     const path=location.pathname,hash=location.hash.slice(1).split(/[/?]/)
@@ -119,13 +117,13 @@
     if(hash[0]!=='chapter')return !hash[0]||hash[0]==='home'?['home','','internationale']:null
     const n=+hash[1],group=n<5?'革命':n<=8?'内战':n<27?'建设':'卫国战争'
     const chapterSongs=['','warsaw','comrades','internationale','internationale-strings',
-      'red-army','river','comrades','yablochko','internationale-strings','dubinushka','boat',
+      'red-army','river','comrades','valleys','internationale-strings','dubinushka','boat',
       'internationale-strings','smiths','internationale-strings','boat','smiths','enthusiasts',
-      'boat','dubinushka','khatynka','oak','enthusiasts','internationale-strings','oak','boat','smiths',
-      'guard','moscow','moscow','moscow','legend','guard','guard','legend','guard','legend']
+      'boat','dubinushka','khatynka','oak','enthusiasts','internationale-strings','oak','boat','tomorrow',
+      'tomorrow','moscow','moscow','moscow','legend','nightingales','guard','artillery','nightingales','victory']
     return ['chapter/'+n,group,chapterSongs[n]]
   }
-  let follow=true,scope='',station='',lastPage='',preview=null
+  let follow=true,scope='',station='',lastPage=''
   function routeMusic(init=false){
     const route=context()
     if(!route||route[0]===lastPage)return
@@ -140,9 +138,7 @@
     if(before==='blocked'||before==='closed'){intent=before;paint()}
   }
   function queue(){
-    const order=themesById.get(station)?.ids.map(localIndex).filter(i=>i>=0)||[]
-    if(order.length)return order
-    return songs.map((_,i)=>i)
+    return groupSongs(station).map(s=>localIndex(s.id))
   }
   function skip(dir){
     const order=queue(),at=order.indexOf(index)
@@ -201,13 +197,11 @@
   box.className='gram'
   box.setAttribute('aria-labelledby','gramTitle')
   box.innerHTML=`<div class="gramInside">
-    <div class="gramHead"><h2 id="gramTitle">唱片机 <span>· ${catalog.length} 首</span></h2>
+    <div class="gramHead"><h2 id="gramTitle">唱片机 <span>· ${songs.length} 首</span></h2>
       <button data-tune="hide">收起 ${icon('hide',18)}</button></div>
     <div class="gramColumns">
      <div class="gramPanel">
       <div class="gramStation"><span></span><button data-tune="follow" type="button" aria-pressed="true">跟随章节</button></div>
-      <div class="gramRemote" hidden></div>
-      <div class="gramLocal">
       <section class="gramNow" aria-label="当前曲目">
         <div class="gramDisc" aria-hidden="true"><i></i></div>
         <div aria-live="polite" aria-atomic="true"><h3></h3><p lang="ru"></p><p class="gramCredit"></p></div>
@@ -219,14 +213,25 @@
       </div>
       <p class="gramError" role="status"></p>
       <details class="gramStory"><summary></summary><p></p><div class="gramCues"></div><p></p><div class="gramLinks"></div></details>
-      </div>
      </div>
      <div class="gramShelf">
        <div class="gramFilter">
         <select aria-label="筛选歌单"><option value="">全部曲目</option>${themes.map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}<option value="voices">人物原声</option></select>
         <input type="search" autocomplete="off" aria-label="搜曲名或演唱者" placeholder="中文或原文检索">
        </div>
-       <div class="gramCount" role="status"></div>
+       <div class="gramTotals"><div class="gramCount" role="status"></div>
+         ${location.protocol==='file:' ? '<span>本机离线版</span>' : `<details class="gramOffline">
+           <summary>离线保存</summary>
+           <div>
+             <p>将 ${songs.length} 首音乐、正文和图片保存到此浏览器，约 115 MB。请保持本页打开，完成后可断网重访本网址。</p>
+             <p role="status"></p>
+             <button type="button" data-offline="save">保存到此设备</button>
+             <button type="button" data-offline="clear" hidden>清除缓存</button>
+             <a href="https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip" target="_blank" rel="noopener noreferrer">下载整站 ZIP ↗</a>
+             <p>也可将 ZIP 解压到电脑，打开 index.html。参考文献和其他版本的外部链接需要联网。</p>
+           </div>
+         </details>`}
+       </div>
        <div class="gramList" role="group" aria-label="选曲"></div>
      </div>
     </div>
@@ -253,41 +258,119 @@
   const list=el('.gramList')
   const transport=mini.querySelector('[data-tune="resume"]')
   const choose=el('.gramFilter select'),search=el('.gramFilter input')
-  const remote=el('.gramRemote'),local=el('.gramLocal')
+  const offline=el('.gramOffline')
+  if(offline)setupOffline()
+  function setupOffline(){
+    const saveLocal=el('[data-offline=save]'),clear=el('[data-offline=clear]')
+    const label=el('.gramOffline summary'),msg=el('.gramOffline [role=status]')
+    const base=new URL('./',location.href).href
+    const bucket='reader:'+base
+    if(!window.isSecureContext||!('serviceWorker' in navigator)||!('caches' in window)){
+      saveLocal.hidden=true
+      el('.gramOffline p').textContent='当前浏览器不支持网页离线保存。可以下载整站压缩包。'
+      return
+    }
+    function status(saved,partial=false){
+      offline.dataset.ready=saved?'yes':'no'
+      label.textContent=saved?'已离线保存':'离线保存'
+      saveLocal.textContent=saved?'更新离线版':partial?'继续保存':'保存到此设备'
+      msg.textContent=saved?'已保存。清理浏览器数据或设备空间不足时，离线文件可能被移除。':partial?'上次未保存完，可接着下载。':''
+      clear.hidden=!(partial||saved)
+    }
+    offline.addEventListener('toggle',async()=>{
+      if(!offline.open||saveLocal.disabled)return
+      try{
+        const part=await caches.has(bucket)
+        const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
+        if(!saveLocal.disabled)status(!!done,part)
+      }catch{msg.textContent='无法读取浏览器存储，可下载 ZIP。'}
+    })
+    saveLocal.onclick=async()=>{
+      const update=offline.dataset.ready==='yes'
+      clear.disabled=saveLocal.disabled=true
+      offline.dataset.ready='no'
+      msg.textContent='正在准备离线文件…'
+      const controller=new AbortController()
+      try{
+        await navigator.serviceWorker.register('sw.js',{scope:'./'})
+        await navigator.serviceWorker.ready
+        const res=await fetch('offline.json',{cache:'no-cache'})
+        if(!res.ok)throw Error('manifest')
+        const paths=await res.json()
+        const cache=await caches.open(bucket)
+        const pending=paths.slice()
+        let n=0
+        async function download(){
+          while(pending.length&&!controller.signal.aborted){
+            const path=pending.shift()
+            const url=new URL(path,base).href
+            if(!url.startsWith(base))throw Error('path')
+            if(update||!(await cache.match(url,{ignoreVary:true}))){
+              for(let attempt=0;;attempt++){
+                try{
+                  const file=await fetch(url,{cache:'reload',headers:{'X-Reader-Save':'1'},signal:controller.signal})
+                  if(file.status!==200||file.redirected)throw Error(path)
+                  await cache.put(url,file)
+                  break
+                }catch(e){
+                  if(controller.signal.aborted||e.name==='QuotaExceededError'||attempt>=2)throw e
+                  await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)))
+                }
+              }
+            }
+            if(controller.signal.aborted)return
+            label.textContent='保存中 '+Math.floor(100*++n/paths.length)+'%'
+            msg.textContent=`已保存 ${n} / ${paths.length} 个文件`
+          }
+        }
+        await Promise.all(Array.from({length:5},download))
+        await cache.put(base+'offline.json',new Response(JSON.stringify(paths)))
+        status(true)
+      }catch(e){
+        controller.abort()
+        status(update,true)
+        msg.textContent=e.name==='QuotaExceededError'?'设备空间不足。清理空间后可继续保存。':'未能保存全部文件。请检查网络后重试，或下载 ZIP。'
+      }finally{clear.disabled=saveLocal.disabled=false}
+    }
+    clear.onclick=async()=>{
+      if(!confirm('清除本书保存在浏览器中的离线文件？书签和阅读进度会保留。'))return
+      try{
+        await caches.delete(bucket)
+        const reg=await navigator.serviceWorker.getRegistration(base)
+        if(reg?.scope===base)await reg.unregister()
+        status(false)
+      }catch{msg.textContent='清除失败，请检查浏览器存储设置。'}
+    }
+  }
   const normal=s=>s.toLowerCase().replaceAll('ё','е').replace(/[\s·，,、—！!？?《》]/g,'').replaceAll('的前进','地前进').replaceAll('人们的军队','人民的军队')
-  const links=(s,offer=false)=>(offer&&s.length&&s.listen?`<button type="button" data-preview="${s.id}">演唱版试听 ↗</button>`:'')+s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
+  const songFile=s=>'assets/music/'+s.id+'.mp3'
+  const links=s=>`<a class="gramDownload" href="${songFile(s)}" download="${s.title}.mp3">↓ 保存本曲 MP3</a>`+
+    s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
   function updateMode(){
     el('.gramStation span').textContent=themesById.get(station)?.label||'全曲库'
     el('[data-tune=follow]').setAttribute('aria-pressed',String(follow))
     el('[data-tune=follow]').title=follow?'关闭跟随，换章时保留曲目':'恢复跟随当前章节'
     for(const b of list.querySelectorAll('[data-song]'))
-      b.setAttribute('aria-pressed',String(preview===null&&+b.dataset.song===index))
-    for(const b of list.querySelectorAll('[data-preview]'))
-      b.setAttribute('aria-pressed',String(preview===b.dataset.preview))
+      b.setAttribute('aria-pressed',String(+b.dataset.song===index))
   }
   function browse(){
     choose.value=scope
     if(scope==='voices'){
       search.hidden=true
-      el('.gramCount').textContent='录音、节选与译注　·　点击展开'
+      el('.gramCount').textContent='录音、节选与译注'
       list.innerHTML=historyVoices.render('archive')
       return
     }
     search.hidden=false
     const q=normal(search.value)
-    const rows=catalog.filter(s=>inGroup(s,scope)&&(!q||normal([s.title,s.ru,s.credit,s.year,s.alias].join(' ')).includes(q)))
-    const count=rows.filter(s=>s.length).length
-    el('.gramCount').textContent='站内 '+count+' 首　·　在线 '+(rows.length-count)+' 首'
-    list.innerHTML=rows.map((s,i)=>{
-      const attr=s.length?'data-song="'+localIndex(s.id)+'"':'data-preview="'+s.id+'"'
-      return `<button type="button" ${attr}><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}<small lang="${s.lang||'ru'}">${s.ru}</small>${s.year?`<small class="gramDate">${s.year}</small>`:''}</span><span>${s.length?clock(s.length):'在线'}</span></button>`
-    }).join('')||'<div class="gramEmpty">没有找到曲目，请试试中文或原文歌名。</div>'
+    const rows=groupSongs(scope).filter(s=>!q||normal([s.title,s.ru,s.credit,s.year,s.alias].join(' ')).includes(q))
+    el('.gramCount').textContent=`${rows.length} 首　·　${clock(rows.reduce((total,s)=>total+s.length,0))}`
+    list.innerHTML=rows.map((s,i)=>`<button type="button" data-song="${localIndex(s.id)}"><span>${String(i+1).padStart(2,'0')}</span><span>${s.title}<small lang="${s.lang||'ru'}">${s.ru}</small>${s.year?`<small class="gramDate">${s.year}</small>`:''}</span><span>${clock(s.length)}</span></button>`).join('')||'<div class="gramEmpty">没有找到曲目，请试试中文或原文歌名。</div>'
     list.scrollTop=0
     updateMode()
   }
   function filter(next){
     if(scope==='voices'&&next!==scope)historyVoices.release()
-    if(next==='voices'&&preview)dismissPreview()
     scope=next
     search.value=''
     browse()
@@ -297,55 +380,6 @@
     if(scope&&search.value)scope=''
     browse()
   })
-  function dismissPreview(){
-    preview=null
-    remote.replaceChildren()
-    remote.hidden=true
-    local.hidden=false
-    updateMode()
-  }
-  function embedPlayer(s){
-    const apple=s.listen.match(/^https:\/\/music\.apple\.com\/([a-z]{2})\/song\/(?:[^/]+\/)?(\d+)(?:\?|$)/)
-    return apple?`<iframe title="Apple Music 试听 · ${s.title}" src="https://embed.music.apple.com/${apple[1]}/song/${apple[2]}" allow="autoplay *; encrypted-media *; fullscreen *" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe><small>轻点上方播放器试听，时长和地区由 Apple Music 提供。加载较慢时可前往原站。</small>`:''
-  }
-  let activeOnline=null
-  function closeOnline(){
-    if(!activeOnline)return
-    activeOnline.setAttribute('aria-expanded','false')
-    activeOnline.parentElement?.nextElementSibling?.closest('.listenInline')?.remove()
-    activeOnline=null
-  }
-  function listenOnPage(button){
-    const song=catalog.find(s=>s.id===button.dataset.online)
-    const closing=button===activeOnline
-    closeOnline()
-    if(closing||!song?.listen)return
-    historyVoices.stop()
-    if(isOn())pause()
-    activeOnline=button
-    button.setAttribute('aria-expanded','true')
-    button.parentElement.insertAdjacentHTML('afterend',`<div class="listenInline"><b>${song.credit}</b>${embedPlayer(song)}
-      <a href="${song.listen}" target="_blank" rel="noopener noreferrer">前往原站听《${song.title}》 ↗</a>${song.story}</div>`)
-    button.parentElement.nextElementSibling.scrollIntoView({block:'nearest'})
-  }
-  function audition(id){
-    const s=catalog.find(s=>s.id===id)
-    if(!s?.listen)return
-    historyVoices.stop()
-    closeOnline()
-    if(isOn())pause()
-    preview=id
-    local.hidden=true
-    remote.hidden=false
-    const embed=embedPlayer(s)
-    remote.innerHTML=`<button type="button" data-tune="local">← 返回站内播放</button>
-      <h3>${s.title}</h3><small>${s.year}　·　${s.credit}</small>${embed}
-      <a class="atSource" href="${s.listen}" target="_blank" rel="noopener noreferrer">去原站听 ${icon('arrow',15)}</a>
-      <p>${s.story}</p>${s.note?`<small>${s.note}</small>`:''}
-      <div class="gramLinks">${links(s)}</div>`
-    updateMode()
-    box.scrollTop=0
-  }
   function showSong(){
     const s=now()
     el('.gramDisc i').textContent=s.cover
@@ -354,11 +388,11 @@
     original.lang=s.lang||'ru'
     original.textContent=s.ru
     el('.gramCredit').textContent=(s.year?s.year+'　·　':'')+s.credit
-    el('summary').textContent=s.question
+    el('.gramStory summary').textContent=s.question
     el('.gramStory p').textContent=s.story
     el('.gramStory p:last-of-type').textContent=s.note
     el('.gramCues').innerHTML=s.cues.map(([sec,label])=>`<button type="button" data-seconds="${sec}" aria-label="从 ${clock(sec)} 播放，${label}">${icon('play',13)} ${clock(sec)}　${label}</button>`).join('')
-    el('.gramLinks').innerHTML=links(s,true)
+    el('.gramLinks').innerHTML=links(s)
     updateMode()
     error.textContent=''
     refreshTime()
@@ -458,12 +492,10 @@
     else paint()
   }
   function start(){
-    closeOnline()
     historyVoices.stop()
-    if(preview)dismissPreview()
     error.textContent=''
     if(!loaded||audio.error){
-      audio.src='assets/music/'+now().id+'.mp3'
+      audio.src=songFile(now())
       loaded=true
       if(position)audio.currentTime=position
     }else if(audio.ended)audio.currentTime=0
@@ -518,9 +550,7 @@
       if(!isOn())start()
       refreshTime();return
     }
-    if(b.dataset.preview){audition(b.dataset.preview);return}
     if(b.hasAttribute('data-song')){
-      if(preview)dismissPreview()
       follow=false
       station=scope
       if(+b.dataset.song===index){updateMode();if(!isOn())start();else save()}
@@ -529,12 +559,10 @@
       return
     }
     switch(b.dataset.tune){
-      case 'local':dismissPreview();break
-      case 'voices':dismissPreview();filter(scope==='voices'?station:'voices');list.scrollIntoView({block:'nearest'});break
+      case 'voices':filter(scope==='voices'?station:'voices');list.scrollIntoView({block:'nearest'});break
       case 'follow':
         follow=!follow
         if(follow){
-          dismissPreview()
           lastPage=''
           routeMusic()
           filter(station)
@@ -557,7 +585,6 @@
   }
   box.addEventListener('close',()=>{
     if(box.open)return
-    if(preview)dismissPreview()
     if(scope==='voices')historyVoices.release()
     box.remove()
     paint()
@@ -587,7 +614,6 @@
     else paint()
   }
   addEventListener('pagehide',()=>{
-    closeOnline()
     save()
     leaving=true
     request++
@@ -602,31 +628,28 @@
     enter()
   })
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})
-  addEventListener('hashchange',()=>{if(box.open)box.close();closeOnline();routeMusic();headers()})
+  addEventListener('hashchange',()=>{if(box.open)box.close();routeMusic();headers()})
   const changed=new MutationObserver(headers)
   for(const area of document.querySelectorAll('#header,#panel,#readDock'))changed.observe(area,{childList:true,subtree:true})
   const main=document.getElementById('main')
   if(main)changed.observe(main,{childList:true})
   enter()
   document.addEventListener('click',e=>{
-    const online=e.target.closest('[data-online]')
-    if(online){listenOnPage(online);return}
     const command=e.target.closest('[data-hear],[data-records]')
     if(!command)return
     const id=command.dataset.hear
     open()
     if(command.dataset.records){filter(command.dataset.records);return}
     if(id==='voices'){filter('voices');list.scrollIntoView({block:'nearest'});return}
-    const song=catalog.find(s=>s.id===id)
+    const song=songs.find(s=>s.id===id)
     if(!song)return
     filter(song.era||'')
-    if(!song.length&&song.listen)audition(id)
-    else list.querySelector('[data-song="'+localIndex(id)+'"]')?.click()
+    list.querySelector('[data-song="'+localIndex(id)+'"]')?.click()
     followSong()
   })
-  window.historyMusic={open,songs,catalog,
-    pauseForVoice(){closeOnline();if(isOn())pause();if(preview)dismissPreview()},
-    resumeAfterVoice(){if(intent==='paused'&&!leaving&&!preview)start()},
+  window.historyMusic={open,songs,catalog:songs,
+    pauseForVoice(){if(isOn())pause()},
+    resumeAfterVoice(){if(intent==='paused'&&!leaving)start()},
     get state(){return {id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode,follow,station}}}
   window.dispatchEvent(new Event('historymusicready'))
 })()

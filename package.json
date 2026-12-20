@@ -4,9 +4,10 @@
   "private": true,
   "description": "布尔什维克 · 第一至四卷交互历史读本",
   "scripts": {
-    "test": "node tests/content.cjs && node tests/content.cjs --second && node tests/content.cjs --third && node tests/content.cjs --fourth && node tests/discovery.cjs",
+    "test": "node tests/content.cjs && node tests/content.cjs --second && node tests/content.cjs --third && node tests/content.cjs --fourth && node tests/discovery.cjs && node tests/build-offline.cjs --check",
     "test:ui": "node tests/browser.cjs && node tests/browser.cjs --second && node tests/browser.cjs --third && node tests/browser.cjs --fourth",
-    "index": "node tests/build-index.cjs",
+    "index": "node tests/build-index.cjs && node tests/build-offline.cjs",
+    "test:offline": "node tests/offline.cjs",
     "test:mobile": "node tests/walk.cjs && node tests/world.cjs && node tests/people.cjs",
     "test:listening": "node tests/listening.cjs",
     "test:people": "node tests/people.cjs",

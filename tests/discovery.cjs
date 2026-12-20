@@ -92,14 +92,14 @@ for(const part of ['civil','build','late'])require('../data/songs-'+part+'.js')
 for(const song of SONGBOOK){
  assert.ok(song.title&&song.ru&&song.credit&&song.story&&song.year&&song.era&&song.links.length,song.id)
  for(const [,url] of song.links)assert.ok(/^https?:/.test(url),song.id+' 资料链接')
- if(song.listen)assert.ok(/^https:\/\//.test(song.listen),song.id)
- if(!song.length){assert.ok(song.listen,song.id);continue}
+ assert.ok(song.length>0&&!song.listen,song.id+' 必须有完整的本地播放数据')
  assert.ok(song.question&&song.note&&song.cover&&song.cues.length,song.id)
  for(const [t] of song.cues)assert.ok(t>=0&&t<song.length,song.id+' 曲目标记')
  tracks.push(song.id)
 }
 assert.equal(new Set(SONGBOOK.map(s=>s.id)).size,SONGBOOK.length)
 assert.equal(SONGBOOK.length,26)
+assert.equal(tracks.length,40)
 assert.equal(new Set(tracks).size,tracks.length)
 for(const file of tracks)assert.ok(fs.statSync('assets/music/'+file+'.mp3').size>100000)
 require('../data/voices.js')

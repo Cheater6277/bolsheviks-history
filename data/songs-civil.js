@@ -27,31 +27,31 @@ window.SONGBOOK.push(
     links:[['曲谱和不同歌名','https://kjzz.ru/bayan/rnp/krasnaya-armiya-vsekh-silnej'],['托木斯克州地方博物馆','https://tomskmuseum.ru/about_mus/100/100tokm/15-noyabrya-kamerton-xx-veka/'],['弗兰格尔的克里米亚战局','https://history.ru/read/articles/razghrom-vranghielia-v-krymu-event']]
   },
   {
-    id:'shchors',title:'肖尔斯之歌',ru:'Песня о Щорсе',era:'内战',year:'1935—1936 年',cover:'Щ',
-    credit:'马特维·布兰捷尔曲 · 红旗基辅军区歌舞团',
+    id:'shchors',title:'肖尔斯之歌',ru:'Песня о Щорсе',era:'内战',year:'1935—1936 年',cover:'Щ',length:30,
+    credit:'马特维·布兰捷尔曲 · 本站主歌器乐谱例',
     question:'一个在 1919 年阵亡的指挥员，何时走进了歌本？',
     story:'在乌克兰作战的红军指挥员尼古拉·肖尔斯去世十六年后，《真理报》办了一场歌曲比赛。1935 年 7 月刊出的《肖尔斯部队之歌》，词作者是米哈伊尔·戈洛德内，谱曲的是伊万·希绍夫。后来传唱最广的却是布兰捷尔的曲调。歌里包扎着头部、仍在红旗下领队的骑手，是三十年代的人们想让下一代记住的肖尔斯。',
-    note:'试听为红旗基辅军区歌舞团的版本。1935 年的比赛、布兰捷尔的谱曲和后来发行的唱片各有日期。此处把歌曲归入内战题材，年代取创作时期。',
-    listen:'https://music.apple.com/us/song/1633217665',
-    links:[['乌涅恰地方博物馆考订两次谱曲','https://museum-unecha.ucoz.net/publ/issledovanija/issledovanija/unecha_v_sudbe_matveja_blantera/2-1-0-22'],['布兰捷尔与三十年代的肖尔斯纪念','https://arzamas.academy/materials/2107'],['俄罗斯国家电子图书馆唱片著录','https://rusneb.ru/catalog/000199_000009_008226772/']]
+    note:'第一和第三小节的五个音完全相同，队伍沿着岸边一步一步走来。第五小节，单簧管连续三次吹出同一个较高的音，歌词在这里第一次点出红旗。第二遍加快脚步，高低弦乐隔开八度同奏。翻到 1944 年歌本第 63 页，原谱要等到写指挥员头上的绷带时，才把一行旋律分成两个声部。',
+    cues:[[0,'单簧管独奏主旋律'],[7,'红旗出现时的三个同音'],[14,'高低弦乐重奏']],
+    links:[['1944 年歌本第 63 页','https://db.rgub.ru/youthlib/34/Pesni_boevie.pdf#page=67'],['俄文二重唱谱','https://www.notarhiv.ru/ruskomp/blanter/stranizi/pesnyaosherse.html'],['红旗基辅军区歌舞团演唱','https://music.apple.com/us/song/1633217665'],['乌涅恰地方博物馆考订两次谱曲','https://museum-unecha.ucoz.net/publ/issledovanija/issledovanija/unecha_v_sudbe_matveja_blantera/2-1-0-22'],['布兰捷尔与三十年代的肖尔斯纪念','https://arzamas.academy/materials/2107'],['俄罗斯国家电子图书馆唱片著录','https://rusneb.ru/catalog/000199_000009_008226772/']]
   },
   {
-    id:'valleys',title:'远东游击队之歌',ru:'По долинам и по взгорьям',era:'内战',year:'1920 年代',cover:'П',
-    credit:'亚历山大红旗歌舞团 · 俄语合唱',
-    question:'为什么老歌本上找不到游击队员认得的词作者？',
-    story:'歌里先后出现斯帕斯克和沃洛恰耶夫卡，都是远东内战的战场。1929 年，亚历山德罗夫把歌带上舞台。传唱开来以后，参加过远东内战的人提出异议。歌本写的是整理歌词的谢尔盖·阿雷莫夫，他们记得的作者却是彼得·帕尔费诺夫。要追一首在队伍里唱过的歌，得同时去翻印刷品和战友们写给报社的信。',
-    note:'老谱把旋律署给曾向亚历山德罗夫唱过此歌的阿图罗夫，俄罗斯国家音乐博物馆另将曲调追溯到德米特里·波克拉斯。此处保留两种记载，提供歌舞团的演唱版本。',
-    listen:'https://music.apple.com/us/song/1637599685',
-    links:[['俄国立青年图书馆藏谱第 25 页','https://db.rgub.ru/youthlib/34/Pesni_boevie.pdf#page=29'],['《西伯利亚之火》作者考','https://ruins.magazines.gorky.media/sib/2007/12/sudba-avtora-populyarnoj-pesni.html'],['俄罗斯国家音乐博物馆曲调沿革','https://music-museum.ru/about/news/den-zashhitnika-otechestva.html']]
+    id:'valleys',title:'远东游击队之歌',ru:'По долинам и по взгорьям',era:'内战',year:'1920 年代 · 1938 年电影版',cover:'П',length:70,
+    credit:'《沃洛恰耶夫卡的日子》片尾原声 · 男声合唱与管弦乐',
+    question:'一个内战战场的名字，怎样从歌词走上了银幕？',
+    story:'片尾，列车开出车站。站台上，一名军人把香烟叼在嘴边。背后的男声唱起两处远东内战战场，斯帕斯克和沃洛恰耶夫卡。到最后一节，歌里的队伍终于走到太平洋岸边。1938 年 1 月上映的这部电影，把歌里反复唱到的“沃洛恰耶夫卡的日子”用作片名。',
+    note:'开头还能听见列车的声响。留意唱到太平洋时，乐队怎样在两句之间接过人声。肖斯塔科维奇的电影配乐目录把这首歌单列为第 5 曲，注明帕尔费诺夫作词。翻开 1944 年歌本，署名却是整理歌词的阿雷莫夫。两份材料留下了这首行军歌流传时的分歧。此处节录影片末尾约 70 秒。',
+    cues:[[0,'列车声与远处的合唱'],[10,'两个战场的名字'],[29,'向太平洋进发'],[62,'乐队收束']],
+    links:[['1937 年摄制的影片及公版标记','https://commons.wikimedia.org/wiki/File:1937._Волочаевские_дни.webm'],['肖斯塔科维奇配乐目录 · 作品 48','https://www.boosey.com/downloads/schostakowitsch_werkverzeichnis.pdf#page=132'],['俄罗斯国家电子图书馆合唱录音著录','https://rusneb.ru/catalog/000199_000009_008226136/'],['领唱与合唱标记','https://kjzz.ru/bayan/rnp/po-dolinam-i-po-vzgoryam'],['亚历山大红旗歌舞团演唱','https://music.apple.com/us/song/1637599685'],['俄国立青年图书馆藏谱第 25 页','https://db.rgub.ru/youthlib/34/Pesni_boevie.pdf#page=29'],['《西伯利亚之火》作者考','https://ruins.magazines.gorky.media/sib/2007/12/sudba-avtora-populyarnoj-pesni.html'],['俄罗斯国家音乐博物馆曲调沿革','https://music-museum.ru/about/news/den-zashhitnika-otechestva.html']]
   },
   {
-    id:'tachanka',title:'搭枪卡',ru:'Тачанка',era:'内战',year:'1936—1937 年',cover:'Т',
-    credit:'亚历山大红旗歌舞团 · 尼古拉·基里洛夫',
-    question:'什么是“搭枪卡”？',
-    story:'俄语里的“тачанка”指马拉的机枪车。把沉重的机枪架上车，机枪手就有可能跟上骑兵，赶到下一处阵地。到了三十年代，年轻听众认识这种内战武器，还有一条路。米哈伊尔·鲁杰尔曼把机枪手写进了诗，康斯坦丁·利斯托夫又给它配上急促的节奏。1937 年 12 月 18 日，亚历山德罗夫的合唱团在莫斯科音乐学院大厅唱响了这首歌。',
-    note:'诗在 1936 年见报，舞台演出在次年。试听为亚历山大红旗歌舞团与尼古拉·基里洛夫的录音，首演日期不能当作这次录音的时间。',
-    listen:'https://music.apple.com/us/song/1511033509',
-    links:[['圣彼得堡市立图书馆作曲家专辑','https://www.gbs.spb.ru/ru/pages/resursy/novinki/rubrika_staraia_plastinka/arkhiv_rubriki_za_2021_g/kompozitor_konstantin_listov_/'],['帕夫洛夫斯卡娅文化中心歌曲史','https://skc.pavkult.ru/item/734977'],['俄罗斯国家电子图书馆唱片著录','https://rusneb.ru/catalog/000199_000009_008226759/']]
+    id:'tachanka',title:'搭枪卡',ru:'Тачанка',era:'内战',year:'1936—1937 年',cover:'Т',length:27,
+    credit:'康斯坦丁·利斯托夫曲 · 本站主歌器乐谱例',
+    question:'马拉的机枪车怎样驶进了三十年代的音乐厅？',
+    story:'俄语里的“тачанка”指马拉的机枪车。枪手把沉重的机枪架上车，便有机会跟住骑兵。1936 年，诗人米哈伊尔·鲁杰尔曼写它迎面驶来，先写路上的飞鸟走兽，再写一团翻滚的尘土。利斯托夫给诗配了曲。1937 年 12 月 18 日，莫斯科音乐学院大厅里的观众听到亚历山德罗夫的合唱团唱起这首歌。',
+    note:'前两小节，旋律一拍一个音。第三小节后半突然挤进四个短音，紧接着又在一个音上停足四拍。再听一遍，竖琴在长音底下一刻也不停。翻到 1944 年歌本的第二节，这辆内战时代的马车已经向法西斯军队开火。',
+    cues:[[0,'单簧管与拨弦'],[4,'四个短音接一个长音'],[13,'小提琴与竖琴']],
+    links:[['俄文谱第 1 至 2 页','https://notarhiv.ru/ruskomp/listov/stranizi/Pesnyaotachanke.html'],['1944 年歌本第 82 页','https://db.rgub.ru/youthlib/34/Pesni_boevie.pdf#page=86'],['基里洛夫与红旗歌舞团演唱','https://music.apple.com/us/song/1511033509'],['圣彼得堡市立图书馆作曲家专辑','https://www.gbs.spb.ru/ru/pages/resursy/novinki/rubrika_staraia_plastinka/arkhiv_rubriki_za_2021_g/kompozitor_konstantin_listov_/'],['帕夫洛夫斯卡娅文化中心歌曲史','https://skc.pavkult.ru/item/734977'],['俄罗斯国家电子图书馆唱片著录','https://rusneb.ru/catalog/000199_000009_008226759/']]
   },
   {
     id:'comrades',title:'同志们勇敢地前进',ru:'Смело, товарищи, в ногу!',era:'内战',year:'1896—1897 年',cover:'С',length:123,

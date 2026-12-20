@@ -120,6 +120,10 @@ function render(id,play){
     }
   }
   play(phrase)
+  mix(id,events,time)
+}
+
+function mix(id,events,time,tags=[]){
   const buffer=new Float32Array(2*Math.ceil((time+2.3)*sr))
   for(const {voice,midi,at,duration,volume} of events){
     const {pcm,gain,pan,speed}=sample(voice,midi)
@@ -150,12 +154,12 @@ function render(id,play){
   for(let k=0;k<buffer.length;k++)buffer[k]*=.91/peak
   const result=spawnSync('ffmpeg',['-loglevel','error','-y','-f','f32le','-ar',String(sr),'-ac','2','-i','pipe:0',
     '-af','highpass=f=42,loudnorm=I=-21:TP=-2:LRA=11','-ar',String(sr),'-c:a','libmp3lame','-b:a','128k',
-    'assets/music/'+id+'.mp3'],{input:Buffer.from(buffer.buffer)})
+    ...tags,'assets/music/'+id+'.mp3'],{input:Buffer.from(buffer.buffer)})
   if(result.status!==0)throw result.error||Error(result.stderr)
   console.log(id,'duration',(time+2.3).toFixed(2))
 }
 
-module.exports={render,chord}
+module.exports={render,chord,mix}
 if(require.main===module){
 render('dubinushka',phrase=>{
   const verse=`

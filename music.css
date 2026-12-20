@@ -38,7 +38,7 @@ dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px 
 .gramList button span:nth-child(2){font-size:15px;color:#e2ddd4}
 .gramList button[aria-pressed=true],.gramList button[aria-pressed=true] span,.gramList button:hover span{color:var(--gram-accent)}
 .gramList button[aria-pressed=true]{font-weight:700;background:linear-gradient(90deg,transparent,#ffffff08,transparent)}
-.gramStory{border-top:1px solid var(--gram-rule);overflow-wrap:anywhere}
+.gramStory{border-top:1px solid var(--gram-rule);overflow-wrap:anywhere;scroll-margin-top:64px}
 .gramStory[open]{padding-bottom:10px}
 .gramStory[open] summary{margin-bottom:5px}
 .gramStory summary{min-height:52px;list-style:none;color:#e9c8a8;font:600 16px/1.5 var(--song);gap:10px}
@@ -131,8 +131,8 @@ dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px 
 
 /* 选曲、分册试听与原声档案共享一台唱片机。 */
 .gram [hidden]{display:none!important}
-.gramShelf,.gramLocal,.gramRemote,.gramFilter{min-width:0}
-.gramStation,.gramFilter,.gramRemote a,.gramLinks{display:flex;align-items:center;gap:10px}
+.gramShelf,.gramFilter{min-width:0}
+.gramStation,.gramFilter,.gramLinks{display:flex;align-items:center;gap:10px}
 .gramStation{justify-content:space-between;min-height:45px;font-size:14px;color:var(--gram-dim);border-bottom:1px solid var(--gram-rule);margin-bottom:10px}
 .gramStation span{font-weight:600;letter-spacing:.12em;color:#eccba1}
 .gramStation button{display:flex;min-height:44px;align-items:center;gap:6px;font:500 14px/1.4 var(--sans,sans-serif);color:#d5d0cb}
@@ -145,25 +145,29 @@ dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px 
 .gramFilter input{flex:1 1 45%;width:45%}
 .gramFilter input::placeholder{color:#c6beb2;font-size:14px}
 .gramCount,.gramEmpty{padding:12px 0;color:#c6beb2;font:400 13px/1.5 var(--sans,sans-serif)}
+.gramTotals{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#d2bca0;font:400 13px/1.5 var(--sans,sans-serif)}
+.gramOffline summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:.4em;color:#f1c99f}
+.gramOffline summary:before{content:'↓';font-size:17px}
+.gramOffline[open]{flex-basis:100%;border-block:1px solid var(--gram-rule);padding-bottom:10px}
+.gramOffline[open] summary:before{content:'↑'}
+.gramOffline p{font:400 14px/1.65 var(--sans,sans-serif);color:var(--gram-dim);margin:0 0 6px}
+.gramOffline [role=status]{color:#fad7ae}
+.gramOffline a,.gramOffline button{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#f3d2af;margin-right:12px}
+.gramOffline button[data-offline=save]{color:#fff6e9;background:#a53725;padding:0 12px;border-radius:3px}
+.gramOffline button:disabled{opacity:.6}
+.gramOffline p:last-child{margin:6px 0 0;font-size:13px}
 .gramList .gramDate{font:400 12px/1.6 var(--sans,sans-serif);color:var(--gram-dim);margin-top:2px}
 .gramList button{padding:10px 4px;grid-template-columns:25px minmax(0,1fr) 41px}
-.gramList [data-preview] span:last-child{color:#edc9a2}
 .gramList .recordCabinet{margin:0;border:0}
 .gramList .reelTitle{display:none}
 .gramList .soundReel b{font-size:16px}
 .gramList .soundReel summary i{width:30px;color:var(--gram-accent)}
 .gramList .soundReel summary{gap:12px;padding:12px 0}
 .gramList .reelTranscript{font-size:16px}
-.gramList .reelBody a,.gramLinks a,.gramRemote button{color:var(--gram-accent)}
+.gramList .reelBody a,.gramLinks a{color:var(--gram-accent)}
 .gramFooter [data-tune=voices]{color:#edc9a2}
-.gramRemote{overflow-wrap:anywhere;font:400 15px/1.75 var(--sans,sans-serif)}
-.gramRemote h3{font:700 23px/1.4 var(--song,serif);margin:6px 0}
-.gramRemote small{display:block;font-size:14px;line-height:1.65;color:var(--gram-dim);margin:8px 0}
-.gramRemote a,.gramRemote button{font-size:14px;min-height:44px;gap:4px}
-.gramRemote iframe{width:100%;height:165px;display:block;border:0;border-radius:9px;margin:15px 0;background:#262622}
-.gramRemote .atSource{display:inline-flex;color:#edc9a2;border-bottom:1px solid var(--gram-rule);margin-bottom:10px}
-.gramRemote p{font:400 16px/1.85 var(--song,serif)}
 .gramLinks{flex-wrap:wrap}
+.gramLinks a.gramDownload{flex-basis:100%;min-height:44px;color:#f1cea5;border-bottom:1px solid var(--gram-rule)}
 @media(min-width:820px){
  dialog.gram{width:910px}
  .gramShelf .gramList{max-height:min(59dvh,488px)}

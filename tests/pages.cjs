@@ -1,7 +1,7 @@
 // 只把已提交的运行时文件发布到 gh-pages。独立的树沿用同一批 Git 对象。
 const {execFileSync}=require('node:child_process')
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
-const allowed=['.nojekyll','index.html','volume-2.html','volume-3.html','volume-4.html','world.html','world.js','world.css','data','assets',
+const allowed=['.nojekyll','index.html','volume-2.html','volume-3.html','volume-4.html','world.html','world.js','world.css','data','assets','sw.js','offline.json',
  'style.css','volume.css','volume3.css','volume4.css','experience.css','music.css','reader.css','reader.js',
  'app.js','volume.js','volume3.js','volume4.js','experience.js','music.js',
  'people.html','people.js','people.css','scenes.js','scenes.css','listening.js','listening.css']
