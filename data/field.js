@@ -333,4 +333,5 @@
  addEventListener('pagehide',stop)
  new ResizeObserver(reset).observe(canvas)
  route()
+ if(parent!==window&&location.search==='?reader')parent.postMessage('field-ready','*')
 })()

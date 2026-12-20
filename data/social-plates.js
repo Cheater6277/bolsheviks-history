@@ -255,10 +255,26 @@
   const d=document.createElement('dialog'),pane=document.createElement('iframe')
   d.className='fieldDialog';pane.title='战地地图室';pane.src='data/field.html?reader'+link.hash
   d.setAttribute('aria-label',pane.title)
-  const close=event=>{if(event.source===pane.contentWindow&&event.data==='close-field-map')d.close()}
+  const loading=document.createElement('div')
+  loading.className='fieldLoading'
+  loading.innerHTML='<span role="status">正在载入战图…</span><button type="button">返回阅读</button>'
+  loading.querySelector('button').onclick=()=>d.close()
+  const timeout=setTimeout(()=>{
+   loading.firstChild.textContent='连接较慢，请稍候或重新载入'
+   const retry=document.createElement('button')
+   retry.textContent='重试';retry.onclick=()=>{pane.src=pane.src}
+   loading.append(retry)
+  },12000)
+  const close=event=>{
+   if(event.source!==pane.contentWindow)return
+   if(event.data==='close-field-map')d.close()
+   if(event.data==='field-ready'){
+    clearTimeout(timeout);loading.remove();pane.focus({preventScroll:true})
+   }
+  }
   window.addEventListener('message',close)
-  d.onclose=()=>{window.removeEventListener('message',close);d.remove();link.focus({preventScroll:true})}
-  d.append(pane);document.body.append(d);d.showModal()
+  d.onclose=()=>{clearTimeout(timeout);window.removeEventListener('message',close);d.remove();link.focus({preventScroll:true})}
+  d.append(loading,pane);document.body.append(d);d.showModal()
  })
  return {content,land}
 })()
