@@ -40,6 +40,15 @@
 
 原有小传中有 12 篇补写了早年生活，包括[施略普尼柯夫](people.html#shliapnikov)、[莫洛托夫](people.html#molotov)和[塔尼娅·萨维切娃](people.html#savicheva)。小传侧重各人在四卷所涉事件中的经历。每份史料保留原出处，回忆中的叙述与当时的档案在注释里分列。
 
+## 主线战役地图
+
+从[伏尔加河与内战东线](https://cheater6277.github.io/bolsheviks-history/index.html#chapter/5/map/east/1)、[列宁格勒冰上运输](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/32/map/leningrad/3)或[斯大林格勒合围](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/34/map/stalingrad/3)进入。第一、四卷的 12 章设有入口。战场列表共 16 组，68 个阶段、257 个点读故事、222 条行动方向，均随站点离线保存。
+
+- 拖动时间轴，或按日期直接选择阶段。播放会按阶段自动前进，点标记时暂停。锁形按钮将视野固定在同一战场，便于比较推进距离。
+- 「对照上期」用灰色点线保留上一阶段的接触地段。没有连续阵线时，对照的是上期行动方向。地图可单指拖动和双指缩放，打开「部队行动」中的选项可突出显示一条行动方向。
+- 史料按阶段列在「战况依据与地图说明」。地图依战史、行动记录与军史图简化，战区中的人物标记仅表示与事件的关联。箭头按时间轴分段演示，不能据此推定某日的驻地、实际速度、精确路线或占领区边界。
+- [河湖](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/)和[海岸线](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/)取自 Natural Earth，水系仅供定位。使用 `tools/campaign-water.cjs` 和 `tools/map-coasts.cjs` 处理底图数据。读者端无须下载在线地图。
+
 ## [世界与苏联 · 国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
 六章新增「国家与人物」小节，讨论[德国革命与军官团](world.html#rapallo/peoples)、[芬兰与波兰的战后选择](world.html#east-europe/peoples)、[反共产国际协定](world.html#fascism-spain/peoples)、[英法的战后结盟](world.html#collective-security/peoples)、[租借援助的终止](world.html#united-states/peoples)与[日军战俘的去向](world.html#china-japan/peoples)。可在正文中查听[罗斯福](people.html#roosevelt/recordings)与[裕仁](people.html#hirohito/recordings)的广播选段和中译。录音来源见[原声档案](notes/原声档案.md)。
@@ -172,7 +181,7 @@
 
 网页可直接打开。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时执行 `npm test` 校验条目、图片、引用、图解与章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。
 
-执行 `npm run test:map` 复测滑动、双指缩放、地图筛选和章节互跳，`npm run test:accordion` 检查手风琴歌单、音频版本和播放进度。执行 `npm run test:international` 检查五人长传、中外文对读、立场选择及比较史跨册导航。执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
+执行 `npm run test:campaigns` 检查战役史料、时间轴、点击区域、手机横竖屏和跨战场返回。执行 `npm run test:map` 复测滑动、双指缩放、地图筛选和章节互跳，`npm run test:accordion` 检查手风琴歌单、音频版本和播放进度。执行 `npm run test:international` 检查五人长传、中外文对读、立场选择及比较史跨册导航。执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
 
 ## 发布到 GitHub Pages
 

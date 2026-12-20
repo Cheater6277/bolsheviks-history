@@ -195,7 +195,8 @@ function reading(c,isCh){
  <div class="measure">
  ${isCh?`<nav class="pageTurns" aria-label="翻章"><a href="${prevUrl}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="第 ${pad(c.id)} 章小节目录"><span>第 ${pad(c.id)} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextUrl}">${nextLabel}${icon('next',16)}</a></nav>`:''}
  <p class="lead">${c.lead}</p>
- ${join(sections,(part,i)=>textSections(part,i)+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
+ ${isCh?window.battleReader?.launch(c.id)||'':''}
+ ${join(sections,(part,i)=>textSections(part,i)+(isCh?window.battleReader?.passage(c.id,i+1)||'':'')+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
  ${isCh?window.historyScenes.render('chapter',c.id):''}
  ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2><p>${words}</p>${sources(refs)}</section>`:''}
  ${turn}
@@ -328,6 +329,7 @@ const positions=new Map(),stateKey=()=>Math.random().toString(36).slice(2)
 history.scrollRestoration='manual'
 let activeKey
 function route(){
+ window.battleReader?.leave()
  if(panel.open)panel.close()
  if(activeKey)rememberScreen()
  if(!history.state?.serial)history.replaceState({serial:stateKey(),internal:trackHome||!!activeKey},'')
@@ -388,6 +390,7 @@ function route(){
   if(spot?.mark)jumpPassage(spot.mark)
  }
  updateProgress()
+ window.battleReader?.mount(page==='chapter'?t.id:null)
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')

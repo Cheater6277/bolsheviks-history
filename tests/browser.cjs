@@ -317,6 +317,13 @@ async function check(browser,width) {
    if(!document.querySelector('#main h1'))issues.push('no title '+href)
    if(document.documentElement.scrollWidth>innerWidth+1)issues.push('横向溢出 '+href)
    for(const a of document.querySelectorAll('a[href^="#"]')){
+     if(a.hasAttribute('data-battle-link')){
+       const [,chapter,kind,id,step]=a.hash.split('/')
+       const battle=window.CAMPAIGNS?.find(c=>c.id===id)
+       if(a.hash!=='#chapter/'+chapter+'/map/'+id+'/'+step||kind!=='map'||!CHAPTERS.some(c=>c.id==chapter)||!battle?.frames[+step-1])
+         issues.push(href+' invalid campaign '+a.hash)
+       continue
+     }
      if(!set.has(a.hash.slice(1).replace(/\/resume$/,''))&&!a.hash.startsWith('#archive/compare/'))issues.push(href+' bad href '+a.hash)
    }
    if(/undefined|\[object Object\]|NaN/.test(document.querySelector('main').textContent))issues.push('bad data '+href)

@@ -149,11 +149,17 @@ async function check(browser,base,width,server){
  await tap('#atlasRoot .geoLinks a')
  await tap('.geoPlaces [data-open-atlas=harbin]')
  await page.waitForSelector('#chapterMap[data-event=harbin] .geoPin')
+ const battle=await page.goto(base+'volume-4.html#chapter/34/map/stalingrad/3')
+ if(server)assert.ok(battle.fromServiceWorker(),'战役地图未从离线缓存加载')
+ await tap('#campaignDesk [data-bt=next]')
+ await tap('#campaignDesk .btPin')
+ assert.equal(await page.getAttribute('#campaignDesk','data-phase'),'4')
+ assert.ok(await page.locator('#campaignDesk .btBack').isVisible())
  assert.deepEqual(errors,[])
  assert.equal(pianoCount,34,'独奏切换')
  assert.equal(recordingCount,22,'人声默认播放')
  assert.equal(alternateCount,14,'实录和器乐切换')
- console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、49 首主曲、14 份选配演唱录音、34 首钢琴独奏、8 首手风琴、事件地图、切换进度及选段跳转通过')
+ console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、49 首主曲、14 份选配演唱录音、34 首钢琴独奏、8 首手风琴、战役与事件地图、切换进度及选段跳转通过')
 }
 
 ;(async()=>{
