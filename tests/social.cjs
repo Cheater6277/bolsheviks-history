@@ -44,6 +44,9 @@ async function test(b,w){
  await tap('.jumpList button')
  await fit()
  await go('index.html#society/diplomacy','.streetContents')
+ await tap('.streetOutline summary')
+ await tap('.streetOutline [data-subhead="1"]')
+ await page.waitForFunction(()=>document.activeElement.tagName==='H3'&&Math.abs(document.activeElement.getBoundingClientRect().top)<155)
  await tap('[data-atlas="diplomacy3"] button[data-place="3"]')
  assert.match(await page.innerText('[data-atlas="diplomacy3"] [aria-live]'),/波兰政府/)
  await tap('[data-bars="credit"] [data-ratio]')
@@ -78,7 +81,16 @@ async function test(b,w){
   assert.equal(await page.locator('.streetContents a').count(),entry.sections.length)
   assert.equal(await page.locator('.streetArticle p').filter({hasText:/^## /}).count(),0)
   const count=await page.evaluate(async()=>{
-   await document.querySelector('.streetArticle img').decode()
+   await Promise.all([...document.querySelectorAll('.streetArticle img')].map(img=>{img.loading='eager';return img.decode()}))
+   for(const map of document.querySelectorAll('[data-atlas] svg')){
+    const labels=[...map.querySelectorAll('text')].map(t=>t.getBoundingClientRect())
+    const area=map.getBoundingClientRect()
+    labels.forEach((a,i)=>{
+     if(a.left<area.left||a.right>area.right||a.top<area.top||a.bottom>area.bottom||
+        labels.slice(i+1).some(b=>Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)))
+       throw new Error(map.parentElement.dataset.atlas+' 地图标注越界或重叠')
+    })
+   }
    document.querySelectorAll('.streetArticle details').forEach(d=>d.open=true)
    return document.querySelectorAll('.streetDocs a').length
   })

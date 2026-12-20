@@ -44,10 +44,18 @@ def make(book, number):
     for index, s in enumerate(book['sections'], 1):
         heading = escape(s['title'])
         filename = f'ch{index}.xhtml'
-        links.append(f'<li><a href="{filename}">{heading}</a><br/>{escape(s["date"])}</li>')
+        subsections = []
         body = f'<p>第 {index} 章　{escape(s["date"])}</p><h1>{heading}</h1>'
         for p in s['body']:
-            body += f'<h2>{escape(p[3:])}</h2>' if p.startswith('## ') else f'<p>{escape(p)}</p>'
+            if p.startswith('## '):
+                anchor = f'part-{len(subsections)+1}'
+                title_text = escape(p[3:])
+                subsections.append(f'<li><a href="{filename}#{anchor}">{title_text}</a></li>')
+                body += f'<h2 id="{anchor}">{title_text}</h2>'
+            else:
+                body += f'<p>{escape(p)}</p>'
+        subnav = '<ol>'+''.join(subsections)+'</ol>' if subsections else ''
+        links.append(f'<li><a href="{filename}">{index:02}　{heading}</a>{subnav}</li>')
         body += '<aside><h2>本章依据</h2><ol>'
         for ref in s['refs']:
             name, url, note = map(escape, book['sources'][ref-1])
