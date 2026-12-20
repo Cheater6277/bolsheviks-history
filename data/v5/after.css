@@ -1,0 +1,69 @@
+/* 胜利以后 · 车站全幅照片与原片题记 */
+.postHero{height:clamp(555px,43vw,740px);background:#171614}
+.postHero .art{background:#191816;inset:0 0 0 29%}
+.postHero .art img{width:100%;height:100%;object-fit:cover;object-position:48% 40%}
+.postHero .art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171614,rgba(23,22,20,.85) 9%,transparent 55%),linear-gradient(0deg,rgba(15,14,13,.75),transparent 22%)}
+.postHero .heroText p{max-width:26em}
+.postHero .heroActions{margin-top:1.65em}
+.postLast,.postTail a{display:inline-flex;align-items:center;gap:12px;line-height:1.6;font-size:15px;color:#ff937e;padding:.7em 0;margin-top:12px}
+.postLast:hover,.postTail a:hover,.postRecords a:hover{color:var(--paper)}
+.postTail{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding-block:48px;border-top:1px solid #fff2}
+.postTail small,.postCalc small{color:#ff816b;letter-spacing:.075em}
+.postTail h2{font-size:clamp(28px,3vw,45px);margin:.36em 0}
+.postTail img{width:100%;max-height:320px;object-fit:cover}
+.postTail p{font:18px/1.95 var(--song)}
+.postRead .readHead h1{max-width:17em;font-size:clamp(33px,4vw,64px);text-wrap:balance}
+.postRead .readHead img{object-position:center 37%}
+.postRead .prose h2{text-wrap:balance}
+.postCite{color:#ff947e;font:600 .69em/1.4 var(--roman);min-height:1.9em;min-width:1.6em;vertical-align:.33em;margin:0 1px;display:inline-block;white-space:nowrap;letter-spacing:0;border-radius:2px}
+.postCite sup{font-size:inherit;vertical-align:baseline}
+.postCite:hover,.postCite:focus-visible{background:#953824;color:white}
+.postNote{overflow-wrap:anywhere}
+.postNote .ref{display:block;padding:1.5em 0}
+.postNote .ref p{margin:1em 0}
+.postNote .ext{display:block}
+.postRecords{margin:.8em 0 2em;display:grid;border-left:2px solid #b64736}
+.postRecords a{padding:10px 15px;display:flex;align-items:center;gap:12px;color:#d2c5b4;font-size:15px}
+.postRecords span{flex:1}
+.postCalc{padding:clamp(17px,4vw,40px);background:#26231f;border-top:3px solid #cb4532;margin:2em 0 3em}
+.postCalc h2{font-size:clamp(24px,2.4vw,37px);margin:.35em 0}
+.postCalc p{color:#ded8cf;line-height:1.85}
+.postCalc label,.postScale{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.postCalc label{margin-top:1.6em;font-weight:bold}
+.postCalc output{color:#ff917a;white-space:nowrap}
+.postCalc input{width:100%;accent-color:#ee6652;height:40px;cursor:ew-resize;touch-action:pan-y}
+.postScale{color:#cbc2b4;font:14px var(--roman)}
+.postBalance{height:12px;margin:1.6em 0 1em;background:linear-gradient(90deg,#e76a53 var(--postgain),#555048 var(--postgain))}
+.calcTotal{font:700 1.4em/1.8 var(--song)}
+.postCalc details{margin-top:1.5em;border-top:1px solid #fff3;padding-top:.8em}
+.postCalc details p{font-size:15px;margin-top:.8em}
+@media(max-width:900px){
+ .postHero .heroText{width:66%}
+ .postHero .art:after{background:linear-gradient(90deg,#171614,rgba(23,22,20,.74) 30%,transparent 88%),linear-gradient(0deg,#171614,transparent 33%)}
+ .postHero .heroText p{max-width:21em}
+}
+@media(max-width:680px){
+ .postHero{height:auto;min-height:0;padding:0}
+ .postHero .art{height:clamp(270px,77vw,400px);inset:0 0 auto}
+ .postHero .art:after{background:linear-gradient(0deg,#171614 1%,rgba(23,22,20,.75) 18%,transparent 56%)}
+ .postHero .heroIn{height:auto;padding-top:clamp(178px,51vw,270px);display:block;padding-bottom:23px}
+ .postHero .heroText{width:100%;padding:0}
+ .postHero h1{font-size:clamp(50px,14vw,77px);margin-block:.08em}
+ .postHero h2{font-size:20px}
+ .postHero .heroText p{max-width:30em;margin-top:10px;width:100%;font-size:16px}
+ .postHero .heroActions{margin-top:20px;gap:10px}
+ .postHero .heroActions>*{padding-inline:12px}
+ .postHero .credit{position:absolute;top:12px;right:0;bottom:auto;padding:5px 8px;font-size:11px;background:#141312ad}
+ .postTail{grid-template-columns:1fr;gap:15px;padding-block:26px}
+ .postRead .readHead h1{font-size:clamp(26px,7vw,39px)}
+ .postRead .readHead small{flex-wrap:wrap;row-gap:3px}
+ .postRead .pageTurns{gap:3px}
+ .postRead .pageTurns>*{white-space:nowrap;padding-inline:1px}
+ .postRead .endNav>a:last-child{max-width:72%}
+ .postRecords a{padding-inline:10px;gap:7px}
+ .postCalc{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .postHero .art img{animation:postArrival 1.4s ease-out both}
+ @keyframes postArrival{from{opacity:.68;transform:scale(1.022)}to{opacity:1;transform:none}}
+}

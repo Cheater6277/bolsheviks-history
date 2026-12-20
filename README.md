@@ -1,8 +1,14 @@
-# 布尔什维克 1914—1949
+# 布尔什维克 1914—1954
 
-**[在线阅读](https://cheater6277.github.io/bolsheviks-history/)　·　[四卷导读](https://cheater6277.github.io/bolsheviks-history/#guide)　·　[按兴趣探索](https://cheater6277.github.io/bolsheviks-history/#explore)**
+**[在线阅读](https://cheater6277.github.io/bolsheviks-history/)　·　[五卷导读](https://cheater6277.github.io/bolsheviks-history/#guide)　·　[按兴趣探索](https://cheater6277.github.io/bolsheviks-history/#explore)**
 
-[第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
+[第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/44)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
+
+## 第五卷《胜利以后》
+
+战后七章从 [1945 年复员](volume-5.html#chapter/37) 读到 [1954 年的计算机与核电站](volume-5.html#chapter/43)，中间有饥荒、柏林封锁、中苏同盟与朝鲜战争、晚年斯大林与继承危机。[全书终章](volume-5.html#chapter/44) 由矿工来信重读五卷，延伸到 1991 年、后苏联俄罗斯与当代劳动。点击段内注号核对出处，章末有文献对读。正文与 27 份文献摘译随站保存，查阅外部原件需要联网。
+
+开发数据在 `data/v5/`。运行 `npm run index` 后用 `npm run test:postwar` 检验手机与桌面版。解压离线包可直接打开 `volume-5.html`。
 
 <img src="notes/预览/人物册.jpg" width="24%" alt="时代人物志手机封面"> <img src="notes/预览/关系图谱.jpg" width="24%" alt="对读斯大林与托洛茨基的经历"> <img src="notes/预览/史料地图.jpg" width="24%" alt="国际史的地点与原件索引"> <img src="notes/预览/唱片机.jpg" width="24%" alt="唱片机和开场曲">
 
@@ -10,7 +16,7 @@
 
 ## [人间苏联 · 社会生活史](https://cheater6277.github.io/bolsheviks-history/index.html#society)
 
-从四卷 36 章中的「民间记录」进入相关章节，或从书架选读 22 册、103 章。每章有独立链接。在「本章依据」中可以对照政策原文、研究和亲历者的回忆。部分战时记忆由亲人转述，报刊中的模范事迹也经过选择和加工。
+从前四卷 36 章中的「民间记录」进入相关章节，或从书架选读 22 册、103 章。每章有独立链接。在「本章依据」中可以对照政策原文、研究和亲历者的回忆。部分战时记忆由亲人转述，报刊中的模范事迹也经过选择和加工。
 
 每章含章内导航。22 幅地点图可切换政治边界、地点与档案说明，24 组图表可在原数和首项相对比例之间切换。地点图按章节日期进入，切换日期只改变边界。点击地图中的国土可查名称，全屏下支持拖动和双指缩放。历史照片和文件影印件的图注可点击，部分配图用于说明时代背景。
 
@@ -30,7 +36,7 @@
 
 ## [时代人物志 · 人物传记](https://cheater6277.github.io/bolsheviks-history/people.html)
 
-人物索引收录 76 人，含十二篇长传。新编的[第二国际与德俄革命比较史](https://cheater6277.github.io/bolsheviks-history/people.html#international)从 1889 年巴黎大会写到 1923 年德国十月行动。可从[德俄两国的战争、生计、代表与军令](https://cheater6277.github.io/bolsheviks-history/people.html#international/compare)出发，或按人选读。
+人物索引收录 79 人，含十二篇长传。新编的[第二国际与德俄革命比较史](https://cheater6277.github.io/bolsheviks-history/people.html#international)从 1889 年巴黎大会写到 1923 年德国十月行动。可从[德俄两国的战争、生计、代表与军令](https://cheater6277.github.io/bolsheviks-history/people.html#international/compare)出发，或按人选读。
 
 | 五人长传 | 主要问题 |
 | --- | --- |
@@ -86,23 +92,23 @@
 
 底图使用 [Natural Earth 公有领域陆地轮廓](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/)，不绘历史国界。地图虚线表示可接读的关联事件，时间轴每格一件。城市或地区的坐标用于定位，精确日期与出处随故事列出。
 
-独立页正文在 `data/atlas-*.js`。修改章名、小标题或关联主线章节后，请运行 `npm run index` 同步四卷简目。封面以荷兰国家档案馆编号 254-2674 的照片制作拼贴，第一、三、四章新增照片的馆藏与授权见各章图注。图录保留原署名，页面按版面显示局部，点开可查看全幅。字号、夜读模式和阅读位置只保存在当前浏览器。
+独立页正文在 `data/atlas-*.js`。修改章名、小标题或关联主线章节后，请运行 `npm run index` 同步五卷简目。封面以荷兰国家档案馆编号 254-2674 的照片制作拼贴，第一、三、四章新增照片的馆藏与授权见各章图注。图录保留原署名，页面按版面显示局部，点开可查看全幅。字号、夜读模式和阅读位置只保存在当前浏览器。
 
 ## 第一次来读
 
-建议先读[四卷总论](index.html#guide)，从沙皇退位读到战时动员。六个历史问题各有主线章节入口，文后讨论工人组织、政策退却和纠错的经验。[史学与文献](index.html#research)收有工厂与统计、斯大林的任命权、两地饥荒、基辅战役四组对读。文献入口注明可见的版本和材料类型。
+建议先读[五卷总论](index.html#guide)，从沙皇退位读到战后重建。六个历史问题各有主线章节入口，文后讨论工人组织、政策退却和纠错的经验。[史学与文献](index.html#research)收有工厂与统计、斯大林的任命权、两地饥荒、基辅战役和战后复员五组对读。文献入口注明可见的版本和材料类型。
 
-- 四卷主线共 36 章、178 节。打开[二月革命与双重政权](index.html#chapter/2)，点人名或术语下的虚线查看说明。翻章条里的「本章注解」可以回查。人物库与另编的 240 条随文注共用弹窗，部分词有别名，已辨明的同名人物分别处理。正文后可直接翻章，人物和文献留在延伸阅读区。
+- 五卷主线共 44 章、232 节。打开[二月革命与双重政权](index.html#chapter/2)，点人名或术语下的虚线查看说明。翻章条里的「本章注解」可以回查。人物库与另编的 285 条随文注共用弹窗，部分词有别名，已辨明的同名人物分别处理。正文后可直接翻章，人物和文献留在延伸阅读区。
 - 第 2、15、24、29 章另有按日、月切换的文件，分别追踪退位、收粮、秘密镇压和对德战争。文件说明以中文转述，点击可查资料来源。
 
-- 在[探索支线](index.html#explore)里按国际、外交、日常、文化筛选 17 篇短文，也可以选一条跨卷路线。[一块面包](index.html#path/loaf)、[谁能召集下一次大会](index.html#path/voice)、[边界两边的家](index.html#path/border)和[纸上的名字](index.html#path/paper)各有四个停靠点。
+- 在[探索支线](index.html#explore)里按国际、外交、日常、文化筛选 21 篇短文，也可以选一条跨卷路线。[一块面包](index.html#path/loaf)、[谁能召集下一次大会](index.html#path/voice)、[边界两边的家](index.html#path/border)和[纸上的名字](index.html#path/paper)各有四个停靠点。
 - 打开[第二卷的列宁](volume-2.html#person/v2-lenin)，选择「跨卷经历」或「展开线索」。人物、事件、文献和支线都有可以展开的关联内容。同章背景不意味着同一时刻在场。打开一条支线，再用「返回」可以恢复原来的位置和展开项。
 - 从[算一次月薪](index.html#trail/calendar)、[比较两个译词](volume-2.html#trail/oneword)、[查看地铁票的打孔](volume-3.html#trail/ticket)或[对照北极海上的三封电报](volume-4.html#trail/whitepaint)开始。点题图下的注记可展开对应图版。看图时选一个观察点，再选「原图」隐藏标记。照片、画格、海报与示意票据的来源分别标注。
 - 手机底栏提供导读、探索、听歌和收藏。进入正文后，底栏可返回、跳到本页某一节、调整排版、听歌或收藏。支持 16 到 24 像素的五档正文字号、两种行距与字体及深浅底色。动画遵循设备的减少动态效果偏好。
-- 四卷首页新开时以 15% 音量尝试播放《国际歌》。直接打开某章时，唱片机按阅读主题选曲。浏览器限制自动播放时，点页首的播放键。选定曲目后可以跨章续听，开启「跟随章节」即可恢复自动选曲。暂停、静音和关闭在本次会话里保留。
+- 五卷首页新开时以 15% 音量尝试播放《国际歌》。直接打开某章时，唱片机按阅读主题选曲。浏览器限制自动播放时，点页首的播放键。选定曲目后可以跨章续听，开启「跟随章节」即可恢复自动选曲。暂停、静音和关闭在本次会话里保留。
 - [声音档案](index.html#sound)的 49 首曲目均含本地 MP3。可连播 20 首「原声精选」、34 首「MIDI 器乐」或 8 首「手风琴」。手风琴使用按钮手风琴单音采样重新编配，与钢琴、合奏之间切换时保留进度。《夜莺》为开头选段。参见[手风琴采样与八首导听](notes/手风琴.md)。全库有 27 份演唱，14 首可直接切换器乐与人声，34 首可切换合奏与钢琴。带唱针声的《夜莺》《卡林卡》初听默认使用器乐。详见[演唱原声与片源](notes/演唱录音.md)。见[录音与编配](notes/录音与编配.md)、[民歌复核](notes/民歌复核.md)与[旋律复核](notes/旋律复核.md)。联网时在唱片机点「离线保存」→「保存到此设备」，进度完成后可在此浏览器断网重访。电脑也可[下载整站 ZIP](https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip)，解压后打开 `index.html`。进入[列宁的声音](people.html#lenin/recordings)或[斯大林的声音](people.html#stalin/recordings)，展开唱片和广播记录。参见[听歌说明](notes/听歌说明.md)和[原声档案](notes/原声档案.md)。
-- 36 章主线、10 章国际史和 7 篇人物长传共有 53 组图解。例如在[西班牙与反法西斯阵线](world.html#fascism-spain/scene)切换欧洲城市，在[斯大林生平对读](people.html#stalin/parallel)点肖像打开同年事迹。地理示意据 Natural Earth 海岸线与城市点位绘制，文献见每组「图解依据」。
-- 搜索可切换「本卷全文」与「四卷索引」。前者包括当卷正文和支线，后者检索题名、人名、日期、地点等索引项。阅读位置、收藏和设置保存在本机浏览器。手机若仅用文件管理器预览单个 HTML，可能无法执行脚本或读取相邻文件。请使用支持本地网站的浏览器或将完整网站按静态文件方式提供给手机。
+- 44 章主线、10 章国际史和 12 篇人物长传共有 66 组图解。例如在[西班牙与反法西斯阵线](world.html#fascism-spain/scene)切换欧洲城市，在[斯大林生平对读](people.html#stalin/parallel)点肖像打开同年事迹。地理示意据 Natural Earth 海岸线与城市点位绘制，文献见每组「图解依据」。
+- 搜索可切换「本卷全文」与「五卷索引」。前者包括当卷正文和支线，后者检索题名、人名、日期、地点等索引项。阅读位置、收藏和设置保存在本机浏览器。手机若仅用文件管理器预览单个 HTML，可能无法执行脚本或读取相邻文件。请使用支持本地网站的浏览器或将完整网站按静态文件方式提供给手机。
 
 [资料复核记录](notes/四卷资料复核.md)说明人物、文献与事件之间的关系及目前局限。[支线取材说明](notes/支线取材.md)列出支线资料和补图的出处。
 
@@ -124,7 +130,7 @@
 
 在 Chrome 或 Edge 中直接打开 `index.html`、`volume-2.html`、`volume-3.html` 或 `volume-4.html`。无需启动服务器、安装软件或注册。若拿到的是压缩包，请先完整解压，保留各级目录。正文、俄文节选、自译、照片和字体均为本地资源。查看原始档案网页需要联网。
 
-第一卷从一战开始，加入理解列宁战前组织实践所需的序曲。军事叙事以 1922 年秋远东战事收束，尾声至 12 月成立苏联。第二卷由 1922 年 12 月 30 日接续，止于 1928 年 10 月 1 日第一个五年计划起算。正式批准日期是次年 5 月 28 日。第三卷从计划起算写到 1939 年 9 月 1 日德国入侵波兰。第四卷从这一天回看八月的谈判，写到莫斯科的 1945 年 5 月 9 日胜利日。这里以欧洲战场为界。中国抗战在本卷开篇前已经开始，收卷时亚洲战事还在继续。总题延伸至 1949 年，其余部分留待续卷。
+第一卷从一战开始，加入理解列宁战前组织实践所需的序曲。军事叙事以 1922 年秋远东战事收束，尾声至 12 月成立苏联。第二卷由 1922 年 12 月 30 日接续，止于 1928 年 10 月 1 日第一个五年计划起算。正式批准日期是次年 5 月 28 日。第三卷从计划起算写到 1939 年 9 月 1 日德国入侵波兰。第四卷从这一天回看八月的谈判，写到莫斯科的 1945 年 5 月 9 日胜利日。这里以欧洲战场为界。中国抗战在本卷开篇前已经开始，收卷时亚洲战事还在继续。第五卷以 1945—1954 年为主，终章追到后苏联与当代劳动。
 
 ## 第四卷的读法
 
@@ -185,7 +191,7 @@
 | volume-4.html、volume4.js、volume4.css | 第四卷入口、合影封面、四组首页摘译与六组章内交互 |
 | data/v4/ | 10 章主线、7 篇专题、18 位人物、42 个事件、30 则俄文摘译、30 件图像、184 条参考资料 |
 | assets/v4/ | 历史图像与 13 幅新增人物影像，另有 5 人沿用前三卷肖像 |
-| experience.js、experience.css | 四卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
+| experience.js、experience.css | 五卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
 | data/guide.js、data/trails.js | 导读、4 条路线、17 篇支线和补充图像的题录及标记 |
 | data/directory.js | 由四卷生成的跨卷目录，正文仍以原卷数据为准 |
 | people.html、people.js、people.css | 人物索引、传记、关系图与互读 |
@@ -197,9 +203,9 @@
 | sw.js、offline.json | 按读者选择保存全书，在浏览器断网重访时读取缓存并支持音频快进 |
 | listening.js、listening.css、data/voices.js、assets/voices/ | 原声档案、章末选听及语音与音乐的切换 |
 | scenes.js、scenes.css、data/scenes.js | 统计、地图、生平与社会生活图解 |
-| reader.js、reader.css | 四卷和两册共用的随文注、正文阅读样式、章节导航 |
+| reader.js、reader.css | 五卷和两册共用的随文注、正文阅读样式、章节导航 |
 | data/notes.js、data/atlas-notes.js、data/war-notes.js | 随文注与跨卷跳转目标，含同名人物的完整词形 |
-| data/core.js | 四卷总论、研究对读与四组档案的日期和出处 |
+| data/core.js | 五卷总论、研究对读与四组档案的日期和出处 |
 | tools/arrange.cjs、tools/ensemble.cjs | 新增器乐曲的编配与合成脚本，录音和谱本的关系见听歌说明 |
 | assets/sides/ | 六件支线补图，单独列入支线取材说明 |
 | assets/fonts | 本地 Noto Serif SC 可变字体，来自 Fontsource 5.3.2，授权见 LICENSE |

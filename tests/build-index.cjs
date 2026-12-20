@@ -1,6 +1,6 @@
 // 从各卷实际加载的数据生成小型检索目录。正文、译文和注释仍各自只有一个底本。
 const fs=require('node:fs'), vm=require('node:vm')
-const pages=['index.html','volume-2.html','volume-3.html','volume-4.html']
+const pages=['index.html','volume-2.html','volume-3.html','volume-4.html','volume-5.html']
 function loadVolume(page){
  const ctx=vm.createContext({})
  ctx.window=ctx
@@ -94,6 +94,6 @@ if(require.main===module){
  const exportList=(name,rows)=>'window.'+name+'=[\n'+rows.map(t=>JSON.stringify(t)).join(',\n')+'\n]\n'
  fs.writeFileSync('data/directory.js','// 生成方式见 tests/build-index.cjs\n'+exportList('HISTORY_DIRECTORY',items)+exportList('WORLD_DOSSIERS',worldDirectory())+exportList('CROSS_PEOPLE',links))
  console.log('跨卷目录共',items.length,'条')
- fs.writeFileSync('data/people-index.js','// 由四卷及独立人物传记合编，运行 npm run index 更新\n'+exportList('LIFE_INDEX',people))
+ fs.writeFileSync('data/people-index.js','// 由五卷及独立人物传记合编，运行 npm run index 更新\n'+exportList('LIFE_INDEX',people))
  console.log('人物册共',people.length,'人')
 }

@@ -22,12 +22,13 @@ const ICONS={
   copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>'
 }
 const icon=(type,n=20)=>'<svg class="icon" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[type]+'</svg>'
-const numeral=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六']
+const numeral=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六','三十七','三十八','三十九','四十','四十一','四十二','四十三','四十四']
 const volumes=[
  {no:1,title:'革命与生存',period:'1914 — 1922',file:'index.html',first:1,featured:['war','brest','declass']},
  {no:2,title:'一国与世界',period:'1922 — 1928',file:'volume-2.html',first:9,featured:['v2-letter','v2-first','v2-village']},
  {no:3,title:'钢铁与面包',period:'1928 — 1939',file:'volume-3.html',first:17,featured:['v3-speed','v3-exit','v3-bukharin']},
- {no:4,title:'人民与祖国',period:'1939 — 1945',file:'volume-4.html',first:27,featured:['v4-alert','v4-diary','v4-letter']}
+ {no:4,title:'人民与祖国',period:'1939 — 1945',file:'volume-4.html',first:27,featured:['v4-alert','v4-diary','v4-letter']},
+ {no:5,title:'胜利以后',period:'1945 — 1954',file:'volume-5.html',first:37,featured:['v5-37-1','v5-38-1','v5-42-1']}
 ]
 const current=volumes.find(v=>v.first===CHAPTERS[0].id)
 const offset=current.first-1,extended=current.no>1
@@ -61,7 +62,7 @@ const get=(type,id)=>groups[type]?.find(i=>i.id==id)
 const pic=id=>get('photo',id)
 const poster=(id,cl='',lazy=true)=>`<img class="${cl}" src="${!lazy&&pic(id).fullSrc||pic(id).src}" alt="${esc(pic(id).title)}" ${lazy?'loading="lazy"':''}>`
 const ext=(url,text)=>`<a href="${esc(url)}" class="ext" rel="noopener noreferrer" target="_blank">${esc(text)} ${icon('open',15)}</a>`
-const brand='<a href="#home" class="brand" aria-label="布尔什维克，返回首页"><img alt="" src="assets/star.svg"><strong>布尔什维克</strong><span>1914 — 1949</span></a>'
+const brand='<a href="#home" class="brand" aria-label="布尔什维克，返回首页"><img alt="" src="assets/star.svg"><strong>布尔什维克</strong><span>1914 — 1954</span></a>'
 const main=$('#main'),panel=$('#panel')
 const db={
   data:{}, ephemeral:false,
@@ -125,7 +126,7 @@ function photoCard(t){
   return `<a class="photoCard" href="#photo/${t.id}"><div>${poster(t.id)}${icon('expand')}</div><p>${t.date}</p><h3>${t.title}</h3></a>`
 }
 function library(page,detail){
-  let msg={people:'从个人的分歧与选择，走进他们未能预知的历史。',events:'按公历排列。二月与十月革命沿用俄历旧称。',essays:'从战争、劳动和政治代表的难题出发，重读彼此冲突的史料。',archive:'在俄文原文、中文摘译与历史影像之间，对照当时的说法和后来的解释。'}
+  let msg={people:'从个人的分歧与选择，走进他们未能预知的历史。',events:'按公历排列。二月与十月革命沿用俄历旧称。',essays:'从战争、劳动和政治代表的难题出发，重读彼此冲突的史料。',archive:'在多语种原文、中文摘译与历史影像之间，对照当时的说法和后来的解释。'}
   if(current.no===4)Object.assign(msg,{events:'以欧洲战场为时间线，区分文件署日、行动发生和命令生效的日期。',essays:'从一份命令、一本劳动手册和一封家书，追问普通人如何重新成为历史的行动者。'})
   else if(extended)Object.assign(msg,{events:'按公历排列。区分口授、刊行、会议表决与政策生效的日期。',essays:'从日常劳动、历史时间与政治代表三个角度，追问谁能决定共同的未来。'})
   const key=page==='archive'?(detail||'docs'):page
@@ -136,7 +137,7 @@ function library(page,detail){
   const selected=items.filter(t=>!filter||filter==='全部'||getFilter(t)===filter)
   return `<div class="wrap library"><div class="kicker"><b>${volumeName}</b><i></i><span>${years}</span></div>
     <h1>${pageNames[page]}</h1><p class="sub">${msg[page]}</p>
-    ${page==='people'?'<a class="pairStart" href="people.html">'+icon('people',19)+' 人物传记 · 跨四卷读人物生平 '+icon('next',16)+'</a>':''}
+    ${page==='people'?'<a class="pairStart" href="people.html">'+icon('people',19)+' 人物传记 · 跨五卷读人物生平 '+icon('next',16)+'</a>':''}
     ${page==='archive'?`<div class="archiveLinks">${join([['docs','文献摘译',DOCS.length],['photos','图像档案',PHOTOS.length],['refs','参考资料',Object.keys(REFS).length]],([id,label,n])=>`<a class="${key===id?'selected':''}" href="#archive${id==='docs'?'':'/'+id}">${label} <sub>${n}</sub></a>`)}</div>`:''}
     ${key==='docs'?'<a class="pairStart" href="#archive/compare/'+PAIRS[0].slice(0,2).join('/')+'">'+icon('book',19)+' 文献对读 · '+(extended?'跨卷选读':'任选两篇')+' '+icon('next',16)+'</a>':''}
     ${filters.length?`<div class="filters">${join(filters,v=>`<button data-filter="${v}" aria-pressed="${(filter||'全部')===v}">${v}</button>`)}</div>`:''}
@@ -177,6 +178,7 @@ function docExcerpt(id){
  return `<a class="quote" href="#doc/${id}"><small>文献摘译 · ${d.date}${icon('open',16)}</small><blockquote>${d.zh}</blockquote><p>${d.author}　《${d.title}》</p></a>`
 }
 function reading(c,isCh){
+ if(isCh&&current.no===5)return afterReading(c)
  const type=isCh?'chapter':'essay'
  const [theory,title,words,refs]=c.reading||[]
  const related=EVENTS.filter(t=>t.chapter===c.id)
@@ -218,7 +220,7 @@ const docSources=t=>sourceCaution(t.id)+ext(t.url,t.source)+(t.backup?ext(t.back
 function detailPage(type,t){
  let content='',back=t.chapters||[t.chapter]
  if(type==='doc'){
-  content=`<small>${t.date}　/　${t.author}</small><h1>${t.title}</h1><div class="ruTitle" lang="ru">${t.ruTitle}</div><a class="pairStart" href="#archive/compare/${t.id}/${partner(t)}">${icon('book',18)} 对读另一篇 ${icon('next',16)}</a><div class="original"><small>俄文原文摘录</small><blockquote lang="ru">${t.ru}</blockquote><small>中文自译</small><blockquote>${t.zh}</blockquote></div><div class="prose"><h2>史料细读</h2><p>${t.note}</p></div><div class="references">${docSources(t)}</div>`
+  content=`<small>${t.date}　/　${t.author}</small><h1>${t.title}</h1><div class="ruTitle" lang="ru">${t.ruTitle}</div><a class="pairStart" href="#archive/compare/${t.id}/${partner(t)}">${icon('book',18)} 对读另一篇 ${icon('next',16)}</a><div class="original"><small>${esc(t.language||"俄文")} · 原文摘录</small><blockquote lang="${t.language?"":"ru"}">${t.ru}</blockquote><small>中文译释</small><blockquote>${t.zh}</blockquote></div><div class="prose"><h2>史料细读</h2><p>${t.note}</p></div><div class="references">${docSources(t)}</div>`
  }else if(type==='photo'){
    let index=PHOTOS.indexOf(t)
    back=initialPhotoChapters(t)
@@ -261,7 +263,7 @@ function intro(){
 }
 function about(){
  if(extended)return volumeNotes()
- showPanel('编写说明',`<div class="prose"><h2>时间和边界</h2><p>总题覆盖 1914—1949 年。第一卷的战前部分只作序曲。1920 年南部主要白军撤退，1921 年反抗与镇压持续，1922 年远东战事收束。各地终点有别，本卷以 1922 年 12 月成立苏联作尾声。</p>
+ showPanel('编写说明',`<div class="prose"><h2>时间和边界</h2><p>总题覆盖 1914—1954 年。第一卷的战前部分只作序曲。1920 年南部主要白军撤退，1921 年反抗与镇压持续，1922 年远东战事收束。各地终点有别，本卷以 1922 年 12 月成立苏联作尾声。</p>
  <p>二月、十月革命沿用俄历旧称，事件索引采用公历。本时段两历相差十三天。主线按问题分章，部分时段重叠。</p>
  <h2>怎样核对判断</h2><p>法令显示权力要求什么，证词记录具体遭遇，统计表依赖口径。不要把一个政党的自述当作所有工人的声音，也不要用政权后来存活替伤害辩护。</p><p>俄文摘录由本项目翻译，省略处以省略号标示。文献、人物和图片各附来源，章节附有研究链接。配图保留单独的日期和图注，同一时期的环境照片不等同于某一事件的现场记录。封面为现代拼贴。</p>
  <p>资料和字体保存在本地。外部原件需联网访问。阅读章节和收藏保存在当前浏览器，本页不上传记录。</p></div><a class="outline" href="#archive/refs">浏览参考资料 ${icon('next')}</a>`)
@@ -285,7 +287,7 @@ function show(name){
  case 'menu':showPanel('探索',`<nav>${headNav(activePage)}<a href="people.html">人物传记</a><a href="#society">人间苏联</a></nav><button data-action="intro">卷首导言</button><button data-action="saved">我的收藏</button><button data-action="music">唱片机</button>`,'menuPanel');break
  case 'search':
    searchTerm=''
-   showPanel('搜索',`<div class="filters scope"><button data-scope="local" aria-pressed="true">本卷全文</button><button data-scope="all" aria-pressed="false">四卷索引</button></div><label class="query">${icon('search')}<input aria-label="输入关键词" placeholder="搜索人物、事件、章节或俄文原句" type="search"></label><div id="results"></div>`);results(name);$('input',panel).focus();break
+   showPanel('搜索',`<div class="filters scope"><button data-scope="local" aria-pressed="true">本卷全文</button><button data-scope="all" aria-pressed="false">五卷索引</button></div><label class="query">${icon('search')}<input aria-label="输入关键词" placeholder="搜索人物、事件、章节或俄文原句" type="search"></label><div id="results"></div>`);results(name);$('input',panel).focus();break
  case 'saved': showPanel(volumeName+' · 我的收藏','<div id="results"></div>');results(name);break
  case 'intro':intro();break
  case 'about':about();break
@@ -346,7 +348,7 @@ function route(){
  }
  activePage=(paths[page]||page).split('/')[0]
  refreshHeader(activePage)
- document.title=(t?.title||t?.name||(page==='home'?volumeTitle:pageNames[page]||'生活与支线'))+' · 布尔什维克 1914—1949'
+ document.title=(t?.title||t?.name||(page==='home'?volumeTitle:pageNames[page]||'生活与支线'))+' · 布尔什维克 1914—1954'
  if(page==='archive'&&detail==='compare')document.title='文献对读 · '+document.title
  if(page==='chapter'){
    last=t.id
@@ -447,7 +449,7 @@ function comparison(a,b) {
    <div class="pairGrid">${join(ids,(id,i)=>'<label>文献 '+(i?'乙':'甲')+'<select data-side="'+i+'">'+join(comparePool,d=>'<option value="'+d.id+'" '+(id===d.id?'selected':ids[1-i]===d.id?'disabled':'')+'>'+(extended?'卷'+numeral[fromVolume(d.id).no]+'　':'')+d.date.slice(0,4)+' · '+d.title+'</option>')+'</select></label>')}
    ${join(ids,id=>{
       const t=lookupDoc(id)
-      return `<article><small>${extended?'第'+numeral[fromVolume(id).no]+'卷　':''}${t.date}　/　${t.author}</small><h2><a href="${docLink(t.id)}">${t.title} ${icon('open',17)}</a></h2><blockquote lang="ru">${t.ru}</blockquote><p>${t.zh}</p><details open><summary>细读与出处</summary><p>${t.note}</p>${docSources(t)}</details></article>`
+      return `<article><small>${extended?'第'+numeral[fromVolume(id).no]+'卷　':''}${t.date}　/　${t.author}</small><h2><a href="${docLink(t.id)}">${t.title} ${icon('open',17)}</a></h2>${t.language?"<small>"+esc(t.language)+"</small>":""}<blockquote lang="${t.language?"":"ru"}">${t.ru}</blockquote><p>${t.zh}</p><details open><summary>细读与出处</summary><p>${t.note}</p>${docSources(t)}</details></article>`
    })}</div></section>`
 }
 document.addEventListener('change',e=>{

@@ -25,7 +25,7 @@ html{scroll-padding-block:18px calc(32px + var(--dock-height))}
 .atlasPage{padding-top:clamp(35px,5vw,84px);max-width:1190px}
 .atlasPage>h1{font-size:clamp(34px,4vw,66px);margin:.24em 0;letter-spacing:.03em}
 .atlasSub{font-size:clamp(16px,1.34vw,22px);color:#c4bfb6;line-height:1.85;margin-bottom:36px}
-.stages{display:grid;grid-template-columns:repeat(4,1fr);margin:35px 0 24px}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:35px 0 24px}
 .stages button{position:relative;color:#b9b4a8;text-align:left;font:650 clamp(16px,1.5vw,24px)/1.5 var(--song)}
 .stages span{display:block;font:22px/1.2 var(--roman);letter-spacing:.04em}
 .stages i,.personThread i{display:block;position:relative;height:1px;background:#ffffff40;margin:16px 0}
@@ -529,3 +529,7 @@ body.inArticle :is(.original,.clue,.pairGrid) blockquote[lang=ru]{font-size:calc
 .soundChoices [data-vocal-play="手风琴"]{background:#295351;border-color:#295351}
 .soundChoices [data-vocal-play="手风琴"]:hover{background:#193b39}
 @media(max-width:665px){.soundChoices{display:grid;grid-template-columns:1fr 1fr}.soundChoices button{white-space:nowrap;padding-inline:4px;gap:5px;font-size:clamp(13px,3.75vw,16px)}}
+/* 五卷并列时，小屏可从目录或阅读工具栏进入收藏。 */
+@media(max-width:485px){.top .tools [data-action="saved"]{display:none}.top .tools{gap:3px}}
+@media(max-width:365px){.top .brand img{display:none}.top .tools{gap:0}.top .volumes [data-no]{width:26px}}
+@media(min-width:641px) and (max-width:715px){.top .series{gap:9px}.top .volumes>*{padding-inline:5px}}

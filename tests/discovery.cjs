@@ -1,4 +1,4 @@
-// 检查四卷的交叉导航及支线数据，不发起网络请求。
+// 检查五卷的交叉导航及支线数据，不发起网络请求。
 const {loadVolume,directory,pages,atlas,worldDirectory}=require('./build-index.cjs')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
@@ -18,7 +18,8 @@ require('../data/people-index.js')
 const portraits=require('./build-index.cjs').portraits()
 assert.deepEqual(LIFE_INDEX,JSON.parse(JSON.stringify(portraits)),'请先运行 npm run index 同步人物册')
 const ids=new Set(LIFE_INDEX.map(p=>p.id))
-assert.equal(ids.size,76)
+assert.equal(ids.size,79)
+for(const id of ['khrushchev','brezhnev','gorbachev'])assert.ok(ids.has(id),id)
 assert.equal(CROSS_PEOPLE.length,ids.size)
 const extraLives=LIFE_INDEX.filter(p=>p.record)
 assert.equal(extraLives.length,34)
@@ -110,12 +111,45 @@ for(const [i,b] of books.entries()){
  assert.ok(HISTORY_TRAILS.filter(t=>t.vol===i+1).length>=4)
 }
 for(const path of HISTORY_PATHS){
- assert.equal(path.steps.length,4)
+ assert.equal(path.steps.length,pages.length)
  path.steps.forEach(([,n,,key],i)=>{
   assert.equal(item('chapter',n).vol,i+1)
   assert.equal(item(...key.split('/')).vol,i+1)
  })
 }
+const postwar=books[4]
+assert.deepEqual(Array.from(postwar.CHAPTERS,c=>c.id),[37,38,39,40,41,42,43,44])
+for(const c of postwar.CHAPTERS){
+ const used=new Set()
+ for(const p of [c.lead,...c.sections.flatMap(s=>s.body)]){
+  const links=Array.from(p.matchAll(/\[(\d+)\]/g),m=>Number(m[1]))
+  assert.ok(links.length,c.id+' 缺少段落出处 '+p.slice(0,24))
+  for(const n of links){
+   assert.ok(postwar.REFS['p'+c.id+'n'+n],c.id+' 引注 '+n+' 无来源')
+   used.add(n)
+  }
+ }
+ assert.equal(used.size,c.sources.length,c.id+' 来源表有未使用的条目')
+ for(const [name,url] of c.sources){
+  assert.ok(name&&url)
+  if(/^https?:/.test(url))new URL(url)
+  else {
+   const [file,chapter]=url.split('#chapter/')
+   assert.ok(fs.existsSync(file)&&pages[item('chapter',chapter).vol-1]===file,url)
+  }
+ }
+ assert.ok(c.documents.length>=2)
+ c.documents.forEach((doc,i)=>{
+  const d=postwar.DOCS.find(d=>d.id===c.docs[i])
+  assert.ok(doc.text&&doc.zh&&doc.note&&doc.lang&&d.url===c.sources[doc.ref-1][1],c.title)
+ })
+ assert.ok(fs.existsSync(postwar.PHOTOS.find(f=>f.id===c.photo).src))
+}
+for(const [a,b,title,guide,n] of postwar.VOL5_BRIDGES){
+ assert.ok(item('doc',a).vol<5&&item('doc',b).vol===5&&title&&guide)
+ assert.ok(postwar.CHAPTERS.find(c=>c.id===n).docs.includes(b))
+}
+console.log('第五卷',postwar.CHAPTERS.length,'章',postwar.DOCS.length,'份文献，逐段引注与跨卷对读通过检查')
 for(const t of HISTORY_TRAILS){
  assert.ok(!know.has(t.id));know.add(t.id)
  const b=books[t.vol-1]
@@ -215,4 +249,4 @@ for(const [id,t] of Object.entries(books[0].PAPER_TRAILS)){
   else check(curr,'events',source)
  }
 }
-console.log(READING_NOTES.length,'条随文注解，四组研究对读、跨卷路线、支线、',tracks.length,'首音乐及',HISTORY_DIRECTORY.length,'条检索数据通过检查')
+console.log(READING_NOTES.length,'条随文注解，五组研究对读、跨卷路线、支线、',tracks.length,'首音乐及',HISTORY_DIRECTORY.length,'条检索数据通过检查')

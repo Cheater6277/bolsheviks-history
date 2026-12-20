@@ -144,7 +144,7 @@ function article(c){
     </section>
     <section data-part="sources" class="more">
      <details class="refs"><summary>全章出处与说明 · ${c.sources.length}</summary>${sourceList(c,c.sources.map((_,n)=>n+1))}</details>
-     <details><summary>对照四卷主线 · ${c.chapters.length}</summary>${related(c)}</details>
+     <details><summary>对照主线章节 · ${c.chapters.length}</summary>${related(c)}</details>
     </section>
    </div>
   </div></article>`
@@ -192,7 +192,7 @@ function menu(){
  ${countryReader.menu(active)}
  <a href="#routes">外交与革命地图</a><a href="#contents">专题史 · 十章</a>
  ${list(books,(c,i)=>`<a href="#${c.id}" ${c===active?'aria-current="page"':''}>${pad(i+1)}　${esc(c.title)}</a>`)}
- <a href="people.html">时代人物志 ↗</a><a href="index.html#guide">返回四卷主线 ↗</a></div>`)
+ <a href="people.html">时代人物志 ↗</a><a href="index.html#guide">返回五卷主线 ↗</a></div>`)
  window.readerLayout.markMenu(panel,$('.margin .here'))
 }
 function explainPhoto(){
