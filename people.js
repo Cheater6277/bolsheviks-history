@@ -160,6 +160,10 @@
   const choice=(key,val,label,selected)=>`<button data-${key}="${val}" aria-pressed="${selected}">${label}</button>`
   modal('阅读设置',`<div class="option"><h3>正文字号</h3>${list([16,17,19,21,24],n=>choice('size',n,n,size===n))}<h3>纸张</h3>${choice('night',0,'浅色',!night)+choice('night',1,'夜读',night)}</div><p class="sample">沿着书信与回忆，走进他们还不知道自己将成为谁的年代。</p>`)
  }
+ function contents(){
+  modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">四卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`)
+  window.readerLayout.markMenu(panel,root.querySelector('.chapternav .current'))
+ }
  function select(i){
   document.querySelectorAll('[data-tie]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.tie)===i))
   $('#tie').innerHTML=explainTie(active.bio,i)
@@ -178,12 +182,14 @@
   if(d.size||d.night){
    if(d.size)save('size',size=Number(d.size))
    else save('night',night=d.night==='1')
-   apply()
+   window.readerLayout.keepPlace(apply)
    options()
+   progress()
+   panel.querySelector(d.size?'[data-size][aria-pressed=true]':'[data-night][aria-pressed=true]').focus({preventScroll:true})
   }
   switch(d.action){
    case 'portrait':modal(active.name,`<figure>${photo(active,'eager')}<figcaption>${ext(active.photoUrl,active.credit)}</figcaption></figure>`);break
-   case 'contents':modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">四卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`);break
+   case 'contents':contents();break
    case 'search':modal('查找人物','<input type="search" aria-label="查找人物" placeholder="姓名、原文、职务或经历"><div id="count"></div><div id="results"></div>');search('');$('#body input').oninput=e=>search(e.target.value);$('#body input').focus();break
    case 'type':options();break
    case 'music':window.historyMusic.open();break
@@ -202,10 +208,9 @@
   else scrollTo(0,0)
  }
  function progress(){
-  if(!active){$('#line').style.width='0';return}
+  window.readerLayout.mastProgress(active?.name)
+  if(!active)return
   const mark=places.filter(el=>el.getBoundingClientRect().top<innerHeight*.35).at(-1)?.dataset.place||'top'
-  const max=document.documentElement.scrollHeight-innerHeight
-  $('#line').style.width=(max?Math.min(100,100*scrollY/max):0)+'%'
   for(const a of root.querySelectorAll('.chapternav a'))a.classList.toggle('current',a.hash==='#'+active.id+'/'+mark)
   save('last',{id:active.id,landmark:mark})
  }
@@ -237,6 +242,7 @@
  }
  history.scrollRestoration='manual'
  addEventListener('hashchange',render)
+ addEventListener('resize',progress)
  addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;progress()})},{passive:true})
  apply()
  render()

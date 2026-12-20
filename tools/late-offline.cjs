@@ -36,13 +36,13 @@ render('lookout',phrase=>{
     D7 E5 F5 E5/1.5 D5/.5 C5/2
     Gm C5/2 C5/3 C5
     Gm D5 C5 Bb4/1.5 A4/.5 G4/2
-    A7 C5/2 A4/3 Bb4 A4 G4
+    Am:5,A7:3 C5/2 A4/3 Bb4 A4 G4
     Dm D5/2 A4/2 F4/2
     C E4/1.5 F4/.5 G4/4 C4/2
     F F4/2 G4/2 A4/2`
-  const closing=`A7 C5/2 A4/3 Bb4 A4 G4
+  const closing=`Am:5,A7:3 C5/2 A4/3 Bb4 A4 G4
     Dm D5/2 A4/2 F4/2 C5/2
-    A7 A4/1.5 G4/.5 F4/4 E4/2
+    Dm:6,A7:2 A4/1.5 G4/.5 F4/4 E4/2
     Dm D4/2 -/6`
   phrase(pickup,96,'reed','open')
   phrase(refrain,106,'violin','bow','horn')
@@ -61,7 +61,7 @@ render('fight-goes-on',phrase=>{
     Fm Ab4/2 F4 Eb4
     Bb7 D4 C4/2 Bb3
     Eb G4/6 Eb4/2`
-  const close=`Ab C5/2 C5/4 D5/2
+  const close=`Ab:6,Bb7:2 C5/2 C5/4 D5/2
     Eb Eb5/2 D5 C5 Bb4/2 C5/2
     Fm Ab4 F4 - Eb4
     G7 D4/2 C4 B3`
@@ -76,7 +76,7 @@ render('people-army',phrase=>{
   const start=`Cm -/2 C5/2
     Bb7 C5/1.5 Bb4/.5 Bb4/2
     Bb7 - C5 Bb4 Ab4
-    Eb Ab4/2 G4/3 - C5/2
+    Bb7:2,Eb:6 Ab4/2 G4/3 - C5/2
     Bb7 C5/1.5 Bb4/.5 Bb4 C5
     Bb7 C5/1.5 Bb4/.5 Bb4 Ab4
     Eb G4/2 -/2`

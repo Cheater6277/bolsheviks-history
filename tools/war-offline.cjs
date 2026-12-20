@@ -7,6 +7,7 @@ Object.assign(chord,{
  Bbm:'Bb2 F3 Bb3 Db4 F4', Db:'Db3 Ab3 Db4 F4 Ab4', Gb:'Gb2 Db3 Gb3 Bb3 Db4',
  Gb6:'Gb2 Db3 Eb3 Bb3 Db4', Ebm:'Eb3 Bb3 Eb4 Gb4 Bb4', F7:'F2 C3 Eb3 A3 C4',
  Dm6:'D3 A3 B3 F4 A4', E7:'E2 B2 D3 G#3 B3', A7:'A2 E3 G3 C#4 E4',
+ Fsdim:'F#2 C3 Eb3 A3 C4', E7Gis:'G#2 B2 D3 E3 G#3',
  C6:'C3 G3 A3 E4 G4', B7:'B2 F#3 A3 D#4 F#4'
 })
 
@@ -47,21 +48,21 @@ render('artillery',phrase=>{
 
 render('victory',phrase=>{
  // 《胜利日》从第 2 页首行末的副歌弱起，到第 3 页第一行的第一结尾。
- phrase(`E7 C5/1.5 C5/.5 C5/1.5 B4/.5
- Am B4/2 A4/6
+ phrase(`Fsdim,E7Gis C5/1.5 C5/.5 C5/1.5 B4/.5
+ Am B4/2 A4~/6
  Am A4/3 - B4/1.5 A4/.5 G#4 A4
- Dm6 B4/8
+ Dm6 B4~/8
  Dm6 B4/4 B4/2 A4/2
- E7 A4/2 G#4/6
+ E7 A4/2 G#4~/6
  E7 G#4 - G#4 A4 B4 D5 C5 B4
  F A4/4
  A7 A4/2 G4/2
- Dm G4/4 F4/4
+ Dm G4/4 F4~/4
  G7 F4 - F4 G4 A4 A4 G4 F4
  C6 A4/8
  C E4/7 -`,120,'violin','march','reed')
- phrase(`B7 F#4/1.5 F#4/.5 F#4 F#4/3 -/2
+ phrase(`B F#4/1.5 F#4/.5 F#4 F#4/3 -/2
  E G#4/1.5 G#4/.5 G#4 G#4/3 -/2
- Am A4/1.5 A4/.5 B4/4 A4/2
- Am A4/4 -/2`,115,'horn','bow','bass')
+ Am A4/1.5 A4/.5 B4/4 A4~/2
+ Am A4/2 -/4`,115,'horn','bow','bass')
 })

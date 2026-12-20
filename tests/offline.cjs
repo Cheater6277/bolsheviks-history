@@ -77,6 +77,7 @@ async function check(browser,base,width,server){
   const s=historyMusic.state
   return s.id===id&&s.intent==='playing'&&s.position>start+.1
  },[id,start])
+ let pianoCount=0
  for(const [i,id] of ids.entries()){
   try{
    await rows.nth(i).tap()
@@ -94,6 +95,17 @@ async function check(browser,base,width,server){
     assert.ok(await page.evaluate(()=>historyMusic.state.position)<at+3,'跳转超出选定段落')
     await tap('.gramStory summary')
    }
+   if(await page.locator('[data-version=piano]').count()){
+    const time=await page.evaluate(()=>historyMusic.state.position)
+    await tap('[data-version=piano]')
+    await playUntil(id,time)
+    assert.equal(await page.locator('.gramDownload').getAttribute('href'),'assets/piano/'+id+'.mp3')
+    assert.ok(await page.evaluate(()=>historyMusic.state.piano))
+    const soloTime=await page.evaluate(()=>historyMusic.state.position)
+    await tap('[data-version=mix]')
+    await playUntil(id,soloTime)
+    pianoCount++
+   }
   }catch(e){
    const state=await page.evaluate(()=>historyMusic.state)
    throw Error('离线试听失败 '+id+' '+JSON.stringify(state),{cause:e})
@@ -102,7 +114,8 @@ async function check(browser,base,width,server){
  assert.deepEqual(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],.gramList')]
    .filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className)),[],'页面横向溢出')
  assert.deepEqual(errors,[])
- console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、40 首播放进度及选段跳转通过')
+ assert.equal(pianoCount,34,'独奏切换')
+ console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、40 首合奏或原声、34 首钢琴独奏、切换进度及选段跳转通过')
 }
 
 ;(async()=>{

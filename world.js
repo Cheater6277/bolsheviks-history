@@ -181,6 +181,7 @@ function menu(){
  <div class="menuList"><a href="#routes">地图上的十份史料</a><a href="#contents">全册目录</a>
  ${list(books,(c,i)=>`<a href="#${c.id}" ${c===active?'aria-current="page"':''}>${pad(i+1)}　${esc(c.title)}</a>`)}
  <a href="people.html">时代人物志 ↗</a><a href="index.html#guide">返回四卷主线 ↗</a></div>`)
+ window.readerLayout.markMenu(panel,$('.margin .here'))
 }
 function explainPhoto(){
  const img=picture(active)
@@ -223,13 +224,11 @@ document.addEventListener('click',e=>{
  if(d.shelf!==undefined)chooseShelf(+d.shelf)
  if(d.action)actions[d.action]?.()
  if(d.size!==undefined||d.theme){
-  const landmark=[...document.querySelectorAll('.copy p')].find(el=>el.getBoundingClientRect().bottom>80)
-  const before=landmark?.getBoundingClientRect().top
   if(d.theme)night=d.theme==='night'
   else size=Number(d.size)
   save('size',size);save('night',night)
-  typography();settings()
-  if(landmark)window.scrollBy(0,landmark.getBoundingClientRect().top-before)
+  window.readerLayout.keepPlace(typography)
+  settings();progress()
   $('#body button['+(d.theme?'data-theme="'+d.theme:'data-size="'+size)+'"]').focus()
  }
 })
@@ -271,8 +270,7 @@ function remember(){
  save('resume',{id:active.id,n,p:box?(85-box.top)/box.height:0})
 }
 function progress(){
- const max=document.documentElement.scrollHeight-innerHeight
- $('#line').style.width=(active&&max?Math.max(0,Math.min(100,100*scrollY/max)):0)+'%'
+ window.readerLayout.mastProgress(active?'第 '+pad(books.indexOf(active)+1)+' 章':'')
  if(active){
   const current=parts.filter(el=>el.dataset.part&&el.getBoundingClientRect().top<innerHeight*.38).at(-1)
   document.querySelectorAll('.margin a').forEach(a=>a.classList.toggle('here',a.hash==='#'+active.id+'/'+current?.dataset.part))

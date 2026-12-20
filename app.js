@@ -189,10 +189,10 @@ function reading(c,isCh){
  const turn=isCh?`<nav class="endNav" aria-label="接续主线"><a href="${prevUrl}">${icon('prev',18)}${prevLabel}</a><a href="${nextUrl}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'思想专题'}</span>${icon('next',22)}</a></nav>`:''
  return `<article class="reading wrap">
  ${topActions(type,c)}
- <div class="readHead">${poster(c.photo,'',false)}<div><small>${isCh?'第'+pad(c.id)+'章　/　'+c.range:'思想专题　/　'+c.tag}<span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question||c.sub}</p></div></div>
+ <div class="readHead">${poster(c.photo,'',false)}<div><small><b>${isCh?'第'+pad(c.id)+'章':'思想专题'}</b><i>${isCh?c.range:c.tag}</i><span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question||c.sub}</p></div></div>
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
  <div class="measure">
- ${isCh?`<nav class="pageTurns" aria-label="翻章"><a href="${prevUrl}">${icon('prev',16)}${prevLabel}</a><button data-action="sections"><span>第 ${pad(c.id)} 章 · </span>小节目录</button><button data-annotations hidden>本章注解</button><a href="${nextUrl}">${nextLabel}${icon('next',16)}</a></nav>`:''}
+ ${isCh?`<nav class="pageTurns" aria-label="翻章"><a href="${prevUrl}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="第 ${pad(c.id)} 章小节目录"><span>第 ${pad(c.id)} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextUrl}">${nextLabel}${icon('next',16)}</a></nav>`:''}
  <p class="lead">${c.lead}</p>
  ${join(sections,(part,i)=>textSections(part,i)+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?paperTrail(c.id,i):''))}
  ${isCh?window.historyScenes.render('chapter',c.id):''}
@@ -288,7 +288,12 @@ function show(name){
  case 'zoom':showPanel('查看图像',`<button data-action="toggleZoom" aria-label="切换原始大小"><img src="${$('.fullPhoto img').src}" alt="${$('.fullPhoto img').alt}"></button>`,'zoom');break
  case 'toggleZoom':$('.zoom [data-action="toggleZoom"]').classList.toggle('enlarged');break
  case 'close':panel.close();break
- case 'toc':showPanel('全部章节','<div class="tocList">'+join(CHAPTERS,t=>`<a href="#chapter/${t.id}"><span>${pad(t.id)}</span><div><b>${t.title}</b><p>${t.topic?t.topic+'<br>':''}${t.range}</p></div>${icon('next',18)}</a>`)+'</div>');break
+ case 'toc':{
+  const [,chapter]=location.hash.match(/^#chapter\/(\d+)/)||[]
+  showPanel('全部章节','<div class="tocList">'+join(CHAPTERS,t=>`<a href="#chapter/${t.id}" ${t.id===Number(chapter)?'aria-current="page"':''}><span>${pad(t.id)}</span><div><b>${t.title}</b><p>${t.topic?t.topic+'<br>':''}${t.range}</p></div>${icon('next',18)}</a>`)+'</div>')
+  $('.tocList [aria-current=page]',panel)?.scrollIntoView({block:'nearest'})
+  break
+ }
  case 'earlier':case 'later':{
   const el=$('.rail'),dist=$('.chapterTile').getBoundingClientRect().width+parseFloat(getComputedStyle(el).columnGap)
   el.scrollBy({left:dist*Math.max(1,Math.floor((el.clientWidth+24)/dist))*(name==='later'?1:-1),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -310,7 +315,11 @@ function progressPercent(){
 }
 function updateProgress(){
  const el=$('#progress')
- if(el)el.style.width=progressPercent()+'%'
+ if(!el)return
+ const value=progressPercent()
+ el.style.width=value+'%'
+ const percent=$('.pagePercent')
+ if(percent&&percent.textContent!==Math.round(value)+'%')percent.textContent=Math.round(value)+'%'
 }
 const positions=new Map(),stateKey=()=>Math.random().toString(36).slice(2)
 history.scrollRestoration='manual'

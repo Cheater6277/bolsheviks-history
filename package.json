@@ -8,6 +8,7 @@
     "test:ui": "node tests/browser.cjs && node tests/browser.cjs --second && node tests/browser.cjs --third && node tests/browser.cjs --fourth",
     "index": "node tests/build-index.cjs && node tests/build-offline.cjs",
     "test:offline": "node tests/offline.cjs",
+    "test:audio": "node tests/audio.cjs",
     "test:mobile": "node tests/walk.cjs && node tests/world.cjs && node tests/people.cjs",
     "test:listening": "node tests/listening.cjs",
     "test:people": "node tests/people.cjs",

@@ -1,10 +1,7 @@
-// Run at project root with the VSCO-2-CE samples described in ensemble.cjs.
-// Eighth-note units. These are study arrangements, no recording is sampled
-// beyond the CC0 instrument bank. See the links in data/songs.js for scores.
+// Eighth-note units. See notes/录音与编配.md for sample credits
+// and data/songs.js for the scores behind these instrumental excerpts.
 'use strict'
 const {render,chord}=require('./ensemble.cjs')
-Object.assign(chord,{Bb:'Bb2 F3 Bb3 D4 F4',D7:'D3 A3 C4 F#4 A4',A7:'A2 E3 G3 C#4 E4',C7:'C3 G3 Bb3 E4 G4',B7:'B2 F#3 A3 D#4 F#4'})
-chord.Gm='G2 D3 G3 Bb3 D4'
 render('bella',phrase=>{
  const tune=`Dm - A3 D4 E4
  Dm F4 D4/3
@@ -15,9 +12,9 @@ render('bella',phrase=>{
  Dm F4/2 E4 D4
  Dm A4/2 A4/2
  D7 A4 A4 G4 A4
- Gm Bb4 A4/3
+ Gm Bb4 Bb4/3
  Gm - Bb4 A4 G4
- Bb Bb4 A4/3
+ Dm Bb4 A4/3
  Dm -/2 G4 F4
  A7 E4/2 A4/2
  A7 E4/2 F4/2
@@ -59,9 +56,9 @@ render('guard',phrase=>{
 render('front',phrase=>{
  // Instrumental listening example to compare anacrusis and marching refrain.
  const a=`Em -/2 B3/2
- Em E4/2 E4/.5 E4/1.5 G4/2 E4 F#4
- Em F#4/2 F#4/4 B3/2
- B7 F#4 F#4 F#4 G4 A4 G4 F#4 C5
+ Em E4/2 F#4 F#4 G4/2 E4 E4
+ B7 F#4/2 F#4/4 B3/2
+ B7 F#4 F#4 F#4 G4 A4 A4 F#4 C5
  Em B4/6 B4/2
  G B4/2 B4 B4 D5/2 D5 D5
  D7 C5/2 B4 B4 A4/2 G4/2
@@ -69,9 +66,9 @@ render('front',phrase=>{
  Em E4/6 A4/2`
  const b=`Am E4 - E4/2 E4/2 C5/2
  B7 F#4 - F#4/2 F#4/2 E4 E4
- Em B4/2 B4 D5 D5/4
- Em C5/6 E4 E4
- B7 C5/2 C5/.75 C5/1.25 C5/2 B4 G#4
+ G B4/2 B4/2 D5 D5/3
+ Am C5/6 E4 E4
+ Am,E7 C5/2 C5/1.5 C5/.5 C5/2 B4/1.5 G#4/.5
  Am B4/2 G4/2 E4/2 E4 G4
  B7 B4/2 A4/2 G4/2 F#4 F#4
  Em E4/6 -/2`
@@ -83,25 +80,25 @@ render('moscow',phrase=>{
  const a=`Dm -/3.5 A4/.5
  Dm D5/2 C#5/1.5 D5/.5
  Gm Bb4/2 F4/1.5 G4/.5
- Dm A4/5 - A4/2
+ Dm,A7 A4/5 - A4/2
  Dm D5/2 C#5/1.5 D5/.5
  Gm Bb4/2 F4/1.5 G4/.5
- Dm A4/5 - Bb4/2
+ Dm,A7 A4/5 - Bb4/2
  F F5/2 E5/1.5 F5/.5
  Bb D5/2 A4/1.5 Bb4/.5
- F C5/5 - D5/2
+ F:4,F7:2,D7:2 C5/5 - D5/2
  Gm A4/2 A4/1.5 G4/.5
  Gm F4/2 F4/1.5 G4/.5
  A A4/5 - A4/1.5 A4/.5`
  const b=`Dm A4/2 F4/1.5 E4/.5
- D D4/2 D5/1.5 D5/.5
+ D7 D4/2 D5/1.5 D5/.5
  Gm C5/2 Bb4/1.5 A4/.5
  Gm G4/2 G4/1.5 G4/.5
  C7 G4/2 E4 G4
  F C5/2 Bb4 A4
- A7 A4/5 - A4/1.5 A4/.5
+ F,A7 A4/5 - A4/1.5 A4/.5
  Dm A4/2 F4/1.5 E4/.5
- D D4/2 B4/1.5 A4/.5
+ D7 D4/2 B4/1.5 A4/.5
  Gm G4/2 G4/1.5 Bb4/.5
  Gm D5/2 C5/1.5 Bb4/.5
  Dm A4/2 D5/1.5 F5/.5
@@ -141,7 +138,7 @@ render('enthusiasts',phrase=>{
  A F#4/2 E4/2 -/4
  A E4/2 C#5/2 - C#5 C#5/1.5 C#5/.5
  B C#5/2 D#4/2 - C#5 C#5 C#5
- E7 C#5 B4 A#4 B4 E5/3 C#5
+ E7 C#5 B4 A#4 B4 D5/3 C#5
  A B4/2 A4/2 -/2 A4/2`
  const rise=`B B4/2 C#5/2 D5/2 E5/2
  A G5/1.5 F#5/.5 F#5/2 -/2 F#4/2
