@@ -41,7 +41,8 @@ const row=(c,i)=>`<li><a href="#${c.id}">
  <span aria-hidden="true" class="arrow">↗</span></a></li>`
 $('#chapters').innerHTML=list(books,row)
 const records=window.WORLD_CASES
-const countryReader=window.countryReader({books,esc,openPanel,sourceList,pad,list})
+const territory=window.territoryReader({esc,external})
+const countryReader=window.countryReader({territory,books,esc,openPanel,sourceList,pad,list})
 const {countries,places}=countryReader
 const library=[...books,...countries]
 const mapReader=window.historyMap({books,esc,sourceList,countries,places})
@@ -175,7 +176,7 @@ function search(value){
   }
  }
  hits.unshift(...countryReader.search(term))
- if(term)hits.push(...mapReader.matches(term))
+ if(term)hits.push(...territory.search(term),...mapReader.matches(term))
  $('#count').textContent=term?'找到 '+hits.length+' 处相关内容':'按章浏览'
  $('#results').innerHTML=hits.join('')
 }
@@ -267,7 +268,8 @@ function locate(hash){
     }
    }
   }
-  if(part)target=parts.find(el=>el.dataset.part===part)
+  if(part==='borders')target=$('#boundaries')
+  else if(part)target=parts.find(el=>el.dataset.part===part)
   if(target&&part==='sources')target.querySelector('details').open=true
  }else if(hash==='#countries')target=$('#countries')
  else if(hash==='#contents')target=$('#contents')
@@ -301,12 +303,14 @@ function render(){
  currentKey=history.state.worldKey
  const key=currentKey
  if(chapter!==active){
+  territory.close()
   $('#reading').innerHTML=chapter?article(chapter):''
   window.readingNotes.attach($('#reading'),0,chapter?.id)
-  if(chapter?.country)countryReader.mount(chapter)
+  if(chapter?.country){countryReader.mount(chapter);territory.mount(chapter)}
   parts=Array.from(document.querySelectorAll('.copy>.lede,.copy>[data-part],.copy>.closing'))
  }
  active=chapter
+ territory.route(hash)
  $('#book').hidden=!!active
  $('#reading').hidden=!active
  document.querySelector('.skip').href=active?'#'+active.id+'/1':'#contents'

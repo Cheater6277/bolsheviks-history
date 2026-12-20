@@ -1,6 +1,6 @@
 'use strict'
 // A separate table of contents keeps the ten thematic essays' numbers and deep links stable.
-window.countryReader=function({books,esc,openPanel,sourceList,pad,list}){
+window.countryReader=function({territory,books,esc,openPanel,sourceList,pad,list}){
  const order=['ukraine','yugoslavia','china','poland','belarus','estonia','latvia','lithuania','finland','germany','usa','turkey']
  const themes={
   ukraine:['east-europe','central-asia'],yugoslavia:['hungary-balkans','collective-security'],
@@ -42,6 +42,7 @@ window.countryReader=function({books,esc,openPanel,sourceList,pad,list}){
  const link=c=>`<a href="#${c.id}">${esc(c.name)} ↗</a>`
  const directory=()=>`<div class="cnTop"><div><div class="folio"><i></i>国别史　/　十二章</div><h2>从莫斯科以外看苏联</h2></div>
   <p>谁能替一个民族签约，替一场革命决定下一步？从当地人的选择读起。主线写到 1949 年，部分章节追踪战争与条约留下的后果。</p></div>
+  ${territory.index()}
   <div class="cnLong">${list(countries.filter(c=>intro[c.country]),c=>`<a href="#${c.id}">
    <small>${pad(c.no)}　/　${esc(c.years)}</small><h3>${esc(c.name)} <span>↗</span></h3>
    <p>${intro[c.country]}</p></a>`)}</div>
@@ -52,7 +53,7 @@ window.countryReader=function({books,esc,openPanel,sourceList,pad,list}){
   return `<div class="cnMenu">${list(countries,c=>`<a href="#${c.id}" ${active===c?'aria-current="page"':''}>${esc(c.name)}</a>`)}</div>`
  }
  function nav(c){
-  return `<nav class="localNav" aria-label="国别史小节">${list(c.sections,(s,i)=>`<a href="#${c.id}/${i+1}">${esc(s.title)}</a>`)}
+  return `<nav class="localNav" aria-label="国别史小节">${territory.valid(c.country)?`<a href="${territory.link(c.country)}">边界变迁图</a>`:''}${list(c.sections,(s,i)=>`<a href="#${c.id}/${i+1}">${esc(s.title)}</a>`)}
    <a href="#${c.id}/records">原件与译文</a><a href="#${c.id}/sources">全章出处</a></nav>`
  }
  function related(c){
@@ -70,6 +71,7 @@ window.countryReader=function({books,esc,openPanel,sourceList,pad,list}){
      <div class="folio">${esc(name)}　/　${esc(c.years)}</div>
      <h1>${esc(title).replace('苏维埃乌克兰，','<span>苏维埃乌克兰，</span>')}</h1>
      <small>国别史　${pad(c.no)}　·　${sections.length} 节　·　约 ${Math.ceil(words/280)} 分钟</small>
+     ${territory.valid(c.country)?`<div class="taDoor"><a href="${territory.link(c.country)}">边界变迁图　↓</a><a href="#${c.id}/1">读正文　↓</a></div>`:''}
     </div>
     <div class="cnMap">
      <button class="cnChart" data-open-atlas="${c.id}-1" aria-label="在交互地图中查看本节地点"><canvas aria-hidden="true"></canvas>
@@ -77,6 +79,7 @@ window.countryReader=function({books,esc,openPanel,sourceList,pad,list}){
      <div class="cnMapNav"><button data-loc-shift="-1" aria-label="上一地点">‹</button><a></a><button data-loc-shift="1" aria-label="下一地点">›</button></div>
     </div>
    </div>
+   ${territory.build(c)}
    <div class="layout">
     <aside><div class="margin"><b>${esc(name)}　/　本章目录</b>${nav(c)}</div></aside>
     <div class="copy">
@@ -86,6 +89,7 @@ window.countryReader=function({books,esc,openPanel,sourceList,pad,list}){
        <div class="cnDate"><small>${pad(n+1)}</small>${esc(s.years)}</div>
        <h2>${esc(s.title)}</h2>
        ${list(s.body,p=>`<p>${cite(p)}</p>`)}
+       ${territory.shortcuts(c,n+1)}
        ${map.links(c.id,n+1)}
        <details class="refs"><summary>本节依据 · ${s.refs.length}</summary>${sourceList(c,s.refs)}</details>
       </section>`)}
