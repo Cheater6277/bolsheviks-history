@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f0e5">
 <title>世界与苏联 · 布尔什维克国际史别册</title>
-<meta name="description" content="从魏玛德国到战时中国，从波斯走廊到列宁格勒，十章追问世界革命、国家安全和普通人的生活如何彼此改变。">
+<meta name="description" content="从魏玛德国到战时中国，从波斯走廊到列宁格勒，十章通史与十二篇国别史追问世界革命、国家安全和普通人的生活如何彼此改变。">
 <link rel="icon" href="assets/star.svg">
 <link rel="stylesheet" href="assets/fonts/index.css">
 <link rel="stylesheet" href="music.css">
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="data/casebook.css">
 <link rel="stylesheet" href="listening.css">
 <link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="data/countries.css">
 </head>
 <body>
 <a class="skip" href="#reading">跳到正文</a>
@@ -42,7 +43,7 @@
     <div class="years">1917 <span></span> 1949</div>
     <p>十月革命后，莫斯科等着德国工人起来革命。几年后，来到苏俄的却有德国军官。一个要改变世界的政权，怎样被世界改变？</p>
     <div class="begin"><a id="start" href="#rapallo">从第一章读起 <span>→</span></a><a href="#contents">浏览十章 ↓</a></div>
-    <a class="mapJump" href="#routes">打开交互地图　↘</a>
+    <div class="countryDoors"><a class="mapJump" href="#countries">国别史 · 十二章　↘</a><a class="mapJump" href="#routes">打开交互地图　↘</a></div>
    </div>
    <figure class="artwork">
     <svg aria-hidden="true" viewBox="0 0 640 530" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -74,13 +75,14 @@
    </figure>
   </div>
  </section>
+ <section id="countries" class="frame" aria-label="国别史"></section>
  <section id="routes">
   <div class="frame">
    <div class="directoryTitle"><h2>外交与革命地图</h2><button data-action="foreword">序言　盟友能说不吗？ ↗</button></div>
    <div id="atlasRoot"></div>
    <details class="mapNotes"><summary>怎样读这张地图</summary>
     <p>拖动地图寻找地点。手机用双指缩放，电脑先点地图再用滚轮，也可以用方向键与加减键。圆点里的数字表示几件事靠得很近，点击可逐一选读。「图中」列出视野里的事件，「事件目录」列出筛选后的全部事件。</p>
-    <p>地图收录 1918 至 1948 年间的 46 件事。时间轴每格一件，日期保留到资料能确定的年、月或日。圆点标出相关城市或地区，虚线表示两段故事可以接读。底图只绘自然地貌，未还原历史国界或行军路线。</p>
+    <p>专题史地图收录 1918 至 1948 年间的 46 件事。国别史各章另有地点地图，年代筛选按小节的起始年份。时间轴每格一件，日期保留到资料能确定的年、月或日。圆点标出相关城市或地区，虚线表示两段故事可以接读。底图只绘自然地貌，未还原历史国界或行军路线。</p>
     <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/" target="_blank" rel="noopener noreferrer">底图数据　Natural Earth 1:50m ↗</a>
    </details>
    <div class="archiveHeading"><h3>十城史料</h3><a href="#contents">全册目录 ↓</a></div>
@@ -92,7 +94,7 @@
   </div>
  </section>
  <section class="frame" id="contents">
-  <div class="directoryTitle"><h2>全册目录</h2><span>十章　/　五十六节</span></div>
+  <div class="directoryTitle"><h2>专题目录</h2><a href="#countries">国别史 · 十二章 ↑</a></div>
   <div id="shelves" aria-label="按专题筛选"></div>
   <ol id="chapters"></ol>
   <div class="sister"><a href="people.html">时代人物志　↗</a><a href="index.html#sound">声音档案　↗</a><a href="index.html#guide">四卷总论　↗</a></div>
@@ -138,6 +140,12 @@
 <script src="data/coastline.js"></script>
 <script src="data/diplomatic-stories.js"></script>
 <script src="data/map-reader.js"></script>
+<script src="data/countries-dnieper.js"></script>
+<script src="data/countries-parties.js"></script>
+<script src="data/countries-west.js"></script>
+<script src="data/countries-baltic.js"></script>
+<script src="data/countries-straits.js"></script>
+<script src="data/countries-reader.js"></script>
 <script src="world.js"></script>
 </body>
 </html>

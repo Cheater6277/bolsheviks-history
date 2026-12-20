@@ -179,7 +179,7 @@
     const path=location.pathname,hash=location.hash.slice(1).split(/[/?]/)
     if(path.endsWith('world.html')){
       const chapter=window.ATLAS?.find(c=>c.id===hash[0])
-      const which=chapter?.id||'book'
+      const which=chapter?.id||({'country-china':'china-japan','country-germany':'rapallo','country-usa':'united-states','country-turkey':'iran-middle-east'})[hash[0]]||'book'
       const pick=which==='china-japan'?'great-wall':['rapallo','fascism-spain','collective-security'].includes(which)?'front':
         ['united-states','central-asia','iran-middle-east'].includes(which)?'youth':'bella'
       return ['world/'+which,'国际',pick]
@@ -376,15 +376,15 @@
         const part=await caches.has(bucket)
         const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
         const old=done&&done.headers.get('X-Reader-Mix')!=='5'
-        const missingMaps=done&&!(await caches.match(base+'data/operations-view.js',{cacheName:bucket}))
+        const missingCountries=done&&!(await caches.match(base+'data/countries-reader.js',{cacheName:bucket}))
         if(!saveLocal.disabled){
           status(!!done,part)
           if(old){
             label.textContent='更新离线版'
             msg.textContent='此设备仍保存着旧版录音。联网更新后即可离线收听手风琴版。'
-          }else if(missingMaps){
+          }else if(missingCountries){
             label.textContent='更新离线版'
-            msg.textContent='战役地图已增加分日战线和部队档案。请联网更新一次，之后即可断网查阅。'
+            msg.textContent='国际史别册新增十二篇国别史和配套地图。请联网更新一次，之后即可断网查阅。'
           }
         }
       }catch{msg.textContent='无法读取浏览器存储，可下载 ZIP。'}

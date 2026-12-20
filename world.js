@@ -41,7 +41,11 @@ const row=(c,i)=>`<li><a href="#${c.id}">
  <span aria-hidden="true" class="arrow">↗</span></a></li>`
 $('#chapters').innerHTML=list(books,row)
 const records=window.WORLD_CASES
-const mapReader=window.historyMap({books,esc,sourceList})
+const countryReader=window.countryReader({books,esc,openPanel,sourceList,pad,list})
+const {countries,places}=countryReader
+const library=[...books,...countries]
+const mapReader=window.historyMap({books,esc,sourceList,countries,places})
+$('#countries').innerHTML=countryReader.directory()
 const shelves=[['全册',books],['革命与政党',[0,2,3,6]],['边界与民族',[1,7,8]],['外交与战争',[0,1,3,4,5,6,8]],['劳动与生活',[5,6,7,9]]]
 $('#shelves').innerHTML=list(shelves,([title],i)=>`<button data-shelf="${i}" aria-pressed="${!i}">${title}</button>`)
 function chooseShelf(index){
@@ -83,11 +87,12 @@ function photoLine(c,img){
 function sourceList(c,ids){
  return list(ids,n=>{
    const [label,url,note]=c.sources[n-1]
-   return `<div class="reference"><span>${pad(n)}</span><div>${external(url,label)}<p>${esc(note)}</p></div></div>`
+   return `<div class="reference"><span>${pad(n)}</span><div>${external(url,label)}${note?`<p>${esc(note)}</p>`:''}</div></div>`
  })
 }
 const localLink=(c,id,title)=>`<a href="#${c.id}/${id}">${esc(title)}</a>`
 function sectionsNav(c){
+ if(c.country)return countryReader.nav(c)
  return `<nav class="localNav" aria-label="本章小节">${list(c.sections,(s,i)=>localLink(c,i+1,s.title))}${window.historyCases.extra(c.id)?localLink(c,'peoples',window.historyCases.extra(c.id).title):''}${localLink(c,'scene','交互图解')}${localLink(c,'sound','原声与选听')}${localLink(c,'document','史料细读')}${localLink(c,'voices','两份材料对读')}${localLink(c,'sources','出处与延伸阅读')}</nav>`
 }
 function related(c){
@@ -97,6 +102,7 @@ function related(c){
  })
 }
 function article(c){
+ if(c.country)return countryReader.article(c,mapReader)
  const i=books.indexOf(c),next=books[i+1],prev=books[i-1]
  const length=[c.lead,...c.sections.flatMap(s=>s.paragraphs),c.closing,...(window.historyCases.extra(c.id)?.paragraphs||[]),...records[c.id].paragraphs].join('').length
  return `<article class="reader frame">
@@ -112,6 +118,7 @@ function article(c){
    <div class="copy">
     <div class="chapterKeys"><button data-annotations hidden>本章注解</button><a href="${next?'#'+next.id:'#book'}">${next?'下一章':'别册首页'} →</a></div>
     ${mapReader.opening(c.id)}
+    ${countryReader.related(c)}
     <p class="lede">${esc(c.lead)}</p>
     ${list(c.sections,(s,j)=>`<section data-part="${j+1}">
      <h2><small>${pad(j+1)}</small>${esc(s.title)}</h2>
@@ -167,6 +174,7 @@ function search(value){
    if(!term)break
   }
  }
+ hits.unshift(...countryReader.search(term))
  if(term)hits.push(...mapReader.matches(term))
  $('#count').textContent=term?'找到 '+hits.length+' 处相关内容':'按章浏览'
  $('#results').innerHTML=hits.join('')
@@ -179,7 +187,9 @@ function settings(){
 }
 function menu(){
  openPanel('阅读目录',`${active?`<h3>${esc(active.title)}</h3>${sectionsNav(active)}`:''}
- <div class="menuList"><a href="#routes">外交与革命地图</a><a href="#contents">全册目录</a>
+ <div class="menuList"><a href="#countries">国别史 · 十二章</a>
+ ${countryReader.menu(active)}
+ <a href="#routes">外交与革命地图</a><a href="#contents">专题史 · 十章</a>
  ${list(books,(c,i)=>`<a href="#${c.id}" ${c===active?'aria-current="page"':''}>${pad(i+1)}　${esc(c.title)}</a>`)}
  <a href="people.html">时代人物志 ↗</a><a href="index.html#guide">返回四卷主线 ↗</a></div>`)
  window.readerLayout.markMenu(panel,$('.margin .here'))
@@ -259,7 +269,8 @@ function locate(hash){
   }
   if(part)target=parts.find(el=>el.dataset.part===part)
   if(target&&part==='sources')target.querySelector('details').open=true
- }else if(hash==='#contents')target=$('#contents')
+ }else if(hash==='#countries')target=$('#countries')
+ else if(hash==='#contents')target=$('#contents')
  else if(hash.split('/')[0]==='#routes')target=$('#routes')
  if(target)target.scrollIntoView()
  else scrollTo(0,0)
@@ -272,7 +283,7 @@ function remember(){
  save('resume',{id:active.id,n,p:box?(85-box.top)/box.height:0})
 }
 function progress(){
- window.readerLayout.mastProgress(active?'第 '+pad(books.indexOf(active)+1)+' 章':'')
+ window.readerLayout.mastProgress(active?.country?active.name:active?'第 '+pad(books.indexOf(active)+1)+' 章':'')
  if(active){
   const current=parts.filter(el=>el.dataset.part&&el.getBoundingClientRect().top<innerHeight*.38).at(-1)
   document.querySelectorAll('.margin a').forEach(a=>a.classList.toggle('here',a.hash==='#'+active.id+'/'+current?.dataset.part))
@@ -285,13 +296,14 @@ function render(){
  mapReader.close()
  const hash=location.hash
  const id=hash.slice(1).split('/')[0]
- const chapter=books.find(c=>c.id===id)
+ const chapter=library.find(c=>c.id===id)
  if(!history.state?.worldKey)history.replaceState({worldKey:Math.random().toString(36).slice(2)},'')
  currentKey=history.state.worldKey
  const key=currentKey
  if(chapter!==active){
   $('#reading').innerHTML=chapter?article(chapter):''
   window.readingNotes.attach($('#reading'),0,chapter?.id)
+  if(chapter?.country)countryReader.mount(chapter)
   parts=Array.from(document.querySelectorAll('.copy>.lede,.copy>[data-part],.copy>.closing'))
  }
  active=chapter
@@ -302,11 +314,11 @@ function render(){
  if(!active){
   mapReader.load(id==='routes'?hash.split('/')[1]:null)
   const last=read('resume',{})
-  const recent=books.find(b=>b.id===last.id)
+  const recent=library.find(b=>b.id===last.id)
   const link=$('#start')
   if(recent){
    link.href='#'+recent.id+'/resume'
-   link.innerHTML='续读第 '+pad(books.indexOf(recent)+1)+' 章 <span>→</span>'
+   link.innerHTML=recent.country?`续读 · ${esc(recent.name)} <span>→</span>`:'续读第 '+pad(books.indexOf(recent)+1)+' 章 <span>→</span>'
   }
  }
  $('#main').focus({preventScroll:true})
