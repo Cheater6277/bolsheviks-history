@@ -95,3 +95,32 @@
 @media(max-width:520px){.streetContents a{font-size:17px;grid-template-columns:1.65em 1fr 1em}}
 .streetArticle .streetContents small{color:inherit;opacity:.78}
 .result a.streetHit{font-size:14px;padding-top:0;min-height:44px}
+.streetArticle .streetImage,.streetPlate{margin:2em 0}
+.streetArticle .streetImage img{aspect-ratio:1.62;background:#131713}
+.streetImage a{display:block;color:inherit}
+.streetPlate{background:var(--note);color:inherit;padding:clamp(14px,3vw,28px);border-top:2px solid var(--sea);font:400 16px/1.7 system-ui}
+.streetPlate>small{color:var(--sea);letter-spacing:.07em}
+.streetPlate>strong{display:block;font:700 1.3em/1.45 var(--song);margin:.4em 0 .8em}
+.streetPlate svg{display:block;background:#2b4852;width:100%;margin-bottom:10px}
+.streetPlate text{fill:#122422;stroke:#f8f4e7;stroke-width:3;paint-order:stroke;font:700 12px system-ui}
+.streetBeacon{fill:#b33528;stroke:#fef1df;stroke-width:2}
+.streetPlate button{font:600 15px system-ui;border:1px solid var(--rule);margin:3px 5px 5px 0;padding:8px 12px;min-height:44px}
+.streetPlate button[aria-pressed=true]{color:var(--note);background:var(--sea)}
+.streetPlate footer{border-top:1px solid var(--rule);padding:10px 0 0;margin-top:10px;opacity:.86;font-size:14px;line-height:1.7;text-align:left}
+.streetPlate [aria-live]{min-height:3.4em;margin-top:8px}
+.streetBars{display:grid;gap:13px;margin:20px 0;font-size:14px}
+.streetBars>div{display:grid;grid-template-columns:6.2em 1fr 4em;align-items:center;gap:8px}
+.streetBars i{display:block;height:13px;width:var(--w);min-width:2px;background:var(--sea);transform-origin:left}
+.streetBars output{text-align:right;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ .streetBeacon{transition:cx .38s ease,cy .38s ease}
+ .streetBars i{animation:streetGrow .55s ease-out}
+ @keyframes streetGrow{from{transform:scaleX(.02)}}
+}
+.streetPlate[data-bars="diplomacy6"] .streetBars>div{grid-template-columns:5.2em 1fr 5.3em}
+.streetPlate svg text{font-size:13px}
+.streetArticle .streetOutline{border-block:1px solid var(--rule);font:500 15px/1.6 system-ui;margin:16px 0 24px}
+.streetOutline summary,.streetOutline button{padding:12px 0;min-height:46px;color:var(--sea)}
+.streetOutline button{display:block;width:100%;text-align:left;border-top:1px solid var(--rule);color:inherit}
+.streetOutline button:hover{color:var(--sea)}
+.streetArticle .prose h3{scroll-margin-top:90px}

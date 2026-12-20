@@ -85,7 +85,7 @@
   const toc=b.sections.map((s,j)=>`<a href="${link(j)}"><span>${pad(j+1)}</span><div>${esc(s.title)}<small>${esc(s.date)}　·　约 ${Math.ceil(s.body.join('').length/280)} 分钟</small></div>↘</a>`).join('')
   const chapter=(s,j)=>`<section class="prose" data-street-part="${s.anchor||j+1}">
     <span><a href="${link(j)}" aria-label="第 ${j+1} 章链接">第 ${pad(j+1)} 章</a>　/　${esc(s.date)}</span>
-    <h2>${esc(s.title)}</h2>${s.body.map(p=>p.startsWith('## ')?'<h3>'+esc(p.slice(3))+'</h3>':'<p>'+esc(p)+'</p>').join('')}
+    <h2>${esc(s.title)}</h2>${streetPlates.content(b,s,j)}
     ${extra(b,s.anchor||j+1)}${sources(b,s)}
     <nav class="streetTurn">${j?`<a href="${link(j-1)}">← 上章</a>`:'<a href="#society">← 书架</a>'}<button data-action="sections">本册目录</button>${j+1<b.sections.length?`<a href="${link(j+1)}">下章 →</a>`:`<a href="${url(next)}">下册 →</a>`}</nav>
    </section>`
@@ -96,7 +96,7 @@
     <p class="lead">${esc(b.lead)}</p>
     <figure><a href="${nodeUrl(pic)}"><img src="${pic.src}" alt="${esc(pic.title)}"><figcaption>资料图　/　${esc(pic.title)}　${esc(pic.date)}　↗</figcaption></a></figure>
     <nav class="streetContents" aria-label="本册目录"><b>本册目录</b>${toc}</nav>
-    ${b.sections.map(chapter).join('')}
+    ${streetPlates.land(b)}${b.sections.map(chapter).join('')}
     <section class="streetBack"><h2>回到主线</h2>${b.traces.slice().sort((x,y)=>x.chapter-y.chapter).map(t=>{const c=chapterEntry(t.chapter);return `<a href="${nodeUrl(c)}/street-${id}">第 ${pad(c.id)} 章　${esc(c.title)}　↗</a>`}).join('')}</section>
     <section class="streetBack"><h2>接着读</h2>${[...new Set([other,next])].filter(Boolean).map(j=>`<a href="${url(j)}"><span>${j===other?'对读':'下一册'}　/　${j.name}</span>${esc(j.title)} →</a>`).join('')}<a href="#society">全部专题 →</a></section>
    </div></article><div id="progress"></div>`

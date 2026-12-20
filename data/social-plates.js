@@ -1,0 +1,112 @@
+// 章内图版。编号是分册中的阅读顺序，和旧链接分开维护。
+;window.streetPlates=(()=>{
+ const photos={
+ science:'v2-exhibition v2-sow v4-water',tax:'peasant v2-market v4-bread',industry:'kalganov v3-tractor v3-miner v4-factory',agriculture:'v2-fruit v3-forced v3-odessa v3-wagon',food:'v2-market v2-cooperative v3-queue v4-bread',
+ navy:'east - v4-lake',army:'trench white v4-moscow v4-armour v4-berlin',air:'- - v4-border v4-factory',mobilization:'speech v4-volunteer v4-nurse v4-sign',refugees:'trench rail famine v4-minsk',party:'congress v2-leadership v3-leaders v3-list',justice:'soviet v3-wagon v3-troika v4-factory',civil:'v2-union v3-canal v3-constitution v4-exile',intel:'patrol v3-order v4-radio v4-berlin',language:'union v3-steppe - v4-exile',women:'protest puti v3-tent v3-weaver v4-factory',
+ diplomacy:'brest v2-construction v3-protocol v4-convoy v4-captive v4-map v4-berlin',school:'v2-books v2-literacy v3-exile v3-tent v4-factory',ideology:'rail v2-congress v3-miner v3-cell v4-nurse v4-surrender',comintern:'v2-trotsky v2-canton - v3-sign v4-partisan v4-berlin',cinema:'v2-cooperative - red v3-paris v4-march',housing:'barricades v2-workers v4-volunteer v4-water v4-lake v4-factory'}
+ const prints={
+  diplomacy4:['iran','1943 · 伊朗装配场的援苏卡车','尼克·帕里诺摄。馆藏没有注明城镇，不能据此认定是安迪梅什克厂。','https://commons.wikimedia.org/wiki/File%3AAssembling_American_trucks_destined_for_Russia_somewhere_in_Iran%2C_1943_%2824502108514%29.jpg','为免把运输'],
+  diplomacy7:['berlin','1948 · 在滕珀尔霍夫机场附近看 C-54 降落的孩子','亨利·里斯，美国空军。美国国会图书馆 CPH 3c36389。','https://commons.wikimedia.org/wiki/File:C-54_landing_at_Tempelhof.jpg','德国占领区的货币改革']
+ }
+ const charts={
+ 'diplomacy6':['返苏人员的登记去向 · 1946 年三月一日','人',[['登记回家',2427906],['征入军队',801152],['劳动营队',608095],['交内务机关',272867],['中转及留用',89468]],'据泽姆斯科夫表 5。共 4,199,488 人。首项含部分特别安置者，交内务机关不等于已判刑。'],
+ 'school2':['雅罗斯拉夫尔省扫盲学校','所',[['1924 年初',130],['1925 年初',328]],'省档案馆按两年年初统计。后来的 85 所指计划长期保留的教学点，口径不同。'],
+ 'school3':['科米彼尔米亚克专区准备怎样分粮','普特',[['粮贷总额',27000],['拟拨学校',600]],'档案第 308 件。校餐拨粮决定已撤销，第二项约为 9.8 吨，不能当作实发量。'],
+ 'school5':['坦波夫“共青团员”厂晚校 · 1943 至 1944','人',[['开学时',72],['学年末',18]],'厂校两个时点的登记数。全州完成学习的 174 人另计。'],
+ 'school6':['坦波夫州农村青年晚校 · 1944 至 1945','人',[['秋季登记',2769],['冬末在学',4779],['年末在学',2353],['春考通过',713]],'前三项是不同时间在册人数，学年中还有人入学。末项为通过人数，相对秋季人数的比例不是考试及格率。'],
+ 'credit':['1926 年三亿马克的风险分担','百万马克',[['中央政府',105],['各邦政府',75],['供货人',120]],'按阿赫塔姆江所列 35%、25%、40% 折算。政府承担的两项合计六成，不等于已支付款项。'],
+ 'tax1':['沃罗涅日省地方自治机关收入 · 1913','千卢布',[['不动产',5869],['补助及偿还',2925],['许可证',50],['其他收入',420]],'合计 9,264 千卢布。其他收入为总额扣除图中前三项所得。地方自治机关与市政府分账。'],
+ 'tax3':['围城中的列宁格勒 · 1943','百万卢布',[['市财政收入',1100],['市财政支出',953],['其中医疗卫生',254]],'医疗卫生已包含于支出，按 26.7% 折算。数值为约数，预算余额无法直接折算成药品。'],
+ 'agriculture2':['国家征购粮食','万吨',[['1928',1080],['1929',1610],['1930',2210]],'含境内供应和储备等用途。征购总量中只有一部分运往国外。'],
+ 'agriculture3':['苏联粮食出口量','万吨',[['1931',520],['1932',173],['1933',168]],'外贸统计约数。出口下降与饥荒加深同时发生，不能据此推算某个村庄手里的余粮。'],
+ 'agriculture4':['战争前后的全苏粮食收成','万吨',[['1940',9550],['1945',4730],['1946',3960]],'三个年份为抽样比较，间隔不等。收成中尚未扣除种子、损耗和外调。'],
+ 'army2':['夏坚科报告中的干部离册 · 1938','人',[['离册总数',16362],['其中政治工作',3282]],'政治工作人员包含在总数内。统计范围不含空军，不能从人事异动直接读出处决数。'],
+ 'air2':['利佩茨克基地 · 至 1933 年','人',[['战斗机飞行员',120],['观察员',100]],'据德国联邦档案馆估计的累计培养人数。两个专业的在校时长和飞行时数可能不同。'],
+ 'diplomacy2':['1933 年二月过渡信贷','百万帝国马克',[['第一笔',90],['第二笔',50]],'两笔合计一亿四千万，期限十四个月。这是带担保和用途限制的信贷。'],
+ 'cinema6':['外国影片发行净收入指标 · 1948—1949','百万卢布',[['国家指标',750],['其中工会渠道',250]],'两年合计最低目标，含工会电影网承担的部分。文件没有给出最终票房结算。']
+ }
+ const points={
+ 莫斯科:[37.62,55.75],列宁格勒:[30.32,59.94],渥太华:[-75.7,45.42],柏林:[13.4,52.52],利佩茨克:[39.6,52.61],喀山:[49.12,55.8],库尔斯克:[36.19,51.73],明斯克:[27.57,53.9],华沙:[21.01,52.23],维尔纳:[25.28,54.69],利沃夫:[24,49.84],巴黎:[2.35,48.86],伦敦:[-.12,51.5],拉帕洛:[9.23,44.35],布列斯特:[23.69,52.1],沃罗涅日:[39.2,51.66],哈尔科夫:[36.23,49.99],底特律:[-83.05,42.33],雅尔塔:[34.16,44.5],日内瓦:[6.14,46.2],贝尔格莱德:[20.46,44.81],摩尔曼斯克:[33.08,68.97],阿尔汉格尔斯克:[40.54,64.54],雅罗斯拉夫尔:[39.89,57.63],丘帕:[33.05,66.27],奔萨:[45,53.2],萨马拉:[50.1,53.2],乌拉尔斯克:[51.37,51.23],罗加乔夫:[30.05,53.09],博布鲁伊斯克:[29.23,53.14],斯大林格勒:[44.51,48.71],苏梅:[34.8,50.91],拉多加湖:[31.5,60.8]
+ }
+ const maps={
+ diplomacy1:['谁能发旅行证件','布列斯特|1918 · 和约把战俘归还列为国家义务。','日内瓦|1922 · 国际联盟推动俄国难民身份证件。','拉帕洛|1922 · 缔约国另行解决彼此承认问题。'],
+ diplomacy3:['过境许可的三处关口','莫斯科|1939 年八月，军事代表询问苏军从哪里进入战场。','维尔纳|苏方提出的北部通道，今维尔纽斯。','利沃夫|南部通道，当时两地均在波兰境内。','华沙|波兰政府不愿接受过境安排。两条通道都停留在谈判中。'],
+ diplomacy4:['北极航线的决定与接收','伦敦|海军部判断水面舰艇威胁，向护航部队下达指令。','摩尔曼斯克|科拉湾的不冻港，接收盟国援助的北方港口之一。','阿尔汉格尔斯克|白海港口，PQ 17 的目的地。船只抵达后还要卸载转运。'],
+ diplomacy7:['战后谈判的距离','雅尔塔|1945 · 盟国商议战后德国的占领安排。','柏林|1948 · 西方占领区依靠空运补给。','莫斯科|苏联的谈判授权涉及交通与德国货币问题。'],
+ intel2:['一份警报怎样抵达领导层','柏林|不同抵抗小组接触经济和航空部门的消息，来源各有局限。','莫斯科|驻外站汇报后，还要经过机关筛选，再由负责人呈报。'],
+ intel4:['盟国之间的信任危机','渥太华|1945 · 古琴科先走进报社，加拿大政府随后给予庇护。','莫斯科|1947 · 对外情报机构尝试合并。两地的事件没有简单的直接因果关系。'],
+ army5:['白俄罗斯第一方面军的作战空间','罗加乔夫|靠近第聂伯河，第 3、第 48 集团军从这一带出发。','博布鲁伊斯克|两路突击争取在该地周边完成合围。','明斯克|更大范围内各方面军的协同目标。'],
+ air2:['德苏航空合作的地理条件','柏林|德国军方需要在境外延续军用航空训练。','莫斯科|1925 · 双方约定合作条件。','利佩茨克|训练和试验实际展开的基地，后勤人员也要长期在此生活。'],
+ navy3:['拉多加湖与围城','列宁格勒|城市需要食物，伤员和平民还要撤离。','拉多加湖|夏季船运与冬季冰上交通都要面对季节转换时的中断。'],
+ tax3:['围城预算的审批','列宁格勒|财政人员编制预算，战时需要把文件带出围城。','莫斯科|预算在中央报批。文件能送达，实际物资却未必能同步进城。'],
+ industry1:['合同两端','底特律|福特的工厂提供图纸、设备和学习现场。','莫斯科|苏方要把订货、翻译、人员训练和工厂建设组织起来。'],
+ agriculture3:['两地的粮食账','哈尔科夫|战前乌克兰共和国首府。市场与家庭记录能显示获得口粮的门槛。','莫斯科|全国征购、出口数据采用另一种尺度，无法直接代替一户的食物账。'],
+ school6:['三段学制的地理跨度','雅罗斯拉夫尔|1920 · 地方扫盲点，先解决成人识字。','丘帕|1944 · 区执委会决定为农村青年开晚班。','奔萨|1949 · 州执委会安排普及七年教育。'],
+ cinema1:['影像和放映的组织者','莫斯科|1919 · 教育人民委员部接管电影业。','萨马拉|1926 · 流动放映队依靠基层消费合作社召集观众。'],
+ comintern6:['国际机构与地方党','莫斯科|1943 · 共产国际执委会主席团提出解散。','贝尔格莱德|1947 · 新成立的情报局最初设在这里，次年即与东道主发生决裂。'],
+ housing4:['撤离时的交接','列宁格勒|离城儿童原来的家庭地址记在城内的住户登记簿。','拉多加湖|水陆转运后改乘列车，生病离队的孩子可能从此与原来同行的人失散。']
+ }
+
+ const key=(b,j)=>b.id+(j+1)
+ function chart(id){
+  const [title,unit,rows,note]=charts[id],max=Math.max(...rows.map(r=>r[1]))
+  return `<aside class="streetPlate" data-bars="${id}"><small>数字档案　/　${unit}</small><strong>${title}</strong><div class="streetBars">${rows.map(([name,value])=>`<div><b>${name}</b><i style="--w:${100*value/max}%"></i><output>${value.toLocaleString('zh-CN')}</output></div>`).join('')}</div><button data-ratio aria-pressed="false">按首项比例比较</button><footer>${note}</footer></aside>`
+ }
+ function map(id){
+  const [title,...steps]=maps[id],names=steps.map(s=>s.split('|')[0]),coords=names.map(n=>points[n]),xs=coords.map(c=>c[0]),ys=coords.map(c=>-c[1])
+  const center=a=>(Math.max(...a)+Math.min(...a))/2,span=a=>Math.max(...a)-Math.min(...a)
+  const cx=center(xs),cy=center(ys),h=Math.max(6,span(ys)*1.62,span(xs)*.62),sy=180/h,sx=sy*.63,x=i=>180+(xs[i]-cx)*sx,y=i=>90+(ys[i]-cy)*sy
+  return `<aside class="streetPlate" data-atlas="${id}"><small>地点索引　/　${steps.length} 处</small><strong>${title}</strong><svg viewBox="0 0 360 180" role="img" aria-label="${names.join('、')}的相对位置"><use href="#streetLand" transform="translate(180 90) scale(${sx/100} ${sy/100}) translate(${-100*cx} ${-100*cy})" fill="#adc1af" fill-rule="evenodd"/>${names.map((n,i)=>`<g transform="translate(${x(i)} ${y(i)})"><circle r="4" fill="#223631" stroke="white"/><text text-anchor="middle" y="${id==='army5'&&i===1?-12:y(i)>92?19:-10}">${n}</text></g>`).join('')}<circle class="streetBeacon" cx="${x(0)}" cy="${y(0)}" r="6"/></svg><div>${names.map((n,i)=>`<button data-place="${i}" aria-pressed="${i===0}">${n}</button>`).join('')}</div><div aria-live="polite">${steps[0].split('|')[1]}</div><footer>点地名切换视角。仅示相对位置，不标历史国界与行军路线。海岸线取自 Natural Earth。</footer></aside>`
+ }
+ function plate(b,j){
+  const id=key(b,j),image=photos[b.id].split(' ')[j],pic=image&&image!=='-'?findEntry('photo',image):null
+  if(maps[id]&&charts[id])return [map(id),chart(id)]
+  if(id==='diplomacy6')return ['',chart(id)]
+  if(id==='diplomacy2')return [chart('credit'),chart(id)]
+  return [pic?`<figure class="streetImage"><a href="${nodeUrl(pic)}"><img loading="lazy" src="${pic.src}" alt="${esc(pic.title)}"><figcaption>时代资料　/　${esc(pic.title)}　·　${esc(pic.date)}　查图源 ↗</figcaption></a></figure>`:'',maps[id]?map(id):charts[id]?chart(id):'']
+ }
+ const idForConvoy=(b,j,p)=>b.id==='diplomacy'&&j===3&&p.startsWith('另一张照片里')
+ function content(b,s,j){
+  const print=prints[key(b,j)]
+  const pars=s.body,media=plate(b,j),breaks=pars.map((p,i)=>p.startsWith('## ')?i:-1).filter(i=>i>=0)
+  const position=q=>{
+   const i=Math.max(1,Math.round(pars.length*q))
+   return pars[i-1].startsWith('## ')?i-1:i
+  }
+  const jumps=breaks.length<2?'':`<details class="streetOutline"><summary>章内导航　·　${breaks.length} 节</summary>${breaks.map((i,n)=>`<button data-subhead="${n}">${String(n+1).padStart(2,'0')}　${esc(pars[i].slice(3))}</button>`).join('')}</details>`
+  return jumps+pars.map((p,i)=>{
+   const heading=breaks.indexOf(i)
+   const node=heading>=0?`<h3>${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`
+   const image=print&&p.startsWith(print[4])?`<figure class="streetImage"><a href="${esc(print[3])}" target="_blank" rel="noopener noreferrer"><img src="assets/social-${print[0]}.jpg" loading="lazy" alt="${print[1]}"><figcaption>${print[1]}　/　${print[2]}　公有领域 · 图源 ↗</figcaption></a></figure>`:''
+   const convoy=idForConvoy(b,j,p)?'<figure class="streetImage"><a href="volume-4.html#trail/whitepaint"><img loading="lazy" src="assets/sides/whitepaint.jpg" alt="船员给船身刷上白漆"><figcaption>1942 年七月　/　霍华德·卡拉韦摄，美国海军 NH 61807。查看原图与三封电文 ↗</figcaption></a></figure>':''
+   return convoy+image+(i===position(.34)?media[0]:'')+(i===position(.68)?media[1]:'')+node
+  }).join('')
+ }
+ function land(b){
+  return b.sections.some((s,j)=>maps[key(b,j)])?`<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><path id="streetLand" d="${window.MAP_COASTLINE}"/></defs></svg>`:''
+ }
+ if(typeof document!=='undefined')document.addEventListener('click',event=>{
+  const jump=event.target.closest('[data-subhead]')
+  if(jump){
+   const target=jump.closest('[data-street-part]').querySelectorAll('h3')[+jump.dataset.subhead]
+   jump.closest('details').open=false
+   if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()}
+   return
+  }
+  const btn=event.target.closest('[data-place],[data-ratio]')
+  if(!btn)return
+  const el=btn.closest('.streetPlate')
+  if(el.dataset.bars){
+   const rows=charts[el.dataset.bars][2],rel=btn.getAttribute('aria-pressed')!=='true'
+   btn.setAttribute('aria-pressed',String(rel))
+   btn.textContent=rel?'显示原数':'按首项比例比较'
+   el.querySelectorAll('output').forEach((v,i)=>v.textContent=rel?(rows[i][1]/rows[0][1]*100).toFixed(1)+'%':rows[i][1].toLocaleString('zh-CN'))
+  }else{
+   const i=+btn.dataset.place,spot=el.querySelectorAll('g')[i].transform.baseVal[0].matrix,marker=el.querySelector('.streetBeacon')
+   marker.setAttribute('cx',spot.e);marker.setAttribute('cy',spot.f)
+   el.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===btn)))
+   el.querySelector('[aria-live]').textContent=maps[el.dataset.atlas][i+1].split('|')[1]
+  }
+ })
+ return {content,land}
+})()
