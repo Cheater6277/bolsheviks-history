@@ -29,21 +29,70 @@ function argumentHome(){
  return `<section class="wrap coreArgument"><div class="coreEyebrow">本卷论题 · ${years}</div><h2>${v.title}</h2><p class="coreThesis">${v.thesis}</p><p>${v.turn}</p><div class="coreActions"><a href="#guide">先读四卷总论 ${icon('next',17)}</a><a href="#chapter/${current.first}">进入本卷第一章 ${icon('next',17)}</a></div></section>`
 }
 function secondaryGateways(){
- return `<section class="wrap secondaryGateways"><div><small>国际史别册 · 1917 — 1949</small><h2><a href="world.html">世界与苏联 ${icon('open',22)}</a></h2><p>从魏玛共和国的飞行员到哈尔滨的铁路工人。十章读懂国际关系如何改变一场革命。</p></div><nav><a href="world.html">进入别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a></nav></section>`
+ return `<section class="wrap secondaryGateways"><div><small>国际史别册 · 1917 — 1949</small><h2><a href="world.html">世界与苏联 ${icon('open',22)}</a></h2><p>从德国秘密航空学校到苏联援华航线，追寻苏联与邻国的相互影响。</p></div><nav><a href="world.html">进入别册 ${icon('next',17)}</a><a href="#sound">声音档案 ${icon('music',17)}</a><a href="#explore">生活与支线 ${icon('fork',17)}</a><a href="#events">关键事件 ${icon('calendar',17)}</a><a href="#people">历史人物 ${icon('people',17)}</a><a href="#essays">思想专题 ${icon('idea',17)}</a><a href="#archive">原始文献 ${icon('book',17)}</a><a href="#archive/photos">图像档案 ${icon('photo',17)}</a></nav></section>`
+}
+function paperTrail(ch,part){
+ const t=window.PAPER_TRAILS[ch]
+ if(!t||t.part!==part)return ''
+ const page=(i)=>{
+  const [,title,copy,source,url]=t.items[i]
+  const jump=url?ext(url,source):`<a class="ext" href="#event/${source}">查看事件与出处 ${icon('next',16)}</a>`
+  return `<div data-sheet="${i}" ${i?'hidden':''}><h3>${title}</h3><p>${copy}</p>${jump}</div>`
+ }
+ return `<details class="paperTrail"><summary><span><small>档案对读　/　${t.date}</small><strong>${t.title}</strong></span>${icon('down',19)}</summary>
+ <div role="group" aria-label="按日期查看文件">${join(t.items,([date],i)=>`<button aria-pressed="${i===0}" data-leaf="${i}">${date}</button>`)}</div>
+ <div aria-live="polite">${join(t.items,(_,i)=>page(i))}</div></details>`
 }
 function coreGuide(){
  const a=window.CORE_ARGUMENT
- return `<article class="wrap coreGuide">${introTop('四卷总论')}<h1>${a.title}</h1><p class="coreDek">${a.dek}</p><p class="coreLead">${a.lead}</p><div class="propositionList">${join(a.propositions,([title,text],i)=>`<section><span>${pad(i+1)}</span><div><h2>${title}</h2><p>${text}</p></div></section>`)}</div><aside class="methodNote"><small>阅读方法</small><p>${a.method}</p></aside><div class="volumeArguments">${join(volumes,v=>{const x=window.VOLUME_ARGUMENTS[v.no];return `<a href="${dest(v.no)}"><small>第${numeral[v.no]}卷 · ${v.period}</small><h2>${x.title}</h2><p>${x.thesis}</p><strong>进入本卷 ${icon('open',16)}</strong></a>`})}</div></article>`
+ const cases=[2,4,7,15,19,31]
+ return `<article class="wrap coreGuide">${introTop('四卷总论')}
+ <h1>${a.title}</h1><p class="coreDek">${a.dek}</p><p class="coreLead">${a.lead}</p>
+ <a href="#research" class="studyLink">史学与文献　·　四组对读 ${icon("next",18)}</a>
+ <div class="propositionList">${join(a.propositions,([title,text],i)=>`<section><span>${pad(i+1)}</span><div><h2>${title}</h2><p>${text}</p>${sceneLink(cases[i])}</div></section>`)}</div>
+ <section class="prose reckoning"><h2>革命留下了哪些可以继承的经验</h2>
+ <p>早年《火星报》要求一家工厂的通讯员向别处的工人解释本地的斗争。到了 1937 年，织工维诺格拉多娃还能在《真理报》上追究纱线和机修的问题，却抱怨厂里不肯把熟悉故障的工人召集起来。两张报纸之间隔着一次革命。把知识从车间送到全国的能力有了长足进步，组织一次本厂讨论竟成了更困难的事。</p>
+ <p>从列宁的实践里，可以分别继承两件事。平时要给处境不同的人留下彼此联络、把争论带到本地以外的办法。到了危急时刻，还要敢于承认自己预期的援军没有来，改变原定的纲领和部署。布列斯特的争论之所以值得反复读，也因为主张革命战争、拒签和约和立即签字的三种意见，都曾经有机会争取多数。</p>
+ <p>困难在于，临时放弃一项政策，与夺走别人要求改变政策的能力，后果很不一样。1928 年已有地方干部写信反对把不肯卖粮的农户当作投机犯。1933 年也有人把饥饿和外逃的情形报告中央。批评这些政策，无须要求当事人预知几十年后的结局。只要承认同时代的异议也属于当时已经具备的知识，便得追究谁读到了警告、谁有权改变决定、谁被迫承受等待的代价。</p>
+ ${sceneLink(22)}</section>
+ <aside class="methodNote"><small>阅读方法</small><p>${a.method}</p></aside>
+ <div class="volumeArguments">${join(volumes,v=>{const x=window.VOLUME_ARGUMENTS[v.no];return `<a href="${dest(v.no)}"><small>第${numeral[v.no]}卷 · ${v.period}</small><h2>${x.title}</h2><p>${x.thesis}</p><strong>进入本卷 ${icon('open',16)}</strong></a>`})}</div></article><div id="progress"></div>`
 }
 function worldLinks(chapter){
  const items=window.WORLD_DOSSIERS.filter(d=>d.chapters.includes(chapter))
  if(!items.length)return ''
  return `<details class="sources"><summary>世界与苏联 · 相关章节 ${items.length} ${icon('down',16)}</summary>${join(items,t=>`<a class="inlineLink" href="world.html#${t.id}"><span>别册 ${pad(t.order)}</span>${t.title}${icon('open',17)}</a>`)}</details>`
 }
+function bibliography(detail){
+ const studies=window.RESEARCH_READINGS
+ const i=Number(detail)-1
+ const selected=Number.isInteger(i)&&studies[i]
+ const jump=j=>'<a class="studyLink" href="#research/'+(j+1)+'"><small>'+pad(j+1)+'</small><span>'+studies[j].title+'</span>'+icon('next',18)+'</a>'
+ return `<article class="wrap coreGuide studyGuide">${introTop('史学与文献')}<h1>${selected?selected.title:'四组史料与研究对读'}</h1>
+ ${selected?`<p class="coreDek">${selected.book}</p><section class="prose">${join(selected.body,p=>'<p>'+p+'</p>')}</section>
+ <div class="references"><h3>版本与出处</h3>${join(selected.refs,([label,url])=>ext(url,label))}</div>
+ <section class="related">${headLine('回到历史现场')}${join(selected.chapters,sceneLink)}</section>
+ <a class="studyLink" href="#research">${icon('prev',18)} 查看全部对读</a>`:`
+ <p class="coreLead">在工厂里，政治权力表现为谁可以开除谁。在一支溃退的军队里，权力还取决于撤退的命令能否赶在包围圈合拢以前送到。以下四篇短文从统计表、演说、电报和战役地图出发，讨论历史学家怎样处理同一件事留下的不同证据。</p>
+ ${join(studies,(_,j)=>jump(j))}
+ <aside class="methodNote"><small>关于版本</small><p>书目链接中分别标出出版社简介、摘要、试读与演讲。文中的案例分析由本站撰写，原始文件、研究者的解释与编者的推论分别交代。俄文译文与原文可在各卷的文献档案中对读。</p></aside>`}
+ <a class="studyLink" href="#guide">四卷总论 ${icon('next',18)}</a></article><div id="progress"></div>`
+}
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
- return `<article class="wrap soundArchive">${introTop('独立专题')}<h1>声音档案</h1><p class="coreLead">音乐从首页退到这里。阅读时不自动播放；你可以主动打开本站四首有明确授权或自行编配的录音。红旗歌舞团的商业录音不复制进仓库，以下曲目作为导听，链接到演出团体或文化机构页面。</p><button class="soundOpen" data-action="music">${icon('music',22)} 打开本站唱片机</button><div class="soundList">${join(classics,([cn,ru,note],i)=>`<article><span>${pad(i+1)}</span><div><h2>${cn}</h2><p lang="ru">${ru}</p><p>${note}</p></div></article>`)}</div><aside class="methodNote"><small>版权说明</small><p>曲谱进入公版，不等于具体录音进入公版。本站只把具有明确许可或自行制作的音频作为背景音乐；亚历山德罗夫红旗歌舞团的经典演绎保留为外部导听，避免未经许可重新分发。</p><a class="ext" href="https://redarmychorus.mil.ru/" target="_blank" rel="noopener noreferrer">亚历山德罗夫歌舞团官方网站 ${icon('open',15)}</a></aside></article>`
+ return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从帝俄的颂歌、工人的游行曲，到战时银幕上的俄语合唱。选择一首曲子，可在唱片机里查阅版本、制作说明与出处。按下播放后，回到本卷正文仍可继续听。</p>
+ <button class="soundOpen" data-action="music">${icon('music',22)} 打开唱片机</button>
+ <div id="soundTracks"></div>
+ <h2 class="soundHeading">从民歌到军歌　·　六首延伸导听</h2>
+ <div class="soundList">${join(classics,([cn,ru,note],i)=>`<article><span>${pad(i+1)}</span><div><h2>${cn}</h2><p lang="ru">${ru}</p><p>${note}</p></div></article>`)}</div>
+ <aside class="methodNote"><small>亚历山德罗夫红旗歌舞团</small><p>同一首民歌，独唱和男声合唱的气息、重音、速度常有很大区别。听《伏尔加纤夫歌》时，留意领唱与齐唱如何交接。以上六首供对照选听，本站曲库的演奏与合唱版本另有署名。</p><a class="ext" href="https://redarmychorus.mil.ru/" target="_blank" rel="noopener noreferrer">亚历山德罗夫歌舞团官网 ${icon('open',15)}</a></aside></article>`
 }
+function renderTracks(){
+ const root=document.querySelector('#soundTracks'),tracks=window.historyMusic?.songs
+ if(!root||!tracks)return
+ root.innerHTML=`<h2 class="soundHeading">站内曲库　·　${tracks.length} 首</h2>`+join(tracks,(t,i)=>`<button class="soundTrack" data-listen="${i}" aria-label="在唱片机打开${esc(t.title)}"><i>${pad(i+1)}</i><span><b>${esc(t.title)}</b><em lang="ru">${esc(t.ru)}</em><span>${esc(t.credit)}</span></span><time>${Math.floor(t.length/60)}:${pad(t.length%60)}</time>${icon('music',19)}</button>`)
+}
+window.addEventListener('historymusicready',renderTracks)
 function pathCard(t){
  return `<a class="pathCard" href="#path/${t.id}"><span class="stampArt">${motif(t.motif)}</span><div><small>${t.tag}　 /　跨越四卷</small><h3>${t.title}</h3></div>${icon('next',18)}</a>`
 }
@@ -197,13 +246,16 @@ function relatedTrails(c){
  return `<section class="related">${headLine('沿支线读','<a class="moreLink" href="#explore">全部支线 '+icon('next',17)+'</a>')}<div class="branchCards">${join(near,storyCard)}${join(routes,pathCard)}</div></section>`
 }
 function dossierJump(){
- const targets=$$('.lead,.reading .measure>section,.reading .measure>details,.dossier>.prose,.dossier .clue,.personThread,.tree,.imageDesk,.trailParts>details,.waypoint,.original,.photoText,.pairGrid article,article>.references')
+ const targets=$$('.lead,.reading .measure>section,.reading .measure>details,.dossier>.prose,.dossier .clue,.personThread,.tree,.imageDesk,.trailParts>details,.waypoint,.original,.photoText,.pairGrid article,article>.references,.coreGuide h1,.propositionList section,.reckoning,.coreGuide>.studyLink,.volumeArguments h2')
+ const here=targets.findLastIndex(el=>el.getBoundingClientRect().top<innerHeight*.35)
  const list=targets.map((el,i)=>{
-  const title=el.querySelector('h2,h3,strong')?.textContent||(el.matches('.imageDesk')?'看图中的细节':el.matches('.lead')?'开篇':el.matches('.original')?'原文与译文':el.matches('.personThread')?'跨卷经历':el.matches('.photoText')?'图像说明':'')
-  return title?`<button data-dir="${i}"><small>${pad(i+1)}</small>${esc(title)}${icon('next',17)}</button>`:''
+  const title=el.matches('h1,h2,.studyLink')?el.textContent:el.querySelector('h2,h3,strong')?.textContent||(el.matches('.imageDesk')?'看图中的细节':el.matches('.lead')?'开篇':el.matches('.original')?'原文与译文':el.matches('.personThread')?'跨卷经历':el.matches('.photoText')?'图像说明':'')
+  const serial=el.querySelector('h2[data-serial]')?.dataset.serial
+  return title?`<button data-dir="${i}" ${i===here?'aria-current="true"':''}><small>${serial||($('.reading')?'·':pad(i+1))}</small>${esc(title)}${icon('next',17)}</button>`:''
  })
  showPanel('本页目录',`<div class="jumpList">${list.join('')}</div>${activePage==='home'?'<button data-action="toc" class="outline">本卷全部章节</button>':''}`)
  $$('[data-dir]',panel).forEach(b=>b.onclick=()=>{panel.close();const el=targets[b.dataset.dir];if(el.tagName==='DETAILS')el.open=true;hop(el)})
+ $('.jumpList [aria-current=true]',panel)?.scrollIntoView({block:'nearest'})
 }
 
 function bindIcons(){
@@ -264,7 +316,7 @@ function markChapter(){
  const id=location.hash.split('/')[1]
  if(!get('chapter',id))return
  const mark=closestPassage()
- const ratio=Math.min(100,Math.round(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100))
+ const ratio=Math.round(progressPercent())
  if(mark&&ratio>1)db.save('progress-'+id,{mark,ratio,y:scrollY})
 }
 function resumeTag(id){
@@ -279,10 +331,10 @@ const hop=el=>{
  el.focus({preventScroll:true})
 }
 function renderBar(page,t){
- const dock=$('#readDock'),isRead=!!t||!!$('.comparison')
+ const dock=$('#readDock'),isRead=document.body.classList.contains('inArticle')
  const btn=(key,label,ic,active=false)=>`<button data-action="${key}" class="${active?'on':''}" aria-label="${label}">${icon(ic,21)}${label}</button>`
  const go=(key,label,ic)=>`<a href="#${key}" ${page===key?'aria-current="page"':''}>${icon(ic,21)}${label}</a>`
- const base=t?paths[page]:'archive'
+ const base=t?paths[page]:page==='guide'?'home':page==='research'?'guide':'archive'
  dock.dataset.return=base||'home'
  dock.className=isRead?'readerTools':'landingTools'
  dock.innerHTML=isRead?
@@ -311,9 +363,10 @@ function changeClue(i){
  box.textContent=[d.zh,d.ru,d.note][i]
 }
 function customState(){
- return {pins:$$('.study [data-pin][aria-pressed=true]').map(b=>+b.dataset.pin),piece:$('.specimen')?.dataset.ink,era:$('[data-era][aria-pressed=true]')?.dataset.era,genre:$('[data-genre][aria-pressed=true]')?.dataset.genre,clue:$('[data-clue][aria-pressed=true]')?.dataset.clue}
+ return {leaf:$('[data-leaf][aria-pressed=true]')?.dataset.leaf,pins:$$('.study [data-pin][aria-pressed=true]').map(b=>+b.dataset.pin),piece:$('.specimen')?.dataset.ink,era:$('[data-era][aria-pressed=true]')?.dataset.era,genre:$('[data-genre][aria-pressed=true]')?.dataset.genre,clue:$('[data-clue][aria-pressed=true]')?.dataset.clue}
 }
-function useCustom({era,genre,clue,piece,pins}){
+function useCustom({era,genre,clue,piece,pins,leaf}){
+ if(leaf)$('[data-leaf="'+leaf+'"]')?.click()
  if(pins)$$('.study').forEach((el,i)=>showPin(el,pins[i]??-1))
  if(piece&&$('.specimen'))choosePiece(+piece)
  if(era&&$('#panorama'))changeEra(+era)
@@ -340,6 +393,11 @@ function discoveryClick(e){
   showPanel('查看原图',`<button data-action="toggleZoom" aria-label="切换原始大小"><img src="${img.src}" alt="${esc(img.alt)}"></button>`,'zoom')
  }
  if(d.listen!==undefined)window.historyMusic.open(+d.listen)
+ if(d.leaf!==undefined){
+  const trail=e.target.closest('.paperTrail')
+  $$('[data-leaf]',trail).forEach(b=>b.setAttribute('aria-pressed',b.dataset.leaf===d.leaf))
+  $$('[data-sheet]',trail).forEach(el=>el.hidden=el.dataset.sheet!==d.leaf)
+ }
  if(d.pieceIndex!==undefined)choosePiece(+d.pieceIndex)
  if(d.era!==undefined)changeEra(+d.era)
  if(d.nextEra){changeEra(+d.nextEra);hop($('.stages'))}
@@ -401,6 +459,7 @@ function recallScreen(key){
 }
 function originBody(page,t,detail,a,b){
  if(page==='guide')return coreGuide()
+ if(page==='research')return bibliography(detail)
  if(page==='sound')return soundArchive()
  if(page==='explore')return explore()
  if(page==='path')return pathScreen(t)

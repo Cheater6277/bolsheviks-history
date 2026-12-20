@@ -1,5 +1,20 @@
 window.PHOTOS = [
   {
+    "id": "kalganov",
+    "src": "assets/archive/kalganov.jpg",
+    "title": "兹拉托乌斯特兵工厂，卡尔加诺夫一家三代",
+    "date": "约 1910",
+    "credit": "谢尔盖·普罗库金－戈尔斯基 · 美国国会图书馆，LC-DIG-ppmsc-03952",
+    "rights": "美国国会图书馆标为未发现出版限制。本站采用维基共享资源的公有领域图版，彩色由玻璃底片的分色影像合成。",
+    "url": "https://www.loc.gov/pictures/item/2018679520/",
+    "related": [
+      ["https://commons.wikimedia.org/wiki/File:Sergey_Mikhaylovich_Prokudin-Gorsky_-_A.P._Kalganov_with_son_and_granddaughter,_ca._1910.jpg","维基共享资源图版与许可"],
+      ["https://www.loc.gov/exhibits/empire/work-ru.html","美国国会图书馆俄文展览 · 劳动中的人"],
+      ["https://loc.gov/pictures/resource/prok.00541/","老卡尔加诺夫单人照与工龄题记"]
+    ],
+    "note": "同一组底片中，老卡尔加诺夫的单人像题记称他是工厂旧日的师傅，在职五十五年。三人合影的题名另有一句，儿子和孙女都在兹拉托乌斯特工厂的车间工作。军工生产在乌拉尔形成了跨代延续的工人家庭。看不出三个人是否加入工会、怎样看待沙皇，更无法从这张刻意安排的合影估算全俄有多少世代务工的家庭。"
+  },
+  {
     "id": "trench",
     "src": "assets/archive/trench.jpg",
     "title": "战壕里的俄军士兵",
