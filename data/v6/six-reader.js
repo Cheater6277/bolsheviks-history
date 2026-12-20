@@ -25,8 +25,8 @@ function sixthNotes(){
 }
 function sixthClosing(){
  return `<section class="wrap postTail"><div><small>1914 至今　/　全书终章</small><h2>谁有权代表劳动者</h2>
- <p>1989 年，矿工退出以自己命名的工人大会。回到这座矿井，再读一次列宁对工会的判断，追问自动化节省的时间究竟归谁。</p>
- <a href="#chapter/51">从两封信读起 ${icon('next',20)}</a></div>${poster('v6-plate-51')}</section>`
+ <p>矿工退出了工人大会，又在市委门前选出一名共产党员领导罢工。一个人要怎样获得另一份授权，才有可能反对以自己名义作出的决定？</p>
+ <a href="#chapter/51">从罢工那天读起 ${icon('next',20)}</a></div>${poster('v6-plate-51')}</section>`
 }
 const sixthDesks={
  44:[2,'同一人，三种记录','翻阅埃赫的卷宗',[
@@ -81,3 +81,22 @@ document.addEventListener('click',e=>{
  for(const t of box.querySelectorAll('.deskTabs button'))t.setAttribute('aria-pressed',String(t===b))
  box.querySelector('.deskResult').innerHTML=b.dataset.vote?voteCount(Number(b.dataset.vote)):deskText(get('chapter',id),sixthDesks[id][3][Number(b.dataset.stepdesk)])
 })
+
+function closingGuide(){
+ const paths=[[1,'工人怎样成为一个阶级'],[5,'党怎样成为工人的监护人'],[10,'从举手表决到苏联解体'],[14,'自动化以后，劳动者如何联合']]
+ return `<aside class="closingGuide" aria-label="终章阅读路径">
+ <details><summary>从哪一节读起</summary>
+ <div>${join(paths,([i,name])=>`<button data-hop="[data-endpart='${i}']"><span>${pad(i)}</span>${name}${icon('down',15)}</button>`)}</div>
+ </details>
+ <p>本章借黑格尔、梅洛-庞蒂、拉康和齐泽克的著作重读六卷。文中附原文与译注。把他们的思想用到今天的工厂与平台，是本书的推论。</p></aside>`
+}
+function closingTexts(c,i){
+ const docs=c.documents.map((d,j)=>({...d,key:c.docs[j]})).filter(d=>d.part===i+1)
+ const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','德文':'de','英译本':'en','英文':'en','英文访谈转述':'en'}
+ return docs.length?`<div class="closingTexts">${join(docs,(d,j)=>`
+ <details class="closeReading"><summary><b>原文</b><span>${esc(d.name)}</span>${icon('down',16)}</summary>
+ <div><small>${esc(d.lang)}</small><blockquote lang="${lang[d.lang]||'und'}">${esc(d.text)}</blockquote>
+ <small>中文摘译</small><blockquote>${esc(d.zh)}</blockquote><p>${esc(d.note)}</p>
+ <a href="#doc/${d.key}">查阅文献与出处 ${icon('open',14)}</a></div>
+ </details>`)}</div>`:''
+}

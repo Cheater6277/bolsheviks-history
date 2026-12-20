@@ -141,6 +141,7 @@ for(const c of postwar.CHAPTERS){
  assert.ok(c.documents.length>=2)
  c.documents.forEach((doc,i)=>{
   const d=postwar.DOCS.find(d=>d.id===c.docs[i])
+  if(c.id===51)assert.ok(c.sections[doc.part-1]?.body.some(p=>p.includes('['+doc.ref+']')),doc.name+' 缺少小节对读')
   assert.ok(doc.text&&doc.zh&&doc.note&&doc.lang&&d.url===c.sources[doc.ref-1][1],c.title)
  })
  assert.ok(fs.existsSync(postwar.PHOTOS.find(f=>f.id===c.photo).src))

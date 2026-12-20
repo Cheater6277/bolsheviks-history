@@ -91,6 +91,14 @@ async function check(browser,width,{no,first,last,title,person}){
 
   if(no===6){
    assert.equal(await p.innerText('main h1'),'谁有权代表劳动者')
+   assert.equal(await p.locator('.closeReading').count(),20)
+   await hit('.closingGuide summary')
+   await hit('.closingGuide button:nth-child(2)')
+   await p.waitForFunction(()=>{const y=document.querySelector('[data-endpart="5"]').getBoundingClientRect().top;return y>=0&&y<innerHeight/2})
+   await hit('[data-endpart="7"] .closeReading summary')
+   const lacan=p.locator('[data-endpart="7"] .closeReading[open]')
+   assert.match(await lacan.innerText(),/conscience de classe/)
+   await layout('拉康原文与摘译')
    const hours=p.locator('input[type=range][data-hours]')
    await hours.scrollIntoViewIfNeeded()
    const before=await hours.inputValue()
