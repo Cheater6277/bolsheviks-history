@@ -71,6 +71,12 @@
    if(n.sub)caption.append(create('div',n.sub))
    meta.append(caption)
    content.append(meta,create('p',n.body))
+   if(n.portrait&&n.portrait!==activeId){
+    const link=create('a',null,{href:'people.html#'+n.portrait,class:'noteContinue'})
+    link.append(create('small','人物册'),create('span','读'+n.title+'的生平'),create('span','→'))
+    link.onclick=()=>box.close()
+    content.append(link)
+   }
    for(const id of n.links){
     const ref=window.NOTE_SOURCES[id]
     if(ref){
@@ -101,7 +107,7 @@
   const map=new Map()
   // 同名人物取离本卷最近的经历。别册索引展示其跨卷入口。
   for(const p of directory.filter(x=>x.type==='person').sort((a,b)=>Math.abs(b.vol-vol)-Math.abs(a.vol-vol))){
-   const bio={kind:'人物',title:p.title,sub:p.full+' · '+p.role,date:p.date,body:p.intro,src:p.src,links:[p.id]}
+   const bio={kind:'人物',title:p.title,sub:p.full+' · '+p.role,date:p.date,body:p.intro,src:p.src,links:[p.id],portrait:p.id.replace(/^v\d-/,'')}
    map.set(p.title,bio)
    if(p.full)map.set(p.full,bio)
   }

@@ -148,6 +148,8 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
 }
 @media(max-width:404px){.mast .back span{display:none}}
 @media(max-width:370px){.mast .back{margin-left:4px;padding-left:4px}.mast button{min-width:36px}}
+@media(max-width:980px){.mast .back+.back{display:none}}
+@media(max-width:400px){.mast:has(.back+.back) .back{display:none}}
 @media(max-width:375px){
  .pageTurns{gap:13px;font-size:12px}
  .pageTurns>button+button::before{left:-6px}

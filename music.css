@@ -52,53 +52,80 @@ dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px 
 .gramStory summary:after{flex-shrink:0}
 .gramStory a{gap:3px;font-size:14px;color:var(--gram-accent);min-height:44px}
 .gramStory a:hover{text-decoration:underline;text-underline-offset:4px}
-.gramMini{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--dock-height,0px) + 14px);background:#211f1af7;box-shadow:0 4px 20px #0006;border:1px solid var(--gram-rule);border-radius:24px;z-index:10;padding:0 2px 0 7px}
+.gramMini{justify-content:center;width:100%;background:var(--gram-bg);border-bottom:1px solid var(--gram-rule);font:500 14px/1.4 var(--sans,system-ui,sans-serif)}
 .gramMini[hidden]{display:none}
-.gramMini button{border-radius:22px}
-.gramMini [data-tune=close]{color:var(--gram-dim)}
-.gramMini [data-tune=expand]{gap:10px;padding:0 6px}
-.gramMini span{font-size:13px;max-width:138px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gramMini i{display:flex;gap:3px;align-items:center;height:20px}
-.gramMini b{display:block;height:13px;width:2px;background:var(--gram-accent);animation:gramBeat .62s ease-in-out infinite alternate}
-.gramMini b:nth-child(2){height:19px;animation-delay:-.36s}
-.gramMini b:nth-child(3){height:14px;animation-delay:-.16s}
+.gramMini>div{display:flex;align-items:center;justify-content:center;gap:7px;max-width:100%;padding-inline:12px}
+.gramMini button,.gramFooter button{gap:8px;min-height:44px;flex-shrink:0;text-align:left;color:inherit;font-size:14px}
+.gramMini button[data-tune=resume]{min-width:0;flex-shrink:1;justify-content:flex-start}
+.gramMini [data-tune=close]{color:var(--gram-dim);width:44px}
+.gramMini [data-tune=expand]{color:#d5c4ae;padding-inline:11px 5px;position:relative}
+.gramMini [data-tune=expand]:before{content:'';height:14px;border-left:1px solid #fff3;margin-right:7px}
+.gramMini button:hover,.gramFooter button:hover{color:var(--gram-accent)}
+.gramMini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gramMini i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ac3625;color:white;flex:none}
+.gramMini.isPlaying i{background:#dbc5ac;color:#201d1a}
+.gramMini.isBlocked [data-tune=resume]{color:#ffd9b7}
+.gramList{position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7e6858 transparent;min-width:0;max-height:min(53dvh,456px)}
+.gramList button{padding-block:7px;min-height:59px}
+.gramList button:first-child{border:0}
+.gramList button span:nth-child(2){line-height:1.46}
+.gramList small{display:block;font:italic 14px/1.4 var(--roman);color:#bfb2a2;overflow-wrap:anywhere}
+.gramList button[aria-pressed=true] small{color:#e9c3aa}
+.gramPanel{min-width:0}
+.gramFooter,.gramFooter button{display:flex;align-items:center}
+.gramFooter{margin-top:12px;border-top:1px solid var(--gram-rule);padding-top:4px;color:var(--gram-dim);justify-content:space-between;font-size:13px}
+.gramFooter button{gap:5px}
+.gramDisc i{font-style:normal;animation:gramSpin 7s linear infinite paused}
+.isPlaying .gramDisc i{animation-play-state:running}
 @keyframes gramSpin{to{transform:rotate(1turn)}}
-@keyframes gramBeat{to{transform:scaleY(.33)}}
+@media(min-width:820px){
+ dialog.gram{width:858px;max-width:calc(100vw - 68px)}
+ .gramColumns{display:grid;grid-template-columns:1fr 1fr;gap:29px;padding-block:15px 4px}
+ .gramPanel{padding-right:28px;border-right:1px solid var(--gram-rule)}
+ .gramNow{flex-direction:column;text-align:center;padding-top:5px;gap:14px}
+ .gramNow h3{font-size:25px}
+ .gramDisc{width:clamp(108px,17vh,144px);font-size:26px}
+ .gramList{max-height:min(65dvh,509px);padding-right:10px}
+ .gramList button{min-height:63px}
+}
+@media(max-width:819px){
+ .gramInside{padding-bottom:6px}
+ .gramList{max-height:clamp(150px,calc(89dvh - 450px),330px);border-top:1px solid var(--gram-rule)}
+ .gramFooter{margin-top:2px;padding:0}
+}
 @media(max-width:540px){
  dialog.gram{width:100%;max-width:100%;margin:auto 0 0;max-height:calc(100dvh - max(14px,env(safe-area-inset-top,0px)));border:0;border-top:1px solid var(--gram-rule);border-radius:18px 18px 0 0}
- .gramInside{padding-inline:20px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
- .gramNow{gap:14px;padding:17px 0 6px}
+ .gramInside{padding-inline:20px;padding-bottom:max(5px,env(safe-area-inset-bottom,0px))}
+ .gramHead{padding-block:4px 1px}
+ .gramNow{gap:14px;padding:15px 0 6px}
  .gramDisc{width:clamp(70px,21vw,96px);font-size:17px}
  .gramNow h3{font-size:clamp(19px,5.3vw,23px)}
  .gramNow p[lang]{font-size:16px}
  .gramCredit{margin-top:4px}
- .gramTransport{gap:23px}
+ .gramTransport{margin-block:0;gap:23px}
  .gramSettings{padding:3px 0 6px}
+ .gramList{max-height:clamp(142px,calc(100dvh - 474px - env(safe-area-inset-bottom,0px)),350px)}
  .gramList button{grid-template-columns:25px 1fr 36px}
- .gramMini{right:10px;bottom:calc(var(--dock-height,0px) + 9px);padding:0 1px}
- .gramMini [data-tune=expand]{padding:0}
- .gramMini span{display:none}
+ .gramMini>div{width:100%;padding-inline:max(12px,4vw) 7px;gap:0}
+ .gramMini [data-tune=resume]{margin-right:auto}
+ .gramMini [data-tune=expand]{padding-inline:5px 0;gap:6px}
+ .gramMini [data-tune=expand]:before{margin-right:3px}
 }
 @media(max-width:350px),(max-height:640px){
  .gramInside{padding-inline:15px}
- .gramHead{padding-block:4px 1px}
  .gramDisc{width:67px}
  .gramNow{padding-top:12px;gap:11px}
- .gramTransport{margin-block:0}
  .gramVolume input[type=range]{width:78px}
  .gramStory summary{padding-block:6px;font-size:15px}
- .gramSettings{padding-bottom:3px}
 }
 @media(prefers-reduced-motion:no-preference){
  .gram[open]{animation:gramReveal .24s ease-out}
  @keyframes gramReveal{from{opacity:.2;transform:translateY(15px)}}
 }
-@media(prefers-reduced-motion:reduce){.gramDisc::after,.gramMini b{animation:none}}
+@media(prefers-reduced-motion:reduce){.gramDisc::after,.gramDisc i{animation:none}}
 .gram .gramCues{gap:6px 12px;margin-top:10px}
 .gramCues button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding-inline:10px;border:1px solid var(--gram-rule);color:#e6cfb7;font-size:13px;font-variant-numeric:tabular-nums}
 .gramCues button:hover{border-color:var(--gram-accent)}
 .gramCues button svg{color:var(--gram-accent)}
 @media(max-width:365px){.gram .gramCues{gap:6px}.gramCues button{padding-inline:7px}}
-
-body:has(dialog[open]) .gramMini{display:none}
 

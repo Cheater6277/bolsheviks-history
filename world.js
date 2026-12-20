@@ -40,6 +40,46 @@ const row=(c,i)=>`<li><a href="#${c.id}">
  <div class="rowText"><small>${c.period}　/　${esc(c.region)}</small><h3>${esc(c.title)}</h3><p>${esc(c.question)}</p></div>
  <span aria-hidden="true" class="arrow">↗</span></a></li>`
 $('#chapters').innerHTML=list(books,row)
+const records=window.WORLD_CASES
+const shelves=[['全册',books],['革命与政党',[0,2,3,6]],['边界与民族',[1,7,8]],['外交与战争',[0,1,3,4,5,6,8]],['劳动与生活',[5,6,7,9]]]
+$('#shelves').innerHTML=list(shelves,([title],i)=>`<button data-shelf="${i}" aria-pressed="${!i}">${title}</button>`)
+function chooseShelf(index){
+ document.querySelectorAll('[data-shelf]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.shelf===index))
+ document.querySelectorAll('#chapters li').forEach((el,i)=>el.hidden=index!==0&&!shelves[index][1].includes(i))
+}
+$('#cities').innerHTML=list(books,(c,i)=>`<button aria-controls="dispatch" data-point="${i}"><small>${pad(i+1)}</small>${records[c.id].city}</button>`)
+function chooseCity(index){
+ const c=books[index],d=records[c.id]
+ const [lng,lat]=d.xy,x=Math.round((lng+105)*4),y=Math.round((82-lat)*5.75)
+ const local=d.city==='莫斯科'
+ document.querySelectorAll('[data-point]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.point===index))
+ $('#land').innerHTML=`<svg viewBox="0 0 960 380" aria-hidden="true">
+  ${local?'':`<path d="M570 151 Q${(570+x)/2} ${Math.max(8,Math.min(151,y)-Math.abs(570-x)*.26-52)} ${x} ${y}" stroke="#fed08c" stroke-width="3.5" fill="none"/>
+   <circle cx="570" cy="151" r="7" fill="#fff2d3"/>`}
+  <circle cx="${x}" cy="${y}" r="24" fill="#d84a32" opacity=".44"/>
+  <circle cx="${x}" cy="${y}" r="11" fill="#ed5437" stroke="#fff1cb" stroke-width="3"/>
+ </svg>${local?'':'<span class="moscow">莫斯科</span>'}<strong style="left:${x/9.6}%;top:${y/3.8}%">${d.city}</strong>`
+ $('#dispatch').innerHTML=`<small>${pad(index+1)}　/　${d.date}　·　${d.city}</small>
+  <h3>${esc(d.title)}</h3><p>${esc(d.translation)}</p>
+  <div><a href="#${c.id}/document">读史料 →</a><a href="#${c.id}">进入第 ${pad(index+1)} 章 ↗</a></div>`
+}
+chooseCity(0)
+
+function documentEssay(c){
+ const d=records[c.id],p=original('person',d.person)||HISTORY_DIRECTORY.find(t=>t.type==='person'&&t.id.endsWith('-'+d.person))
+ const ref=c.sources[d.ref-1]
+ return `<section class="documentEssay" data-part="document">
+  <div class="folio">史料细读　/　${d.date}</div>
+  <h2>${esc(d.title)}</h2>
+  <div class="letter"><blockquote lang="${d.lang}">${esc(d.quote)}</blockquote><p>${esc(d.translation)}</p>
+   <cite>${esc(d.author)}</cite></div>
+  ${list(d.paragraphs,text=>`<p>${esc(text)}</p>`)}
+  <div class="essayLinks">${d.more?external(d.more[1],d.more[0]):''}${external(ref[1],ref[0])}</div>
+  <div class="footpaths">${localLink(c,d.at,'回到第 '+d.at+' 节 · '+c.sections[d.at-1].title)}
+   <a href="people.html#${d.person}"><img src="${p.src}" alt="" loading="lazy"><span>人物延读 · ${p.title} ↗</span></a></div>
+ </section>`
+}
+
 
 function photoLine(c,img){
  const credit=img.credit?external(img.url,img.credit)+' · '+(img.terms?external(img.terms,img.license):img.license):`<a href="${href(img)}">原图与出处 ↗</a>`
@@ -53,7 +93,7 @@ function sourceList(c,ids){
 }
 const localLink=(c,id,title)=>`<a href="#${c.id}/${id}">${esc(title)}</a>`
 function sectionsNav(c){
- return `<nav class="localNav" aria-label="本章小节">${list(c.sections,(s,i)=>localLink(c,i+1,s.title))}${localLink(c,'voices','两份材料对读')}${localLink(c,'sources','出处与延伸阅读')}</nav>`
+ return `<nav class="localNav" aria-label="本章小节">${list(c.sections,(s,i)=>localLink(c,i+1,s.title))}${localLink(c,'document','史料细读')}${localLink(c,'voices','两份材料对读')}${localLink(c,'sources','出处与延伸阅读')}</nav>`
 }
 function related(c){
  return list(c.chapters,id=>{
@@ -63,7 +103,7 @@ function related(c){
 }
 function article(c){
  const i=books.indexOf(c),next=books[i+1],prev=books[i-1]
- const length=[c.lead,...c.sections.flatMap(s=>s.paragraphs),c.closing].join('').length
+ const length=[c.lead,...c.sections.flatMap(s=>s.paragraphs),c.closing,...records[c.id].paragraphs].join('').length
  return `<article class="reader frame">
   <div class="opener">
    <div><a class="crumb" href="#contents">← 全册目录</a>
@@ -81,11 +121,13 @@ function article(c){
      <h2><small>${pad(j+1)}</small>${esc(s.title)}</h2>
      ${list(s.paragraphs,t=>`<p>${esc(t)}</p>`)}
      <details class="refs"><summary>本节依据 · ${s.refs.length}</summary>${sourceList(c,s.refs)}</details>
+     ${records[c.id].at===j+1?`<a class="footdoc" href="#${c.id}/document"><span>史料细读　↘</span>${esc(records[c.id].title)}</a>`:''}
     </section>`)}
     <p class="closing">${esc(c.closing)}</p>
     <nav class="turn"><a href="${prev?'#'+prev.id:'#contents'}">← ${prev?'上一章':'目录'}</a>
      <a href="${next?'#'+next.id:'#book'}">${next?'下一章 · '+esc(next.title):'返回别册首页'} →</a>
     </nav>
+    ${documentEssay(c)}
     <section data-part="voices" class="voices">
      <div class="folio">史料对读 <em>/</em> 中文转述</div>
      <h2>两份材料，两个立场</h2>
@@ -108,9 +150,11 @@ function search(value){
  const term=value.toLowerCase().trim()
  const hits=[]
  for(const [i,c] of books.entries()){
+  const d=records[c.id]
   const places=[['',c.title,[c.title,c.region,c.period,c.question,c.lead]],
    ...c.sections.map((s,n)=>[n+1,s.title,[s.title,...s.paragraphs]]),
    ['voices','结语与史料对读',[c.closing,...c.voices.flatMap(v=>[v.name,v.text])]],
+   ['document',d.title,[d.title,d.city,d.quote,d.translation,d.author,...d.paragraphs]],
    ['sources','出处与说明',c.sources.flatMap(([t,,note])=>[t,note])]]
   for(const [part,name,lines] of places){
    const line=lines.find(t=>t.toLowerCase().includes(term))
@@ -132,9 +176,9 @@ function settings(){
 }
 function menu(){
  openPanel('阅读目录',`${active?`<h3>${esc(active.title)}</h3>${sectionsNav(active)}`:''}
- <div class="menuList"><a href="#contents">全册目录</a>
+ <div class="menuList"><a href="#routes">地图上的十份史料</a><a href="#contents">全册目录</a>
  ${list(books,(c,i)=>`<a href="#${c.id}" ${c===active?'aria-current="page"':''}>${pad(i+1)}　${esc(c.title)}</a>`)}
- <a href="index.html#guide">返回四卷主线 ↗</a></div>`)
+ <a href="people.html">时代人物志 ↗</a><a href="index.html#guide">返回四卷主线 ↗</a></div>`)
 }
 function explainPhoto(){
  const img=picture(active)
@@ -150,7 +194,7 @@ const actions={
    <p>从这两处往下读，便能看出俄国革命的处境如何改变了它自己的目标。为了等到国外的革命，它必须先把工厂开下去。要让工厂开下去，它开始依靠国外现存的政府、银行和工程师。原来要改变的那套国际秩序，也成了维持它生存的条件。对方什么时候罢工，突然有了两种意义。</p>
    <p>这种矛盾值得用黑格尔的承认问题来追问。要得到一个自由伙伴的支持，就得承认对方有拒绝的能力。若预先用驻军、撤换领导人或控制选举排除拒绝，剩下的服从还能让人相信这段同盟安全吗？<a href="#hungary-balkans/6">铁托的答复</a>和<a href="#collective-security/3">波兰的过境难题</a>可以放在一起读。</p>
    <p>最后一章回到苏联的工厂。前九章里要求自己作决定的人，有时是一整个国家，有时是一座城。到了<a href="#culture-everyday/4">维丘加</a>，他们只想开一次全厂大会。</p>
-   <a href="#rapallo">进入第一章　等来的德国人 →</a>
+   <a href="#rapallo">进入第一章　魏玛德国与苏俄的军事合作 →</a>
   </div>`)
  },
  search(){
@@ -173,6 +217,8 @@ document.addEventListener('click',e=>{
  const button=e.target.closest('button')
  if(!button)return
  const d=button.dataset
+ if(d.point!==undefined)chooseCity(+d.point)
+ if(d.shelf!==undefined)chooseShelf(+d.shelf)
  if(d.action)actions[d.action]?.()
  if(d.size!==undefined||d.theme){
   const landmark=[...document.querySelectorAll('.copy p')].find(el=>el.getBoundingClientRect().bottom>80)
@@ -211,7 +257,7 @@ function locate(hash){
   }
   if(part)target=parts.find(el=>el.dataset.part===part)
   if(target&&part==='sources')target.querySelector('details').open=true
- }else if(hash==='#contents')target=$('#contents')
+ }else if(['#contents','#routes'].includes(hash))target=$(hash)
  if(target)target.scrollIntoView()
  else scrollTo(0,0)
 }
