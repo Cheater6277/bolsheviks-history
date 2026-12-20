@@ -10,6 +10,12 @@
 .dataControls button{flex:1;background:transparent;padding:6px;min-height:44px;color:inherit;cursor:pointer;border:1px solid #8887;font:inherit}
 .dataControls button[aria-pressed=true]{background:#a93725;color:#fff;border-color:#a93725}
 .dataControls p{font:14px/1.65 system-ui,sans-serif;opacity:.84;margin:10px 0 2px}
+.typeset .dataControls button[aria-pressed=true]{background:#49221c;color:#ff907d;border-color:#9f513f}
+@media(max-height:880px){
+ .typeset:has(.dataControls) .typeDemo{height:clamp(86px,14vh,120px);padding:12px 16px}
+ .typeset:has(.dataControls) .adjust{margin-top:11px}
+ .typeset .dataControls{margin-top:14px;padding-top:12px}
+}
 .dataControls button[data-cache-link]{border:none;text-decoration:underline;text-underline-offset:5px;padding-inline:0}
 /* 翻章、随文注与别册共用的纸面样式 */
 :root{--note-flare:#f48871;--note-paper:#20201d;--note-ink:#eee9de;--note-dim:#bdb8aa;--note-line:#ffffff29}

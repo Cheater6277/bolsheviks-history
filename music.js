@@ -321,7 +321,7 @@
            <div>
              <p>已读页面、图片、字体与完整加载的曲目会自动缓存在本机，重访时优先使用。</p>
              <button type="button" data-offline="browse" hidden>清除浏览缓存</button>
-             <p>完整离线版另含全书图片和 ${songs.length} 首曲目的所有版本。建议连接 Wi-Fi 后保存，期间保持本页打开。</p>
+             <p>完整离线版约 280 MB，含全书图片和 ${songs.length} 首曲目的所有版本。建议连接 Wi-Fi 后保存，期间保持本页打开。</p>
              <p role="status"></p>
              <button type="button" data-offline="save">保存完整离线版</button>
              <button type="button" data-offline="pause" hidden>暂停保存</button>
