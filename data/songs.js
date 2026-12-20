@@ -27,7 +27,7 @@ window.SONGBOOK=[
   },
   {
     id:'moscow',title:'莫斯科保卫者之歌',ru:'Песня защитников Москвы',era:'卫国战争',year:'1941 年',cover:'М',length:37,
-    credit:'苏尔科夫词，莫克罗乌索夫曲 · 器乐谱例',listen:'https://music.apple.com/us/song/1113378553',
+    credit:'苏尔科夫词，莫克罗乌索夫曲 · 器乐谱例',
     question:'为何一首写进攻的歌叫作保卫者之歌？',
     story:'1941 年秋，苏尔科夫写到钢铁般的队列向前冲。等唱到副歌，才听得出这群人要守住什么。后来这支曲调进入纪录片《德军在莫斯科城下的溃败》。战斗还没见分晓时的动员，到了银幕上，已经有了一场反攻的影像作伴。',
     note:'第 18 秒起，圆号替下单簧管。把起句的短音与副歌里拉长的重音连起来听，再对照亚历山德罗夫歌舞团的合唱。',
@@ -50,24 +50,33 @@ window.SONGBOOK=[
     cues:[[0,'圆号与鼓点'],[5,'单簧管奏主歌'],[23,'弦乐与圆号奏副歌'],[63,'单簧管与拨弦'],[102,'高低弦齐奏']],
     note:'曲调据后来的《苏军之歌》歌本重新编配，前两小节为本站新写的号声。下方可对照歌舞团的合唱。',
     story:'1943 年 2 月 23 日，红军成立二十五周年。最初的歌词直接数出二十五年，从斯大林格勒刚刚结束的战斗回望 1918 年。后来广泛传唱的版本把年份换成胜利的岁月，也以《苏军之歌》为名。',
-    listen:'https://music.apple.com/us/song/1796829652',links:[['首演记录','https://history.ru/teacher/historical-calendar/pervoe-ispolnenie-pesni-nesokrushimaya-i-legendarnaya'],['后来的歌本','https://kjzz.ru/bayan/rnp/pesnya-o-sovetskoj-armii']]
+    links:[['红旗歌舞团演唱','https://music.apple.com/us/song/1796829652'],['首演记录','https://history.ru/teacher/historical-calendar/pervoe-ispolnenie-pesni-nesokrushimaya-i-legendarnaya'],['后来的歌本','https://kjzz.ru/bayan/rnp/pesnya-o-sovetskoj-armii']]
   },
   {
     id:'nightingales',title:'夜莺',ru:'Соловьи',era:'卫国战争',year:'1944 年',
-    credit:'法季扬诺夫词，索洛维约夫－谢多伊曲 · 维诺格拉多夫与红旗歌舞团',
+    credit:'法季扬诺夫词，索洛维约夫－谢多伊曲 · 本站器乐谱例',cover:'С',length:40,
+    question:'夜莺为什么偏偏要在此刻住声？',
     story:'法季扬诺夫回忆，前线的春天到了，士兵们想睡一会儿，偏偏听见夜莺。把鸟鸣写成要轻声劝阻的声音，战争便有了行军路程以外的尺度。到 1970 年朱可夫谈起喜爱的歌曲，仍然提到这首。',
-    listen:'https://music.apple.com/us/song/1637600004',links:[['赫连尼科夫故居博物馆','https://hrennikov.eletsmuseum.ru/pesni-velikoj-vojny-solovi/'],['诗稿图像','https://ar.culture.ru/ru/subject/stranica-rukopisi-stihotvoreniya-solovi']]
+    note:'单簧管轻轻唤了两次。每次都是两个短音，接一个拖得很长的音，第二次呼唤落得更低。约第 15 秒，弦乐接过请求，让疲惫的战士多睡一会儿。对照二声部合唱谱，听结尾怎样慢慢低下去。',
+    cues:[[0,'单簧管的两次呼唤'],[15,'弦乐接句'],[24,'旋律转低']],
+    links:[['俄文二声部合唱谱 · 第 1 至 2 页','https://www.notarhiv.ru/ruskomp/soloviev-sedoi/noti/1%20%28166%29.pdf#page=1'],['维诺格拉多夫与红旗歌舞团演唱','https://music.apple.com/us/song/1637600004'],['赫连尼科夫故居博物馆','https://hrennikov.eletsmuseum.ru/pesni-velikoj-vojny-solovi/'],['诗稿图像','https://ar.culture.ru/ru/subject/stranica-rukopisi-stihotvoreniya-solovi']]
   },
   {
-    id:'artillery',title:'斯大林炮兵进行曲',ru:'Марш артиллеристов',era:'卫国战争',year:'1944 年',
-    credit:'古谢夫词，赫连尼科夫曲 · 红旗歌舞团',
-    story:'电影《战后傍晚六点钟》在胜利前就让观众想象战后重逢。片中的进行曲将炮兵齐射与最高统帅的命令连在一起。对照 1944 年的副歌和后来的演唱，可以留意发出命令的人如何被称呼。平台录音依其发行题名列出。',
-    listen:'https://music.apple.com/us/song/1509045803',links:[['1944 年词本','https://stihi1941-1945.ru/item/marsh-artilleristov?category_id=20'],['作曲家网站 · 电影乐谱','https://khrennikov.ru/noty/item/marsh-artilleristov-iz-kf-v-shest-chasov-vechera-posle-vojny']]
+    id:'artillery',title:'斯大林炮兵进行曲',ru:'Марш артиллеристов',era:'卫国战争',year:'1944 年 · 电影上映',
+    credit:'古谢夫词，赫连尼科夫曲 · 本站器乐谱例',cover:'А',length:21,
+    question:'电影里的炮兵为什么决定失约？',
+    story:'《战后傍晚六点钟》里，瓦夏和瓦里娅约好，战争一结束就到莫斯科的石桥上相见。瓦夏在前线失去一条腿，怕拖累恋人，决定不去赴约。1944 年的观众听到炮兵按斯大林命令开火的副歌时，还不知道哪一天才是约定的那一天。',
+    note:'这里只听前奏和主歌首句。圆号先吹出短促的号声，单簧管接过歌唱的部分。约第 9 秒起，弦乐重奏开头，随后圆号唱出刚才的单簧管旋律。副歌可在下方的演唱版中听到。',
+    cues:[[0,'圆号前奏'],[5,'单簧管奏主歌首句'],[9,'弦乐重述前奏'],[14,'圆号接替单簧管']],
+    links:[['钢琴与弦乐谱 · 前八小节','https://musescore.com/user/80332804/scores/19117948'],['莫斯科电影制片厂 · 1944 年原片','https://www.mosfilm.ru/cinema/films/v-shest-chasov-vechera-posle-voyny/'],['红旗歌舞团演唱','https://music.apple.com/us/song/1509045803'],['作曲家网站 · 电影乐谱','https://khrennikov.ru/noty/item/marsh-artilleristov-iz-kf-v-shest-chasov-vechera-posle-vojny']]
   },
   {
     id:'victory',title:'胜利日',ru:'День Победы',era:'卫国战争',year:'1975 年 · 战后回望',
-    credit:'哈里托诺夫词，图赫马诺夫曲 · 列夫·列先科',
-    story:'胜利三十周年时，作词人哈里托诺夫已从前线士兵变成回忆往事的人。听列先科唱到庆祝、流泪和衰老，歌里的胜利者已经带着三十年的生活经历回到纪念日。1945 年柏林街头的人还没有听过这首歌。',
-    listen:'https://music.apple.com/us/song/1785868223',links:[['赫连尼科夫故居博物馆 · 首演','https://hrennikov.eletsmuseum.ru/pesni-velikoj-vojny-den-pobedy/']]
+    credit:'哈里托诺夫词，图赫马诺夫曲 · 本站器乐谱例',cover:'Д',length:34,
+    question:'胜利三十年以后，进行曲里的脚步在哪里停下来？',
+    story:'1945 年柏林街头的人还没有听过这首歌。到了 1975 年，老兵哈里托诺夫写下的纪念日里已有白发。听列夫·列先科演唱，庆祝、流泪和衰老挤在短短一段副歌里，仿佛从战场归来的人要在检阅队伍中认出三十年前的战友。',
+    note:'从俄文谱标出的副歌弱拍起奏。起初低音每小节都往前推，旋律却频频停在长音上。约第 24 秒起，圆号把歌名连唤三次，每次又唱高一点。',
+    cues:[[0,'副歌的附点节奏'],[14,'长音与行进的低音'],[24,'圆号三次上行']],
+    links:[['俄文歌谱 · 第 2 页副歌至第 3 页首行','https://www.sssrviapesni.info/noty/zabot_den_pobedy.pdf#page=2'],['列夫·列先科演唱','https://music.apple.com/us/song/1785868223'],['赫连尼科夫故居博物馆 · 首演','https://hrennikov.eletsmuseum.ru/pesni-velikoj-vojny-den-pobedy/']]
   }
 ]

@@ -32,9 +32,7 @@
 
     if(!listening)return audio
     const rows=listening.map(k=>window.SONGBOOK.find(s=>s.id===k)).filter(Boolean).map(s=>{
-      const original=s.listen&&s.length?`<button class="hearOnline" data-online="${s.id}" aria-label="试听${escape(s.title)}演唱版" aria-expanded="false">演唱版</button>`:''
-      const action=s.length?`data-hear="${s.id}"`:`data-online="${s.id}" aria-expanded="false"`
-      return `<div><button type="button" ${action}><i aria-hidden="true">▶</i><span>${escape(s.title)}<small>${escape(s.year)}</small></span><em>${s.length?'站内':'在线'} ↗</em></button>${original}</div>`
+      return `<button type="button" data-hear="${s.id}"><i aria-hidden="true">▶</i><span>${escape(s.title)}<small>${escape(s.year)}</small></span><em>${Math.floor(s.length/60)}:${String(s.length%60).padStart(2,'0')}</em></button>`
     })
     return audio+`<div class="chapterRecords"><div class="reelTitle">本章选听　/　创作与流传年代</div>${rows.join('')}</div>`
   }
@@ -74,7 +72,7 @@
     if(current&&e.target===current.closest('.soundReel')&&!e.target.open)finish(true)
   },true)
   document.addEventListener('click',e=>{
-    if(e.target.closest('.soundReel a,.gramRemote a,.gramStory a,.remoteRecord a')){
+    if(e.target.closest('.soundReel a,.gramStory a:not([download])')){
       finish(false)
       window.historyMusic?.pauseForVoice()
     }

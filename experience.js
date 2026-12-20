@@ -86,16 +86,16 @@ function bibliography(detail){
 }
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
- return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从帝俄的颂歌、工人的游行曲，到战时银幕上的俄语合唱。选择一首曲子，可在唱片机里查阅版本、制作说明与出处。按下播放后，回到本卷正文仍可继续听。</p>
+ return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从帝俄的颂歌、工人的游行曲，到战时银幕上的俄语合唱。选择一首曲子，可在唱片机里查阅版本、制作说明与出处。曲库中的 40 首均有本地音频，含电影原声、演奏和器乐节选。打开唱片机，选择“离线保存”，即可把音乐和全书一起存到设备上。</p>
  <button class="soundOpen" data-action="music">${icon('music',22)} 打开唱片机</button>
  <div class="chapterRecords"><div class="reelTitle">按主题选听</div>
  ${join([['内战','苏俄内战与红军'],['建设','社会主义建设'],['卫国战争','卫国战争与胜利纪念'],['国际','国际主义'],['战后','战后传唱的歌曲']],([era,label])=>`<button data-records="${era}"><i aria-hidden="true">♫</i><span>${label}</span><em>选曲 →</em></button>`)}
  </div>
  ${window.historyVoices.render('archive')}
  <div id="soundTracks"></div>
- <h2 class="soundHeading">从民歌到军歌　·　六首延伸导听</h2>
+ <h2 class="soundHeading">从民歌到军歌　·　六首作品的背景</h2>
  <div class="soundList">${join(classics,([cn,ru,note],i)=>`<article><span>${pad(i+1)}</span><div><h2>${cn}</h2><p lang="ru">${ru}</p><p>${note}</p></div></article>`)}</div>
- <aside class="methodNote"><small>亚历山德罗夫红旗歌舞团</small><p>同一首民歌，独唱和男声合唱的气息、重音、速度常有很大区别。听《伏尔加纤夫歌》时，留意领唱与齐唱如何交接。以上六首供对照选听，本站曲库的演奏与合唱版本另有署名。</p><a class="ext" href="https://redarmychorus.mil.ru/" target="_blank" rel="noopener noreferrer">亚历山德罗夫歌舞团官网 ${icon('open',15)}</a></aside></article>`
+ <aside class="methodNote"><small>亚历山德罗夫红旗歌舞团</small><p>同一首民歌，独唱和男声合唱的气息、重音、速度常有很大区别。听《伏尔加纤夫歌》时，留意领唱与齐唱如何交接。这六则短文介绍相关作品，本站收录的音频和版本信息见上方曲库。</p><a class="ext" href="https://redarmychorus.mil.ru/" target="_blank" rel="noopener noreferrer">亚历山德罗夫歌舞团官网 ${icon('open',15)}</a></aside></article>`
 }
 function renderTracks(){
  const root=document.querySelector('#soundTracks'),tracks=window.historyMusic?.songs
