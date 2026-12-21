@@ -36,14 +36,14 @@
 
 运行 `node tests/social-depth.cjs --check` 逐章检查正文非空字符数、来源编号与重复长段。字数包含标点和数字，不计空格、标题、图注和书目。运行 `node tests/social.cjs` 检查三种屏宽下的排版、章内导航、地图标注和图片加载。
 
-[战地地图室](undefineddata/field.html#daily-kursk/8)收录 16 组全程战图、4 组局部详图、4 组逐日战图，共 176 幅。原有 129 幅保留战役全貌和阶段调动。新增四段连续 47 天的局部战斗，可从战役地图或军事册直接进入。
+[战地地图室](https://cheater6277.github.io/bolsheviks-history/data/field.html#daily-kursk/8)收录 16 组全程战图、4 组局部详图、4 组逐日战图，共 176 幅。原有 129 幅保留战役全貌和阶段调动。新增四段逐日战况，合计 47 天，可从战役地图或军事册直接进入。
 
 | 战场 | 逐日范围 | 可从这里读起 |
 | --- | --- | --- |
-| [莫斯科南翼](undefineddata/field.html#daily-moscow/2) | 1941.10.29—11.07 | 图拉工人团的防线怎样在公墓墙边重组 |
-| [斯大林格勒](undefineddata/field.html#daily-stalingrad/3) | 1942.09.13—09.27 | 从一号车站、站前喷泉追到伏尔加河渡口 |
-| [库尔斯克南翼](undefineddata/field.html#daily-kursk/8) | 1943.07.05—07.16 | 普罗霍罗夫卡的河谷、铁路与装甲部队的反击 |
-| [柏林](undefineddata/field.html#daily-berlin/8) | 1945.04.23—05.02 | 从毛奇桥到国会大厦，核对升旗、进楼、守军投降的不同时间 |
+| [莫斯科南翼](https://cheater6277.github.io/bolsheviks-history/data/field.html#daily-moscow/2) | 1941.10.29—11.07 | 图拉工人团的防线怎样在公墓墙边重组 |
+| [斯大林格勒](https://cheater6277.github.io/bolsheviks-history/data/field.html#daily-stalingrad/3) | 1942.09.13—09.27 | 从一号车站、站前喷泉追到伏尔加河渡口 |
+| [库尔斯克南翼](https://cheater6277.github.io/bolsheviks-history/data/field.html#daily-kursk/8) | 1943.07.05—07.16 | 普罗霍罗夫卡的河谷、铁路与装甲部队的反击 |
+| [柏林](https://cheater6277.github.io/bolsheviks-history/data/field.html#daily-berlin/8) | 1945.04.23—05.02 | 从毛奇桥到国会大厦，核对升旗、进楼、守军投降的不同时间 |
 
 点「前日」叠看灰框，点番号可跳至同一方同一标注的另一次记录。途中没有记录的日期不补画。点「放大」在街道和建筑之间切换。图拉公路参照现存道路，斯大林格勒旧站房长度据航照研究，柏林部分楼廓按战前航片概绘。补给线包括受阻地段。战损记录保留所属单位、时段与申报口径，不按日平摊。地图和中文注释随全书离线提供，打开外部档案需要联网。运行 `node tests/field.cjs` 检查离线时间轴和手机交互。
 
