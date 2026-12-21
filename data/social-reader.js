@@ -72,7 +72,13 @@
     <a href="${url(b)}"><img ${bookImage(photo(b).src)} alt=""><div><span>本卷选读　/　${b.name}</span><h3>${esc(b.title)}</h3></div></a>
    </div>`
  }
- const atlas=(id='detail-kursk')=>`<a class="fieldCover" href="data/field.html#${id}"><img ${bookImage('assets/social-berlin.jpg')} alt=""><div><small>1915 — 1945　/　20 组交互战图</small><b>战地地图室</b><small>沿时间轴追踪战线、番号与补给</small></div><i>↗</i></a>`
+ const atlas=(id='daily-kursk')=>`<a class="fieldCover" href="data/field.html#${id}"><img ${bookImage('assets/social-berlin.jpg')} alt=""><div><small>1915 — 1945　/　24 组交互战图</small><b>战地地图室</b><small>四场战役逐日图 · 从战线到街道</small></div><i>↗</i></a>
+ <div class="dailyShelf" aria-label="四大战役逐日图">${[
+  ['moscow','莫斯科','图拉南郊','1941','10'],
+  ['stalingrad','斯大林格勒','一号车站与渡口','1942','15'],
+  ['kursk','库尔斯克','普罗霍罗夫卡','1943','12'],
+  ['berlin','柏林','从运河到国会大厦','1945','10']
+ ].map(([key,name,region,year,days])=>`<a href="data/field.html#daily-${key}"><small>${year}　/　${days} 日</small><b>${name} ↗</b><span>${region}</span></a>`).join('')}</div>`
  function index(group){
   const i=Number(group)-1, selection=shelves[i]?books.filter(b=>b.shelf===i):books
   const cover=findEntry('photo','v4-water')
@@ -136,7 +142,7 @@
     <header><span>${pad(i+1)}　/　${b.name}　·　${b.sections.length} 章　·　约 ${Math.ceil(b.sections.flatMap(s=>s.body).join('').length/280)} 分钟</span><h1>${esc(b.title)}</h1></header>
     <p class="lead">${esc(b.lead)}</p>
     <figure><a href="${nodeUrl(pic)}"><img ${bookImage(pic.src,'figure')} alt="${esc(pic.title)}"><figcaption>资料图　/　${esc(pic.title)}　${esc(pic.date)}　↗</figcaption></a></figure>
-    ${['army','navy','air','mobilization'].includes(b.id)?atlas(({navy:'detail-ladoga',air:'stalingrad',mobilization:'barbarossa'})[b.id]):''}
+    ${['army','navy','air','mobilization'].includes(b.id)?atlas(({navy:'detail-ladoga',air:'daily-stalingrad',mobilization:'barbarossa'})[b.id]):''}
     <nav class="streetContents" aria-label="本册目录"><b>本册目录</b>${toc}</nav>
     ${streetPlates.land(b)}${b.sections.map(chapter).join('')}
     <section class="streetBack"><h2>回到主线</h2>${b.traces.slice().sort((x,y)=>x.chapter-y.chapter).map(t=>{const c=chapterEntry(t.chapter);return `<a href="${nodeUrl(c)}/street-${id}">第 ${pad(c.id)} 章　${esc(c.title)}　↗</a>`}).join('')}</section>

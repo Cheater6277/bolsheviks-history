@@ -218,7 +218,7 @@
    return pars[i-1].startsWith('## ')?i-1:i
   }
   const jumps=breaks.length<2?'':`<details class="streetOutline"><summary>章内导航　·　${breaks.length} 节</summary>${breaks.map((i,n)=>`<button data-subhead="${n}">${String(n+1).padStart(2,'0')}　${esc(pars[i].slice(3))}</button>`).join('')}</details>`
-  const related={army1:['east','红军东线与伏尔加河'],army2:['winter-war','冬季战争'],army3:['moscow','莫斯科保卫战'],army4:['detail-kursk','库尔斯克北翼'],army5:['detail-berlin','奥得河到柏林'],air3:['stalingrad','斯大林格勒'],air4:['bagration','巴格拉季昂行动'],navy1:['petrograd','彼得格勒保卫战'],mobilization2:['barbarossa','巴巴罗萨行动'],refugees4:['leningrad','列宁格勒围城']}[key(b,j)]
+  const related={army1:['east','红军东线与伏尔加河'],army2:['winter-war','冬季战争'],army3:['daily-moscow','莫斯科战役 · 图拉'],army4:['daily-kursk','库尔斯克南翼'],army5:['daily-berlin','柏林市区'],air3:['daily-stalingrad','斯大林格勒中心区'],air4:['bagration','巴格拉季昂行动'],navy1:['petrograd','彼得格勒保卫战'],mobilization2:['barbarossa','巴巴罗萨行动'],refugees4:['leningrad','列宁格勒围城']}[key(b,j)]
   const link=related?`<a class="toField" href="data/field.html#${related[0]}">战地地图室　/　${related[1]} ↗</a>`:''
   return jumps+link+pars.map((p,i)=>{
    const heading=breaks.indexOf(i)

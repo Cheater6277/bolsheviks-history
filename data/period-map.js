@@ -54,9 +54,9 @@
   ctx.setTransform(d,0,0,d,0,0)
   return {ctx,w,h}
  }
- function fit([l,b,r,t],w,h,padding=36){
+ function fit([l,b,r,t],w,h,padding=36,minSpan=.01){
   const x=(l+r)/2,y=(t+b)/2,cos=Math.cos(y*Math.PI/180)
-  const k=Math.min((w-padding*2)/Math.max(.01,(r-l)*cos),(h-padding*2)/Math.max(.01,t-b))
+  const k=Math.min((w-padding*2)/Math.max(minSpan,(r-l)*cos),(h-padding*2)/Math.max(minSpan,t-b))
   return {x,y,cos,k:Math.max(.1,k)}
  }
  const project=({x,y,k,cos},w,h)=>([a,b])=>[w/2+(a-x)*k*cos,h/2+(y-b)*k]
@@ -98,7 +98,7 @@
    return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]
   }
   function zoom(ratio,x=canvas.clientWidth/2,y=canvas.clientHeight/2){
-   const c=api.cam,k=Math.max(api.base/2,Math.min(api.base*12,c.k*ratio))
+   const c=api.cam,k=Math.max(api.base/2,Math.min(Math.max(api.base*12,api.maxK||0),c.k*ratio))
    c.x+=(x-canvas.clientWidth/2)*(1/c.k-1/k)/c.cos
    c.y-=(y-canvas.clientHeight/2)*(1/c.k-1/k)
    c.k=k;api.draw()

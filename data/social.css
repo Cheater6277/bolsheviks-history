@@ -152,4 +152,10 @@ body:has(dialog.eraDialog[open]){overflow:hidden}
 .fieldCover b{font:700 clamp(21px,3vw,30px) var(--song);display:block}
 .fieldCover small{display:block;font:14px/1.5 system-ui;margin:4px 0;color:#d3e8dc}
 .fieldCover i{font:32px system-ui}
+.dailyShelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));margin:-20px 0 25px;background:var(--ink,#203937);gap:1px;border-block-end:2px solid var(--sea)}
+.dailyShelf a{padding:13px clamp(8px,1.3vw,20px);color:#fff6df!important;background:#234441;text-decoration:none!important;transition:background .2s}
+.dailyShelf a:hover,.dailyShelf a:focus-visible{background:#753626}
+.dailyShelf small,.dailyShelf span{display:block;font:13px/1.65 system-ui;color:#d3e8dc}
+.dailyShelf b{display:block;margin:3px 0;font:700 clamp(17px,1.5vw,20px)/1.6 var(--song)}
+@media(max-width:640px){.dailyShelf{grid-template-columns:1fr 1fr}.dailyShelf span{font-size:12px}}
 @media(max-width:400px){.streetPlate .eraBar button{padding:6px;margin-right:0;font-size:14px}.streetPlate[data-atlas]{margin-inline:-7px;padding-inline:8px}}

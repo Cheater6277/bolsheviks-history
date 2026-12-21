@@ -6,7 +6,7 @@
  const camp={kursk:'kursk',bobruisk:'bagration',berlin:'berlin',ladoga:'leningrad'}
  const names={kursk:'库尔斯克北翼',bobruisk:'博布鲁伊斯克',berlin:'柏林攻坚',ladoga:'拉多加湖与火花行动'}
  const bySide=t=>t==='r'?'s':'g'
- const baseId=id=>id.startsWith('detail-')?camp[id.slice(7)]:id
+ const baseId=id=>id.startsWith('daily-')?id.slice(6):id.startsWith('detail-')?camp[id.slice(7)]:id
  const fixName=(id,name,date)=>{
   if(id==='p2'&&date<'1941.10.05')return name.replace('集团军','集群')
   if(['p3','p4'].includes(id)&&date>='1942.01.01')return name.replace('集群','集团军')
@@ -33,8 +33,9 @@
   return {...c,title:c.name,frames}
  }).sort((a,b)=>a.frames[0].date.localeCompare(b.frames[0].date))
  const detail=FIELD_ATLAS.map(c=>({...c,id:'detail-'+c.id,red:'苏军',blue:'德方',short:names[c.id]}))
- const books=[...detail,...legacy]
- for(const [caption,list] of [['局部详图',detail],['战役全程',legacy]]){
+ const daily=(window.DAILY_ATLAS||[]).map(c=>({...c,id:'daily-'+c.id,daily:true,red:'苏军',blue:'德军'}))
+ const books=[...daily,...detail,...legacy]
+ for(const [caption,list] of [['逐日战况',daily],['局部详图',detail],['战役全程',legacy]]){
   const group=document.createElement('optgroup');group.label=caption
   for(const b of list)group.append(new Option(b.frames[0].date.slice(0,4)+'　'+(b.short||b.title.replace(/^1915 年/,'')),b.id))
   desk.append(group)
@@ -44,6 +45,12 @@
  let book,f,index=0,hits=[],selection=null,timer=0,animation=0
  const on=k=>!hidden.has(k)
  const allCities=()=>f.cities||book.cities
+ const streets=()=>f.streets||book.streets||[]
+ const blocks=()=>f.buildings||book.buildings||[]
+ const urban=()=>streets().length+blocks().length>0
+ const district=()=>({streets:streets(),buildings:blocks()})
+ const precision={site:'地标见于记录',plan:'命令指定目标',area:'作战地段概绘'}
+ const focusIndex=()=>Math.max(0,blocks().findIndex(b=>b[0]===f.focus))
  const bounds=()=>{
   const pts=[...allCities().map(c=>c.slice(1,3)),...f.units.map(u=>u.slice(2,4)),...f.lines.flatMap(l=>l[2])]
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
@@ -57,11 +64,12 @@
    const old=book.frames[index-1].lines
    const key=old.some(l=>l[0]==='front')?'front':'move'
    const xy=old.filter(l=>layer(l[0])===key).flatMap(l=>l[2])
+   if(book.daily)xy.push(...book.frames[index-1].units.map(u=>u.slice(2,4)))
    const xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1])
    area=[Math.min(area[0],...xs),Math.min(area[1],...ys),Math.max(area[2],...xs),Math.max(area[3],...ys)]
   }
-  api.cam=m.fit(area,w,h,Math.max(25,Math.min(55,Math.min(w,h)*.093)))
-  api.base=api.cam.k;draw()
+  api.cam=m.fit(area,w,h,Math.max(25,Math.min(55,Math.min(w,h)*.093)),urban()?.001:.01)
+  api.base=api.cam.k;api.maxK=urban()?Math.max(w,h)*111200/280:0;draw()
  }
  const layer=t=>t==='s'||t==='g'?'move':t
  const backdrop=document.createElement('canvas')
@@ -81,7 +89,11 @@
   const land=countries
   hits=[]
   const {boxes,place}=m.labels(ctx,w,h)
-  boxes.push([0,0,210,40],[w-55,0,w,188])
+  boxes.push([0,0,Math.min(w-52,Math.max(210,$('.stamp').offsetWidth+11)),$('.stamp').offsetHeight+13],[w-55,0,w,188])
+  if(urban()&&on('street'))dailyDrawing.ground(ctx,cam,w,h,district(),selection,hits)
+  const inset=$('#peek').hidden?0:$('#peek').offsetHeight+8
+  if(inset)boxes.push([0,h-inset-2,w,h],[0,h-inset-40,94,h])
+  else if(!$('#inspect').hidden)boxes.push([w-$('#inspect').offsetWidth-12,h-52,w,h])
   function line([type,label,points],key,old=false){
    if(!old&&!on(layer(type)))return
    const active=key===selection,color=old?'#66645e':colors[type],arrow=['g','s'].includes(type)
@@ -105,7 +117,7 @@
     ctx.lineWidth=width+2.6;ctx.strokeStyle=active?'#ffd35d':'#fffaebce';ctx.stroke()
    }
    ctx.lineWidth=width;ctx.strokeStyle=color
-   ctx.setLineDash(old?[4,6]:type==='supply'?[8,5]:type==='rail'?[2,4]:[]);ctx.stroke()
+   ctx.setLineDash(old?[4,6]:book.daily&&type==='front'?[10,3,2,3]:type==='supply'?[8,5]:type==='rail'?[2,4]:[]);ctx.stroke()
    if(arrow&&prior&&!old){
     ctx.translate(...last);ctx.rotate(Math.atan2(last[1]-prior[1],last[0]-prior[0]))
     ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(3,0);ctx.lineTo(-11,-7);ctx.lineTo(-8,0);ctx.lineTo(-11,7);ctx.fill()
@@ -117,6 +129,17 @@
    const previous=book.frames[index-1].lines
    const key=previous.some(l=>l[0]==='front')?'front':'move'
    previous.forEach(l=>{if(layer(l[0])===key)line(l,'old',true)})
+   if(book.daily&&on('unit')){
+    ctx.save()
+    ctx.strokeStyle='#68635a';ctx.lineWidth=1.7;ctx.setLineDash([4,2])
+    book.frames[index-1].units.forEach((u,i)=>{
+     const [x,y]=xy(u.slice(2,4))
+     ctx.fillStyle='#fff7e8b8';ctx.fillRect(x-10,y-7,20,14)
+     ctx.strokeRect(x-10,y-7,20,14)
+     hits.push({key:'p'+i,x,y})
+    })
+    ctx.restore()
+   }
   }
   for(const type of ['lake','river','rail','supply','front','s','g']){
    f.lines.forEach((l,j)=>{if(l[0]===type)line(l,'l'+j)})
@@ -132,6 +155,13 @@
     ctx.beginPath();ctx.arc(x,y,16,0,2*Math.PI);ctx.fillStyle='#fcd969';ctx.fill()
    }
    ctx.fillStyle=c;ctx.strokeStyle='#fffdf2';ctx.lineWidth=2
+   if(!city&&book.daily){
+    const accuracy=f.units[+key.slice(1)][5]
+    ctx.save()
+    if(accuracy==='area'){ctx.fillStyle=c+'29';ctx.beginPath();ctx.ellipse(x,y,18,13,0,0,Math.PI*2);ctx.fill()}
+    if(accuracy==='plan'){ctx.strokeStyle=c;ctx.setLineDash([3,2]);ctx.strokeRect(x-13,y-10,26,20)}
+    ctx.restore()
+   }
    if(city){ctx.beginPath();ctx.arc(x,y,4.6,0,2*Math.PI);ctx.fill();ctx.stroke()}
    else{
     ctx.fillRect(x-9,y-6,18,12);ctx.strokeRect(x-9,y-6,18,12)
@@ -139,15 +169,17 @@
    }
    hits.push({key,x,y})
   }
+  if(urban()&&on('street'))dailyDrawing.legend(ctx,cam,w,h,district(),selection,hits,place,f.focus,true)
   const priority=n=>/波内里|博布鲁伊斯克|国会大厦|施利谢利堡/.test(n)?1:0
   for(const [key,n,x,y,t] of markers.reverse().sort((a,b)=>priority(b[1])-priority(a[1]))){
    const name=t==='city'?n:n.replace(/\s+/g,'').replace(/^(苏军|德军)/,'')
    const box=place(name,x,y,{size:w<470?13:15,offset:t==='city'?6:10,color:colors[t]||'#1a2829'})
    if(box)hits.push({key,box})
   }
+  if(urban()&&on('street'))dailyDrawing.legend(ctx,cam,w,h,district(),selection,hits,place,f.focus)
   if(selection?.startsWith('l'))line(f.lines[+selection.slice(1)],selection)
   for(const r of land)if(r.label)place(r.name,...xy(r.label),{soft:true,color:'#79655a'})
-  m.scale(ctx,w,h,cam)
+  m.scale(ctx,w,h-inset,cam)
  }
  function tap(x,y){
   let nearest,dist=19
@@ -170,65 +202,146 @@
   }
   pick(nearest?.key)
  }
+ // 仅在本战图内按阵营和完整标注匹配，不把团部、全团和同番号的旅合并。
+ function unitTrail(key){
+  const [side,name]=f.units[+key.slice(1)]
+  return book.frames.flatMap((v,i)=>{
+   const pos=v.units.findIndex(u=>u[0]===side&&u[1]===name)
+   return pos===-1?[]:[{i,key:'u'+pos,date:v.date.slice(5)}]
+  })
+ }
+ function stepNav(){
+  const nav=$('#nearby'),[left,right]=nav.querySelectorAll('button')
+  const place=selection?.startsWith('b')
+  const trail=book.daily&&selection?.startsWith('u')?unitTrail(selection):[]
+  nav.hidden=place?blocks().length<2:trail.length<2
+  if(nav.hidden)return
+  const pos=place?+selection.slice(1):trail.findIndex(d=>d.i===index)
+  const total=place?blocks().length:trail.length
+  nav.querySelector('span').textContent=(place?'':'同番号 ')+(pos+1)+' / '+total
+  left.disabled=!place&&!pos
+  right.disabled=!place&&pos===total-1
+  left.textContent='‹ '+(place?'上一处':trail[pos-1]?.date||'首条')
+  right.textContent=(place?'下一处':trail[pos+1]?.date||'末条')+' ›'
+  left.setAttribute('aria-label',place?'上一地标':'同番号上一条记录')
+  right.setAttribute('aria-label',place?'下一地标':'同番号下一条记录')
+ }
  function pick(key,locate=false){
   stop();selection=key===selection?null:key
   const peek=$('#peek')
   peek.hidden=!selection
+  stepNav()
   if(selection){
    const j=+selection.slice(1),kind=selection[0]
-   const info=kind==='u'?f.units[j]:kind==='c'?allCities()[j]:f.lines[j]
-   const title=kind==='c'?info[0]:info[1]
-   const body=kind==='c'?info[3]:kind==='u'?info[4]:''
-   if(kind!=='c')hidden.delete(kind==='u'?'unit':layer(info[0]))
-   $('#peek div').textContent=title+(body?'　'+body:'')
+   const info=({p:book.frames[index-1]?.units,b:blocks(),r:streets(),u:f.units,c:allCities(),l:f.lines})[kind][j]
+   const landmark=kind==='b'||kind==='r'
+   const title=landmark||kind==='c'?info[0]:info[1]
+   const body=kind==='c'||kind==='b'?info[3]:kind==='r'?info[2]:(kind==='u'||kind==='p')?(precision[info[5]]?precision[info[5]]+' · ':'')+info[4]:''
+   if(kind!=='c'&&kind!=='p')hidden.delete(landmark?'street':kind==='u'?'unit':layer(info[0]))
+   $('#peek div').textContent=(kind==='p'?'前日 '+book.frames[index-1].date+' · '+(info[0]==='s'?'苏军':'德军')+'　':'')+title+(body?'　'+body:'')
    peek.scrollTop=0
-   if(locate){
-    const coord=kind==='l'?info[2][Math.floor(info[2].length/2)]:kind==='c'?info.slice(1,3):info.slice(2,4)
+   if(locate||kind==='b'){
+    let coord=kind==='l'?info[2][Math.floor(info[2].length/2)]:kind==='c'||kind==='b'?info.slice(1,3):info.slice(2,4)
+    if(kind==='b'){
+     const target=Math.min(api.maxK,canvas.clientWidth*111200/(book.id==='daily-moscow'?1050:550))
+     api.cam.k=target
+     api.cam.x=coord[0];api.cam.y=coord[1]-.09*canvas.clientHeight/api.cam.k
+    }else if(kind==='r'){
+     const pts=info[1],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
+     const a=m.fit([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],canvas.clientWidth,canvas.clientHeight*.65,36,.001)
+     api.cam={...a,k:Math.min(api.maxK,a.k)}
+     coord=[a.x,a.y]
+     api.cam.y-=.12*canvas.clientHeight/api.cam.k
+    }
     const [x,y]=m.project(api.cam,canvas.clientWidth,canvas.clientHeight)(coord)
     if(x<30||x>canvas.clientWidth-40||y<40||y>canvas.clientHeight*.64){
      api.cam.x=coord[0];api.cam.y=coord[1]-.09*canvas.clientHeight/api.cam.k
     }
-    if($('#stage').getBoundingClientRect().top<0)$('#stage').scrollIntoView()
+    if(!document.body.classList.contains('big')&&$('#stage').getBoundingClientRect().top<0)$('#stage').scrollIntoView()
    }
   }
   document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===selection))
   sync();draw()
  }
  function sync(){
+  $('#compareNote').hidden=!(book.daily&&index&&on('compare'))
+  if(!$('#compareNote').hidden){
+   const old=book.frames[index-1]
+   $('#compareNote').textContent='灰框　'+old.date.slice(5)+(old.lines.some(l=>l[0]==='front')?' · 灰线为接触带':old.lines.some(l=>['s','g'].includes(l[0]))?' · 灰线为行动方向':'')
+  }
   for(const b of document.querySelectorAll('[data-layer]')){
    const k=b.dataset.layer
-   b.disabled=k==='compare'?!index:!['unit','border'].includes(k)&&!f.lines.some(l=>layer(l[0])===k)
+   if(k==='street')b.hidden=!urban()
+   if(k==='border')b.hidden=urban()
+   if(k==='compare')b.textContent=book.daily?'前日':'上期'
+   b.disabled=k==='compare'?!index:!['unit','border','street'].includes(k)&&!f.lines.some(l=>layer(l[0])===k)
    b.setAttribute('aria-pressed',on(k)&&!b.disabled)
   }
  }
- const types={rail:'铁路',river:'水系',lake:'湖泊',front:'接触线',s:'红方',g:'蓝方',supply:'后勤'}
+ const types={rail:'铁路',river:'水系',lake:'水面',front:'接触线',s:'红方',g:'蓝方',supply:'后勤'}
+ const sourceLink=([title,url],prefix='')=>`<a href="${url}" target="_blank" rel="noopener">${prefix}${title} ↗</a>`
+ function journal(){
+  const days=book.frames.map((v,i)=>`<button data-day="${i}" aria-pressed="${index===i}" aria-label="${v.date} ${v.title}">${v.date.slice(-2)}</button>`).join('')
+  const select=(i,txt,row)=>`<button class="ledgerRow" data-record="${row}" data-day="${i}">${book.frames[i].date.slice(5)}　${txt}</button>`
+  const voices=book.frames.flatMap((v,i)=>(v.voices||[]).map(([side,who],j)=>select(i,(side==='g'?'德方':'苏方')+' · '+who,j)))
+  const loss=book.frames.flatMap((v,i)=>v.loss?[select(i,v.loss,'loss')]:[])
+  return `<div class="journal">
+    <div class="calendar" aria-label="按日跳转">${days}</div>
+    <details><summary>证言与记录　${voices.length}　/　战损记录　${loss.length}</summary>
+     <small>点记录跳到当天。不同日期的在队人数相减，不能推出阵亡数。未报项目不计为零。</small>
+     <h3>口述、文书与回忆</h3>${voices.join('')}
+     <h3>战损与口径</h3>${loss.join('')}
+    </details></div>`
+ }
+ function compareSources(){
+  if(!book.daily)return ''
+  const reading={
+   'daily-moscow':[[22+index,'苏军当日战报'],[14,'德军十一月战报'],[15,'德军进军总图'],[17,'德军军医日记节录'],[11,'图拉战史']],
+   'daily-stalingrad':[[1,'苏军战况汇编'],[17+index,'德第 6 集团军日志'],[33,'德军城市图局部']],
+   'daily-kursk':[[23+index,'德军东线态势图'],[17,'方面军第 00200 号战报'],[8,'苏军损失研究'],[6,'第 18 坦克军战史'],[12,'第 69 集团军战况'],[2,'近卫第 5 坦克军战史'],[7,'近卫第 9 空降师战报'],[4,'德军命令与战史']],
+   'daily-berlin':[[24,'朱可夫战报'],[25,'第 150 师文书'],[19,'德军城防态势图'],[34,'柏林战前航片'],[33,'西港战前航片'],[1,'第 756 团战例']]
+  }
+  const pairs=reading[book.id].filter(([n])=>f.refs.includes(n)).slice(0,book.id==='daily-stalingrad'?3:2)
+  return '<div class="compareSources">'+pairs.map(([n,label])=>{
+   const [title,url]=book.sources[n-1]
+   return `<a target="_blank" rel="noopener" title="${title}" href="${url}">${label} ↗</a>`
+  }).join('')+'</div>'
+ }
  function report(){
   const overview=baseId(book.id)
-  const partner=overview===book.id?detail.find(c=>baseId(c.id)===overview):legacy.find(c=>c.id===overview)
+  const links=books.filter(c=>c.id!==book.id&&baseId(c.id)===overview)
+  $('#scales').innerHTML=links.map(c=>`<button data-other="${c.id}">${c.daily?'逐日战况 · '+c.short:c.short?'局部图 · '+c.short:'战役全程'} ↗</button>`).join('')
+  const hot=$('#inspect')
+  hot.hidden=!blocks().length
+  hot.textContent=hot.hidden?'':'放大 · '+blocks()[focusIndex()][0]
   const sources=f.sources||f.refs.map(n=>book.sources[n-1])
   const tab=(key,name,t)=>`<button data-key="${key}" class="${t}" aria-pressed="false">${name}</button>`
   $('#dispatch').innerHTML=`
-   ${partner?`<button data-other="${partner.id}">转到${partner.short?'局部图':'全程图'}　${partner.short||partner.title} ↗</button>`:''}
+   ${book.daily?journal():''}
    <h2>${f.title}</h2>
    ${f.interval?`<small>当日接触线与番号　/　箭头和战况概括 ${f.interval} 整段行动</small>`:''}
-   <p>${f.decision}</p>
+   <p>${f.decision}</p>${compareSources()}
    <h2>参战部队与兵力</h2>
    ${f.units.map(([t,n],j)=>tab('u'+j,n,t)).join('')}
-   <p class="account">${f.strength}</p>
-   <h2>交通与战场执行</h2>
-   ${f.lines.map(([type,n],j)=>type==='front'?'':tab('l'+j,types[type]+' · '+n,type)).join('')}
+   ${f.strength?`<p class="account">${f.strength}</p>`:''}
+   ${f.loss?`<div class="loss"><b>战损记录</b><p>${f.loss}</p></div>`:book.daily?'<small class="gap">未列本日战损。点上方「证言与记录」可查本段其他日期的统计。</small>':''}
+   ${urban()?`<h2>街道与建筑</h2><div class="blockList">${blocks().map(([n],j)=>tab('b'+j,n,'building')).join('')}${streets().map(([n],j)=>tab('r'+j,n,'road')).join('')}</div>`:''}
+   <h2>战线与战场执行</h2>
+   ${f.lines.map(([type,n],j)=>type==='front'&&!book.daily?'':tab('l'+j,(type==='s'?book.red:type==='g'?book.blue:types[type])+' · '+n,type)).join('')}
    <p>${f.ground}</p>
+   ${(f.voices||[]).map(([side,who,words,ref])=>`<aside class="eyewitness ${side}"><span>${side==='g'?'德方':'苏方'}　/　史料转述</span><h3>${who}</h3><p>${words}</p>${sourceLink(book.sources[ref-1])}</aside>`).join('')}
    <details><summary>地点与人物　·　${allCities().length+(f.officers?.length||0)}</summary>
    ${allCities().map(([n],j)=>tab('c'+j,n,'city')).join('')}
    ${(f.officers||[]).map(([,n,t])=>`<p><b>${n}</b>　${t}</p>`).join('')}</details>
    <details><summary>战史与档案　·　${sources.length}</summary>
-   ${sources.map(([t,url],i)=>`<a href="${url}" target="_blank" rel="noopener">${i+1}　${t} ↗</a>`).join('')}</details>`
+   ${sources.map((r,i)=>sourceLink(r,(book.daily?f.refs[i]:i+1)+'　')).join('')}</details>`
   const c=legacy.find(c=>c.id===overview)
   $('#reader').href='../'+(c.chapter<9?'index':'volume-4')+'.html#chapter/'+c.chapter+'/map/'+overview+'/'+((f.phase||0)+1)
   $('#reader').textContent='打开主线第 '+c.chapter+' 章战图与人物记录 →'
  }
  function show(i,animate=false){
-  cancelAnimationFrame(animation);selection=null;$('#peek').hidden=true
+  cancelAnimationFrame(animation);const detailZoom=selection?.startsWith('b')||/^r\d/.test(selection)
+  selection=null;$('#peek').hidden=true
   const total=book.frames.length
   index=Math.min(total-1,Math.max(0,i|0));f=book.frames[index]
   if(!index)hidden.add('compare')
@@ -241,7 +354,7 @@
   history.replaceState(null,'','#'+book.id+'/'+(index+1))
   sync();report()
   const scope=book.id+' '+JSON.stringify(bounds())
-  if(scope===api.scope&&!on('compare'))draw()
+  if(scope===api.scope&&!on('compare')&&!detailZoom)draw()
   else reset()
   api.scope=scope
   if(animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -256,12 +369,13 @@
  }
  function load(id,i){
   stop()
-  book=books.find(c=>c.id===id)||detail[0]
+  book=books.find(c=>c.id===id)||daily[0]||detail[0]
   desk.value=book.id
-  $('.kicker').textContent=(book.short?'局部详图':'战役全程')+'　/　'+(book.period||book.frames[0].date.slice(0,4))
+  document.body.classList.toggle('daily',!!book.daily)
+  $('.kicker').textContent=(book.daily?'逐日战况':book.short?'局部详图':'战役全程')+'　/　'+(book.period||book.frames[0].date.slice(0,4))
   $('h1').textContent=book.title
   document.title=book.title+' · 战地地图室'
-  $('#sides').innerHTML=`<span class="s">■ ${book.red}</span>　<span class="g">■ ${book.blue}</span><br>黑线为接触线，绿色虚线为运输联系。点番号或线路查看详情。`
+  $('#sides').innerHTML=`<span class="s">■ ${book.red}</span>　<span class="g">■ ${book.blue}</span><br>${book.daily?'点划线为接触地段，色晕为概略部署，虚框为计划。点番号查任务，用日期翻看同番号的记录。':'黑线为接触线，绿色虚线为运输联系。点番号或线路查看详情。'}`
   when.replaceChildren(...book.frames.map((f,j)=>new Option(f.date+'　'+f.title,j)))
   range.max=book.frames.length-1
   hidden.clear();hidden.add('compare');show(i)
@@ -300,6 +414,16 @@
   $('article').inert=big;$('header').inert=big
  }
  $('#peek button').onclick=()=>pick(null)
+  $('#nearby').onclick=e=>{
+   const t=e.target.closest('button')
+   if(!t)return
+   const n=blocks().length,step=t===t.parentElement.firstElementChild?-1:1
+   if(selection?.startsWith('u')){
+    const trail=unitTrail(selection)
+    const target=trail[trail.findIndex(d=>d.i===index)+step]
+    if(target){show(target.i);pick(target.key,true)}
+   }else if(selection?.startsWith('b'))pick('b'+((+selection.slice(1)+step+n)%n),true)
+  }
  $('#layers').onclick=e=>{
   const k=e.target.dataset.layer
   if(!k)return
@@ -309,8 +433,23 @@
   if(k==='compare')reset()
   else draw()
  }
- $('#dispatch').onclick=e=>{
+ $('#inspect').onclick=()=>pick('b'+focusIndex(),true)
+ $('#dispatch').onclick=$('#scales').onclick=e=>{
   const {key,other}=e.target.dataset
+  if(e.target.dataset.day!=null){
+   stop();show(+e.target.dataset.day,true)
+   const record=e.target.dataset.record
+   if(record!=null){
+    const v=f.voices?.[+record]
+    selection='record'
+    $('#nearby').hidden=true
+    $('#peek div').textContent=record==='loss'?'战损记录　'+f.loss:'史料转述　'+v[1]+'　'+v[2]
+    $('#peek').hidden=false
+    $('#peek').scrollTop=0
+    draw()
+   }
+   if($('#stage').getBoundingClientRect().top<0)$('#stage').scrollIntoView()
+  }
   if(key)pick(key,true)
   if(other){load(other,0);window.scrollTo(0,0)}
  }
