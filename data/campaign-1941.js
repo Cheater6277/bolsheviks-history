@@ -1,6 +1,6 @@
 // 经纬度顺序。只画本阶段涉及的接触地段。闭环概括被围区域，不能据以判断村庄归属。
 // 人物标在其指挥的作战方向或相关地点。资料号在每场战役内从 1 重新起算。
-;(window.CAMPAIGNS ||= []).push({
+;(window.CAMPAIGNS = window.CAMPAIGNS || []).push({
   id:'barbarossa', chapter:29, name:'巴巴罗萨行动', red:'苏军', blue:'德军及盟军',
   sources:[
     ['美国陆军军史《从莫斯科到斯大林格勒》第 1 章 · 三路进攻的部署','https://www.ibiblio.org/hyperwar/USA/USA-EF-Decision/USA-EF-Decision-1.html'],
@@ -106,7 +106,7 @@
   ]
 })
 
-;(window.CAMPAIGNS ||= []).push({
+;(window.CAMPAIGNS = window.CAMPAIGNS || []).push({
   id:'moscow', chapter:30, name:'莫斯科保卫战', red:'苏军', blue:'德军',
   sources:[
     ['俄罗斯总统图书馆 · “台风”行动与苏军反攻','https://www.prlib.ru/history/2002744'],
@@ -214,7 +214,7 @@
   ]
 })
 
-;(window.CAMPAIGNS ||= []).push({
+;(window.CAMPAIGNS = window.CAMPAIGNS || []).push({
   id:'leningrad', chapter:32, name:'列宁格勒围城', red:'苏军', blue:'德军与芬军',
   sources:[
     ['俄罗斯总统图书馆 · 普斯科夫失守、卢加防线与封锁开始','https://www.prlib.ru/history/619525'],
@@ -338,7 +338,7 @@
   ]
 })
 
-;(window.CAMPAIGNS ||= []).push({
+;(window.CAMPAIGNS = window.CAMPAIGNS || []).push({
   id:'winter-war', chapter:28, name:'苏芬冬季战争', red:'苏军', blue:'芬军',
   sources:[
     ['俄罗斯总统图书馆 · 1939 年 11 月苏芬战争爆发','https://www.prlib.ru/history/619770'],

@@ -7,16 +7,32 @@ const path=require('node:path')
 const root=path.resolve(__dirname,'..')
 const library=['data/songs.js','data/songs-civil.js','data/songs-build.js','data/songs-late.js','data/songs-vocal.js','music.js']
 const site=Object.fromEntries(library.map(file=>[file,fs.readFileSync(path.join(root,file))]))
-const edition=()=>Object.fromEntries(Object.keys(site).map(k=>[k,k==='data/read.txt'?version:'same']))
+const hash=payload=>require('node:crypto').createHash('sha256').update(payload).digest('hex').slice(0,12)
+const edition=()=>Object.fromEntries(Object.keys(site).map(k=>[k,k.endsWith('.html')?hash(site[k]):k==='data/read.txt'?version:k.includes('probe')&&version==='first'?'first':'same']))
 const sw=fs.readFileSync(path.join(root,'sw.js'))
 const log=[]
-let version='first', hold=false
+let version='first', hold=false, blockBundle
 site['index.html']=`<!doctype html><meta charset=utf-8><script>
 window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'})
 window.historyVoices={stop(){}}
 </script><body><main id="main"></main>${library.map(p=>'<script src="'+p+'"></script>').join('')}`
 site['data/read.txt']='first'
 site['data/unread.txt']='unread'
+const pack=v=>'data/boot/probe-'+v.repeat(12)+'.js'
+function release(v){
+ site['probe.html']=`<!doctype html><template id="readingBundles"><script src="${pack(v==='first'?'a':'b')}"></script></template><script>
+  window.htmlVersion='${v}'
+  setTimeout(()=>{
+    const el=document.createElement('script')
+    el.onload=()=>navigator.serviceWorker.controller.postMessage({type:'reader-seed',urls:[]})
+    el.src='data/probe.js'
+    document.head.append(el)
+  },400)
+ </script>`
+ site['data/probe.js']=`window.jsVersion='${v}'`
+}
+release('first')
+site[pack('a')]='void 1'
 site['assets/song.mp3']='0123456789'
 for(let i=0;i<9;i++) site['data/extra'+i+'.txt']='extra'
 const server=http.createServer((req,res)=>{
@@ -33,7 +49,9 @@ const server=http.createServer((req,res)=>{
    res.writeHead(206,headers)
    res.end(data.slice(from,to+1))
  }else{
+   if(blockBundle&&file===pack('b')){res.writeHead(503).end('unavailable',blockBundle);return}
    res.writeHead(200,headers)
+   if(hold&&file==='data/probe.js'){res.write('window.');return}
    if(hold&&file.startsWith('data/extra'))setTimeout(()=>res.end(data),800)
    else res.end(data)
  }
@@ -76,10 +94,54 @@ async function run(browser,base){
  await context.setOffline(true)
  assert.deepEqual(await read('assets/song.mp3','bytes=6-8'),[206,'678'])
  await context.setOffline(false)
+ // 模拟已读完一章，隔天自动更新恰好发生在加载 HTML 与加载 JS 之间。
+ for(const file of ['probe.html','data/probe.js',pack('a')]){
+   await read(file)
+   await saved(browse,file,site[file])
+ }
  // 让下次导航触发版本检查，避免等待真实的五分钟间隔。
  await context.serviceWorkers()[0].evaluate(()=>{const start=Date.now;Date.now=()=>start()+600000})
  site['data/read.txt']=version='second'
+ release('second')
+ delete site[pack('a')]
+ site[pack('b')]='void 2'
  log.length=0
+ // CDN 分包尚未同步，第一次升级失败；旧 HTML 与旧脚本应继续配套。
+ const refused=new Promise(resolve=>{blockBundle=resolve})
+ await p.goto(base+'probe.html')
+ await p.waitForFunction(()=>window.jsVersion)
+ assert.ok(await p.evaluate(()=>window.htmlVersion===window.jsVersion),
+   '同一次导航加载了不同版本的 HTML 和 JS · '+(await p.evaluate(()=>[window.htmlVersion,window.jsVersion])))
+ await Promise.race([refused,new Promise((_,reject)=>setTimeout(()=>reject(Error('未请求已读分包')),5000).unref())])
+ blockBundle=null
+ assert.equal(await cached(browse,'data/probe.js'),"window.jsVersion='first'")
+ assert.equal(await cached(browse,pack('a')),'void 1')
+ await p.reload()
+ await p.waitForFunction(()=>window.jsVersion)
+ assert.deepEqual(await p.evaluate(()=>[window.htmlVersion,window.jsVersion]),['first','first'])
+ await saved(browse,'data/edition.json',JSON.stringify(edition()))
+ assert.equal(await cached(browse,pack('b')),'void 2','升级后不能让读者断网时丢失已读分包')
+ await context.setOffline(true)
+ await p.reload()
+ await p.waitForFunction(()=>window.jsVersion)
+ assert.deepEqual(await p.evaluate(()=>[window.htmlVersion,window.jsVersion]),['second','second'])
+ await context.setOffline(false)
+ // 服务端返回过损坏的分包。加载器明确要求重拉时，不应重复返回同一条缓存。
+ await p.evaluate(async([name,url])=>(await caches.open(name)).put(url,new Response('broken')),[browse,base+pack('b')])
+ assert.equal(await p.evaluate(async url=>(await fetch(url,{cache:'reload'})).text(),base+pack('b')),'void 2')
+ await saved(browse,pack('b'),'void 2')
+ // 上一次更新只写入了清单，或本地清单丢失。即使清单声称版本正确，也要核对入口。
+ for(const removeManifest of [false,true]){
+   await p.evaluate(async([name,base,remove])=>{
+     const cache=await caches.open(name)
+     await cache.put(base+'probe.html',new Response('stale page'))
+     if(remove)await cache.delete(base+'data/edition.json')
+   },[browse,base,removeManifest])
+   await context.serviceWorkers()[0].evaluate(()=>{const start=Date.now;Date.now=()=>start()+600000})
+   await go()
+   await saved(browse,'probe.html',site['probe.html'])
+ }
+ console.log('慢速启动同次导航版本一致，分包失败时保留旧版，清单错配或丢失时修复旧入口')
  await go()
  assert.deepEqual(await read('data/read.txt'),[200,'second'])
  assert.ok(!log.includes('data/unread.txt')&&!log.includes('assets/song.mp3'))
@@ -116,6 +178,13 @@ async function run(browser,base){
  await context.setOffline(false)
  assert.deepEqual(await read('data/read.txt'),[200,'third'])
  await saved(browse,'data/read.txt','third')
+ // 旧离线版有可用脚本，网络在响应头与脚本正文之间断开，浏览器尚未报错。
+ await p.evaluate(async([name,url])=>(await caches.open(name)).put(url,new Response('old script')),[archive,base+'data/probe.js'])
+ hold=true
+ try{
+   const result=await Promise.race([read('data/probe.js'),new Promise(resolve=>setTimeout(()=>resolve('timeout'),3500).unref())])
+   assert.deepEqual(result,[200,'old script'],'弱网下应及时回退到已保存的脚本')
+ }finally{hold=false}
  await button('clear')
  await p.waitForFunction(key=>caches.has(key).then(x=>!x),archive)
  assert.equal(await cached(browse,'data/read.txt'),'third')

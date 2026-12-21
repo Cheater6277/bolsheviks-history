@@ -76,6 +76,8 @@ const db={
   save(k,v){this.data[k]=v;try{localStorage.setItem(prefix+k,JSON.stringify(v))}catch{this.ephemeral=true}}
 }
 let favorites=db.read('saved',[]),last=db.read('last',null),timer,rail=0,activePage,filter='',searchTerm=''
+// 旧设备偶尔留下格式错误的收藏项。读取时容错，不改写本地记录。
+if(!Array.isArray(favorites))favorites=[]
 if((current.no===5&&last===44)||(current.no===6&&last===51))last=null
 const available=Object.entries(groups).flatMap(([type,items])=>items.map(item=>({type,item,key:type+'/'+item.id})))
 prepareExperience()
@@ -153,6 +155,7 @@ function library(page,detail){
   </div>`
 }
 function refLine(id){
+ if(!Array.isArray(REFS[id]))return '<p>本条注释尚未载入。请重新打开本章查阅。</p>'
  const [who,title,url,note]=REFS[id]
  const doc=current.no===4?get('doc','v4-'+id):null
  const local=doc?'<a class="localText" href="#doc/'+doc.id+'">查看俄中摘译 '+icon('next',14)+'</a>':''
@@ -344,6 +347,16 @@ const positions=new Map(),stateKey=()=>Math.random().toString(36).slice(2)
 history.scrollRestoration='manual'
 let activeKey
 function route(){
+ try{renderRoute()}
+ catch(error){
+  const chapter=location.hash.match(/^#chapter\/(\d+)/)
+  if(!chapter||!get('chapter',chapter[1]))throw error
+  // 损坏的旧注释或附图不能把读者困在前一章。保留目标章节及浏览器的返回记录。
+  console.error(error)
+  location.replace('data/text/book-'+current.no+'.html#chapter-'+chapter[1])
+ }
+}
+function renderRoute(){
  if([5,6].includes(current.no)&&forwardEpilogue())return
  const [type,id,mode]=location.hash.slice(1).split('/')
  const battle=type==='chapter'&&mode==='map'&&window.battleLinks&&!window.battleReader

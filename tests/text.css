@@ -1,0 +1,17 @@
+body{margin:0;background:#f8f4eb;color:#242220;font:18px/1.9 "Songti SC",SimSun,serif;overflow-wrap:anywhere}
+main{width:88%;max-width:700px;margin:auto;padding:2em 0 5em}
+a{color:inherit;text-underline-offset:.3em;display:inline-block;padding:.5em 0}
+small,b{color:#a82d1b;font:600 14px/1.8 system-ui}
+h1,h2,h3{line-height:1.4;text-wrap:balance;margin:1.1em 0 .45em}h2{font-size:1.62em}
+article{border-top:3px solid;margin-top:3em;padding-top:1em}
+nav,.contents{font:600 16px/1.7 system-ui;border-bottom:1px solid #a4937a;margin:1em 0}
+nav{display:flex;justify-content:space-between}
+nav a,.contents a{text-decoration:none;padding:.65em .2em}
+nav a{flex:1;text-align:center}
+.contents a{display:block;border-top:1px solid #b7a892}
+.question{font-weight:bold}
+summary{cursor:pointer;padding:12px 0;border-bottom:1px solid}
+details{font:15px/1.8 system-ui;margin-top:2em}
+ol{padding-left:1.6em}li{margin-bottom:1em}li p{margin:0}
+:target{scroll-margin-top:10px}li:target{border-left:3px solid #c84a32;padding-left:.7em}
+@media(prefers-color-scheme:dark){body{background:#191816;color:#ebe5d8}small,b{color:#f18874}}

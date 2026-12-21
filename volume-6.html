@@ -11,7 +11,33 @@
 if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
  window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
 </script>
-<script defer src="data/open-reader.js"></script>
+<!-- reader:generated -->
+<style>/* 仅在阅读器启动前显示，首个 HTML 就能读到本章开头。 */
+body{margin:0}
+#readerOpening{position:fixed;inset:0;z-index:1006;overflow:auto;background:#f7f2e8;color:#211f1b;padding:clamp(40px,13vh,180px) 7vw 160px;box-sizing:border-box}
+#readerOpening>div{max-width:640px;margin:auto;border-top:3px solid #29251e}
+#readerOpening small{display:block;color:#aa321d;margin:18px 0 24px;font:600 14px/1.5 system-ui}
+#readerOpening b{display:block;font:800 clamp(28px,6vw,56px)/1.24 "Songti SC",SimSun,serif}
+#readerOpening p{margin:20px 0 0;font:clamp(17px,3.8vw,21px)/1.94 "Songti SC",SimSun,serif}
+html{background:#f7f2e8}
+#readingStatus:not([hidden]){position:fixed;inset:auto auto max(20px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:1010;width:max-content;max-width:90vw;box-sizing:border-box;font:15px/1.65 system-ui,sans-serif;padding:8px 16px;background:#211e1a;color:#fff8e9;box-shadow:0 4px 22px #0003}
+#readingStatus #readerText{color:#ffe8bb;padding:12px 4px;display:inline-block;text-underline-offset:4px;text-decoration:underline}
+#readingStatus button{color:#fff2ce;font:inherit;min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+#readingStatus.booting:after{content:"";display:block;height:3px;background:#cf422b;transform-origin:left;transform:scaleX(var(--loaded,.02));transition:transform .16s}
+@media(prefers-color-scheme:dark){#readerOpening{color:#fff8e8;background:#1a1917}#readerOpening>div{border-color:#d2573c}#readerOpening small{color:#e89a82}}</style>
+<script defer src="data/boot/loader-dcad914d52d6.js" onerror="window.readerFallback=true;window.readerRescue&amp;&amp;window.readerRescue()"></script>
+<!-- /reader:generated -->
+</head>
+<body class="afterWar sixth">
+
+<header id="header"></header>
+<main id="main" tabindex="-1"></main>
+<footer id="footer"></footer>
+<dialog id="panel"></dialog>
+<div id="notice" role="status"></div>
+<noscript>请启用 JavaScript 以阅读交互历史档案。</noscript>
+<div id="readingStatus" role="status" class="booting"><span>正在打开《解冻与权力》…</span> <a href="data/text/book-6.html" id="readerText">先读文字版</a> <button type="button" onclick="location.reload()">重试</button></div>
+<template id="readingFiles">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="volume.css">
 <link rel="stylesheet" href="experience.css">
@@ -23,17 +49,6 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <link rel="stylesheet" href="data/social.css">
 <link rel="stylesheet" href="data/v5/after.css">
 <link rel="stylesheet" href="data/v6/six.css">
-</head>
-<body class="afterWar sixth">
-
-<header id="header"></header>
-<main id="main" tabindex="-1"></main>
-<footer id="footer"></footer>
-<dialog id="panel"></dialog>
-<div id="notice" role="status"></div>
-<noscript>请启用 JavaScript 以阅读交互历史档案。</noscript>
-<div id="readingStatus" role="status" class="booting"><span>正在打开《解冻与权力》…</span> <button type="button" onclick="location.reload()">重试</button></div>
-<template id="readingFiles">
 <script src="data/previews.js"></script>
 <script src="data/pictures.js"></script>
 <script src="data/sources.js"></script>
@@ -95,4 +110,56 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <script src="app.js"></script>
 <script src="music.js"></script>
 </template>
+<!-- reader:generated -->
+<div id="readerOpening"><div><small>★　布尔什维克　 /　1954 — 1964</small><b>解冻与权力</b><p>党承认错判了许多人。下一个站起来说党错了的人，会得到怎样的答复？</p></div></div>
+<template data-intro="44"><b>苏共二十大与去斯大林化的界限</b><p>1954 年 6 月，苏联最高苏维埃主席团主席伏罗希洛夫翻到一份两页的报告，留下了一句少见的批语。他说自己读过了，没全看懂。苏联总检察长鲁坚科在纸上列出 113 个人刚刚得到的处置。有的可以回家而且洗清了罪名，有的也可以回家，罪名却还在。至于伏罗希洛夫在哪一行犯了难，他没有留下解释。[1]</p></template>
+<template data-intro="45"><b>波兰十月与苏军两度进兵布达佩斯</b><p>1956 年 11 月 14 日，布达佩斯北部乌伊佩斯特区的市政厅还被武装人员占着。从各厂赶来的代表只好改到联合灯泡厂开会。会上一度有人提议，就在这里组成全匈牙利的工人中央委员会。反对意见也来自工人。外省那么多地方没派人来，哪个车间授权他们代全国表决了？最后通过的决议把代表范围写得很清楚，只到大布达佩斯为止。[1][2]</p></template>
+<template data-intro="46"><b>从哈萨克草原的垦荒到向加拿大买粮</b><p>1954 年 4 月 16 日夜，六十五个列宁格勒人在哈萨克斯坦的扎克瑟站下了火车。车站有一位来迎接他们的镇苏维埃主席哈利玛·哈谢诺娃，没有接他们去农场的汽车。融雪掺着泥，到傍晚，这一行人才浑身湿透地走到村子里。新建的国营农场有了个俄国地名，叫“雅罗斯拉夫尔”。来为全国增产粮食的这批人，第一顿晚饭靠的是当地人家的存粮。[1]</p></template>
+<template data-intro="47"><b>工业管理下放与新切尔卡斯克工人罢工</b><p>1962 年 6 月 2 日夜，罗斯托夫州委的干部不许离开办公室。天亮以后，管文化工作的宣传部干部接到通知，楼下汽车已经备好，马上去新切尔卡斯克，给当地劳动群众和军人办一场友谊音乐会。他到了市中心，广场已经洗得很干净。市委办公楼的窗玻璃碎了，桌椅砸坏了，连吊灯也打破了。前一天，军队就在这座楼前向人群开了枪。[1][10]</p></template>
+<template data-intro="48"><b>中苏同盟的裂痕与两党的公开论战</b><p>1958 年 7 月 21 日夜，苏联驻华大使尤金走进中南海。这一回他自己得充当一封信。苏共中央主席团没有批准那份谈海军合作的信稿，赫鲁晓夫改托大使口头转达。按会谈材料和翻译阎明复的回忆，当话译到共同建设一支舰队时，毛泽东要问清楚，这支舰队究竟归谁指挥。尤金回答不上来。[1]</p></template>
+<template data-intro="49"><b>古巴导弹危机中的三个首都</b><p>1962 年 11 月 22 日，哈瓦那总统府。苏联部长会议第一副主席米高扬向菲德尔·卡斯特罗打听，他对肯尼迪总统最近的讲话有什么印象。卡斯特罗先问，想听真话吗？米高扬答，当然。古巴总理给了很差的评语。米高扬纳闷，连海上封锁解除也不好吗？卡斯特罗说，他在听的是后面那一句。美国飞机还会来。[1]</p></template>
+<template data-intro="50"><b>中央委员会的两次选择</b><p>1964 年 10 月 14 日，在克里姆林宫元老院大楼举行的苏共中央全会上，中央委员们没有听见赫鲁晓夫为自己申辩。他的声音以另一种形式留在了会议材料里。附在速记记录后面的，是一封署着当天日期的辞职信。他以年事已高、健康欠佳为由，要求辞去党和政府的领导职务。两天后，苏联人在早报上读到了人事变动的消息。[1][2]</p></template>
+<template id="readingBundles">
+<i data-file="data/boot/volume-6-051c638aa705.css" data-integrity="sha256-BRxjiqcF2dADwxQgB8gltBIRZV8jNM2yN3IeFEome+M="></i>
+<i data-file="data/boot/opening-ec27fbbabd94.js" data-integrity="sha256-7Cf7ur2UIF7S7w6AuwmDDvsD3459ZlU1SNXwdnK6qs0="></i>
+<i data-file="data/boot/early-54d64ca92dec.js" data-integrity="sha256-VNZMqS3sNJp8Y4r34mT39rEjH5tPQf9T9D3lzlSZQRs="></i>
+<i data-file="data/boot/war-bd98630de15a.js" data-integrity="sha256-vZhjDeFa8SrAFEhSxsovCvnWILs+/2R6/207N9Qz1Gw="></i>
+<i data-file="data/boot/after-3f4bd5b93190.js" data-integrity="sha256-P0vVuTGQCUBqxQykrA18/Cy/ELu6M1JOTK3GmGZGMz8="></i>
+<i data-file="data/boot/catalog-d70d7f67cdf5.js" data-integrity="sha256-1w1/Z8313ZXT/imX7c66rLOrY8dYfpuV42H/gXw3ioQ="></i>
+<i data-file="data/boot/reading-671ed631a93f.js" data-integrity="sha256-Zx7WMak/Cq5WCeNbT+PADEdFPyucXhU8hLGgd4qi7xk="></i>
+<i data-file="data/boot/guide-4ed80f7fa74c.js" data-integrity="sha256-TtgPf6dMCQY6WpnFis0AHiEqgeDqLeFiHgAgqNAKA9A="></i>
+<i data-file="data/boot/reader-5ab86022ce17.js" data-integrity="sha256-WrhgIs4Xmn+Wjdmby18lanedJKqd8By2q9AAJsLbwZo="></i>
+</template>
+<script>// 显示所选章节的导语。即使网络半途断开也保留可操作的入口。
+;(function(){
+ var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
+ var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(intro){
+  document.getElementById('readerText').href+='#chapter-'+match[1]
+  var cover=document.querySelector('#readerOpening div')
+  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('b').remove()
+  cover.querySelector('p').remove()
+  cover.appendChild(intro.content.cloneNode(true))
+ }
+ var status=document.getElementById('readingStatus')
+ function fallback(){
+  if(window.readerParts||window.readerBackup)return
+  window.readerBackup=true
+  var script=document.createElement('script')
+  script.src='data/open-reader.js'
+  script.onerror=function(){status.querySelector('span').textContent='暂时无法打开读本，请联网后重试。'}
+  document.head.appendChild(script)
+ }
+ window.readerRescue=fallback
+ if(window.readerFallback)fallback()
+ setTimeout(fallback,4500)
+ setTimeout(function(){
+  if(!window.readerParts){
+   status.classList.remove('booting')
+   status.querySelector('span').textContent='读本尚未打开。请检查网络或更换浏览器。'
+  }
+ },12000)
+})()</script>
+<!-- /reader:generated -->
 </body></html>

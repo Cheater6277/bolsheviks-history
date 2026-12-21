@@ -1,0 +1,45 @@
+// 纯 HTML 备用读本与交互版共用正文、节标题和注释。每卷只请求一个文件。
+const {pages,loadVolume}=require('./build-index.cjs')
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const link=(href,label)=>'<a href="'+esc(href)+'">'+esc(label)+'</a>'
+const sheet=n=>'book-'+n+'.html'
+const anchor=id=>'#chapter-'+id
+const para=s=>'<p>'+esc(s)+'</p>'
+const row=([label,url,note])=>'<li>'+link(url,label)+(note?'<p>'+esc(note)+'</p>':'')+'</li>'
+function article(c,refs){
+ const old=new Map()
+ function citations(keys){
+  return keys.split(' ').filter(Boolean).map(key=>{
+   const [where,what,href,note]=refs[key]
+   if(!old.has(key))old.set(key,[where+' · '+what,href,note])
+   const n=[...old.keys()].indexOf(key)+1
+   return link('#note-'+c.id+'-'+n,'['+n+']')
+  }).join(' ')
+ }
+ const sections=c.sections.map(s=>{
+  if(s.body)return '<h3>'+esc(s.title)+'</h3>'+s.body.map(para).join('')
+  return '<h3>'+esc(s[0])+'</h3>'+para(s[1])+para(s[2])+'<small>'+citations(s[3])+'</small>'
+ }).join('\n')
+ const lens=c.reading?'<h3>'+esc(c.reading[1])+'</h3>'+para(c.reading[2])+'<small>'+citations(c.reading[3])+'</small>':''
+ const sources=(c.sources||[...old.values()]).map((r,i)=>row(r).replace('<li>','<li id="note-'+c.id+'-'+(i+1)+'">')).join('')
+ return '<p class="question">'+esc(c.question)+'</p>'+para(c.lead)+sections+lens+
+  '<details open><summary>本章资料与注释</summary><ol>'+sources+'</ol></details>'
+}
+module.exports=function generateText(titles,generate){
+ const all=pages.map(page=>loadVolume(page))
+ const parts=all.flatMap(({CHAPTERS},i)=>CHAPTERS.map(c=>({id:c.id,url:sheet(i+1)+anchor(c.id)})))
+ const go=(id,word)=>parts[id-1]?link(parts[id-1].url,word):link('#top','本卷目录')
+ const css=require('node:fs').readFileSync('tests/text.css','utf8').replaceAll('\r','')
+ for(const [i,{CHAPTERS,REFS}] of all.entries()){
+  const [title,period]=titles[i]
+  const name=title+' · 布尔什维克文字版'
+  const nav=pages.map((p,j)=>link(sheet(j+1),'一二三四五六七'[j])).join('')
+  const toc=CHAPTERS.map(c=>link(anchor(c.id),c.id+'　'+c.title)).join('\n')
+  const articles=CHAPTERS.map(c=>{
+   const turn='<nav>'+go(c.id-1,'← 上一章')+link('#top','目录')+go(c.id+1,'下一章 →')+'</nav>'
+   return '<article id="chapter-'+c.id+'"><small>第 '+c.id+' 章　 /　'+esc(c.range||c.date)+'</small><h2>'+esc(c.title)+'</h2>'+turn+
+    article(c,REFS)+turn+link('../../'+pages[i]+'#chapter/'+c.id,'打开本章交互版 ↗')+'</article>'
+  })
+  generate('data/text/'+sheet(i+1),'<!doctype html>\n<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title>\n<style>'+css+'</style>\n<body id="top"><main><small>★　布尔什维克　 /　文字版</small><nav aria-label="切换卷次">'+nav+'</nav><h1>'+title+'</h1><b>'+period+'</b><div class="contents">'+toc+'</div>'+link('../../'+pages[i],'打开交互版 ↗')+'\n'+articles.join('\n')+'</main></body></html>\n')
+ }
+}

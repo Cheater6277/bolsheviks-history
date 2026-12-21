@@ -22,7 +22,7 @@
     ['普鲁德诺耶', ...prudnoe, 'Прудное。11月7日第290步兵师反击所及。'],
     ['马廖夫卡', ...malevka, 'Малёвка。11月7日第260步兵师与德军争夺的村落。']
   ]
-  ;(window.DAILY_ATLAS ||= []).push({
+  ;(window.DAILY_ATLAS = window.DAILY_ATLAS || []).push({
     id: 'moscow',
     title: '莫斯科南翼 · 图拉城防战',
     short: '莫斯科 · 图拉',

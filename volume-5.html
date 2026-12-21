@@ -11,7 +11,33 @@
 if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
  window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
 </script>
-<script defer src="data/open-reader.js"></script>
+<!-- reader:generated -->
+<style>/* 仅在阅读器启动前显示，首个 HTML 就能读到本章开头。 */
+body{margin:0}
+#readerOpening{position:fixed;inset:0;z-index:1006;overflow:auto;background:#f7f2e8;color:#211f1b;padding:clamp(40px,13vh,180px) 7vw 160px;box-sizing:border-box}
+#readerOpening>div{max-width:640px;margin:auto;border-top:3px solid #29251e}
+#readerOpening small{display:block;color:#aa321d;margin:18px 0 24px;font:600 14px/1.5 system-ui}
+#readerOpening b{display:block;font:800 clamp(28px,6vw,56px)/1.24 "Songti SC",SimSun,serif}
+#readerOpening p{margin:20px 0 0;font:clamp(17px,3.8vw,21px)/1.94 "Songti SC",SimSun,serif}
+html{background:#f7f2e8}
+#readingStatus:not([hidden]){position:fixed;inset:auto auto max(20px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:1010;width:max-content;max-width:90vw;box-sizing:border-box;font:15px/1.65 system-ui,sans-serif;padding:8px 16px;background:#211e1a;color:#fff8e9;box-shadow:0 4px 22px #0003}
+#readingStatus #readerText{color:#ffe8bb;padding:12px 4px;display:inline-block;text-underline-offset:4px;text-decoration:underline}
+#readingStatus button{color:#fff2ce;font:inherit;min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+#readingStatus.booting:after{content:"";display:block;height:3px;background:#cf422b;transform-origin:left;transform:scaleX(var(--loaded,.02));transition:transform .16s}
+@media(prefers-color-scheme:dark){#readerOpening{color:#fff8e8;background:#1a1917}#readerOpening>div{border-color:#d2573c}#readerOpening small{color:#e89a82}}</style>
+<script defer src="data/boot/loader-dcad914d52d6.js" onerror="window.readerFallback=true;window.readerRescue&amp;&amp;window.readerRescue()"></script>
+<!-- /reader:generated -->
+</head>
+<body class="afterWar">
+
+<header id="header"></header>
+<main id="main" tabindex="-1"></main>
+<footer id="footer"></footer>
+<dialog id="panel"></dialog>
+<div id="notice" role="status"></div>
+<noscript>请启用 JavaScript 以阅读交互历史档案。</noscript>
+<div id="readingStatus" role="status" class="booting"><span>正在打开《胜利以后》…</span> <a href="data/text/book-5.html" id="readerText">先读文字版</a> <button type="button" onclick="location.reload()">重试</button></div>
+<template id="readingFiles">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="volume.css">
 <link rel="stylesheet" href="experience.css">
@@ -22,17 +48,6 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <link rel="stylesheet" href="scenes.css">
 <link rel="stylesheet" href="data/social.css">
 <link rel="stylesheet" href="data/v5/after.css">
-</head>
-<body class="afterWar">
-
-<header id="header"></header>
-<main id="main" tabindex="-1"></main>
-<footer id="footer"></footer>
-<dialog id="panel"></dialog>
-<div id="notice" role="status"></div>
-<noscript>请启用 JavaScript 以阅读交互历史档案。</noscript>
-<div id="readingStatus" role="status" class="booting"><span>正在打开《胜利以后》…</span> <button type="button" onclick="location.reload()">重试</button></div>
-<template id="readingFiles">
 <script src="data/previews.js"></script>
 <script src="data/pictures.js"></script>
 <script src="data/sources.js"></script>
@@ -87,4 +102,56 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <script src="app.js"></script>
 <script src="music.js"></script>
 </template>
+<!-- reader:generated -->
+<div id="readerOpening"><div><small>★　布尔什维克　 /　1945 — 1954</small><b>胜利以后</b><p>战士有权要求一份工作，找到工作后，他能决定自己的去留吗？</p></div></div>
+<template data-intro="37"><b>复员军人的工作与家庭</b><p>1946 年 2 月 20 日，复员军官塔拉索夫给苏联政府副主席莫洛托夫写信。女儿从学校带回来一张庆祝红军成立二十八周年的戏票，哭着问穿什么去。父亲怕孩子看见他流泪，在外面躲了整整一晚。信的末尾，他把女儿出门缺一条裙子的事情，写成了他当年为什么上战场的问题。[1][2]</p></template>
+<template data-intro="38"><b>第四个五年计划与战后的饥荒</b><p>1947 年一月，联共（布）中央收到一份关于选举准备工作的汇报。弗拉基米尔州斯特鲁尼诺区社会保障部门开党员会，党员皮斯卡廖娃承认，国家确实盖起了许多工厂。她接着问，干了四五十年活的老人从中得到了什么？她替自己算出的答案，是二百五十克面包。[1]</p></template>
+<template data-intro="39"><b>斯大林的德国问题与东欧盟友的选择</b><p>1947 年 7 月 9 日，捷克斯洛伐克总理哥特瓦尔德向斯大林提起布匹的销路。苏联愿意采购石油工业用的管材、窄轨铁路的钢轨和车厢。可捷克斯洛伐克卖到西方的还有大量轻工业品和纺织品，苏联一直不买。斯大林表示可以买。哥特瓦尔德随即请求把承诺写进公报。他要带回布拉格的另一个消息，是本国政府已经一致通过的决定必须撤销。[1][2]</p></template>
+<template data-intro="40"><b>从旅顺口到板门店，中苏同盟的第一场战争</b><p>1952 年秋，中国政府向苏联发出一份照会，请苏军延长在旅顺海军基地的驻留期限。就在这年年底，苏联又按约把中国长春铁路的共同管理权及有关财产无偿移交中国。一条铁路和一个港口，原本写在同一份收回权益的协定里。何以北京急于接手铁路，却希望外国舰队多留一阵？[1][2][3]</p></template>
+<template data-intro="41"><b>斯大林晚年的干部政治</b><p>1946 年 8 月 27 日，列宁格勒作家米哈伊尔·左琴科写信给斯大林，解释一篇儿童故事怎么会登在文学月刊上。他还得交代自己在 1918 年志愿加入红军、到前线打过仗的经历。斯大林有没有读信，至今未能确定。可以确定的读者中，有一位是围城期间在列宁格勒主持工作的中央书记阿列克谢·库兹涅佐夫。四年后，这位审阅申辩的人自己也以叛国罪名被处决。[1][3][6]</p></template>
+<template data-intro="42"><b>斯大林身后的权力交接与罢工潮</b><p>1953 年 6 月 15 日，东柏林弗里德里希斯海因医院病房楼工地的四位代表走进了民主德国总理秘书处。一个工长，两个工人，还有企业工会主席。他们带来一笔谁都能算的账。工长奉命照旧定额算出每个人该拿的钱，定额员和工资科接过账单，再统一扣掉一成。代表们请总理在第二天中午以前答复。[1]</p></template>
+<template data-intro="43"><b>计算机为什么要上夜班</b><p>1951 年 3 月 5 日，四个人留在基辅南郊的费奥法尼亚值夜班，其中有两位女性。第二天，换班的汽车连基辅市区都没能开出去。第三天还是大雪。到 8 日，有同事带着原定在妇女节庆祝会上分发的贺卡和糖果，踏雪走到实验室。幸亏他们还带了两条面包和罐头。留下的四个人已经只剩下水了。[1]</p></template>
+<template id="readingBundles">
+<i data-file="data/boot/volume-5-5893a53ceaad.css" data-integrity="sha256-WJOlPOqtNGp13gywd69VbYl4YNig5qZ68rVamztJsks="></i>
+<i data-file="data/boot/opening-ec27fbbabd94.js" data-integrity="sha256-7Cf7ur2UIF7S7w6AuwmDDvsD3459ZlU1SNXwdnK6qs0="></i>
+<i data-file="data/boot/early-54d64ca92dec.js" data-integrity="sha256-VNZMqS3sNJp8Y4r34mT39rEjH5tPQf9T9D3lzlSZQRs="></i>
+<i data-file="data/boot/war-bd98630de15a.js" data-integrity="sha256-vZhjDeFa8SrAFEhSxsovCvnWILs+/2R6/207N9Qz1Gw="></i>
+<i data-file="data/boot/after-4d47ff42c30c.js" data-integrity="sha256-TUf/QsMMVaQy8Q0z2UQcnYEDkhtfWGJ5oBimunyFmmw="></i>
+<i data-file="data/boot/catalog-d70d7f67cdf5.js" data-integrity="sha256-1w1/Z8313ZXT/imX7c66rLOrY8dYfpuV42H/gXw3ioQ="></i>
+<i data-file="data/boot/reading-671ed631a93f.js" data-integrity="sha256-Zx7WMak/Cq5WCeNbT+PADEdFPyucXhU8hLGgd4qi7xk="></i>
+<i data-file="data/boot/guide-4ed80f7fa74c.js" data-integrity="sha256-TtgPf6dMCQY6WpnFis0AHiEqgeDqLeFiHgAgqNAKA9A="></i>
+<i data-file="data/boot/reader-5ab86022ce17.js" data-integrity="sha256-WrhgIs4Xmn+Wjdmby18lanedJKqd8By2q9AAJsLbwZo="></i>
+</template>
+<script>// 显示所选章节的导语。即使网络半途断开也保留可操作的入口。
+;(function(){
+ var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
+ var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(intro){
+  document.getElementById('readerText').href+='#chapter-'+match[1]
+  var cover=document.querySelector('#readerOpening div')
+  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('b').remove()
+  cover.querySelector('p').remove()
+  cover.appendChild(intro.content.cloneNode(true))
+ }
+ var status=document.getElementById('readingStatus')
+ function fallback(){
+  if(window.readerParts||window.readerBackup)return
+  window.readerBackup=true
+  var script=document.createElement('script')
+  script.src='data/open-reader.js'
+  script.onerror=function(){status.querySelector('span').textContent='暂时无法打开读本，请联网后重试。'}
+  document.head.appendChild(script)
+ }
+ window.readerRescue=fallback
+ if(window.readerFallback)fallback()
+ setTimeout(fallback,4500)
+ setTimeout(function(){
+  if(!window.readerParts){
+   status.classList.remove('booting')
+   status.querySelector('span').textContent='读本尚未打开。请检查网络或更换浏览器。'
+  }
+ },12000)
+})()</script>
+<!-- /reader:generated -->
 </body></html>

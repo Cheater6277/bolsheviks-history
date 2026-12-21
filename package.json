@@ -8,6 +8,7 @@
     "test:ui": "node tests/browser.cjs && node tests/browser.cjs --second && node tests/browser.cjs --third && node tests/browser.cjs --fourth",
     "index": "node tests/build-index.cjs && node tests/build-offline.cjs",
     "test:cache": "node tests/cache.cjs",
+    "test:load": "node tests/mobile-load.cjs",
     "test:performance": "node tests/performance.cjs && node tests/performance.cjs --3g",
     "test:offline": "node tests/offline.cjs",
     "test:audio": "node tests/audio.cjs",

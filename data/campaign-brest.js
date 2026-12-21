@@ -1,5 +1,5 @@
 // 时间均为公历。箭头表示各阶段文字记载的行动方向，车站失陷与全城易手分别叙述。
-(window.CAMPAIGNS ||= []).push({
+(window.CAMPAIGNS = window.CAMPAIGNS || []).push({
  id:'brest',chapter:4,name:'德军东进与布列斯特和约',red:'苏俄部队与撤退中的旧军',blue:'德军及其盟军',
  sources:[
   ['切列帕诺夫《普斯科夫与纳尔瓦城下》· 德军沿铁路推进','https://militera.lib.ru/h/cherepanov_ai3/03.html'],

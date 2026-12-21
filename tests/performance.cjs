@@ -162,6 +162,48 @@ async function networkSettings(browser){
  }finally{await page.context().close();server.close()}
 }
 
+// 模拟手机残留着错误入口和一段损坏的脚本。URL 加普通查询串仍会命中坏入口。
+async function repairEntry(browser){
+ const server=await serve([])
+ const page=await browser.newPage(mobile)
+ page.setDefaultTimeout(10000)
+ try{
+  await page.goto(server.url+'index.html#chapter/5')
+  await page.waitForFunction(()=>document.documentElement.dataset.readerCache==='ready')
+  await page.waitForLoadState('networkidle')
+  const marker=await page.evaluate(async base=>{
+   const bucket=await caches.open('reader-browse:'+base)
+   const bundle=document.querySelector('#readingBundles').content.querySelector('[data-file$=".js"]').dataset.file
+   const archive=await caches.open('reader:'+base)
+   await archive.put(base+'assets/music/test.mp3',new Response('music'))
+   localStorage.setItem('test-mark','kept')
+   await bucket.put(base+'index.html',new Response('stale',{headers:{'Content-Type':'text/html'}}))
+   await bucket.put(base+bundle,new Response('broken'))
+   return bundle
+  },server.url)
+  await page.goto(server.url+'index.html?reload#chapter/6')
+  assert.equal(await page.innerText('body'),'stale')
+  const repair=server.url+'data/refresh.html?book=1#chapter/6'
+  // 一次中断后入口不能提前切换，恢复网络可原地重试。
+  await page.route('**/'+marker,r=>r.abort())
+  await page.goto(repair)
+  await page.waitForSelector('#retry:visible')
+  assert.equal(await page.evaluate(async base=>(await caches.match(base+'index.html')).text(),server.url),'stale')
+  await page.unroute('**/'+marker)
+  await page.tap('#retry')
+  await page.waitForURL(server.url+'index.html#chapter/6')
+  await page.waitForSelector('.reading h1')
+  assert.match(await page.innerText('.reading h1'),/坦波夫/)
+  assert.deepEqual(await page.evaluate(async base=>[document.documentElement.dataset.readerMode,
+    localStorage.getItem('test-mark'),await (await caches.match(base+'assets/music/test.mp3')).text()],server.url),['bundle','kept','music'])
+  await page.context().setOffline(true)
+  await page.reload()
+  await page.tap('.pageTurns a[href="#chapter/7"]')
+  await page.waitForFunction(()=>document.querySelector('.reading h1').textContent===window.CHAPTERS[6].title)
+  console.log('损坏缓存修复中断后重试、保留本地数据、离线续读第六至第七章通过')
+ }finally{await page.context().close();server.close()}
+}
+
 // 只让脚本、正文和样式正常返回。图片和字体被挂起时，正文应能先读。
 async function slowStart(browser){
  let release
@@ -190,5 +232,6 @@ async function slowStart(browser){
   for(const route of routes)await check(browser,route)
   if(!baseline)await slowStart(browser)
   if(!baseline&&!weak)await networkSettings(browser)
+  if(!baseline&&!weak)await repairEntry(browser)
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

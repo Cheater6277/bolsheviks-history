@@ -6,6 +6,8 @@
 @keyframes readingStart{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
 .dataControls{font:15px/1.6 system-ui,sans-serif;margin-top:18px;padding-top:15px;border-top:1px solid #8886}
 .dataControls>div{display:flex;align-items:center;gap:6px}
+.dataControls .mobileFont{margin:8px 0}
+.dataControls .mobileFont[hidden]{display:none}
 .dataControls b{flex:0 0 20%;font-weight:500}
 .dataControls button{flex:1;background:transparent;padding:6px;min-height:44px;color:inherit;cursor:pointer;border:1px solid #8887;font:inherit}
 .dataControls button[aria-pressed=true]{background:#a93725;color:#fff;border-color:#a93725}

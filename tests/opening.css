@@ -1,0 +1,13 @@
+/* 仅在阅读器启动前显示，首个 HTML 就能读到本章开头。 */
+body{margin:0}
+#readerOpening{position:fixed;inset:0;z-index:1006;overflow:auto;background:#f7f2e8;color:#211f1b;padding:clamp(40px,13vh,180px) 7vw 160px;box-sizing:border-box}
+#readerOpening>div{max-width:640px;margin:auto;border-top:3px solid #29251e}
+#readerOpening small{display:block;color:#aa321d;margin:18px 0 24px;font:600 14px/1.5 system-ui}
+#readerOpening b{display:block;font:800 clamp(28px,6vw,56px)/1.24 "Songti SC",SimSun,serif}
+#readerOpening p{margin:20px 0 0;font:clamp(17px,3.8vw,21px)/1.94 "Songti SC",SimSun,serif}
+html{background:#f7f2e8}
+#readingStatus:not([hidden]){position:fixed;inset:auto auto max(20px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:1010;width:max-content;max-width:90vw;box-sizing:border-box;font:15px/1.65 system-ui,sans-serif;padding:8px 16px;background:#211e1a;color:#fff8e9;box-shadow:0 4px 22px #0003}
+#readingStatus #readerText{color:#ffe8bb;padding:12px 4px;display:inline-block;text-underline-offset:4px;text-decoration:underline}
+#readingStatus button{color:#fff2ce;font:inherit;min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+#readingStatus.booting:after{content:"";display:block;height:3px;background:#cf422b;transform-origin:left;transform:scaleX(var(--loaded,.02));transition:transform .16s}
+@media(prefers-color-scheme:dark){#readerOpening{color:#fff8e8;background:#1a1917}#readerOpening>div{border-color:#d2573c}#readerOpening small{color:#e89a82}}

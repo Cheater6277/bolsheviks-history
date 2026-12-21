@@ -10,10 +10,35 @@ async function run(browser,width,height){
  p.on('pageerror',e=>errors.push(e.message))
  p.on('requestfailed',r=>{if(r.url().includes('field')||r.url().includes('period'))errors.push(r.url())})
  await p.goto(base+'data/field.html#detail-kursk/2',{waitUntil:'domcontentloaded'})
+ await p.locator('main:not([hidden]) time').waitFor()
  assert.equal(await p.locator('#choose option').count(),24,errors.join())
  const stats=await p.evaluate(async()=>{
   const change=(q,t='change')=>q.dispatchEvent(new Event(t))
   let n=0,units=0,supplied=0,days=0,voices=0,losses=0,posts=0
+  const choose=document.querySelector('#choose'),slider=document.querySelector('input')
+  for(const item of choose.querySelectorAll('option')){
+   choose.value=item.value;change(choose)
+   const start=Date.now()
+   while(document.querySelector('main').hidden){
+    if(Date.now()-start>25000||!document.querySelector('#loadRetry').hidden)throw Error('load '+item.value)
+    await new Promise(resolve=>requestAnimationFrame(resolve))
+   }
+   let supply=false
+   for(let i=0;i<=Number(slider.max);i++){
+    slider.value=i;change(slider,'input')
+    if(location.hash!=='#'+item.value+'/'+(i+1))throw Error(location.hash)
+    if(document.documentElement.scrollWidth>window.innerWidth+1)throw Error('overflow '+location.hash)
+    const list=document.querySelectorAll('[data-key^=u]')
+    if(!list.length||!document.querySelector('.account')?.textContent)throw Error('no units '+location.hash)
+    units+=list.length;n++
+    if(n%10===0)await new Promise(resolve=>requestAnimationFrame(resolve))
+    if(document.querySelector('button.supply')){supply=true;supplied++}
+    for(const a of document.querySelectorAll('#dispatch a'))if(!/^https?:/.test(a.href))throw Error(a.href)
+    if(item.value.startsWith('daily-')&&document.querySelectorAll('.compareSources a').length<2)throw Error('missing pair '+location.hash)
+    if(!document.querySelectorAll('#dispatch a').length)throw Error('missing sources')
+   }
+   if(!supply&&!item.value.startsWith("daily-"))throw Error(item.value)
+  }
   for(const book of DAILY_ATLAS){
    const sides=new Set()
    for(const [i,f] of book.frames.entries()){
@@ -35,25 +60,6 @@ async function run(browser,width,height){
     }
    }
    if(sides.size!==2)throw Error(book.id+' testimony')
-  }
-  const choose=document.querySelector('#choose'),slider=document.querySelector('input')
-  for(const item of choose.querySelectorAll('option')){
-   choose.value=item.value;change(choose)
-   let supply=false
-   for(let i=0;i<=Number(slider.max);i++){
-    slider.value=i;change(slider,'input')
-    if(location.hash!=='#'+item.value+'/'+(i+1))throw Error(location.hash)
-    if(document.documentElement.scrollWidth>window.innerWidth+1)throw Error('overflow '+location.hash)
-    const list=document.querySelectorAll('[data-key^=u]')
-    if(!list.length||!document.querySelector('.account')?.textContent)throw Error('no units '+location.hash)
-    units+=list.length;n++
-    if(n%10===0)await new Promise(resolve=>requestAnimationFrame(resolve))
-    if(document.querySelector('button.supply')){supply=true;supplied++}
-    for(const a of document.querySelectorAll('#dispatch a'))if(!/^https?:/.test(a.href))throw Error(a.href)
-    if(item.value.startsWith('daily-')&&document.querySelectorAll('.compareSources a').length<2)throw Error('missing pair '+location.hash)
-    if(!document.querySelectorAll('#dispatch a').length)throw Error('missing sources')
-   }
-   if(!supply&&!item.value.startsWith("daily-"))throw Error(item.value)
   }
   return {n,units,supplied,days,posts,voices,losses}
  })
@@ -148,8 +154,56 @@ async function run(browser,width,height){
  console.log(width,height,stats)
  await p.close()
 }
+async function testNetwork(browser){
+ const fs=require('node:fs'),{fileURLToPath}=require('node:url')
+ const dir=fileURLToPath(new URL('data/',base))
+ const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'})
+ const errors=[],counts=new Map()
+ let skip=true,bytes=0
+ p.on('pageerror',e=>errors.push(e.message))
+ const host='http://field.test/'
+ await p.route(host+'**',r=>{
+  const name=new URL(r.request().url()).pathname.slice(1)
+  counts.set(name,(counts.get(name)||0)+1)
+  if(name==='daily-berlin.js'&&counts.get(name)===1||
+     name==='daily-moscow.js'&&skip||name==='period-geography.js'&&skip)return r.abort()
+  const path=dir+name
+  bytes+=fs.statSync(path).size
+  return r.fulfill({path})
+ })
+ const time=async date=>p.waitForFunction(d=>!document.querySelector('main').hidden&&document.querySelector('time').textContent===d,date)
+ try{
+  await p.goto(host+'field.html#daily-kursk/8')
+  await time('1943.07.12')
+  assert.ok(bytes<110000,'first view '+bytes)
+  assert.ok(!counts.has('daily-berlin.js')&&!counts.has('period-geography.js'))
+  console.log('库尔斯克首屏',counts.size,'项',bytes,'B')
+  await p.selectOption('#choose','daily-berlin')
+  await time('1945.04.23')
+  assert.equal(counts.get('daily-berlin.js'),2)
+  await p.selectOption('#choose','daily-moscow')
+  await p.locator('#loadRetry').waitFor()
+  assert.equal(counts.get('daily-moscow.js'),2)
+  assert.equal(await p.locator('#choose').inputValue(),'daily-moscow')
+  assert.ok(await p.locator('main').isHidden())
+  await p.selectOption('#choose','moscow')
+  await time('1941.09.30')
+  await p.getByText('部分底图未载入',{exact:false}).waitFor()
+  await p.locator('#next').tap()
+  assert.equal(await p.locator('time').textContent(),'1941.10.03')
+  skip=false
+  await p.locator('#terrainInfo').tap()
+  await p.locator('#terrainInfo').waitFor({state:'hidden'})
+  await p.selectOption('#choose','daily-moscow')
+  await time('1941.10.29')
+  assert.deepEqual(errors,[])
+  console.log('首屏按需载入、自动重试、战役切换、底图失败后继续翻页和恢复通过')
+ }finally{await p.close()}
+}
 ;(async()=>{
  const b=await chromium.launch({channel:'chrome',args:['--disable-http2','--disable-quic']})
- try{for(const [w,h] of (base.startsWith('file:')?[[320,640],[390,844],[812,375],[1366,820]]:[[390,844]]))await run(b,w,h)}
+ try{
+  if(base.startsWith("file:"))await testNetwork(b)
+  for(const [w,h] of (base.startsWith('file:')?[[320,640],[390,844],[812,375],[1366,820]]:[[390,844]]))await run(b,w,h)}
  finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

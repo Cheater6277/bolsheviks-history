@@ -11,18 +11,22 @@
 if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
  window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
 </script>
-<script defer src="data/open-reader.js"></script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="experience.css">
-<link rel="stylesheet" href="music.css">
-<link rel="stylesheet" href="reader.css">
-<link rel="stylesheet" href="data/casebook.css">
-<link rel="stylesheet" href="data/party-debate.css">
-<link rel="stylesheet" href="listening.css">
-<link rel="stylesheet" href="scenes.css">
-<link rel="stylesheet" href="data/social.css">
-<link rel="stylesheet" href="data/campaign-reader.css">
-<link rel="stylesheet" href="data/operations-view.css">
+<!-- reader:generated -->
+<style>/* 仅在阅读器启动前显示，首个 HTML 就能读到本章开头。 */
+body{margin:0}
+#readerOpening{position:fixed;inset:0;z-index:1006;overflow:auto;background:#f7f2e8;color:#211f1b;padding:clamp(40px,13vh,180px) 7vw 160px;box-sizing:border-box}
+#readerOpening>div{max-width:640px;margin:auto;border-top:3px solid #29251e}
+#readerOpening small{display:block;color:#aa321d;margin:18px 0 24px;font:600 14px/1.5 system-ui}
+#readerOpening b{display:block;font:800 clamp(28px,6vw,56px)/1.24 "Songti SC",SimSun,serif}
+#readerOpening p{margin:20px 0 0;font:clamp(17px,3.8vw,21px)/1.94 "Songti SC",SimSun,serif}
+html{background:#f7f2e8}
+#readingStatus:not([hidden]){position:fixed;inset:auto auto max(20px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:1010;width:max-content;max-width:90vw;box-sizing:border-box;font:15px/1.65 system-ui,sans-serif;padding:8px 16px;background:#211e1a;color:#fff8e9;box-shadow:0 4px 22px #0003}
+#readingStatus #readerText{color:#ffe8bb;padding:12px 4px;display:inline-block;text-underline-offset:4px;text-decoration:underline}
+#readingStatus button{color:#fff2ce;font:inherit;min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+#readingStatus.booting:after{content:"";display:block;height:3px;background:#cf422b;transform-origin:left;transform:scaleX(var(--loaded,.02));transition:transform .16s}
+@media(prefers-color-scheme:dark){#readerOpening{color:#fff8e8;background:#1a1917}#readerOpening>div{border-color:#d2573c}#readerOpening small{color:#e89a82}}</style>
+<script defer src="data/boot/loader-dcad914d52d6.js" onerror="window.readerFallback=true;window.readerRescue&amp;&amp;window.readerRescue()"></script>
+<!-- /reader:generated -->
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -38,8 +42,19 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <dialog id="panel"></dialog>
 <div id="notice" role="status"></div>
 <noscript>请启用 JavaScript 以阅读交互历史档案。</noscript>
-<div id="readingStatus" role="status" class="booting"><span>正在打开《革命与生存》…</span> <button type="button" onclick="location.reload()">重试</button></div>
+<div id="readingStatus" role="status" class="booting"><span>正在打开《革命与生存》…</span> <a href="data/text/book-1.html" id="readerText">先读文字版</a> <button type="button" onclick="location.reload()">重试</button></div>
 <template id="readingFiles">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="data/casebook.css">
+<link rel="stylesheet" href="data/party-debate.css">
+<link rel="stylesheet" href="listening.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="data/social.css">
+<link rel="stylesheet" href="data/campaign-reader.css">
+<link rel="stylesheet" href="data/operations-view.css">
 <script src="data/previews.js"></script>
 <script src="data/pictures.js"></script>
 <script src="data/sources.js"></script>
@@ -95,4 +110,54 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <script src="app.js"></script>
 <script src="music.js"></script>
 </template>
+<!-- reader:generated -->
+<div id="readerOpening"><div><small>★　布尔什维克　 /　1914 — 1922</small><b>革命与生存</b><p>1914 年夏天，俄国工人刚刚举行过一轮大罢工。大战一来，罢工为什么几乎停了，又怎样在两年后牵动军队？</p></div></div>
+<template data-intro="1"><b>大战与帝国危机</b><p>1916 年 1 月，黑海沿岸尼古拉耶夫海军工厂的一万四千多名雇工中，有一批金属工人要求增加工资。政府拒绝让步。罢工拖到 2 月，反战、反沙皇的声音也响起来了。当局解雇了六千五百名金属工人，随即把他们征入军队。为保住舰队的供应，政府宁可把一批训练有素的工人送上前线。这座造船厂里的冲突，道出了俄国政府打这场仗的难处。</p></template>
+<template data-intro="2"><b>二月革命与双重政权</b><p>尼古拉二世向卫戍司令发出平息首都骚乱的电报时，仍能调动数百万大军。五天后，在离首都两百多公里的普斯科夫，劝他交出皇位的电报恰恰来自统率这些军队的将领。将领们担心前线崩溃，首都士兵却害怕给军官交出枪后再遭清算。要明白两种忧虑怎样一起结束了罗曼诺夫王朝的统治，须从彼得格勒几家工厂的停工说起。本章采用当时的俄历，日期加十三天即为公历。</p></template>
+<template data-intro="3"><b>十月革命与土地法令</b><p>俄历十月二十五日上午十时，彼得格勒军事革命委员会发出《告俄国公民书》，宣布临时政府已被推翻。部长们那时还在冬宫。全俄苏维埃代表大会也要到当晚才开幕。设想一下接到这份通告的外省车站站长所处的境地。两边都要求调车运兵，他该把车皮交给哪一方？谁先取得军队、铁路和电报局的承认，谁便有机会把第二天的局势决定下来。</p></template>
+<template data-intro="4"><b>布列斯特和约与革命战争之争</b><p>1918 年 2 月 10 日，外交人民委员托洛茨基在布列斯特宣布俄国退出战争，军队复员，同时拒绝签署德国提出的和约。八天后，德军恢复进攻。到 23 日，布尔什维克中央再议和约，七票赞成，四票反对，托洛茨基等四人弃权。这个在党内也只勉强过关的决定，将迫使苏俄放弃数以千万计的居民所在的土地。本章日期均用公历。</p></template>
+<template data-intro="5"><b>内战中的红军与白军</b><p>1918 年夏，苏俄政府在东线丢了喀山，沿伏尔加河运粮的航路也受到了威胁。刚在布列斯特签过屈辱和约、连前线部队都已遣散的政府，竟在一个月后重新夺回了这座城市。往后两年，红军常能在败退后补充兵员、恢复指挥。解释内战胜负，须从这种反复组建军队的能力说起。</p></template>
+<template data-intro="6"><b>征粮、坦波夫起义与大饥荒</b><p>1920 年 8 月，红军在华沙近郊遭到反击。同一星期，莫斯科东南的坦波夫省，卡缅卡村一带的农民袭击了下乡的征粮队。两件事由军队每天的口粮连在一起。战场离产粮区越远，政府越要提前把粮食集中到铁路沿线。等到村庄发现交粮后可能连来年播种也成问题，车站的调运计划已经排定。</p></template>
+<template data-intro="7"><b>内战后的工人与工会</b><p>1921 年 10 月，列宁向政治教育工作者解释新经济政策，用了一件常见的小商品作例子。一个会加工金属的人，在大厂停工以后靠做打火机出售谋生。手艺还在，人也活着。按列宁在这次报告里的说法，他却已脱离无产阶级。一个工人政府竟要劝自己的干部允许资本家做生意，好让这位工人重新成为工人。</p></template>
+<template data-intro="8"><b>远东撤军与苏联成立</b><p>1922 年 10 月 25 日，符拉迪沃斯托克，中文旧称海参崴。最后一批日本驻军撤离后，进入港口的部队打的是远东共和国人民革命军的旗号。几星期后，这个共和国并入了俄罗斯。到十二月底，乌克兰、白俄罗斯和外高加索却同俄罗斯一起签订了一份组织新联盟的条约。结束战争的两种办法，后来在地图上一律涂成了同一种颜色。</p></template>
+<template id="readingBundles">
+<i data-file="data/boot/index-d8eb3d181cea.css" data-integrity="sha256-2Os9GBzqwC53OEvqbhsjp7KLWvq+FrkG1B1G96s44hM="></i>
+<i data-file="data/boot/opening-796cbb50099b.js" data-integrity="sha256-eWy7UAmbVEJ1iND/XOmsOPuoZCrO+Ti/Fim5TjBrN20="></i>
+<i data-file="data/boot/catalog-ab52384e9d59.js" data-integrity="sha256-q1I4Tp1Zn2+Eitmo0L3H4GXmrqHDvKILHSpl95jnGdM="></i>
+<i data-file="data/boot/reading-671ed631a93f.js" data-integrity="sha256-Zx7WMak/Cq5WCeNbT+PADEdFPyucXhU8hLGgd4qi7xk="></i>
+<i data-file="data/boot/guide-4c6b776f7690.js" data-integrity="sha256-TGt3b3aQWR+fGoKwkJIEz10CL1OFHowNAdi9Q174hqQ="></i>
+<i data-file="data/boot/reader-5ab86022ce17.js" data-integrity="sha256-WrhgIs4Xmn+Wjdmby18lanedJKqd8By2q9AAJsLbwZo="></i>
+</template>
+<script>// 显示所选章节的导语。即使网络半途断开也保留可操作的入口。
+;(function(){
+ var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
+ var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(intro){
+  document.getElementById('readerText').href+='#chapter-'+match[1]
+  var cover=document.querySelector('#readerOpening div')
+  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('b').remove()
+  cover.querySelector('p').remove()
+  cover.appendChild(intro.content.cloneNode(true))
+ }
+ var status=document.getElementById('readingStatus')
+ function fallback(){
+  if(window.readerParts||window.readerBackup)return
+  window.readerBackup=true
+  var script=document.createElement('script')
+  script.src='data/open-reader.js'
+  script.onerror=function(){status.querySelector('span').textContent='暂时无法打开读本，请联网后重试。'}
+  document.head.appendChild(script)
+ }
+ window.readerRescue=fallback
+ if(window.readerFallback)fallback()
+ setTimeout(fallback,4500)
+ setTimeout(function(){
+  if(!window.readerParts){
+   status.classList.remove('booting')
+   status.querySelector('span').textContent='读本尚未打开。请检查网络或更换浏览器。'
+  }
+ },12000)
+})()</script>
+<!-- /reader:generated -->
 </body></html>

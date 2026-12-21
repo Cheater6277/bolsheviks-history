@@ -1,6 +1,6 @@
 // 线条取战役图中的河段、城镇和突破方向，省略局地曲折。部队点代表所涉地段。
 // 相邻时刻沿同一方向取点。包围时两端在会师地合拢，分割后改用分区轮廓。
-;(window.OPERATIONS ||= {}).stalingrad = {
+;(window.OPERATIONS = window.OPERATIONS || {}).stalingrad = {
  sources:[
   ['俄国防部中央档案馆 · 7 月 17 日方面军作战处地图，1∶50 万，卷 220/220/95','https://www.prlib.ru/item/1838848'],
   ['伊萨耶夫《斯大林格勒》序章 · 7 月 10 日实力与第 645 坦克营战报，页 19–22','https://military.wikireading.ru/4504'],

@@ -13,7 +13,7 @@
   const potsdam = ['《波茨坦会议报告》· 第八节波兰、第十二节德国人口迁移','https://avalon.law.yale.edu/20th_century/decade17.asp']
   const yalta = ['美国外交文件 · 雅尔塔会议议事议定书波兰部分','https://history.state.gov/historicaldocuments/frus1945Malta/d465']
   const border = ['德波边界条约 · 1990 年 11 月 14 日德文本','https://www.chronik-der-mauer.de/system/files/dokument_pdf/58721_cdm-901114-bulletin-vertrag-polen.pdf#page=1']
-  const countries = (window.TERRITORY_DOCS ||= {})
+  const countries = (window.TERRITORY_DOCS = window.TERRITORY_DOCS || {})
   countries.poland = [
     {id:'warsaw', name:'华沙', lon:21.01, lat:52.23, part:1, entries:[
       {at:191407, title:'地图上的波兰王国还有国王吗',

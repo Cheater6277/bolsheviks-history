@@ -280,7 +280,7 @@
    return [line[0],line[1],line[2].filter(([x,y])=>x>=w&&x<=e&&y>=s&&y<=n)]
   })
  }
- ;(window.DAILY_ATLAS ||= []).push({
+ ;(window.DAILY_ATLAS = window.DAILY_ATLAS || []).push({
   id:'kursk',title:'库尔斯克南翼 · 普罗霍罗夫卡方向十二日',short:'库尔斯克 · 普罗霍罗夫卡',period:'1943.07.05 — 07.16',
   bounds:[36.36,50.718,36.917,51.097],cities:places('by ya lu be gr va st sh ma rz'),sources,frames
  })

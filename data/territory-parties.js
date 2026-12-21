@@ -1,7 +1,7 @@
 // 夹在领土主张之中的管辖权。at 是该条记事的年月，制度文本和后出的记录分别署年。
 ;(() => {
   'use strict'
-  window.TERRITORY_DOCS ||= {}
+  window.TERRITORY_DOCS = window.TERRITORY_DOCS || {}
   const record = (name,lang,text,zh,note,url) => ({name,lang,text,zh,note,url})
   const frus = id => 'https://history.state.gov/historicaldocuments/frus' + id
   const wiki = name => 'https://zh.wikisource.org/zh-hans/' + encodeURIComponent(name)

@@ -460,7 +460,7 @@ function prepareExperience(){
   const href=a.getAttribute('href')||''
   if(href.startsWith('#')&&a.hash!==location.hash){
    trackHome=true;markChapter()
-  }else if(/^(index|volume-[23456])\.html(#|$)/.test(href)&&!e.defaultPrevented){
+  }else if(/^(index|volume-[234567])\.html(#|$)/.test(href)&&!e.defaultPrevented){
    markChapter()
    e.preventDefault()
    location.assign(href+(href.includes('#')?'':'#home')+'?via=book')

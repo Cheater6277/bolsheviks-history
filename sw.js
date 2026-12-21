@@ -13,50 +13,84 @@ self.addEventListener('install', event => event.waitUntil(self.skipWaiting()))
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()))
 
 // 新旧页面使用相同 URL。先从本地打开书，再用小清单在后台更新改过的已读文件。
-// addAll 只在整批成功后替换，断网中断不会把新旧脚本拼在一起。
+// 以已读页面为准。新增的指纹分包在旧清单中没有同名 URL，必须与 HTML 一起更新。
 let checking, checkedAt = 0, current
+const pack = /data\/boot\/[a-z0-9-]+-[a-f0-9]{12}\.(?:css|js)/g
+// 旧版可能只写入了版本清单，浏览缓存中的正文入口却仍然是上版。
+async function samePage(html,revision){
+  if (!/^[a-f0-9]{12}$/.test(revision)) return true
+  const data = new TextEncoder().encode(html.replace(/\r\n/g,'\n'))
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',data))
+  return Array.from(hash.slice(0,6),n=>n.toString(16).padStart(2,'0')).join('')===revision
+}
+async function refresh(cache,changes,next){
+  const pages = [], files = new Set()
+  for (const url of changes) {
+    if (!url.endsWith('.html')) {
+      files.add(url)
+      continue
+    }
+    const res = await fetch(url,{cache:'reload',priority:'low'})
+    if (!valid(res)) throw Error('edition page')
+    const html = await res.clone().text()
+    if (!await samePage(html,next[localPath(url)])) throw Error('edition mismatch')
+    for (const path of html.match(pack)||[]) {
+      if (!next[path]) throw Error('edition bundle')
+      const target = base+path
+      if (!files.has(target) && !await cache.match(target,{ignoreVary:true}) && !await match(archive,target)) files.add(target)
+    }
+    pages.push([url,res])
+  }
+  // 所有新依赖下载成功后才切换入口。遇到 404 或网络中断时，旧入口和分包仍能使用。
+  if (files.size) await cache.addAll([...files].map(url=>new Request(url,{cache:'reload',priority:'low'})))
+  for (const [url,res] of pages) await cache.put(url,res)
+}
 async function updateEdition(fromArchive){
   let next = fromArchive
   if (!next) {
     const res = await fetch(metadata,{cache:'no-cache',priority:'low'})
-    if (!valid(res)) return
+    if (!valid(res)) throw Error('edition')
     next = await res.json()
   }
-  if (!next['index.html'] || !next['music.js']) return
+  if (!next['index.html'] || !next['music.js']) throw Error('edition')
   const cache = await caches.open(browse)
   const saved = await cache.match(metadata)
-  if (saved || fromArchive) {
-    const prev = saved ? await saved.json() : {}
-    if (JSON.stringify(prev)===JSON.stringify(next)) {
-      current = next
-      return
-    }
-    const keys = await cache.keys()
-    const changes = [], removed = []
-    for (const {url} of keys) {
-      if (url===metadata) continue
-      const path = localPath(url)
-      if (!next[path]) removed.push(url)
-      else if (prev[path] !== next[path]) changes.push(new Request(url,{cache:'reload',priority:'low'}))
-    }
-    if (fromArchive) {
-      // 刚刚完整保存的文件已有副本。只替换浏览缓存里已经过时的条目。
-      for (const {url} of changes) {
-        const fresh = await match(archive,url)
-        if (fresh?.headers.get('X-Reader-Rev')!==next[localPath(url)]) return
-        await cache.put(url,fresh)
+  const prev = saved ? await saved.json().catch(()=>null) : null
+  const changed = JSON.stringify(prev)!==JSON.stringify(next)
+  const changes = [], removed = []
+  // 只核对本机已读的入口，不重取图片、音乐或未打开过的书。
+  for (const {url} of await cache.keys()) {
+    if (url===metadata) continue
+    const path = localPath(url)
+    if (next[path] && /^[\w-]+\.html$/.test(path)) {
+      const copy = await cache.match(url,{ignoreVary:true})
+      if (copy && !await samePage(await copy.text(),next[path])) {
+        changes.push(url)
+        continue
       }
-    } else if (changes.length) await cache.addAll(changes)
-    await Promise.all(removed.map(url=>cache.delete(url)))
+    }
+    if (!changed || (!prev && !fromArchive)) continue
+    if (!next[path]) {
+      // 已打开的另一页可能还在读取上一版分包。延后一个版本再回收。
+      if (!path.startsWith('data/boot/') || !prev?.[path]) removed.push(url)
+    } else if (prev?.[path] !== next[path]) changes.push(url)
   }
+  if (fromArchive) {
+    // 刚刚完整保存的文件已有副本。只替换浏览缓存里已经过时的条目。
+    for (const url of changes) {
+      const fresh = await match(archive,url)
+      if (fresh?.headers.get('X-Reader-Rev')!==next[localPath(url)]) return
+      await cache.put(url,fresh)
+    }
+  } else if (changes.length) await refresh(cache,changes,next)
+  await Promise.all(removed.map(url=>cache.delete(url)))
   await cache.put(metadata,new Response(JSON.stringify(next),{headers:{'Content-Type':'application/json'}}))
   current = next
 }
 function checkEdition(){
   if (checking) return checking
   if (Date.now()-checkedAt < 5*60*1000) return Promise.resolve()
-  checkedAt = Date.now()
-  checking = updateEdition().catch(ignore).finally(()=>{checking=null})
+  checking = updateEdition().then(()=>{checkedAt=Date.now()}).catch(ignore).finally(()=>{checking=null})
   return checking
 }
 
@@ -88,8 +122,12 @@ self.addEventListener('message',event=>{
   if (event.data?.type==='reader-saved') {
     event.waitUntil(Promise.resolve(checking).then(()=>updateEdition(event.data.edition)).catch(ignore))
   } else if (event.data?.type==='reader-seed') {
-    event.waitUntil(checkEdition())
-    event.waitUntil(seed(event.data.urls).catch(ignore).then(()=>event.source?.postMessage({type:'reader-ready'})))
+    // 读本与地图都在 load 后发送。旧 HTML 的启动脚本执行完毕再换版，避免同页跨版本。
+    finishNavigation(event.source?.id)
+    event.waitUntil(seed(event.data.urls).catch(ignore).then(()=>{
+      event.source?.postMessage({type:'reader-ready'})
+      return checkEdition()
+    }))
   }
 })
 
@@ -139,16 +177,62 @@ function saveTrack(event,file,url){
   return new Response(stream,{status:file.status,headers:file.headers})
 }
 
+// 脚本出错、旧页没有发送 reader-seed 时，仍需在后台重试更新以便下一次进入能恢复。
+const pending = new Map()
+function finishNavigation(id){
+  pending.get(id)?.()
+}
+function awaitPage(event){
+  const id = event.resultingClientId
+  return new Promise(resolve=>{
+    const timer = setTimeout(()=>done(true),15000)
+    function done(recover=false){
+      clearTimeout(timer)
+      pending.delete(id)
+      resolve(recover?checkEdition():undefined)
+    }
+    if(id) pending.set(id,done)
+  })
+}
+
+// 无线信号消失后 fetch 可能几分钟才报错。已有本地副本时只给新版脚本一小段时间。
+async function fetchOrUseSaved(req,path,fallback){
+  if (!fallback) return fetch(req)
+  if (!/\.(?:html|css|js)$/.test(path)) return fetch(req,{cache:'no-cache'})
+  const controller = new AbortController()
+  const timer = setTimeout(()=>controller.abort(),2200)
+  try {
+    const res = await fetch(req,{cache:'no-cache',signal:controller.signal})
+    // 服务器只返回响应头、正文停滞时也需要保留回退机会。
+    if (valid(res)) await res.clone().arrayBuffer()
+    return res
+  } finally {clearTimeout(timer)}
+}
+
 async function read(event,path){
   const req = event.request, url = base+path
   const range = req.headers.get('Range')
-  const serve = file => range && path.endsWith('.mp3') ? mediaRange(file,range) : file
+  const serve = file => {
+    if (range && path.endsWith('.mp3')) return mediaRange(file,range)
+    // 浏览器可跨导航复用上一页的内存脚本，即使 SW 中的副本已换版。
+    // 无指纹的脚本、样式只在 CacheStorage 留一份；分包按 URL 复用。
+    if (/\.(css|js)$/.test(path) && !path.startsWith('data/boot/')) {
+      const headers=new Headers(file.headers)
+      headers.set('Cache-Control','no-store')
+      headers.delete('Content-Encoding')
+      headers.delete('Content-Length')
+      return new Response(file.body,{headers})
+    }
+    return file
+  }
+  // 加载器校验失败后会带 reload 再取一次，不能把同一份损坏的分包再次交给它。
+  const retry = path.startsWith('data/boot/') && req.cache==='reload'
   let fallback
   try {
     const hit = await match(browse,url)
-    if (hit) return serve(hit)
-    fallback = await match(archive,url)
-    if (fallback) {
+    if (hit && !retry) return serve(hit)
+    fallback = hit || await match(archive,url)
+    if (fallback && !retry) {
       if (!current) current = await (await match(browse,metadata))?.json()
       const version = current?.[path]
       const revision = fallback.headers.get('X-Reader-Rev')
@@ -157,7 +241,7 @@ async function read(event,path){
   } catch {} // 隐私模式或存储空间不足时仍可联网阅读。
   let file
   try {
-    file = await fetch(req, fallback ? {cache:'no-cache'} : {})
+    file = retry ? await fetch(req) : await fetchOrUseSaved(req,path,fallback)
     if (!file.ok && fallback) return serve(fallback)
   } catch (err) {
     if (fallback) return serve(fallback)
@@ -167,6 +251,7 @@ async function read(event,path){
   if (valid(file) && !range) {
     const copy = file.clone()
     event.waitUntil(caches.open(browse).then(c=>c.put(url,copy)).catch(ignore))
+    return serve(file)
   }
   return file
 }
@@ -175,6 +260,6 @@ self.addEventListener('fetch', event => {
   if (req.method!=='GET' || req.headers.has('X-Reader-Save') || req.url===metadata) return
   const path = localPath(req.url)
   if (!allowed(path)) return
-  if (req.mode==='navigate' || !checkedAt) event.waitUntil(checkEdition())
+  if (req.mode==='navigate' && Date.now()-checkedAt >= 5*60*1000) event.waitUntil(awaitPage(event))
   event.respondWith(read(event,path))
 })

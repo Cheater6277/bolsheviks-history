@@ -173,5 +173,5 @@
    }
   ]
  }
- ;(window.FIELD_ATLAS ||= []).push(ladoga,berlin)
+ ;(window.FIELD_ATLAS = window.FIELD_ATLAS || []).push(ladoga,berlin)
 })()

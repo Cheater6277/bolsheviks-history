@@ -11,17 +11,22 @@
 if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
  window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
 </script>
-<script defer src="data/open-reader.js"></script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="volume.css">
-<link rel="stylesheet" href="volume3.css">
-<link rel="stylesheet" href="experience.css">
-<link rel="stylesheet" href="music.css">
-<link rel="stylesheet" href="reader.css">
-<link rel="stylesheet" href="data/casebook.css">
-<link rel="stylesheet" href="listening.css">
-<link rel="stylesheet" href="scenes.css">
-<link rel="stylesheet" href="data/social.css">
+<!-- reader:generated -->
+<style>/* 仅在阅读器启动前显示，首个 HTML 就能读到本章开头。 */
+body{margin:0}
+#readerOpening{position:fixed;inset:0;z-index:1006;overflow:auto;background:#f7f2e8;color:#211f1b;padding:clamp(40px,13vh,180px) 7vw 160px;box-sizing:border-box}
+#readerOpening>div{max-width:640px;margin:auto;border-top:3px solid #29251e}
+#readerOpening small{display:block;color:#aa321d;margin:18px 0 24px;font:600 14px/1.5 system-ui}
+#readerOpening b{display:block;font:800 clamp(28px,6vw,56px)/1.24 "Songti SC",SimSun,serif}
+#readerOpening p{margin:20px 0 0;font:clamp(17px,3.8vw,21px)/1.94 "Songti SC",SimSun,serif}
+html{background:#f7f2e8}
+#readingStatus:not([hidden]){position:fixed;inset:auto auto max(20px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:1010;width:max-content;max-width:90vw;box-sizing:border-box;font:15px/1.65 system-ui,sans-serif;padding:8px 16px;background:#211e1a;color:#fff8e9;box-shadow:0 4px 22px #0003}
+#readingStatus #readerText{color:#ffe8bb;padding:12px 4px;display:inline-block;text-underline-offset:4px;text-decoration:underline}
+#readingStatus button{color:#fff2ce;font:inherit;min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+#readingStatus.booting:after{content:"";display:block;height:3px;background:#cf422b;transform-origin:left;transform:scaleX(var(--loaded,.02));transition:transform .16s}
+@media(prefers-color-scheme:dark){#readerOpening{color:#fff8e8;background:#1a1917}#readerOpening>div{border-color:#d2573c}#readerOpening small{color:#e89a82}}</style>
+<script defer src="data/boot/loader-dcad914d52d6.js" onerror="window.readerFallback=true;window.readerRescue&amp;&amp;window.readerRescue()"></script>
+<!-- /reader:generated -->
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -37,8 +42,18 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <dialog id="panel"></dialog>
 <div id="notice" role="status"></div>
 <noscript>请启用 JavaScript 以阅读交互历史档案。</noscript>
-<div id="readingStatus" role="status" class="booting"><span>正在打开《钢铁与面包》…</span> <button type="button" onclick="location.reload()">重试</button></div>
+<div id="readingStatus" role="status" class="booting"><span>正在打开《钢铁与面包》…</span> <a href="data/text/book-3.html" id="readerText">先读文字版</a> <button type="button" onclick="location.reload()">重试</button></div>
 <template id="readingFiles">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="volume.css">
+<link rel="stylesheet" href="volume3.css">
+<link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="data/casebook.css">
+<link rel="stylesheet" href="listening.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="data/social.css">
 <script src="data/previews.js"></script>
 <script src="data/pictures.js"></script>
 <script src="data/sources.js"></script>
@@ -88,4 +103,57 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <script src="app.js"></script>
 <script src="music.js"></script>
 </template>
+<!-- reader:generated -->
+<div id="readerOpening"><div><small>★　布尔什维克　 /　1928 — 1939</small><b>钢铁与面包</b><p>如果国家还要靠进口机器来建设自己的机器厂，第一批设备的钱、工人的饭和等待投产的时间从哪里来？</p></div></div>
+<template data-intro="17"><b>第一个五年计划</b><p>1928 年 10 月 1 日，苏联开始了后来被称为第一个五年计划的第一个经济年度。这一天还没有一份正式批准的五年计划。国家计委仍在争论该把哪些项目排在前面，斯大林在党内的同事还在争论，要不要多给农民一些钱，让他们把粮食卖出来。两场争论决定着同一批工厂能不能开工。</p></template>
+<template data-intro="18"><b>强制集体化与富农清算</b><p>1930 年三月，农民菲利亚科夫写信给中央。他已经两次申请退出集体农庄，没人答复。等到划地，又有人要他交四百五十卢布。几周以前，斯大林刚在《真理报》上说，农民必须自愿入社。菲利亚科夫的信提出了那篇文章没有解决的实际困难。一个人即使有权离开，又能带走多少东西重新种地？</p></template>
+<template data-intro="19"><b>工业扩张与纺织工人罢工</b><p>1932 年 4 月 9 日上午九点半，捷伊科沃一家印花布厂的 124 名工人放下工具。他们想知道，为什么自己的口粮削减了这么多。工厂工会委员会的负责人到了，愿意解释，却不肯就在工时里召集全厂大会。接下来两天，工人们得自己设法找齐听众、推举发言人，并想办法保护这些发言人。</p></template>
+<template data-intro="20"><b>哈萨克草原与乌克兰的饥荒</b><p>1932 年 10 月 6 日，俄罗斯联邦政府副主席雷斯库洛夫给斯大林写了一份报告。中央刚刚作了让步，准许哈萨克游牧和半游牧地区的每户牧民自行使用多达一百只羊，另有牛、骆驼和马。雷斯库洛夫把全国牲畜普查结果写在答复里。到这年二月，哈萨克斯坦的牲畜已经比他采用的 1928 年基数少了八成多。还到哪里去找这些羊？</p></template>
+<template data-intro="21"><b>征粮封锁与饥荒救济</b><p>1933 年 3 月 16 日，苏联政治警察向上级呈送一份有关人口流动的报告。自年初开始执行拦截行动到 3 月 13 日，表格里累计有 219,460 人被截住，其中 186,588 人列在“送回居住地”一栏。一个农民为什么离村、回去还能找到什么吃的，这张填得很精确的表没有回答。</p></template>
+<template data-intro="22"><b>斯达汉诺夫运动与工人代表权</b><p>1937 年 7 月 23 日，正在莫斯科读书的纺织女工叶夫多基娅·维诺格拉多娃回到维丘加的老厂，一口气接下二百一十六台织机。她想亲手查一查，为什么许多从前被表扬过的先进工人，现在连生产定额也完不成。十天后，《真理报》刊出了她写的信。</p></template>
+<template data-intro="23"><b>基洛夫遇刺与莫斯科审判</b><p>1934 年 12 月 1 日，列宁格勒州委书记谢尔盖·基洛夫在斯莫尔尼宫遇刺。枪手列昂尼德·尼古拉耶夫当场被捕。斯莫尔尼宫曾是十月起义的指挥机关，如今是当地党组织的办公地点。一个人如何带着枪接近这座楼里最有权力的干部，成了此后几十年间争论最久的问题之一。</p></template>
+<template data-intro="24"><b>大清洗的秘密行动</b><p>1937 年 11 月 20 日，斯摩棱斯克州委书记萨维诺夫给斯大林和内务人民委员叶若夫发去一份密电。针对所谓富农的行动中，本州第一类限额已经用尽，还有许多人等候处理，他申请追加一千人。斯大林手写同意。发电人和收电人都知道，“第一类”意味着枪决。</p></template>
+<template data-intro="25"><b>布哈林案与老布尔什维克的覆灭</b><p>1937 年 12 月 10 日，布哈林从狱中写信给斯大林。信里他以人格担保，自己没有犯过侦查笔录中承认的那些罪行，又表示不准备公开撤回已经写下的话。要让另一个版本的供述留在世上，他仍得设法把信送到能够决定自己生死的那个人手里。</p></template>
+<template data-intro="26"><b>战前的劳动纪律与外交转向</b><p>1939 年 1 月 15 日，苏联开始实行统一的劳动手册制度。一个熟练工离开老厂，得把前任雇主写下的履历交给下一家。两次五年计划使有本领操纵机器的人空前抢手，政府却越来越费心地阻止他们频繁换厂。战前最后一年，苏联已经能在国内制造许多从前要靠进口的设备，留不住掌握设备的人又成了急事。</p></template>
+<template id="readingBundles">
+<i data-file="data/boot/volume-3-f007aac67dd2.css" data-integrity="sha256-8Aeqxn3SdCelhIuaWGktMjSpmpMdcehsvt3pn5lF8sQ="></i>
+<i data-file="data/boot/opening-ec27fbbabd94.js" data-integrity="sha256-7Cf7ur2UIF7S7w6AuwmDDvsD3459ZlU1SNXwdnK6qs0="></i>
+<i data-file="data/boot/early-c78f421245a6.js" data-integrity="sha256-x49CEkWmZb3rpp4uG7DYc3OKN106loiUvY6nxzc59IE="></i>
+<i data-file="data/boot/catalog-d70d7f67cdf5.js" data-integrity="sha256-1w1/Z8313ZXT/imX7c66rLOrY8dYfpuV42H/gXw3ioQ="></i>
+<i data-file="data/boot/reading-671ed631a93f.js" data-integrity="sha256-Zx7WMak/Cq5WCeNbT+PADEdFPyucXhU8hLGgd4qi7xk="></i>
+<i data-file="data/boot/guide-4ed80f7fa74c.js" data-integrity="sha256-TtgPf6dMCQY6WpnFis0AHiEqgeDqLeFiHgAgqNAKA9A="></i>
+<i data-file="data/boot/reader-5ab86022ce17.js" data-integrity="sha256-WrhgIs4Xmn+Wjdmby18lanedJKqd8By2q9AAJsLbwZo="></i>
+</template>
+<script>// 显示所选章节的导语。即使网络半途断开也保留可操作的入口。
+;(function(){
+ var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
+ var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(intro){
+  document.getElementById('readerText').href+='#chapter-'+match[1]
+  var cover=document.querySelector('#readerOpening div')
+  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('b').remove()
+  cover.querySelector('p').remove()
+  cover.appendChild(intro.content.cloneNode(true))
+ }
+ var status=document.getElementById('readingStatus')
+ function fallback(){
+  if(window.readerParts||window.readerBackup)return
+  window.readerBackup=true
+  var script=document.createElement('script')
+  script.src='data/open-reader.js'
+  script.onerror=function(){status.querySelector('span').textContent='暂时无法打开读本，请联网后重试。'}
+  document.head.appendChild(script)
+ }
+ window.readerRescue=fallback
+ if(window.readerFallback)fallback()
+ setTimeout(fallback,4500)
+ setTimeout(function(){
+  if(!window.readerParts){
+   status.classList.remove('booting')
+   status.querySelector('span').textContent='读本尚未打开。请检查网络或更换浏览器。'
+  }
+ },12000)
+})()</script>
+<!-- /reader:generated -->
 </body></html>

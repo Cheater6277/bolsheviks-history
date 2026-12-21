@@ -1,4 +1,4 @@
-;(window.COUNTRY_BOOK ||= []).push({
+;(window.COUNTRY_BOOK = window.COUNTRY_BOOK || []).push({
   "id": "estonia",
   "name": "爱沙尼亚",
   "years": "1869—1991",
@@ -118,7 +118,7 @@
     }
   ]
 })
-;(window.COUNTRY_BOOK ||= []).push({
+;(window.COUNTRY_BOOK = window.COUNTRY_BOOK || []).push({
   "id": "latvia",
   "name": "拉脱维亚",
   "years": "1915—1991",
@@ -233,7 +233,7 @@
     }
   ]
 })
-;(window.COUNTRY_BOOK ||= []).push({
+;(window.COUNTRY_BOOK = window.COUNTRY_BOOK || []).push({
   "id": "lithuania",
   "name": "立陶宛",
   "years": "1863—1991",
