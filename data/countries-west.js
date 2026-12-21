@@ -1,5 +1,5 @@
 'use strict'
-;(window.COUNTRY_BOOK ||= []).push(
+;(window.COUNTRY_BOOK = window.COUNTRY_BOOK || []).push(
 {
   id:"poland",name:"波兰",years:"1610—1949",
   title:"华沙要以谁的名义迎接红军",

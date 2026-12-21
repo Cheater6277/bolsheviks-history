@@ -151,7 +151,7 @@
     const {ctx,w,h}=m.prepare(canvas),c=api.cam
     const project=m.project(c,w,h)
     ctx.fillStyle='#abcbd1';ctx.fillRect(0,0,w,h)
-    shore ||= new Path2D(window.MAP_COASTLINE)
+    shore = shore || new Path2D(window.MAP_COASTLINE)
     ctx.save();ctx.translate(w/2-c.x*c.k*c.cos,h/2+c.y*c.k);ctx.scale(c.k*c.cos/100,c.k/100)
     ctx.fillStyle='#e2decd';ctx.fill(shore,'evenodd');ctx.restore()
     land=m.paint(ctx,c,w,h,select.value)

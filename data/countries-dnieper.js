@@ -1,5 +1,5 @@
 'use strict'
-;(window.COUNTRY_BOOK ||= []).push(
+;(window.COUNTRY_BOOK = window.COUNTRY_BOOK || []).push(
 {
   "id": "ukraine",
   "name": "乌克兰",

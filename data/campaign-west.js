@@ -1,6 +1,6 @@
 // Dates use the Gregorian calendar. The line segments show combat sectors,
 // not administrative borders. Where there was no stable line, plot movement only.
-(window.CAMPAIGNS ||= []).push({
+(window.CAMPAIGNS = window.CAMPAIGNS || []).push({
  id:'retreat',chapter:1,name:'1915 年俄军大撤退',red:'俄军',blue:'德奥军',
  sources:[
   ['1914–1918 Online · 戈尔利采至塔尔努夫攻势，战役部署与突破，页 2–3','https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/958681/pdf/1914-1918-Online-offensive_gorlice-tarnow-2018-11-15.pdf#page=2'],

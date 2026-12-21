@@ -1,5 +1,5 @@
 // 接触带按战史附图和城镇得失时间概绘，保留突破口与包围圈。标记表示部队作战方向。
-(window.OPERATIONS ||= {}).moscow = {
+(window.OPERATIONS = window.OPERATIONS || {}).moscow = {
   sources: [
     ["俄罗斯总统图书馆 · 莫斯科保卫战防御阶段","https://www.prlib.ru/history/2002744"], // 1
     ["俄罗斯总统图书馆 · 莫斯科城下反攻","https://www.prlib.ru/history/619184"], // 2

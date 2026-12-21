@@ -1,5 +1,5 @@
 'use strict'
-;(()=>{
+;window.openFieldAtlas=()=>{
  const $=s=>document.querySelector(s)
  const m=periodMap,canvas=$('canvas'),desk=$('#choose'),when=$('#when'),range=$('input'),hidden=new Set(['compare'])
  const colors={s:'#ac2818',g:'#174f80',supply:'#056047',front:'#252523',river:'#5689a1',rail:'#777361',lake:'#abcbd1'}
@@ -12,8 +12,8 @@
   if(['p3','p4'].includes(id)&&date>='1942.01.01')return name.replace('集群','集团军')
   return name
  }
- const legacy=CAMPAIGNS.map(c=>{
-  const note=FIELD_NOTES[c.id],op=window.OPERATIONS[c.id]
+ function campaign(c){
+  const note=FIELD_NOTES[c.id],op=window.OPERATIONS?.[c.id]
   const frames=c.frames.flatMap((f,i)=>{
    const logistics=note.lines.filter(([p])=>[p].flat().includes(i)).map(([,label,...route])=>['supply',label,route])
    const cities=f.spots.filter(p=>p[0]==='c').map(([,n,x,y,,t])=>[n,x,y,t])
@@ -31,14 +31,57 @@
    })
   })
   return {...c,title:c.name,frames}
- }).sort((a,b)=>a.frames[0].date.localeCompare(b.frames[0].date))
- const detail=FIELD_ATLAS.map(c=>({...c,id:'detail-'+c.id,red:'苏军',blue:'德方',short:names[c.id]}))
- const daily=(window.DAILY_ATLAS||[]).map(c=>({...c,id:'daily-'+c.id,daily:true,red:'苏军',blue:'德军'}))
+ }
+ // 目录提供纸面标题和章节，只有选中的战场才需要完整的战报和坐标。
+ const section=(file,rows)=>rows.map(([id,year,chapter,title])=>({id,year,chapter,title,file:'campaign-'+file}))
+ const legacy=[
+  ...section('west',[['retreat',1915,1,'俄军大撤退'],['warsaw',1920,5,'基辅、华沙与苏波战争']]),
+  ...section('brest',[['brest',1918,4,'德军东进与布列斯特和约']]),
+  ...section('civil',[['east',1918,5,'伏尔加河与东线'],['south',1919,5,'邓尼金北进与南线反攻'],['petrograd',1919,5,'彼得格勒保卫战'],['crimea',1920,5,'弗兰格尔与克里米亚'],['primorye',1922,8,'远东共和国与滨海撤军']]),
+  ...section('1941',[['winter-war',1939,28,'苏芬冬季战争'],['barbarossa',1941,29,'巴巴罗萨行动'],['leningrad',1941,32,'列宁格勒围城'],['moscow',1941,30,'莫斯科保卫战']]),
+  ...section('1945',[['stalingrad',1942,34,'斯大林格勒战役'],['kursk',1943,34,'库尔斯克会战'],['bagration',1944,36,'巴格拉季昂行动'],['berlin',1945,36,'从维斯瓦河到柏林']])
+ ].sort((a,b)=>a.year-b.year)
+ const summary=id=>legacy.find(c=>c.id===baseId(id))
+ const detail=Object.keys(names).map(name=>({
+  id:'detail-'+name,year:summary(camp[name]).year,short:names[name],
+  file:['kursk','bobruisk'].includes(name)?'field-east':'field-north'
+ }))
+ const daily=Object.entries({moscow:'莫斯科 · 图拉',stalingrad:'斯大林格勒 · 中心区',kursk:'库尔斯克 · 普罗霍罗夫卡',berlin:'柏林 · 莫阿比特与国会大厦'}).map(([name,short])=>({
+  id:'daily-'+name,year:summary(name).year,daily:true,short,file:'daily-'+name
+ }))
  const books=[...daily,...detail,...legacy]
  for(const [caption,list] of [['逐日战况',daily],['局部详图',detail],['战役全程',legacy]]){
   const group=document.createElement('optgroup');group.label=caption
-  for(const b of list)group.append(new Option(b.frames[0].date.slice(0,4)+'　'+(b.short||b.title.replace(/^1915 年/,'')),b.id))
+  for(const b of list)group.append(new Option(b.year+'　'+(b.short||b.title),b.id))
   desk.append(group)
+ }
+ // 旧版离线 HTML 已同步加载全部数据。升级中的旧页面仍可使用它们。
+ const {script,notice}=window.fieldBoot||{script:()=>Promise.resolve(),notice:()=>{}}
+ function dataFor(row){
+  const id=row.id
+  const find=()=>row.daily?window.DAILY_ATLAS?.find(c=>c.id===id.slice(6))
+    :row.short?window.FIELD_ATLAS?.find(c=>c.id===id.slice(7))
+    :window.CAMPAIGNS?.find(c=>c.id===id)
+  const deps=[script(row.file,find)]
+  if(row.daily&&id!=='daily-kursk')deps.push(script('daily-draw',()=>window.dailyDrawing))
+  if(!row.short){
+   deps.push(script('field-history',()=>window.FIELD_NOTES?.[id]))
+   if(id==='moscow'||id==='stalingrad')deps.push(script('operations-'+id,()=>window.OPERATIONS?.[id]))
+  }
+  return Promise.all(deps).then(()=>{
+   const c=find()
+   if(!row.short)return campaign(c)
+   return {...c,...row,red:'苏军',blue:row.daily?'德军':'德方'}
+  })
+ }
+ function surface(){
+  return Promise.all([script('coastline',()=>window.MAP_COASTLINE),script('campaign-water',()=>window.BATTLE_WATER)])
+   .then(()=>script('campaign-draw',()=>window.battleChart))
+ }
+ // 文件版默认入口也供离线章节缩略图生成器使用。
+ if(location.protocol==='file:'&&!location.hash){
+  surface().catch(()=>{})
+  for(const row of legacy)script(row.file,()=>window.CAMPAIGNS?.some(c=>c.id===row.id)).catch(()=>{})
  }
  const api={cam:null,pan:()=>true,draw,stop,tap}
  const zoom=m.interact(canvas,api)
@@ -75,14 +118,16 @@
  const backdrop=document.createElement('canvas')
  let baseKey='',countries=[]
  function draw(progress=1){
+  if(!f||!api.cam||!canvas.clientWidth||!canvas.clientHeight)return
   const {ctx,w,h}=m.prepare(canvas),cam=api.cam,xy=m.project(cam,w,h)
   const key=[w,h,cam.x,cam.y,cam.k,cam.cos,on('border'),f.date].join('/')
   if(baseKey!==key){
    backdrop.width=canvas.width;backdrop.height=canvas.height
    const under=backdrop.getContext('2d')
    under.setTransform(ctx.getTransform())
-   battleChart.terrain(under,w,h,cam,true)
-   countries=on('border')?m.paint(under,cam,w,h,f.date,true):[]
+   if(window.battleChart&&(!book.daily||on('border')))battleChart.terrain(under,w,h,cam,true)
+   else{under.fillStyle='#efe6cf';under.fillRect(0,0,w,h)}
+   countries=window.PERIOD_GEO&&on('border')?m.paint(under,cam,w,h,f.date,true):[]
    baseKey=key
   }
   ctx.drawImage(backdrop,0,0,w,h)
@@ -335,7 +380,7 @@
    ${(f.officers||[]).map(([,n,t])=>`<p><b>${n}</b>　${t}</p>`).join('')}</details>
    <details><summary>战史与档案　·　${sources.length}</summary>
    ${sources.map((r,i)=>sourceLink(r,(book.daily?f.refs[i]:i+1)+'　')).join('')}</details>`
-  const c=legacy.find(c=>c.id===overview)
+  const c=summary(overview)
   $('#reader').href='../'+(c.chapter<9?'index':'volume-4')+'.html#chapter/'+c.chapter+'/map/'+overview+'/'+((f.phase||0)+1)
   $('#reader').textContent='打开主线第 '+c.chapter+' 章战图与人物记录 →'
  }
@@ -351,7 +396,8 @@
   $('#prev').disabled=!index;$('#next').disabled=index===total-1
   $('#play').setAttribute('aria-label',timer?'暂停':'自动播放')
   range.setAttribute('aria-valuetext',f.date+' '+f.title)
-  history.replaceState(null,'','#'+book.id+'/'+(index+1))
+  // 某些手机浏览器会限制短时间内改写地址的次数，不能因此中断绘图。
+  try{history.replaceState(null,'','#'+book.id+'/'+(index+1))}catch{}
   sync();report()
   const scope=book.id+' '+JSON.stringify(bounds())
   if(scope===api.scope&&!on('compare')&&!detailZoom)draw()
@@ -367,9 +413,52 @@
    animation=requestAnimationFrame(frame)
   }
  }
- function load(id,i){
+ let turn=0
+ function baseLayers(){
+  const current=turn
+  const msg=$('#terrainInfo')
+  if(msg){msg.hidden=false;msg.textContent='正在补充水系和历史国界…'}
+  const redraw=()=>{
+   if(current!==turn||!api.cam)return
+   baseKey=''
+   draw()
+  }
+  const borders=script('period-geography',()=>window.PERIOD_GEO).then(()=>{
+   $('#credits').innerHTML=m.credit()
+   redraw()
+  })
+  Promise.all([borders,surface().then(redraw)]).then(()=>{
+   if(current===turn&&msg)msg.hidden=true
+  }).catch(()=>{
+   if(current===turn&&msg)msg.textContent='部分底图未载入，点此重试'
+  })
+ }
+ if($('#terrainInfo'))$('#terrainInfo').onclick=baseLayers
+ async function load(id,i){
   stop()
-  book=books.find(c=>c.id===id)||daily[0]||detail[0]
+  const main=$('main')
+  const current=++turn
+  const row=books.find(c=>c.id===id)||daily[0]
+  desk.value=row.id
+  main.hidden=true
+  if($('#terrainInfo'))$('#terrainInfo').hidden=true
+  notice('正在载入'+(row.short||row.title)+'…')
+  try{
+   const result=await dataFor(row)
+   if(current!==turn)return
+   book=result
+   main.hidden=false
+   notice('')
+   activate(i)
+   if(!book.daily)baseLayers()
+  }catch(error){
+   if(current!==turn)return
+   main.hidden=true
+   const msg=navigator.onLine===false?'本机缺少这组地图。联网后可重试，或从上方选择其他战役。':'这组地图暂时无法打开。可重试，或从上方选择其他战役。'
+   notice(msg,()=>load(row.id,i))
+  }
+ }
+ function activate(i){
   desk.value=book.id
   document.body.classList.toggle('daily',!!book.daily)
   $('.kicker').textContent=(book.daily?'逐日战况':book.short?'局部详图':'战役全程')+'　/　'+(book.period||book.frames[0].date.slice(0,4))
@@ -378,7 +467,9 @@
   $('#sides').innerHTML=`<span class="s">■ ${book.red}</span>　<span class="g">■ ${book.blue}</span><br>${book.daily?'点划线为接触地段，色晕为概略部署，虚框为计划。点番号查任务，用日期翻看同番号的记录。':'黑线为接触线，绿色虚线为运输联系。点番号或线路查看详情。'}`
   when.replaceChildren(...book.frames.map((f,j)=>new Option(f.date+'　'+f.title,j)))
   range.max=book.frames.length-1
-  hidden.clear();hidden.add('compare');show(i)
+  hidden.clear();hidden.add('compare')
+  if(book.daily)hidden.add('border')
+  show(i)
  }
  function route(){
   const [id,n]=location.hash.slice(1).split('/')
@@ -430,6 +521,7 @@
   pick(null)
   if(hidden.has(k))hidden.delete(k);else hidden.add(k)
   sync()
+  if(k==='border'&&on(k))baseLayers()
   if(k==='compare')reset()
   else draw()
  }
@@ -453,7 +545,7 @@
   if(key)pick(key,true)
   if(other){load(other,0);window.scrollTo(0,0)}
  }
- $('#credits').innerHTML=m.credit()
+
  if(parent!==window&&location.search==='?reader'){
   const back=$('#back')
   back.textContent='← 返回阅读'
@@ -470,7 +562,9 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
  addEventListener('hashchange',route)
  addEventListener('pagehide',stop)
- new ResizeObserver(reset).observe(canvas)
+ if(window.ResizeObserver)new ResizeObserver(reset).observe(canvas)
+ else addEventListener('resize',reset)
  route()
- if(parent!==window&&location.search==='?reader')parent.postMessage('field-ready','*')
-})()
+ if(!window.fieldBoot&&parent!==window&&location.search==='?reader')parent.postMessage('field-ready','*')
+}
+if(!window.fieldBoot)window.openFieldAtlas()

@@ -1,6 +1,6 @@
 // 各帧取一个阶段，短线概括接触地带。人物点标注指挥所涉方向，不能据此推定人在当地。
 // 战役图的比例尺各异。城镇取近似中心，图上的包围圈只表示哪些地区已被隔开。
-;(window.CAMPAIGNS ||= []).push({
+;(window.CAMPAIGNS = window.CAMPAIGNS || []).push({
  id:'stalingrad',chapter:34,name:'斯大林格勒战役',red:'苏军',blue:'德军及其盟军',
  sources:[
   ['俄罗斯总统图书馆 · 从顿河弯曲部到市区渡口','https://www.prlib.ru/history/619395'],

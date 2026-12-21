@@ -11,19 +11,22 @@
 if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
  window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
 </script>
-<script defer src="data/open-reader.js"></script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="volume.css">
-<link rel="stylesheet" href="volume4.css">
-<link rel="stylesheet" href="experience.css">
-<link rel="stylesheet" href="music.css">
-<link rel="stylesheet" href="reader.css">
-<link rel="stylesheet" href="data/casebook.css">
-<link rel="stylesheet" href="listening.css">
-<link rel="stylesheet" href="scenes.css">
-<link rel="stylesheet" href="data/social.css">
-<link rel="stylesheet" href="data/campaign-reader.css">
-<link rel="stylesheet" href="data/operations-view.css">
+<!-- reader:generated -->
+<style>/* 仅在阅读器启动前显示，首个 HTML 就能读到本章开头。 */
+body{margin:0}
+#readerOpening{position:fixed;inset:0;z-index:1006;overflow:auto;background:#f7f2e8;color:#211f1b;padding:clamp(40px,13vh,180px) 7vw 160px;box-sizing:border-box}
+#readerOpening>div{max-width:640px;margin:auto;border-top:3px solid #29251e}
+#readerOpening small{display:block;color:#aa321d;margin:18px 0 24px;font:600 14px/1.5 system-ui}
+#readerOpening b{display:block;font:800 clamp(28px,6vw,56px)/1.24 "Songti SC",SimSun,serif}
+#readerOpening p{margin:20px 0 0;font:clamp(17px,3.8vw,21px)/1.94 "Songti SC",SimSun,serif}
+html{background:#f7f2e8}
+#readingStatus:not([hidden]){position:fixed;inset:auto auto max(20px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:1010;width:max-content;max-width:90vw;box-sizing:border-box;font:15px/1.65 system-ui,sans-serif;padding:8px 16px;background:#211e1a;color:#fff8e9;box-shadow:0 4px 22px #0003}
+#readingStatus #readerText{color:#ffe8bb;padding:12px 4px;display:inline-block;text-underline-offset:4px;text-decoration:underline}
+#readingStatus button{color:#fff2ce;font:inherit;min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+#readingStatus.booting:after{content:"";display:block;height:3px;background:#cf422b;transform-origin:left;transform:scaleX(var(--loaded,.02));transition:transform .16s}
+@media(prefers-color-scheme:dark){#readerOpening{color:#fff8e8;background:#1a1917}#readerOpening>div{border-color:#d2573c}#readerOpening small{color:#e89a82}}</style>
+<script defer src="data/boot/loader-dcad914d52d6.js" onerror="window.readerFallback=true;window.readerRescue&amp;&amp;window.readerRescue()"></script>
+<!-- /reader:generated -->
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -39,8 +42,20 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <dialog id="panel"></dialog>
 <div id="notice" role="status"></div>
 <noscript>请启用 JavaScript 以阅读交互历史档案。</noscript>
-<div id="readingStatus" role="status" class="booting"><span>正在打开《人民与祖国》…</span> <button type="button" onclick="location.reload()">重试</button></div>
+<div id="readingStatus" role="status" class="booting"><span>正在打开《人民与祖国》…</span> <a href="data/text/book-4.html" id="readerText">先读文字版</a> <button type="button" onclick="location.reload()">重试</button></div>
 <template id="readingFiles">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="volume.css">
+<link rel="stylesheet" href="volume4.css">
+<link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="data/casebook.css">
+<link rel="stylesheet" href="listening.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="data/social.css">
+<link rel="stylesheet" href="data/campaign-reader.css">
+<link rel="stylesheet" href="data/operations-view.css">
 <script src="data/previews.js"></script>
 <script src="data/pictures.js"></script>
 <script src="data/sources.js"></script>
@@ -106,4 +121,58 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <script src="app.js"></script>
 <script src="music.js"></script>
 </template>
+<!-- reader:generated -->
+<div id="readerOpening"><div><small>★　布尔什维克　 /　1939 — 1945</small><b>人民与祖国</b><p>莫斯科从联合抗德的谈判转向同德国签约，为什么还要秘密商定第三国的归属？</p></div></div>
+<template data-intro="27"><b>苏德互不侵犯条约</b><p>1939 年 8 月 14 日，英、法、苏三国军人在莫斯科谈到一个在地图上就能看出的问题。德国要是进攻波兰，红军从哪里去迎战德军？九天后，苏联外交人民委员莫洛托夫同德国外长里宾特洛甫在这座城市签字。又过了三个多星期，红军真的越过了波兰边界。这一次，华沙要应付的是从东西两面打进来的军队。</p></template>
+<template data-intro="28"><b>苏联西部边界的重划</b><p>1939 年 9 月 17 日凌晨，苏联副外交人民委员波将金把一份照会念给波兰驻苏大使听。照会说，波兰国家及政府实际上已经不存在，苏联要保护西乌克兰和西白俄罗斯的居民。大使拒绝收下照会。华沙还在抵抗德军，波兰政府也尚未出境。几个小时内，红军就从东面进入了这个被邻国宣布已经灭亡的国家。</p></template>
+<template data-intro="29"><b>巴巴罗萨行动</b><p>1941 年 6 月 22 日晚，德国进攻苏联还不到一天，莫斯科已经在发起反攻。第 3 号指令要求西北、西部两个方面军在 24 日结束前夺取苏瓦乌基地区。苏瓦乌基在德军出发的一侧。从那里开出来的德国坦克正往苏军后方赶。双方在同一片土地上做的，恰好都是企图从侧面包围对手的机动。决定谁能办到的几件事，早在这个晚上以前就有了分晓。</p></template>
+<template data-intro="30"><b>莫斯科保卫战</b><p>1941 年 10 月 15 日，苏联国防委员会决定疏散莫斯科。一批中央机关和外国使团要撤往伏尔加河畔的古比雪夫。五天后，首都及近郊进入戒严。德军刚在城西合围了保卫首都的几个集团军。现在，莫斯科那些负责从东面接运援军的铁路车站，还得把一部分政府往东送。</p></template>
+<template data-intro="31"><b>战时工业东迁</b><p>1941 年 11 月 13 日，化学工业人民委员杰尼索夫给第 34 厂建设负责人下达指示。他给了对方五天，要求寄回一份经过修订的复工进度表，此后每五天报告一次。运输和材料尽量在当地解决。首都保卫战正酣，车皮和原料另有急用。一个习惯于凭中央调拨生产的厂长，眼下最要紧的本事，反倒是在陌生地方找到计划里缺少的东西。</p></template>
+<template data-intro="32"><b>列宁格勒围城</b><p>1941 年 9 月 13 日，列宁格勒居民伊琳娜·泽连斯卡娅记下前一晚的事。一位妇女抱着婴儿，带着三岁的孩子和大包袱在路边哭。问她往哪里去，她答不上来。伊琳娜帮她走了一段，另一位有附近防空洞通行证的妇女把他们接了过去。几天以前，进出这座城市的最后一条陆上通道被德军截断了。</p></template>
+<template data-intro="33"><b>德占区的屠杀与抵抗</b><p>1946 年 1 月，木偶剧演员迪娜·普罗尼切娃在基辅法庭上说起四年多以前的一次选择。她扔掉了身份证，却把工会证和劳动手册留在身边。第三卷讲过，苏联用劳动手册记录一个人进过哪些工厂、为什么离职。普罗尼切娃当时看重的恰恰是这本手册少填的一项。上面没有注明她的民族。</p></template>
+<template data-intro="34"><b>斯大林格勒与库尔斯克</b><p>1942 年 5 月 12 日，苏军先发制人，进攻乌克兰工业城市哈尔科夫。五天后，德军从苏军进攻部队背后发起突击。再过一个星期，许多原本要去收复工厂和铁路的人已被困在包围圈里。莫斯科城下的胜利只过去半年，苏军又给德军在南方打开了通路。</p></template>
+<template data-intro="35"><b>战时苏联的民族政策</b><p>1943 年 9 月 4 日晚上，斯大林在克里姆林宫接见三位东正教高级神职人员。会谈记录者卡尔波夫写道，谢尔吉估计召集主教会议要一个月，斯大林问，能否拿出布尔什维克的速度。卡尔波夫随即建议调飞机去接主教。四天后，主教会议选出谢尔吉担任莫斯科及全罗斯牧首。一个曾大规模关闭教堂、逮捕神职人员的政权，开始动用战时运输工具帮助教会选出领袖。</p></template>
+<template data-intro="36"><b>从明斯克到柏林</b><p>1945 年 5 月 9 日，苏军士兵谢尔盖·茨韦特诺伊从柏林给父母写信。他说自己这里的仗早在 2 日中午就打完了，眼下还不敢相信战争真的结束。他请母亲帮忙找一样东西，一本中学德语语法书。十一个月前，苏军的夏季攻势还在准备。仅从白俄罗斯首府明斯克到柏林，就隔着好几条必须强渡的大河和一场关于波兰归谁治理的争执。</p></template>
+<template id="readingBundles">
+<i data-file="data/boot/volume-4-13c29f5cddc3.css" data-integrity="sha256-E8KfXN3D9KLdOh6WuDZEx1R769XFOCEhe76fLZhG6xw="></i>
+<i data-file="data/boot/opening-ec27fbbabd94.js" data-integrity="sha256-7Cf7ur2UIF7S7w6AuwmDDvsD3459ZlU1SNXwdnK6qs0="></i>
+<i data-file="data/boot/early-54d64ca92dec.js" data-integrity="sha256-VNZMqS3sNJp8Y4r34mT39rEjH5tPQf9T9D3lzlSZQRs="></i>
+<i data-file="data/boot/war-7e537ae3c99a.js" data-integrity="sha256-flN648manRaelx94ytp3XoFPa89k3kouTPgc9MK8/T8="></i>
+<i data-file="data/boot/catalog-d70d7f67cdf5.js" data-integrity="sha256-1w1/Z8313ZXT/imX7c66rLOrY8dYfpuV42H/gXw3ioQ="></i>
+<i data-file="data/boot/reading-671ed631a93f.js" data-integrity="sha256-Zx7WMak/Cq5WCeNbT+PADEdFPyucXhU8hLGgd4qi7xk="></i>
+<i data-file="data/boot/guide-4c6b776f7690.js" data-integrity="sha256-TGt3b3aQWR+fGoKwkJIEz10CL1OFHowNAdi9Q174hqQ="></i>
+<i data-file="data/boot/reader-5ab86022ce17.js" data-integrity="sha256-WrhgIs4Xmn+Wjdmby18lanedJKqd8By2q9AAJsLbwZo="></i>
+</template>
+<script>// 显示所选章节的导语。即使网络半途断开也保留可操作的入口。
+;(function(){
+ var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
+ var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(intro){
+  document.getElementById('readerText').href+='#chapter-'+match[1]
+  var cover=document.querySelector('#readerOpening div')
+  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('b').remove()
+  cover.querySelector('p').remove()
+  cover.appendChild(intro.content.cloneNode(true))
+ }
+ var status=document.getElementById('readingStatus')
+ function fallback(){
+  if(window.readerParts||window.readerBackup)return
+  window.readerBackup=true
+  var script=document.createElement('script')
+  script.src='data/open-reader.js'
+  script.onerror=function(){status.querySelector('span').textContent='暂时无法打开读本，请联网后重试。'}
+  document.head.appendChild(script)
+ }
+ window.readerRescue=fallback
+ if(window.readerFallback)fallback()
+ setTimeout(fallback,4500)
+ setTimeout(function(){
+  if(!window.readerParts){
+   status.classList.remove('booting')
+   status.querySelector('span').textContent='读本尚未打开。请检查网络或更换浏览器。'
+  }
+ },12000)
+})()</script>
+<!-- /reader:generated -->
 </body></html>

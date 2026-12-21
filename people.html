@@ -11,16 +11,22 @@
 if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
  window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
 </script>
-<script defer src="data/open-reader.js"></script>
-<link rel="stylesheet" href="music.css">
-<link rel="stylesheet" href="world.css">
-<link rel="stylesheet" href="reader.css">
-<link rel="stylesheet" href="data/casebook.css">
-<link rel="stylesheet" href="data/party-debate.css">
-<link rel="stylesheet" href="people.css">
-<link rel="stylesheet" href="data/international.css">
-<link rel="stylesheet" href="listening.css">
-<link rel="stylesheet" href="scenes.css">
+<!-- reader:generated -->
+<style>/* 仅在阅读器启动前显示，首个 HTML 就能读到本章开头。 */
+body{margin:0}
+#readerOpening{position:fixed;inset:0;z-index:1006;overflow:auto;background:#f7f2e8;color:#211f1b;padding:clamp(40px,13vh,180px) 7vw 160px;box-sizing:border-box}
+#readerOpening>div{max-width:640px;margin:auto;border-top:3px solid #29251e}
+#readerOpening small{display:block;color:#aa321d;margin:18px 0 24px;font:600 14px/1.5 system-ui}
+#readerOpening b{display:block;font:800 clamp(28px,6vw,56px)/1.24 "Songti SC",SimSun,serif}
+#readerOpening p{margin:20px 0 0;font:clamp(17px,3.8vw,21px)/1.94 "Songti SC",SimSun,serif}
+html{background:#f7f2e8}
+#readingStatus:not([hidden]){position:fixed;inset:auto auto max(20px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:1010;width:max-content;max-width:90vw;box-sizing:border-box;font:15px/1.65 system-ui,sans-serif;padding:8px 16px;background:#211e1a;color:#fff8e9;box-shadow:0 4px 22px #0003}
+#readingStatus #readerText{color:#ffe8bb;padding:12px 4px;display:inline-block;text-underline-offset:4px;text-decoration:underline}
+#readingStatus button{color:#fff2ce;font:inherit;min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+#readingStatus.booting:after{content:"";display:block;height:3px;background:#cf422b;transform-origin:left;transform:scaleX(var(--loaded,.02));transition:transform .16s}
+@media(prefers-color-scheme:dark){#readerOpening{color:#fff8e8;background:#1a1917}#readerOpening>div{border-color:#d2573c}#readerOpening small{color:#e89a82}}</style>
+<script defer src="data/boot/loader-dcad914d52d6.js" onerror="window.readerFallback=true;window.readerRescue&amp;&amp;window.readerRescue()"></script>
+<!-- /reader:generated -->
 </head>
 <body>
 <a class="skip" href="#portraits">跳到正文</a>
@@ -48,6 +54,15 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <script>window.LIVES=[]</script>
 <div id="readingStatus" role="status" class="booting"><span>正在打开《时代人物志》…</span> <button type="button" onclick="location.reload()">重试</button></div>
 <template id="readingFiles">
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="data/casebook.css">
+<link rel="stylesheet" href="data/party-debate.css">
+<link rel="stylesheet" href="people.css">
+<link rel="stylesheet" href="data/international.css">
+<link rel="stylesheet" href="listening.css">
+<link rel="stylesheet" href="scenes.css">
 <script src="data/previews.js"></script>
 <script src="data/pictures.js"></script>
 <script src="data/people-index.js"></script>
@@ -80,4 +95,46 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <script src="music.js"></script>
 <script src="people.js"></script>
 </template>
+<!-- reader:generated -->
+<div id="readerOpening"><div><small>★　布尔什维克　 /　人物传记</small><b>时代人物志</b><p>五篇第二国际人物长传与德俄革命比较史。读普列汉诺夫、伯恩施坦、考茨基、卢森堡、李卜克内西的著作、书信与论战。</p></div></div>
+
+<template id="readingBundles">
+<i data-file="data/boot/people-1392d0e4ca90.css" data-integrity="sha256-E5LQ5MqQJeGL8qlaJW3vI0VcuX0gXzc1aMWTeVmRDL4="></i>
+<i data-file="data/boot/opening-c995bb4c2d7e.js" data-integrity="sha256-yZW7TC1+/vfwZLzZeBkgCzSXpLF3tdcwrKbi0nOqUD4="></i>
+<i data-file="data/boot/lives-6df6c3f9a448.js" data-integrity="sha256-bfbD+aRIhrAQMKMQEYQD8aPQMWYd71OmW44/r+OyC8A="></i>
+<i data-file="data/boot/catalog-ab52384e9d59.js" data-integrity="sha256-q1I4Tp1Zn2+Eitmo0L3H4GXmrqHDvKILHSpl95jnGdM="></i>
+<i data-file="data/boot/reading-81cd19141a0e.js" data-integrity="sha256-gc0ZFBoOrXAis1UDOG5AcwmqVa5DD6UjVmrgfvc1jPE="></i>
+</template>
+<script>// 显示所选章节的导语。即使网络半途断开也保留可操作的入口。
+;(function(){
+ var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
+ var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(intro){
+  document.getElementById('readerText').href+='#chapter-'+match[1]
+  var cover=document.querySelector('#readerOpening div')
+  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('b').remove()
+  cover.querySelector('p').remove()
+  cover.appendChild(intro.content.cloneNode(true))
+ }
+ var status=document.getElementById('readingStatus')
+ function fallback(){
+  if(window.readerParts||window.readerBackup)return
+  window.readerBackup=true
+  var script=document.createElement('script')
+  script.src='data/open-reader.js'
+  script.onerror=function(){status.querySelector('span').textContent='暂时无法打开读本，请联网后重试。'}
+  document.head.appendChild(script)
+ }
+ window.readerRescue=fallback
+ if(window.readerFallback)fallback()
+ setTimeout(fallback,4500)
+ setTimeout(function(){
+  if(!window.readerParts){
+   status.classList.remove('booting')
+   status.querySelector('span').textContent='读本尚未打开。请检查网络或更换浏览器。'
+  }
+ },12000)
+})()</script>
+<!-- /reader:generated -->
 </body></html>

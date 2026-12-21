@@ -18,7 +18,7 @@
  const station='博伊塞尔街站'
  const reich='国会大厦'
  const bridge='毛奇桥'
- ;(window.DAILY_ATLAS ||= []).push({
+ ;(window.DAILY_ATLAS = window.DAILY_ATLAS || []).push({
   id:'berlin',title:'柏林北路 · 第 79 步兵军从运河到国会大厦',short:'柏林 · 莫阿比特与国会大厦',period:'1945.04.23 — 05.02',
   bounds:[13.23,52.465,13.49,52.61],cities:[pankow,ploetz,moabit,garden,kings],
   streets:[

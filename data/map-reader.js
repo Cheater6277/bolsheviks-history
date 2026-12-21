@@ -420,7 +420,7 @@ window.historyMap=function({books,esc,sourceList,countries=[],places=[]}){
   if(!btn)return
   const e=byId.get(btn.dataset.openAtlas)
   menu.showModal()
-  detail??=viewer(document.getElementById('chapterMap'),true)
+  if(!detail)detail=viewer(document.getElementById('chapterMap'),true)
   detail.goToEvent(e.id,e.chapter)
   menu.scrollTop=0
  })

@@ -1,6 +1,6 @@
 // 坐标按文献中的城镇、车站、渡口和高地定位。箭头只连行动方向，短线标交战地段。
 // 统帅的标记指向他下令或指挥的战区，详情说明他在这次行动中的角色。
-(window.CAMPAIGNS ||= []).push({
+(window.CAMPAIGNS = window.CAMPAIGNS || []).push({
  id:'east',chapter:5,name:'伏尔加河与东线',red:'红军',blue:'人民军及其盟军、后为高尔察克部',
  sources:[
   ['俄罗斯大百科全书 · 伏尔加河人民军','https://old.bigenc.ru/military_science/text/3148197'],

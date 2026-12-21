@@ -11,16 +11,22 @@
 if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navigator)
  window.readerRegistration=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null)
 </script>
-<script defer src="data/open-reader.js"></script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="volume.css">
-<link rel="stylesheet" href="experience.css">
-<link rel="stylesheet" href="music.css">
-<link rel="stylesheet" href="reader.css">
-<link rel="stylesheet" href="data/casebook.css">
-<link rel="stylesheet" href="listening.css">
-<link rel="stylesheet" href="scenes.css">
-<link rel="stylesheet" href="data/social.css">
+<!-- reader:generated -->
+<style>/* 仅在阅读器启动前显示，首个 HTML 就能读到本章开头。 */
+body{margin:0}
+#readerOpening{position:fixed;inset:0;z-index:1006;overflow:auto;background:#f7f2e8;color:#211f1b;padding:clamp(40px,13vh,180px) 7vw 160px;box-sizing:border-box}
+#readerOpening>div{max-width:640px;margin:auto;border-top:3px solid #29251e}
+#readerOpening small{display:block;color:#aa321d;margin:18px 0 24px;font:600 14px/1.5 system-ui}
+#readerOpening b{display:block;font:800 clamp(28px,6vw,56px)/1.24 "Songti SC",SimSun,serif}
+#readerOpening p{margin:20px 0 0;font:clamp(17px,3.8vw,21px)/1.94 "Songti SC",SimSun,serif}
+html{background:#f7f2e8}
+#readingStatus:not([hidden]){position:fixed;inset:auto auto max(20px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:1010;width:max-content;max-width:90vw;box-sizing:border-box;font:15px/1.65 system-ui,sans-serif;padding:8px 16px;background:#211e1a;color:#fff8e9;box-shadow:0 4px 22px #0003}
+#readingStatus #readerText{color:#ffe8bb;padding:12px 4px;display:inline-block;text-underline-offset:4px;text-decoration:underline}
+#readingStatus button{color:#fff2ce;font:inherit;min-height:44px;background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+#readingStatus.booting:after{content:"";display:block;height:3px;background:#cf422b;transform-origin:left;transform:scaleX(var(--loaded,.02));transition:transform .16s}
+@media(prefers-color-scheme:dark){#readerOpening{color:#fff8e8;background:#1a1917}#readerOpening>div{border-color:#d2573c}#readerOpening small{color:#e89a82}}</style>
+<script defer src="data/boot/loader-dcad914d52d6.js" onerror="window.readerFallback=true;window.readerRescue&amp;&amp;window.readerRescue()"></script>
+<!-- /reader:generated -->
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -36,8 +42,17 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <dialog id="panel"></dialog>
 <div id="notice" role="status"></div>
 <noscript>请启用 JavaScript 以阅读交互历史档案。</noscript>
-<div id="readingStatus" role="status" class="booting"><span>正在打开《一国与世界》…</span> <button type="button" onclick="location.reload()">重试</button></div>
+<div id="readingStatus" role="status" class="booting"><span>正在打开《一国与世界》…</span> <a href="data/text/book-2.html" id="readerText">先读文字版</a> <button type="button" onclick="location.reload()">重试</button></div>
 <template id="readingFiles">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="volume.css">
+<link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="data/casebook.css">
+<link rel="stylesheet" href="listening.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="data/social.css">
 <script src="data/previews.js"></script>
 <script src="data/pictures.js"></script>
 <script src="data/sources.js"></script>
@@ -84,4 +99,55 @@ if(location.protocol!=='file:'&&window.isSecureContext&&'serviceWorker' in navig
 <script src="app.js"></script>
 <script src="music.js"></script>
 </template>
+<!-- reader:generated -->
+<div id="readerOpening"><div><small>★　布尔什维克　 /　1922 — 1928</small><b>一国与世界</b><p>苏联刚刚成立，列宁为什么向自己的党提出，必要时应把已经合并的国家机关再分开？</p></div></div>
+<template data-intro="9"><b>苏联成立与格鲁吉亚争端</b><p>1923 年 3 月 5 日，列宁请秘书用电话把一封短信传给托洛茨基，请他在党中央替一批格鲁吉亚共产党人申辩。主管民族事务的斯大林、奉命查案的捷尔任斯基，都已卷入这场争执。病中的列宁要把案子交到一位近年常同自己争论的同事手里。三个月前，他还在向党代表大会陈述，两位同事之间的关系如何可能引起全党的分裂。</p></template>
+<template data-intro="10"><b>列宁晚年的教育与合作社方案</b><p>1923 年 1 月 2 日，列宁口授《日记摘录》，向一个刚把饥荒熬过去的政府提出，给国民教师增加面包配给。两天后，他又开始口授《论合作社》，要求给参加合作经营的农民物质上的优待。两篇文章之间放着一张识字调查表。照表上的比例，一个靠选举管理人员、由社员审核账目的合作社，首先就会遇到大部分社员不能自己读账的困难。</p></template>
+<template data-intro="11"><b>价格剪刀差与党内反对派</b><p>到 1923 年秋，苏联市场上发生了一件叫商人和厂长都很为难的事。农村缺布匹、铁器，城里的工业品却积在仓库里卖不掉。对一位刚收完庄稼的农民，最有用的价目表是几袋粮能换一匹布。对一家国营纺织厂，棉花、燃料和工资却都要从布价里付。农户肯出的价钱，可能连工厂维持生产的费用都凑不齐。</p></template>
+<template data-intro="12"><b>一国社会主义的提出</b><p>列宁去世四个月后，斯大林出版《论列宁主义基础》。在五月初版中，他认为单独一国，特别是俄国这样的农民国家，难以凭自己的力量组织社会主义生产。后来通行的版本修改了这段话。两种写法之间隔着一场争论，双方都要证明，自己才是那个能把十月革命未竟事业继续下去的人。</p></template>
+<template data-intro="13"><b>工业化的资金之争</b><p>1925 年 4 月 17 日，布哈林在莫斯科对党的活动分子讲话，劝农民富起来。第二天，苏联人民委员会公布关于农户使用辅助雇工的暂行规则。两件事放在一起，才看得见那个引起轩然大波的口号落到农村意味着什么。一个农户打算多耕几亩地，夏天雇人来帮忙，他首先得知道，村苏维埃来年会不会因为他雇过短工，把他列入富农。</p></template>
+<template data-intro="14"><b>中国大革命与苏联党内斗争</b><p>1927 年 3 月 21 日，上海总同盟罢工转入武装起义。中共中央特别委员会委员汪寿华参与联络各方势力，胜利后出任上海总工会委员长，安排纠察队协助北伐军维持治安，又通知工人二十四日复工。工会能使一座工业城市停下来，也有能力使它重新开工。到四月十二日，这位负责协调双方行动的人已被杀害。消息传到莫斯科，成了斯大林和托洛茨基争论共产国际路线的一项关键证据。</p></template>
+<template data-intro="15"><b>粮食收购危机与刑法第 107 条</b><p>1928 年 1 月 19 日，西伯利亚地方农业银行负责人扎古缅内给斯大林和西伯利亚区党委书记瑟尔佐夫写了一封信。他在前一天的会议上听过斯大林的办法，也赞成打击投机者。但他请两位领导人区别两种人。一种人买进别人的谷物，囤起来等价钱涨。另一种人没有把自己种出来的谷物运到市场上去。若后一种行为也要坐牢，村里有谁能确定自己轮不到？</p></template>
+<template data-intro="16"><b>新经济政策与第一个五年计划</b><p>七月的联共中央全会上，斯大林向党内同志承认，农民卖出农产品少得了一笔钱，买进工业品又多花了一笔钱。除了通常缴纳的税款，这一进一出，等于农民为国家工业化承担了另一项附加税。他甚至用上了“贡赋”这个带着旧时代色彩的词。同一场争论中，他又警告，把非常措施长期化会危及工农联盟。怎样把前一笔钱持续收到手，同时避免后一种危险，成了第一个五年计划开始前的政治难题。</p></template>
+<template id="readingBundles">
+<i data-file="data/boot/volume-2-c874df74ea39.css" data-integrity="sha256-yHTfdOo5vHoqjvWV4tLjaw85rV3xoRG4ksoWMRFmdSc="></i>
+<i data-file="data/boot/opening-ec27fbbabd94.js" data-integrity="sha256-7Cf7ur2UIF7S7w6AuwmDDvsD3459ZlU1SNXwdnK6qs0="></i>
+<i data-file="data/boot/early-5a2227696add.js" data-integrity="sha256-WiInaWrdeVe2QQsKFHfc00kch/lCJ8pf2ZywINQZd+I="></i>
+<i data-file="data/boot/catalog-d70d7f67cdf5.js" data-integrity="sha256-1w1/Z8313ZXT/imX7c66rLOrY8dYfpuV42H/gXw3ioQ="></i>
+<i data-file="data/boot/reading-671ed631a93f.js" data-integrity="sha256-Zx7WMak/Cq5WCeNbT+PADEdFPyucXhU8hLGgd4qi7xk="></i>
+<i data-file="data/boot/guide-4ed80f7fa74c.js" data-integrity="sha256-TtgPf6dMCQY6WpnFis0AHiEqgeDqLeFiHgAgqNAKA9A="></i>
+<i data-file="data/boot/reader-5ab86022ce17.js" data-integrity="sha256-WrhgIs4Xmn+Wjdmby18lanedJKqd8By2q9AAJsLbwZo="></i>
+</template>
+<script>// 显示所选章节的导语。即使网络半途断开也保留可操作的入口。
+;(function(){
+ var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
+ var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(intro){
+  document.getElementById('readerText').href+='#chapter-'+match[1]
+  var cover=document.querySelector('#readerOpening div')
+  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('b').remove()
+  cover.querySelector('p').remove()
+  cover.appendChild(intro.content.cloneNode(true))
+ }
+ var status=document.getElementById('readingStatus')
+ function fallback(){
+  if(window.readerParts||window.readerBackup)return
+  window.readerBackup=true
+  var script=document.createElement('script')
+  script.src='data/open-reader.js'
+  script.onerror=function(){status.querySelector('span').textContent='暂时无法打开读本，请联网后重试。'}
+  document.head.appendChild(script)
+ }
+ window.readerRescue=fallback
+ if(window.readerFallback)fallback()
+ setTimeout(fallback,4500)
+ setTimeout(function(){
+  if(!window.readerParts){
+   status.classList.remove('booting')
+   status.querySelector('span').textContent='读本尚未打开。请检查网络或更换浏览器。'
+  }
+ },12000)
+})()</script>
+<!-- /reader:generated -->
 </body></html>

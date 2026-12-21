@@ -1,4 +1,4 @@
-(window.COUNTRY_BOOK ||= []).push({
+(window.COUNTRY_BOOK = window.COUNTRY_BOOK || []).push({
   "id": "china",
   "name": "中国",
   "years": "1918—1950",
@@ -281,7 +281,7 @@
   ]
 });
 
-(window.COUNTRY_BOOK ||= []).push({
+(window.COUNTRY_BOOK = window.COUNTRY_BOOK || []).push({
   "id": "yugoslavia",
   "name": "南斯拉夫",
   "years": "1918—1955",

@@ -37,7 +37,7 @@
     '引自国际联盟《条约集》第六卷。这里的乌克兰由苏维埃政府代表，彼得留拉的督政府并未签字。',
     'https://treaties.un.org/doc/Publication/UNTS/LON/Volume%206/v6.pdf#page=61')
 
-  window.TERRITORY_DOCS ||= {}
+  window.TERRITORY_DOCS = window.TERRITORY_DOCS || {}
   window.TERRITORY_DOCS.ukraine = [
     {id:'kyiv', name:'基辅', lon:30.52, lat:50.45, part:3, entries:[
       item(191711, '省名先登上宣言，边界留待谈判',

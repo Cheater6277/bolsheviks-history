@@ -14,11 +14,18 @@ if(window.readerRegistration)addEventListener('load',async()=>{
 })
 </script>
 <title>战地地图室 · 人间苏联</title>
-<link rel="stylesheet" href="field.css">
+<style>
+[hidden]{display:none!important}
+#fieldLoad{max-width:34em;margin:12vh auto 0;padding:0 22px;color:#193a37;font:16px/1.8 system-ui}
+#fieldLoad b{display:block;color:#a33220;font:700 20px/1.6 serif;margin-bottom:10px}
+#loadRetry{margin-top:16px;color:white;background:#193a37;padding:0 20px;min-height:44px;border:0}
+</style>
+<link rel="stylesheet" href="field.css" media="print" onload="this.media='all'" onerror="this.onerror=null;this.href='field.css?retry'">
 </head><body>
 <header><a href="../index.html#society/army" id="back">← 军事册</a><b>战地地图室</b>
 <select id="choose" aria-label="切换战役"></select></header>
-<main>
+<div id="fieldLoad"><b>战地地图室</b><div id="loadText" role="status">正在载入地图工具…</div><button id="loadRetry" hidden>重新载入</button></div>
+<main hidden>
 <section id="mapPanel" aria-label="战役地图与时间轴">
 <div id="stage">
 <canvas tabindex="0" aria-label="战场，方向键平移，加减号缩放。可在下方选择部队。"></canvas>
@@ -38,6 +45,7 @@ if(window.readerRegistration)addEventListener('load',async()=>{
 <div><button id="play" aria-label="自动播放">▶</button><input type="range" aria-label="阶段时间轴" min="0" value="0"><output></output></div>
 <div><button id="prev" aria-label="上一阶段">‹</button><select id="when" aria-label="选择日期"></select><button id="next" aria-label="下一阶段">›</button></div>
 </div>
+<button id="terrainInfo" hidden>正在补充水系和历史国界…</button>
 </section>
 <article>
 <div class="kicker"></div>
@@ -52,25 +60,58 @@ if(window.readerRegistration)addEventListener('load',async()=>{
 <a id="reader"></a>
 </article>
 </main>
-<script src="period-geography.js"></script>
-<script src="period-map.js"></script>
-<script src="coastline.js"></script>
-<script src="campaign-water.js"></script>
-<script src="campaign-draw.js"></script>
-<script src="campaign-west.js"></script>
-<script src="campaign-brest.js"></script>
-<script src="campaign-civil.js"></script>
-<script src="campaign-1941.js"></script>
-<script src="campaign-1945.js"></script>
-<script src="operations-moscow.js"></script>
-<script src="operations-stalingrad.js"></script>
-<script src="field-east.js"></script>
-<script src="field-north.js"></script>
-<script src="field-history.js"></script>
-<script src="daily-moscow.js"></script>
-<script src="daily-stalingrad.js"></script>
-<script src="daily-kursk.js"></script>
-<script src="daily-berlin.js"></script>
-<script src="daily-draw.js"></script>
-<script src="field.js"></script>
+<script>
+;(()=>{
+ const $=s=>document.querySelector(s)
+ const pane=$('#fieldLoad'),text=$('#loadText'),retry=$('#loadRetry')
+ const embedded=parent!==window&&location.search==='?reader'
+ if(embedded){
+  $('#back').textContent='← 返回阅读'
+  $('#back').onclick=e=>{e.preventDefault();parent.postMessage('close-field-map','*')}
+  // 让读者在等待或网络中断时也能关闭地图。
+  parent.postMessage('field-ready','*')
+ }
+ const notice=(message,again)=>{
+  pane.hidden=!message
+  text.textContent=message||''
+  retry.hidden=!again
+  retry.onclick=again||null
+ }
+ const requests=new Map()
+ function script(name,ready){
+  if(ready())return Promise.resolve()
+  if(requests.has(name))return requests.get(name)
+  function fetchFile(attempt){
+   return new Promise((resolve,reject)=>{
+    const el=document.createElement('script')
+    const timeout=setTimeout(()=>finish(false),12000)
+    function finish(ok){
+     clearTimeout(timeout)
+     el.onerror=el.onload=null
+     if(ok)return resolve()
+     el.remove()
+     reject(new Error(name))
+    }
+    el.onload=()=>finish(ready())
+    el.onerror=()=>finish(false)
+    el.src=name+'.js'+(attempt&&location.protocol!=='file:'?'?retry='+Date.now():'')
+    document.head.append(el)
+   })
+  }
+  const p=fetchFile(0).catch(()=>new Promise(done=>setTimeout(done,350))).then(()=>{
+   if(!ready())return fetchFile(1)
+  }).finally(()=>requests.delete(name))
+  requests.set(name,p)
+  return p
+ }
+ window.fieldBoot={script,notice}
+ const start=()=>Promise.all([
+  script('period-map',()=>!!window.periodMap),
+  script('field',()=>typeof window.openFieldAtlas==='function')
+ ]).then(()=>window.openFieldAtlas()).catch(()=>{
+  notice('地图工具暂时无法打开。请检查网络，或返回原文。',()=>location.reload())
+ })
+ start()
+})()
+</script>
 </body></html>

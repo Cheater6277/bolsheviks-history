@@ -14,8 +14,9 @@ header select{margin-left:auto;max-width:59%;padding:2px 6px;border-bottom:1px s
 option,optgroup{color:#203832;background:#fffdf7}
 main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);max-width:1700px;margin:auto;align-items:start}
 #mapPanel{position:sticky;top:0;min-width:0;align-self:start;background:var(--paper);border:solid var(--rule);border-width:0 1px 1px 0}
+#terrainInfo{width:100%;font-size:14px;color:var(--pine);background:#f0ead9}
 #stage{position:relative;isolation:isolate}
-canvas{display:block;width:100%;height:max(300px,calc(100dvh - 219px));touch-action:none;cursor:grab}
+canvas{display:block;width:100%;height:max(300px,calc(100vh - 219px));height:max(300px,calc(100dvh - 219px));touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
 .stamp{position:absolute;top:10px;left:10px;background:#fffaf0ed;padding:4px 9px;color:var(--pine);font:bold 14px/1.6 system-ui;pointer-events:none}
 .stamp{max-width:calc(100% - 72px)}
@@ -57,10 +58,10 @@ details p,details a{font:15px/1.8 system-ui}
 #dispatch a,#reader{display:block;padding:10px 0}
 body.big{overflow:hidden}
 .big #mapPanel{position:fixed;inset:0;z-index:3;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
-.big canvas{height:calc(100dvh - 146px - env(safe-area-inset-bottom))}
+.big canvas{height:calc(100vh - 146px);height:calc(100dvh - 146px - env(safe-area-inset-bottom))}
 @media(max-width:870px){
  main{display:block}#mapPanel{position:relative;border-right:0}
- canvas{height:clamp(285px,49dvh,555px)}
+ canvas{height:clamp(285px,49vh,555px);height:clamp(285px,49dvh,555px)}
  header{min-height:50px;padding:3px 12px;gap:8px}
  header b{display:none}header select{max-width:70%;flex:1}
  article{padding:20px 6vw 50px}
@@ -70,7 +71,7 @@ body.big{overflow:hidden}
 }
 @media(max-height:520px) and (orientation:landscape){
  main{display:grid;grid-template-columns:56% 44%}#mapPanel{position:sticky}
- canvas{height:calc(100dvh - 146px)}
+ canvas{height:calc(100vh - 146px);height:calc(100dvh - 146px)}
  #tools button{min-height:38px;height:38px}
 }
 

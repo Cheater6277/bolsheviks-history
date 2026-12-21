@@ -140,7 +140,7 @@
   volume=vol
   activeId=id
   currentNotes=[]
-  const paragraphs=root.querySelectorAll('.reading .lead,.streetArticle .lead,.streetNote>div>p,.caseInsert .caseCopy>p,.prose>p,.analysis>p,.coreGuide>.coreLead,.propositionList p,.copy>.lede,.copy>.closing,.copy>section[data-part]:not(.voices,.more)>p')
+  const paragraphs=root.querySelectorAll('.reading .lead,.streetArticle .lead,.streetNote>div>p,.caseInsert .caseCopy>p,.prose>p,.analysis>p,.coreGuide>.coreLead,.propositionList p,.copy>.lede,.copy>.closing,.copy>section[data-part]:not(.voices):not(.more)>p')
   if(!paragraphs.length)return
   const {pattern,map}=terms(vol)
   const mentioned=new Set()
@@ -226,6 +226,9 @@
    <button type="button" data-light="0" aria-pressed="${!fixed}">自动</button>
    <button type="button" data-light="1" aria-pressed="${fixed}">省流</button></div>
    <p aria-live="polite">${fixed?'省流模式已开启。':readerNetwork.limited?'检测到低速网络，已自动省流。':'网络较慢时自动省流。'}省流时使用小图和系统字体，音乐点播。</p>
+   ${readerNetwork.mobile?`<div class="mobileFont" ${readerNetwork.limited?'hidden':''}><b>字库</b>
+    <button type="button" data-font="0" aria-pressed="${!readerNetwork.customFont}">系统</button>
+    <button type="button" data-font="1" aria-pressed="${readerNetwork.customFont}">思源宋体</button></div>`:''}
    <button type="button" data-cache-link>管理缓存与离线读本 ↗</button></section>`
  }
  document.addEventListener('click',e=>{
@@ -243,7 +246,15 @@
    }
    return
   }
+  if(btn.hasAttribute('data-font')){
+   readerNetwork.changeFont(btn.dataset.font==='1')
+   for(const b of panel.querySelectorAll('[data-font]'))b.setAttribute('aria-pressed',String(b===btn))
+   panel.querySelector('p').textContent=readerNetwork.customFont?'已选择思源宋体，首次打开时需下载字库。':'使用设备字体，减少下载。'
+   return
+  }
   const stored=readerNetwork.change(btn.dataset.light==='1')
+  const fonts=panel.querySelector('.mobileFont')
+  if(fonts)fonts.hidden=readerNetwork.limited
   for(const b of panel.querySelectorAll('[data-light]'))b.setAttribute('aria-pressed',String(b===btn))
   panel.querySelector('p').textContent=(stored?'设置已保存。':'仅本页生效。')+'下一篇使用新的图片设置，重新打开页面后切换字体。'
  })
