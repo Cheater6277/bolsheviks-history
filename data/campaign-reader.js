@@ -105,6 +105,7 @@ window.battleReader=(()=>{
     <div class="btRoutes">${f.moves.map(([s,,name],i)=>`<button data-path="${i}" aria-pressed="false"><b class="side-${s}">➝</b>${clean(name)}</button>`).join('')}</div>
     ${op?atlas.gazetteer(op.geo,index):''}`
   q('.btNotes').innerHTML=`<div class="btSides"><b class="side-r">红</b> ${clean(red)}　<b class="side-b">蓝</b> ${clean(blue)}</div>
+   ${['moscow','stalingrad','kursk','berlin'].includes(book.id)?`<a class="btRead" href="data/field.html#daily-${book.id}">逐日战图 · ${({moscow:'图拉南郊',stalingrad:'车站和渡口',kursk:'南翼装甲战',berlin:'国会大厦'})[book.id]} ↗</a>`:''}
    <a class="btRead" href="data/field.html#${book.id}/${op?state.j+1:index+1}">战地地图室 · 兵力与后勤 ↗</a>
    <div class="opSources"></div>
    <details><summary>战况依据与地图说明　·　${indexSet.size}</summary>
