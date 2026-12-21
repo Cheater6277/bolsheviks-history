@@ -123,11 +123,16 @@ for(const c of postwar.CHAPTERS){
  const used=new Set()
  for(const p of [c.lead,...c.sections.flatMap(s=>s.body)]){
   const links=Array.from(p.matchAll(/\[(\d+)\]/g),m=>Number(m[1]))
-  assert.ok(links.length,c.id+' 缺少段落出处 '+p.slice(0,24))
+  // 终章以完整论证为单位，在引述和史实处标注，避免给思想实验逐句附会出处。
+  if(c.id!==58)assert.ok(links.length,c.id+' 缺少段落出处 '+p.slice(0,24))
   for(const n of links){
    assert.ok(postwar.REFS['p'+c.id+'n'+n],c.id+' 引注 '+n+' 无来源')
    used.add(n)
   }
+ }
+ if(c.id===58){
+  for(const {title,body} of c.sections)assert.ok(body.some(p=>/\[\d+\]/.test(p)),title+' 缺少本节对读依据')
+  for(const doc of c.documents)for(const [title,url] of doc.more||[])assert.ok(title&&new URL(url).protocol==='https:')
  }
  assert.equal(used.size,c.sources.length,c.id+' 来源表有未使用的条目')
  for(const [name,url] of c.sources){
@@ -150,7 +155,7 @@ for(const [a,b,title,guide,chapter] of postwar['VOL'+n+'_BRIDGES']){
  assert.ok(item('doc',a).vol<n&&item('doc',b).vol===n&&title&&guide)
  assert.ok(postwar.CHAPTERS.find(c=>c.id===chapter).docs.includes(b))
 }
-console.log('第'+n+'卷',postwar.CHAPTERS.length,'章',postwar.DOCS.length,'份文献，逐段引注与跨卷对读通过检查')
+console.log('第'+n+'卷',postwar.CHAPTERS.length,'章',postwar.DOCS.length,'份文献，引注与跨卷对读通过检查')
 }
 for(const t of HISTORY_TRAILS){
  assert.ok(!know.has(t.id));know.add(t.id)

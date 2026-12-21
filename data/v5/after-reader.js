@@ -41,22 +41,26 @@ function restoreChoices(value){
  if(el){el.value=value;hoursBalance(el)}
 }
 function hoursBalance(el){
- const box=el.closest('.postCalc'),extra=Number(el.value),left=80-extra
- box.style.setProperty('--postgain',left/80*100+'%')
- box.querySelector('output').textContent=extra+' 小时'
- box.querySelector('.calcTotal').textContent='全组实际节省 '+left+' 小时'
- box.querySelector('.calcDetail').textContent='保留 10 个岗位，工资不变，平均每人每周工作 '+(40-left/10)+' 小时。'+(left?'每人可多出 '+left/10+' 小时自由时间。':'若只看主工序，仍会误以为省了两份全职工作。')
+ const box=el.closest('.postCalc'),plan=Number(el.value),free=120-plan
+ const span=n=>n===0?'0 分钟':(n>=60?Math.floor(n/60)+' 小时':'')+(n%60?' '+n%60+' 分钟':'')
+ box.style.setProperty('--postgain',free/120*100+'%')
+ box.querySelector('output').textContent=span(plan)
+ box.querySelector('.calcTotal').textContent='每人提前下班 '+span(free)
+ const end=16*60+plan
+ el.setAttribute('aria-valuetext',span(plan))
+ box.querySelector('.calcDetail').textContent='这班工人可以在 '+pad(Math.floor(end/60))+'∶'+pad(end%60)+' 收工。'+
+  (free===0?'新定额用完了全部时间。':free===120?'要让人真的回家，末班车也得提前两小时。':'新定额占用 '+span(plan)+'，余下的时间由工人自己安排。')
 }
 function postCalc(){
- return `<aside class="postCalc" style="--postgain:75%">
- <small>工时试算　/　假设案例</small><h2>八十小时去了哪里</h2>
- <p>10 人每周各工作 40 小时。新工具让主工序从 400 小时减到 320 小时。维持原有产量和质量，还得加上等待、复核与返工。</p>
- <label for="addBack">加回遗漏的劳动 <output for="addBack">20 小时</output></label>
- <input id="addBack" data-hours type="range" min="0" max="80" step="5" value="20">
- <div class="postScale"><span>0 小时</span><span>80 小时</span></div>
+ return `<aside class="postCalc" style="--postgain:50%">
+ <small>思想实验　/　续写车轴厂的决议</small><h2>省下的两个钟头</h2>
+ <p>车轴厂原定傍晚六点收工。改进工艺以后，下午四点就能交完货。工资和岗位不变，这班工人愿意把多少时间放进新定额？</p>
+ <label for="addBack">交给新定额 <output for="addBack">1 小时</output></label>
+ <input id="addBack" data-hours type="range" min="0" max="120" step="15" value="60" aria-valuetext="1 小时" aria-label="交给新定额的分钟数">
+ <div class="postScale"><span>0 分钟</span><span>120 分钟</span></div>
  <div class="postBalance" aria-hidden="true"></div>
- <div aria-live="polite"><strong class="calcTotal">全组实际节省 60 小时</strong><p class="calcDetail">保留 10 个岗位，工资不变，平均每人每周工作 34 小时。每人可多出 6 小时自由时间。</p></div>
- <details><summary>谁承担了复核劳动？</summary><p>这里假定所有任务由原班组分担。若复核转给合同工，应把他们的工时和工资一并纳入谈判。试算只核对劳动时间，没有扣除设备、能源与培训成本。</p></details></aside>`
+ <div aria-live="polite"><strong class="calcTotal">每人提前下班 1 小时</strong><p class="calcDetail">这班工人可以在 17∶00 收工。新定额占用 1 小时，余下的时间由工人自己安排。</p></div>
+ <details><summary>若复核交给了另一班人</summary><p>假定十个人各省下两小时，外包的五个人却得各多干四小时去复核。全厂一天也没有少用一分钟。等两班人坐在一起，刚才的决议还算数吗？</p></details></aside>`
 }
 function postText(c,s){
  return esc(s).replace(/\[(\d+)\]/g,(_,n)=>`<button type="button" class="postCite" aria-label="查阅第 ${n} 条出处" data-source="p${c.id}n${n}"><sup>[${n}]</sup></button>`)
@@ -81,7 +85,7 @@ function afterReading(c){
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
  <div class="measure"><nav class="pageTurns" aria-label="翻章"><a href="${prev}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="本章小节目录"><span>第 ${id} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextURL}">${nextLabel}${icon('next',16)}</a></nav>
  <p class="lead">${postText(c,c.lead)}</p>
- ${id===58?closingGuide():''}
+ ${id===58?closingGuide(c):''}
  ${join(c.sections,card)}
  <nav class="endNav" aria-label="接续主线"><a href="${prev}">${icon('prev',18)}${prevLabel}</a><a href="${nextURL}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'从革命到鼎盛与停滞'}</span>${icon('next',22)}</a></nav>
  ${window.historyScenes.render('chapter',id)}

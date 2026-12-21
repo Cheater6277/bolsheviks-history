@@ -1,25 +1,43 @@
 'use strict'
 function seventhClosing(){
  return `<section class="wrap postTail"><div><small>1914 至今　/　全书终章</small><h2>谁有权代表劳动者</h2>
- <p>矿工退出了工人大会，又在市委门前选出一名共产党员领导罢工。一个人要怎样获得另一份授权，才有可能反对以自己名义作出的决定？</p>
- <a href="#chapter/58">从罢工那天读起 ${icon('next',20)}</a></div>${poster('v7-plate-58')}</section>`
+ <p>车轴厂的夜班工人举手表决，为了前线，每班多干两个钟头。战争结束了，那两个钟头留在了钟上。工人有力量改变世界，为什么无力收回自己的决定？</p>
+ <a href="#chapter/58">从夜班的决议读起 ${icon('next',20)}</a></div>${poster('v7-plate-58')}</section>`
 }
-function closingGuide(){
- const paths=[[1,'工人怎样成为一个阶级'],[5,'党怎样成为工人的监护人'],[10,'从举手表决到苏联解体'],[14,'自动化以后，劳动者如何联合']]
+function closingLinks(list){
+ return `<div class="closingLinks">${join(list,([title,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ${icon('open',13)}</a>`)}</div>`
+}
+function closingGuide(c){
+ const paths=[[1,'谁准许第一个人说“我们”'],[5,'战争结束以后，谁替工人保管权力'],[9,'从献身的满足到矿工的退场'],[14,'节省下来的时间归谁']]
+ const ref=n=>c.sources[n-1][1],mp=n=>ref(10).split('#')[0]+'#page='+n
+ const books=[
+  ['梅洛庞蒂《辩证法的历险》','从布列斯特的争论开始。第二章问演说者为何也鼓掌。第四章追到少数派服从的限度，第五章让工人干脆缺席。读到尾声，再回序言，看看批判掌权以后能否批判自身。页码依 1955 年法文版。',[
+   ['序言全文',ref(29)],['第二章 · 77 页',ref(12)],['第四章 · 116 页',ref(10)],['第五章 · 167 页',ref(37)],['尾声 · 301 页',mp(210)],['结尾 · 337 页',ref(11)],['法文全书目录',ref(10).replace(/\.pdf#.*/,'.html')],['英译本借阅','https://archive.org/details/adventuresofdial00merl']]],
+  ['梅洛庞蒂《知觉现象学》','第三部第三章〈自由〉。从 506 页起读雇农和佃农的遭遇，再看作者为什么要写俄国农民在 1917 年能够看见多远。',[['法文 · 自由',ref(4)]]],
+  ['列宁的工会争论','先看争论中的即席发言，再看订正，最后读新经济政策下的提纲草案。把第三条一直读到第九条，留意哪一级组织有最后裁决权。',[['1920 · 发言',ref(2)],['中文全篇',c.documents[1].more[0][1]],['1921 · 订正',ref(36)],['1922 · 草案',ref(3)],['中文全篇',c.documents[2].more[0][1]]]],
+  ['黑格尔与齐泽克《绝对反冲》','对读《逻辑学》俄译本第 21 页和《绝对反冲》导论开头。回到《精神现象学》第六章，读绝对自由怎样在政府的行动里变成一派。',[['本质论 · 俄译',ref(5)],['英文导论',ref(6)],...c.documents[11].more,['精神现象学 · 俄译',ref(15)]]],
+  ['齐泽克《意识形态的崇高客体》','循英文版 164、196、225 页，读“人民”的循环定义、被告的忠诚，再读反官僚的要求如何被官僚接过去。',[['第四章',ref(13)],...c.documents[10].more]],
+  ['拉康第十六研讨班与齐泽克《剩余享乐》','拉康的两次授课分别讲放弃享乐与阶级意识。齐泽克的英文试读本在序曲第 5—6 页讨论克制带来的满足。',[['1968 年 11 月 13 日',ref(17)],['1969 年 2 月 12 日',ref(14)],['《剩余享乐》试读',ref(18)]]]
+ ]
  return `<aside class="closingGuide" aria-label="终章阅读路径">
  <details><summary>从哪一节读起</summary>
  <div>${join(paths,([i,name])=>`<button data-hop="[data-endpart='${i}']"><span>${pad(i)}</span>${name}${icon('down',15)}</button>`)}</div>
  </details>
- <p>本章借黑格尔、梅洛-庞蒂、拉康和齐泽克的著作重读七卷。文中附原文与译注。把他们的思想用到今天的工厂与平台，是本书的推论。</p></aside>`
+ <p>车轴厂的夜班是一个思想实验。正文沿着列宁、黑格尔、梅洛庞蒂、拉康和齐泽克留下的难题展开。对后来历史和当代劳动的推论由本书负责。</p></aside>
+ <details class="closingShelf"><summary>${icon('book',19)} 读原著 <span>版本与章节定位</span>${icon('down',16)}</summary>
+ <p>节末的摘译与导读可以离线阅读。以下链接打开原著，部分站点可能要求验证或登录。若电子本未自动跳页，可按所列纸本页码查找。</p>
+ ${join(books,([name,desc,links])=>`<section><strong>${name}</strong><p>${desc}</p>${closingLinks(links)}</section>`)}
+ </details>`
 }
 function closingTexts(c,i){
  const docs=c.documents.map((d,j)=>({...d,key:c.docs[j]})).filter(d=>d.part===i+1)
- const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','德文':'de','英译本':'en','英文':'en','英文访谈转述':'en'}
- return docs.length?`<div class="closingTexts">${join(docs,(d,j)=>`
- <details class="closeReading"><summary><b>原文</b><span>${esc(d.name)}</span>${icon('down',16)}</summary>
- <div><small>${esc(d.lang)}</small><blockquote lang="${lang[d.lang]||'und'}">${esc(d.text)}</blockquote>
+ const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','英文':'en'}
+ return docs.length?`<div class="closingTexts">${join(docs,d=>`
+ <details class="closeReading"><summary><b>对读</b><span>${esc(d.name)}</span>${icon('down',16)}</summary>
+ <div><small>${esc(d.lang)}摘录</small><blockquote lang="${lang[d.lang]||'und'}">${esc(d.text)}</blockquote>
  <small>中文摘译</small><blockquote>${esc(d.zh)}</blockquote><p>${esc(d.note)}</p>
- <a href="#doc/${d.key}">查阅文献与出处 ${icon('open',14)}</a></div>
+ ${closingLinks([[d.ref===18?'英文试读':'打开所据文本',c.sources[d.ref-1][1]],...(d.more||[])])}
+ <a href="#doc/${d.key}">在文献册中对读 ${icon('book',14)}</a></div>
  </details>`)}</div>`:''
 }
 

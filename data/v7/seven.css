@@ -34,3 +34,21 @@
  .sevenHero .credit{left:0;right:auto}
  .sevenDesk .deskTabs button{font-size:15px;padding-inline:10px}
 }
+
+
+/* 全书终章 */
+.closingGuide,.closingShelf,.closeReading{scroll-margin-top:5rem}
+.closingGuide{border-bottom:0;margin-bottom:0;padding-bottom:.55em}
+.closingShelf{border-block:1px solid var(--stroke);margin-bottom:2.2em;padding:.58em 0;font:16px/1.7 system-ui,sans-serif}
+.closingShelf summary{display:flex;align-items:center;gap:.6em;cursor:pointer;min-height:44px;color:var(--paper)}
+.closingShelf summary::-webkit-details-marker{display:none}
+.closingShelf summary span{font-size:14px;color:var(--soft);margin-left:auto}
+.closingShelf[open] summary svg:last-child{transform:rotate(180deg)}
+.closingShelf section{border-top:1px solid var(--stroke);padding:1em 0 .7em}
+.closingShelf strong{font:700 1.12em/1.6 var(--song)}
+.closingShelf p{font:15px/1.85 system-ui,sans-serif;margin:.55em 0;color:var(--soft)}
+.closingLinks{display:flex;flex-wrap:wrap;gap:0 1.1em}
+.closingLinks a{display:inline-flex;align-items:center;min-height:44px;gap:.4em;font:15px/1.5 system-ui,sans-serif;color:var(--light);text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+.closingLinks a:hover,.closingShelf summary:hover{color:var(--paper)}
+.closingLinks a:focus-visible,.closingShelf summary:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+@media(max-width:420px){.closingShelf strong{font-size:1em}.closingShelf summary{gap:.4em}.closingShelf summary span{font-size:13px}}

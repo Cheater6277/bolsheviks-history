@@ -105,6 +105,13 @@ async function check(browser,width,{no,first,last,title,person}){
   if(no===7){
    assert.equal(await p.innerText('main h1'),'谁有权代表劳动者')
    assert.equal(await p.locator('.closeReading').count(),20)
+   await hit('.closingShelf summary')
+   const shelf=p.locator('.closingShelf[open]')
+   assert.equal(await shelf.locator('section').count(),6)
+   assert.match(await shelf.innerText(),/辩证法的历险[\s\S]*绝对反冲[\s\S]*剩余享乐/)
+   for(const url of await shelf.locator('a').evaluateAll(xs=>xs.map(a=>a.href)))assert.equal(new URL(url).protocol,'https:')
+   await layout('终章原著目录')
+   await hit('.closingShelf summary')
    await hit('.closingGuide summary')
    await hit('.closingGuide button:nth-child(2)')
    await p.waitForFunction(()=>{const y=document.querySelector('[data-endpart="5"]').getBoundingClientRect().top;return y>=0&&y<innerHeight/2})
@@ -120,6 +127,10 @@ async function check(browser,width,{no,first,last,title,person}){
    await hours.press(end)
    assert.notEqual(await hours.inputValue(),before,'终章滑块未移动')
    await p.waitForFunction(text=>document.querySelector('.reading').innerText!==text,output)
+   for(const [key,time] of [['Home','16∶00'],['End','18∶00']]){
+    await hours.press(key)
+    assert.ok((await p.innerText('.postCalc .calcDetail')).includes(time))
+   }
    await layout('终章工时')
   }else{
    assert.equal(await p.locator('.pageTurns a[href="volume-'+(no+1)+'.html#chapter/'+(last+1)+'"]').count(),1)
