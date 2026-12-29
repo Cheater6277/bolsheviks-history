@@ -62,13 +62,13 @@ async function check(browser,base,width,server){
  await opening()
  assert.equal(await page.evaluate(()=>navigator.onLine),false)
  const longPage=await context.newPage()
- for(const part of ['1','2','3','4','5','archive']){
+ for(const part of ['1','2','3','4','5','6','7','8','9','10','archive']){
   const doc=await longPage.goto(base+'data/turn/'+part+'.html')
   if(server)assert.ok(doc.fromServiceWorker(),'档案长篇离线缓存 '+part)
   await longPage.waitForSelector(part==='archive'?'main li':'article section h2')
  }
  await longPage.close()
- console.log('五篇档案长篇与史料索引均可断网使用')
+ console.log('两辑十篇档案长篇与史料索引均可断网使用')
  const [volume]=await Promise.all([
   page.waitForResponse(r=>r.request().isNavigationRequest()&&r.url().endsWith('/volume-4.html')),
   tap('#header .switchVolume[href="volume-4.html"]')

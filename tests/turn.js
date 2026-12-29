@@ -43,7 +43,7 @@
     show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.classList.contains('tocLink')){
     e.preventDefault()
-    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>全辑五篇</h3>'+$('#series').innerHTML.split('</h2>')[1])
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
   })
  }

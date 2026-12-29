@@ -397,7 +397,7 @@ function searchOutside(){
  const rows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
  const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
  const social=streetBook.results(searchTerm)
- const long=(window.TURN_BOOK||[]).filter(b=>terms.every(t=>[b.date,b.title,'新经济政策的终局 档案长篇',...b.topics].join(' ').includes(t)))
+ const long=(window.TURN_BOOK||[]).filter(b=>terms.every(t=>[b.date,b.title,b.set,'档案长篇',b.i>5?'第二辑':'第一辑',...b.topics].join(' ').includes(t)))
  const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇</span><div><b>'+esc(b.title)+'</b><p>'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
  $('#results').innerHTML=`<small>七卷索引与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">七卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
 }

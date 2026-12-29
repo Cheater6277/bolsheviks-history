@@ -38,7 +38,7 @@ module.exports=function generateText(titles,generate){
   const articles=CHAPTERS.map(c=>{
    const turn='<nav>'+go(c.id-1,'← 上一章')+link('#top','目录')+go(c.id+1,'下一章 →')+'</nav>'
    return '<article id="chapter-'+c.id+'"><small>第 '+c.id+' 章　 /　'+esc(c.range||c.date)+'</small><h2>'+esc(c.title)+'</h2>'+turn+
-    (({14:[1],15:[2,3],16:[4],17:[4,5],18:[5]})[c.id]||[]).map(i=>link('../turn/'+i+'.html','档案长篇 · 第'+i+'篇 →')).join('　')+
+    (require('./turn-parts.cjs')[c.id]||[]).map(i=>link('../turn/'+i+'.html','档案长篇 · 第'+i+'篇 →')).join('　')+
     article(c,REFS)+turn+link('../../'+pages[i]+'#chapter/'+c.id,'打开本章交互版 ↗')+'</article>'
   })
   generate('data/text/'+sheet(i+1),'<!doctype html>\n<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title>\n<style>'+css+'</style>\n<body id="top"><main><small>★　布尔什维克　 /　文字版</small><nav aria-label="切换卷次">'+nav+'</nav><h1>'+title+'</h1><b>'+period+'</b><div class="contents">'+toc+'</div>'+link('../../'+pages[i],'打开交互版 ↗')+'\n'+articles.join('\n')+'</main></body></html>\n')
