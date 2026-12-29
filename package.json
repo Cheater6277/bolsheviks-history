@@ -7,6 +7,7 @@
     "test": "node tests/content.cjs && node tests/content.cjs --second && node tests/content.cjs --third && node tests/content.cjs --fourth && node tests/discovery.cjs && node tests/build-offline.cjs --check",
     "test:ui": "node tests/browser.cjs && node tests/browser.cjs --second && node tests/browser.cjs --third && node tests/browser.cjs --fourth",
     "index": "node tests/build-index.cjs && node tests/build-offline.cjs",
+    "test:turn": "node tests/turn.cjs",
     "test:cache": "node tests/cache.cjs",
     "test:load": "node tests/mobile-load.cjs",
     "test:performance": "node tests/performance.cjs && node tests/performance.cjs --3g",

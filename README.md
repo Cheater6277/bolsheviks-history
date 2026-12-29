@@ -4,6 +4,18 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
+## 档案长篇《新经济政策的终局》
+
+五篇共 58 节，接续第二卷第 14 章，读完可进第三卷第 19 章。主线第 14—18 章同时保留简读入口。
+
+1. [1927 年的战争恐慌与社会主义建设的时间压力](https://cheater6277.github.io/bolsheviks-history/data/turn/1.html)　中央讨论反对派纲领时为什么要给发言限时？工人何以请缨赴华？
+2. [粮食危机与新经济政策的政治边界](https://cheater6277.github.io/bolsheviks-history/data/turn/2.html)　农村合作社陈列的一双低价靴子，为什么上了政治局的议程？
+3. [斯大林的西伯利亚之行与刑法第 107 条](https://cheater6277.github.io/bolsheviks-history/data/turn/3.html)　从三十八名粮商被捕到农户申诉，查阅一场收购怎样进入法庭。
+4. [布哈林的失败与工业化道路的选择](https://cheater6277.github.io/bolsheviks-history/data/turn/4.html)　中央全会的积累争论，在莫斯科一家电站里有了另一种答案。
+5. [村庄里的阶级斗争，1929—1930](https://cheater6277.github.io/bolsheviks-history/data/turn/5.html)　从摊派和没收清册追到北方安置点，再回到退庄者的土地。
+
+[检索全辑史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)可从题名、机构、馆藏编号反查引用章节。外站全文需要联网，部分档案只有文字转录。参见[编写说明和后续研究](notes/turn/README.md)。
+
 ## 第七卷《鼎盛与停滞》
 
 [柯西金的改革](volume-7.html#chapter/51)从一封拒收设备的电报展开。把厂长报上去的利润率调低，看看利别尔曼的提案会怎样改变奖金。[石油和肉票](volume-7.html#chapter/52)追问原油收入、进口饲料和一张家庭餐桌之间隔着多少道工序。

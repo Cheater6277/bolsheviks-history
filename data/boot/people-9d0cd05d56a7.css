@@ -836,6 +836,29 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
  .endNav a:last-child:hover svg{transform:translateX(5px)}
 }
 
+/* 档案长篇 · 只把索引放在主线，正文在独立的 HTML 内 */
+.turnHome{border-block:1px solid var(--stroke);padding-block:30px;display:grid;grid-template-columns:36% 1fr;gap:4%;align-items:start;margin-block:32px}
+.turnCover{position:relative}
+.turnCover img{aspect-ratio:1.66;filter:grayscale(1)}
+.turnCover span{position:absolute;bottom:0;left:0;background:#a52d1e;color:white;padding:5px 13px;font:bold 17px Georgia}
+.turnHome small,.turnIn small{color:var(--light);letter-spacing:.06em;font:600 14px/1.55 system-ui}
+.turnHome h2{font-size:clamp(26px,3.4vw,46px);margin:6px 0 12px}
+.turnHome p{font:17px/1.85 var(--song);color:var(--text);max-width:36em}
+.turnHome>div>div{display:flex;gap:24px;font-size:15px;font-weight:600;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+.turnHome>div>div>a,.turnHome summary,.turnHome details a,.turnIn a,.turnSlim{display:flex;gap:12px;padding-block:11px;align-items:center}
+.turnHome summary{cursor:pointer}
+.turnHome summary:after{content:'＋'}
+.turnHome details[open] summary:after{content:'－'}
+.turnHome details[open]{flex:1;min-width:min(320px,100%)}
+.turnHome details a{border-top:1px solid var(--stroke)}
+.turnHome a:hover,.turnIn a:hover,.turnSlim:hover{color:var(--light)}
+.turnIn{margin:16px 0 24px;border-bottom:1px solid var(--stroke)}
+.turnIn a{font:600 16px/1.55 var(--song);border-top:1px solid var(--stroke)}
+.turnIn small{flex:none}
+.turnIn svg{flex:none;margin-left:auto}
+.turnSlim{color:var(--text)}
+@media(max-width:680px){.turnHome{grid-template-columns:1fr;gap:18px}.turnCover img{aspect-ratio:2.2}.turnHome>div>div{gap:0 20px}.turnIn small{font-size:12px}.turnIn a{font-size:15px}}
+
 /* 人物册对读、主线插页、国际史人物小节 */
 #meetings{scroll-margin-top:88px}
 .caseDeck,.caseInsert,.caseExtra{--accent:var(--red);--hair:var(--rule);--aside:var(--quiet);min-width:0;overflow-wrap:anywhere;line-height:1.7}
