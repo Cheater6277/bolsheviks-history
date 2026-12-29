@@ -572,8 +572,9 @@ function searchOutside(){
  const rows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
  const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
  const social=streetBook.results(searchTerm)
- const hits=streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>七卷索引与人物册 · ${items.length+social.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">七卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
+ const long=(window.TURN_BOOK||[]).filter(b=>terms.every(t=>[b.date,b.title,'新经济政策的终局 档案长篇',...b.topics].join(' ').includes(t)))
+ const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇</span><div><b>'+esc(b.title)+'</b><p>'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
+ $('#results').innerHTML=`<small>七卷索引与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">七卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')
@@ -835,6 +836,23 @@ $('#footer').innerHTML=`<div class="wrap foot">${brand}<span>${volumeName} · ${
 function headLine(title,right=''){
   return `<div class="lineTitle"><h2>${title}</h2>${right}</div>`
 }
+function longRead(ch){
+ const books=window.TURN_BOOK||[]
+ if(!books.length)return ''
+ const series='data/turn/'
+ const parts={14:[1],15:[2,3],16:[4],17:[4,5],18:[5]}
+ if(ch){
+  if(!parts[ch])return ''
+  return '<nav class="turnIn" aria-label="档案长篇">'+books.filter(b=>parts[ch].includes(b.i)).map(b=>'<a href="'+series+b.i+'.html"><small>档案长篇　'+pad(b.i)+'</small><span>'+esc(b.title)+'</span>'+icon('next',16)+'</a>').join('')+'</nav>'
+ }
+ let last
+ try{last=books[Number(localStorage.getItem('turn-last'))-1]}catch{}
+ const intro=last||books[0]
+ const link=series+intro.i+'.html'+(last?'#resume':'')
+ const action=(last?'续读第 '+pad(intro.i)+' 篇':'从第一篇读起')+'　→'
+ if(current.no>3)return '<a class="wrap turnSlim" href="'+link+'">档案长篇　/　新经济政策的终局　→</a>'
+ return '<section class="wrap turnHome"><a class="turnCover" href="'+link+'"><img loading="lazy" src="assets/thumbs/480/v2/archive/rub.webp" alt="1928 年 1 月，斯大林在鲁布佐夫斯克"><span>1927 — 1930</span></a><div><small>档案长篇　/　第二、三卷</small><h2><a href="'+link+'">新经济政策的终局</a></h2><p>一家人留下的过冬粮，到了收购站的账上，怎样成了应当上交的余粮？从政治局的速记、法庭的判决和村民的家书，追踪一场收购危机怎样改变苏联。</p><div><a href="'+link+'">'+action+'</a><details><summary>全辑五篇</summary>'+books.map(b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>').join('')+'<a href="data/turn/archive.html">全辑史料索引 ↗</a></details></div></div></section>'
+}
 function home(){
   return (extended?volumeHero(last):`<section class="hero">
     <div class="art" aria-hidden="true">
@@ -860,6 +878,7 @@ function home(){
         <div class="tileIn"><small>第${numeral[c.id]}章</small><h3>${c.title}</h3></div></div>
       </a>`)}</div>
     </section>
+    ${longRead()}
     ${streetBook.invite()}
     ${secondaryGateways()}
     ${extended?debate():''}
@@ -952,6 +971,7 @@ function reading(c,isCh){
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
  <div class="measure">
  ${isCh?`<nav class="pageTurns" aria-label="翻章"><a href="${prevUrl}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="第 ${pad(c.id)} 章小节目录"><span>第 ${pad(c.id)} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextUrl}">${nextLabel}${icon('next',16)}</a></nav>`:''}
+ ${isCh?longRead(c.id):''}
  <p class="lead">${c.lead}</p>
  ${isCh?window.battleLinks?.launch(c.id)||'':''}
  ${join(sections,(part,i)=>textSections(part,i)+(isCh?window.battleLinks?.passage(c.id,i+1)||'':'')+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}

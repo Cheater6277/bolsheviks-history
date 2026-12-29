@@ -62,7 +62,7 @@ async function updateEdition(fromArchive){
   for (const {url} of await cache.keys()) {
     if (url===metadata) continue
     const path = localPath(url)
-    if (next[path] && /^[\w-]+\.html$/.test(path)) {
+    if (next[path] && /^(?:data\/turn\/)?[\w-]+\.html$/.test(path)) {
       const copy = await cache.match(url,{ignoreVary:true})
       if (copy && !await samePage(await copy.text(),next[path])) {
         changes.push(url)
