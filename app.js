@@ -93,18 +93,25 @@ function longRead(ch){
  const books=window.TURN_BOOK||[]
  if(!books.length)return ''
  const series='data/turn/'
- const parts={14:[1],15:[2,3],16:[4],17:[4,5],18:[5]}
  if(ch){
-  if(!parts[ch])return ''
-  return '<nav class="turnIn" aria-label="档案长篇">'+books.filter(b=>parts[ch].includes(b.i)).map(b=>'<a href="'+series+b.i+'.html"><small>档案长篇　'+pad(b.i)+'</small><span>'+esc(b.title)+'</span>'+icon('next',16)+'</a>').join('')+'</nav>'
+  const matches=books.filter(b=>b.chapters?.includes(ch))
+  if(!matches.length)return ''
+  return '<nav class="turnIn" aria-label="档案长篇">'+matches.map(b=>'<a href="'+series+b.i+'.html"><small>档案长篇　'+pad(b.i)+'</small><span>'+esc(b.title)+'</span>'+icon('next',16)+'</a>').join('')+'</nav>'
  }
  let last
- try{last=books[Number(localStorage.getItem('turn-last'))-1]}catch{}
- const intro=last||books[0]
- const link=series+intro.i+'.html'+(last?'#resume':'')
- const action=(last?'续读第 '+pad(intro.i)+' 篇':'从第一篇读起')+'　→'
- if(current.no>3)return '<a class="wrap turnSlim" href="'+link+'">档案长篇　/　新经济政策的终局　→</a>'
- return '<section class="wrap turnHome"><a class="turnCover" href="'+link+'"><img loading="lazy" src="assets/thumbs/480/v2/archive/rub.webp" alt="1928 年 1 月，斯大林在鲁布佐夫斯克"><span>1927 — 1930</span></a><div><small>档案长篇　/　第二、三卷</small><h2><a href="'+link+'">新经济政策的终局</a></h2><p>一家人留下的过冬粮，到了收购站的账上，怎样成了应当上交的余粮？从政治局的速记、法庭的判决和村民的家书，追踪一场收购危机怎样改变苏联。</p><div><a href="'+link+'">'+action+'</a><details><summary>全辑五篇</summary>'+books.map(b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>').join('')+'<a href="data/turn/archive.html">全辑史料索引 ↗</a></details></div></div></section>'
+ try{last=books.find(b=>b.i===Number(localStorage.getItem('turn-last')))}catch{}
+ const issues=[...new Set(books.map(b=>b.set))].reverse()
+ if(current.no>3)return '<nav class="wrap turnSlim" aria-label="档案长篇">'+issues.map(set=>'<a href="'+series+books.find(b=>b.set===set).i+'.html#series">档案长篇　/　'+esc(set)+'　→</a>').join('')+'</nav>'
+ return issues.map(set=>{
+  const entries=books.filter(b=>b.set===set),start=entries[0],later=start.i===6
+  const intro=last?.set===set?last:start
+  const resume=last===intro
+  const link=series+intro.i+'.html'+(resume?'#resume':'')
+  const action=(resume?'续读第 '+pad(intro.i)+' 篇':'从第 '+pad(start.i)+' 篇读起')+'　→'
+  const description=later?'一名女学生带着证明四处求粮，一位有二十年工龄的女工出院后仍在挨饿。从库班的家书到维丘加的罢工，追问工人阶级壮大以后，谁能代表它作决定。':'一家人留下的过冬粮，到了收购站的账上，怎样成了应当上交的余粮？从政治局的速记、法庭的判决和村民的家书，追踪一场收购危机怎样改变苏联。'
+  const photo=later?['v3/archive/giant','马格尼托哥尔斯克钢铁厂的工人','1931 — 1933']:['v2/archive/rub','1928 年 1 月，斯大林在鲁布佐夫斯克','1927 — 1930']
+  return '<section class="wrap turnHome"><a class="turnCover" href="'+link+'"><img loading="lazy" src="assets/thumbs/480/'+photo[0]+'.webp" alt="'+photo[1]+'"><span>'+photo[2]+'</span></a><div><small>档案长篇　/　第'+(later?'二':'一')+'辑</small><h2><a href="'+link+'">'+esc(set)+'</a></h2><p>'+description+'</p><div><a href="'+link+'">'+action+'</a><details><summary>本辑五篇</summary>'+entries.map(b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>').join('')+(later?'<a href="data/turn/archive.html#voices">家书、申诉与回忆 ↗</a>':'')+'<a href="data/turn/archive.html#set'+(later?2:1)+'">本辑史料索引 ↗</a></details></div></div></section>'
+ }).join('')
 }
 function home(){
   return (extended?volumeHero(last):`<section class="hero">

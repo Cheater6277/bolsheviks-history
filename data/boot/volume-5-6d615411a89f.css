@@ -624,82 +624,6 @@ html:has(dialog[open]){overflow:hidden}
 .inlineLink.across span{white-space:nowrap;color:var(--light)}
 @media(max-width:640px){.inlineLink.across{gap:9px;font-size:15px}}
 
-/* 前景使用莫斯科女工合影的原比例剪影，背景和前景分别在图录中展示。 */
-.fourthHero .art{--axis:var(--middle);--portrait:min(82.5vw,calc(1035 * var(--size)));background:linear-gradient(105deg,#151513 18%,#514e48 78%,#2d2b27)}
-.fourthHero .sky{background:url(assets/v4/archive/march.jpg) no-repeat right 48%/69% auto;background-image:image-set(url(assets/thumbs/480/v4/archive/march.webp) type("image/webp"),url(assets/v4/archive/march.jpg));filter:grayscale(1) sepia(.27) contrast(1.15);mask-image:linear-gradient(90deg,transparent 29%,#000 67%);opacity:.48}
-.fourthHero .workers{position:absolute;top:13%;left:var(--axis);width:var(--portrait);height:auto;max-width:none;transform:translate(-65%,-13.4%);clip-path:url(#workers);filter:grayscale(1) sepia(.28) contrast(1.04) brightness(1.13);mask-image:linear-gradient(90deg,transparent 17%,#000 43%,#000 96%,transparent)}
-.fourthHero .sun{height:85%;left:var(--axis);top:6%}
-.fourthHero .fade{background:linear-gradient(90deg,#151513 7%,#151513f5 25%,#151513a8 41%,transparent 56%,transparent 89%,#15151340),linear-gradient(0deg,var(--ink),#141412b5 8%,transparent 36%)}
-.fourthHero .heroText p{max-width:29em}
-.cover img[src$="pact.jpg"],.readHead img[src$="pact.jpg"]{object-position:50% 20%}
-.fourthHero .workers{mask-image:linear-gradient(90deg,transparent 20%,#000 43%,#000 96%,transparent),linear-gradient(0deg,transparent,black 12%);mask-composite:intersect}
-.readHead img[src$="factory.jpg"],.cover img[src$="factory.jpg"]{object-position:73% 20%}
-.readHead img[src$="radio.jpg"],.cover img[src$="radio.jpg"]{object-position:center 28%}
-.cover img[src$="nurse.jpg"],.readHead img[src$="nurse.jpg"]{object-position:center 32%}
-.readPair{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:28px 0}
-.readPair p{font:550 clamp(18px,1.42vw,24px)/1.85 var(--song);margin:0;color:var(--paper);align-self:center}
-.readPair p[lang]{font:italic clamp(19px,1.52vw,26px)/1.6 var(--roman);color:#c2bcb1;border-left:2px solid var(--red);padding:5px 0 5px 23px;overflow-wrap:anywhere}
-.ruling>div{display:flex;gap:24px;flex-shrink:0}
-.ruling>div a{white-space:nowrap}
-.record .track{padding-right:65px}
-.record .track:only-child i{background:#dc5741}
-.recordNote{border-left:2px solid var(--red);padding-left:24px;margin:26px 0 0}
-.recordNote h3{font:650 clamp(20px,2vw,28px)/1.4 var(--song);margin:0 0 8px}
-.recordNote small{font-size:14px;color:var(--soft)}
-.recordNote .remark{margin-top:14px}
-
-.field .recordNote h3{margin:6px 0 0}
-.field .seeMore{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:baseline}
-.field .seeMore a{font-size:15px}
-.field .units{margin:24px 0 17px;display:grid;grid-template-columns:repeat(9,1fr);gap:6px;width:min(100%,345px)}
-.field .units i{height:15px;background:#8d8578}
-.field .units i:nth-child(-n+8){background:#e1543c}
-.dated>div,.scaleTitle,.lossTable>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--stroke);font-size:15px}
-.dated strong,.dated em{font:16px/1.5 var(--roman);font-variant-numeric:tabular-nums;flex:0 0 60px;color:var(--text)}
-.dated em{text-align:right}
-.scaleTitle{color:var(--soft);font-size:14px;padding-top:0}
-.scaleTitle span+span{text-align:right}
-.dated .track{flex:1;min-width:0}
-.dated .track i{background:#d84e39}
-.dated .track b{font-size:16px}
-.lossTable{padding:0;margin:0 0 10px}
-.lossTable dt{color:var(--text)}
-.lossTable dd{font:20px/1.4 var(--roman);font-variant-numeric:tabular-nums;margin:0}
-.lossTable>div:last-child>*{color:#ff826b}
-@media(min-width:1500px){.fourthHero .art{--axis:calc(50% + min(21vw,360px))}}
-@media(max-width:1080px){
- .fourthHero .art{--axis:73%;--portrait:86vw}
- .fourthHero .sun{height:75%;top:8%}
- .fourthHero .workers{top:16%}
- .fourthHero .sky{background-size:cover}
- .ruling{display:block}.ruling a{margin-top:14px}
-}
-@media(max-width:810px){
- .fourthHero .sun{height:59%;top:12%}
- .fourthHero .workers{top:21%}
- .readPair{grid-template-columns:1fr;gap:16px;margin:20px 0}
-}
-@media(max-width:640px){
- .fourthHero .art{--axis:52%;--portrait:min(162vw,845px)}
- .fourthHero .workers{top:9%}
- .fourthHero .sun{top:4%;height:78%}
- .fourthHero .sky{mask-image:none;opacity:.38}
- .fourthHero .fade{background:linear-gradient(0deg,var(--ink) 0%,#141412f3 12%,#1414129e 32%,transparent 56%),linear-gradient(90deg,#1515135c,transparent 22%,transparent 91%,#1515134d)}
- .readPair p[lang]{font-size:17px;padding-left:14px}
- .readPair p{font-size:17px}
- .dated>div,.scaleTitle{gap:7px;font-size:13px}
- .dated .track{padding-right:48px}
- .dated .track b{font-size:14px}
- .dated strong,.dated em{flex-basis:43px;font-size:14px}
- .recordNote{padding-left:14px}
- .record .filters button,.debate .filters button{padding:7px 10px;font-size:13px}
- .debate .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .ruling>div{gap:16px}
-}
-.ref .localText{font-size:14px;color:#ec715c;display:flex;align-items:center;gap:6px;margin-top:11px}
-.ref .localText:hover{color:var(--paper)}
-.ref .caution,.references .caution,.pairGrid .caution{color:#d2b293;font-size:14px;line-height:1.8;margin:12px 0 14px}
-
 /* 全景、支线和阅读工具。 */
 :root{--dock-height:0px;--fireside:#ed705d;--ash:#bdb8ad;--line:#ffffff29;--body-size:18px;--leading:1.95;--reader-font:var(--song)}
 html{scroll-padding-block:18px calc(32px + var(--dock-height))}
@@ -1835,7 +1759,7 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
 .turnIn a{font:600 16px/1.55 var(--song);border-top:1px solid var(--stroke)}
 .turnIn small{flex:none}
 .turnIn svg{flex:none;margin-left:auto}
-.turnSlim{color:var(--text)}
+.turnHome+.turnHome{border-top:0;margin-top:-32px}.turnSlim{color:var(--text);flex-wrap:wrap;gap:6px 24px}.turnSlim a{padding:10px 0}
 @media(max-width:680px){.turnHome{grid-template-columns:1fr;gap:18px}.turnCover img{aspect-ratio:2.2}.turnHome>div>div{gap:0 20px}.turnIn small{font-size:12px}.turnIn a{font-size:15px}}
 
 /* 人物册对读、主线插页、国际史人物小节 */
@@ -2207,293 +2131,72 @@ body:has(dialog.eraDialog[open]){overflow:hidden}
 @media(max-width:640px){.dailyShelf{grid-template-columns:1fr 1fr}.dailyShelf span{font-size:12px}}
 @media(max-width:400px){.streetPlate .eraBar button{padding:6px;margin-right:0;font-size:14px}.streetPlate[data-atlas]{margin-inline:-7px;padding-inline:8px}}
 
-/* A field atlas inside the chapter reader. */
-.battleInvite,.battleHere,#campaignDesk{--war-ink:#202c29;--war-gold:#f6ce91;--war-green:#243c37;--war-note:#656355;--war-paper:#f5f0e4;font:15px/1.55 var(--sans,system-ui,"Microsoft YaHei",sans-serif)}
-.reading .battleInvite{margin:0 0 2.1em;isolation:isolate;overflow:hidden;color:var(--war-paper);background:#223832 url(assets/grain.svg);background-blend-mode:multiply;border:1px solid #95a59348}
-.battleEntry{display:grid;grid-template-columns:1fr 30%;align-items:stretch;gap:8px;color:inherit}
-.battleEntry>div{padding:21px 12px 21px 25px}
-.battleEntry img{object-fit:cover;width:100%;height:100%;min-height:115px;max-height:175px}
-.battleEntry small,.battleHere a,.battleInvite nav,.battleBar,.battleBar>*:not(select),.battleClock,.battleClock>div,.battleStrip,.btLegend,.btTools,.battleTimeline,.btTargets,.btRoutes,.btCase{display:flex;align-items:center}
-.battleEntry small{font:650 13px/1.6 var(--sans,system-ui);gap:9px;letter-spacing:.09em;color:var(--war-gold)}
-.reading .battleInvite h2{font:750 clamp(20px,2.6vw,25px)/1.5 var(--song);letter-spacing:.02em;margin:9px 0;color:#fff6df;text-wrap:balance}
-.battleEntry span{font-size:14px;color:#d4e2d9}
-.battleInvite nav{flex-wrap:wrap;padding-inline:10px;background:#172a26;gap:0 7px}
-.battleInvite nav a,.battleHere a{font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;color:var(--war-gold)}
-.battleHere{display:flex;flex-wrap:wrap;gap:0 15px;margin:10px 0 22px}
-.battleHere a{color:var(--fireside,var(--light));border-bottom:1px solid var(--line,var(--stroke));padding-inline:0}
-.battleHere a svg{flex-shrink:0}
-.battleEntry:hover small,.battleInvite nav a:hover{color:white}
-#campaignDesk{color-scheme:light;width:min(1240px,96vw);max-width:100%;max-height:94dvh;overflow:hidden;background:var(--war-paper);border:0;color:var(--war-ink);padding:0;overscroll-behavior:contain;box-shadow:0 18px 100px #0006;margin:auto;scrollbar-width:thin;scrollbar-color:#9c947d transparent}
-#campaignDesk::backdrop{background:#0d1414cc;backdrop-filter:blur(4px)}
-#campaignDesk [hidden]{display:none!important}
-#campaignDesk button{line-height:1.5;display:inline-flex;align-items:center;justify-content:center;color:inherit;cursor:pointer}
-#campaignDesk button:disabled{opacity:.38;cursor:default}
-#campaignDesk :is(button,input,select,a,summary):focus-visible,#campaignDesk .battleSurface:focus-visible{outline:3px solid #ca7b23;outline-offset:-3px}
-.battleBar{height:62px;gap:22px;padding-inline:25px 16px;background:var(--war-green);color:#fff7e7;position:relative;z-index:3}
-#battleLabel{font:800 20px var(--song);letter-spacing:.05em;gap:10px;white-space:nowrap}
-#battleLabel svg{color:var(--war-gold)}
-.battleBar select{min-width:0;max-width:360px;border:1px solid #aec0ac66;border-radius:2px;height:41px;font:600 15px var(--sans,system-ui);background:#182d29;color:#fcdfac;padding-inline:12px;cursor:pointer}
-.battleBar button{margin-left:auto;min-height:44px;min-width:44px;gap:13px;font-size:14px;flex-shrink:0}
-.battleLayout{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(325px,1fr);height:clamp(430px,calc(94dvh - 62px),720px)}
-.battleLeft{display:flex;min-width:0;min-height:0;flex-direction:column;border-right:1px solid #bbbaa9}
-.battleClock,.battleStrip,.battleTimeline{padding:0 20px;justify-content:space-between}
-.battleClock{height:64px;flex-shrink:0;background:#f8f5ea}
-.battleClock>div{gap:17px}
-.battleClock time{font:700 clamp(20px,2vw,29px)/1.15 var(--roman);font-variant-numeric:tabular-nums;color:#913c29;letter-spacing:.02em}
-.battleCount{font:italic 16px var(--roman);color:var(--war-note);white-space:nowrap}
-.battleClock button{height:42px;gap:6px;font-size:14px;padding-inline:8px;border-radius:2px}
-#campaignDesk [data-bt=compare][aria-pressed=true]{color:white;background:var(--war-green)}
-.battleSurface{flex:1;min-height:0;position:relative;isolation:isolate;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent;background:#ede1c4}
-.battleSurface.panning,.battleSurface.panning *{cursor:grabbing!important}
-.battleSurface canvas,.battleSurface:after,.battleFlags{position:absolute;inset:0;width:100%;height:100%}
-.battleSurface:after{content:"";pointer-events:none;background:url(assets/grain.svg);opacity:.3;box-shadow:inset 0 0 0 2px #392b1944,inset 0 0 42px #8d6c2733;mix-blend-mode:multiply}
-.battleNorth,.battleScale{position:absolute;pointer-events:none;color:#414235;text-align:center;font:700 13px/1.1 var(--roman)}
-.battleNorth{top:12px;left:14px}
-.battleNorth i{display:block;background:linear-gradient(90deg,#363e34 50%,#998869 50%);width:15px;height:24px;clip-path:polygon(50% 0,100% 100%,50% 77%,0 100%)}
-.battleScale{bottom:11px;left:14px;white-space:nowrap;line-height:19px;text-shadow:0 0 3px var(--war-paper);border-bottom:2px solid}
-.battleScale:before,.battleScale:after{content:"";position:absolute;bottom:0;background:currentColor;height:6px;width:2px}
-.battleScale:before{left:0}.battleScale:after{right:0}
-.side-r{--side:#a42618}.side-b{--side:#164e78}.side-n{--side:#35372d}
-#campaignDesk .btPin{position:absolute;top:0;left:0;min-height:31px;text-align:left;white-space:nowrap;padding:4px 7px;gap:6px;max-width:165px;font:700 14px/1.3 var(--sans,system-ui);border:1px solid var(--side);border-radius:2px;color:var(--side);background:#fffaebf5;box-shadow:0 2px 4px #30291121;touch-action:none}
-.btPin:after{content:"";position:absolute;inset:-5px -1px}
-.btPin span{overflow:hidden;text-overflow:ellipsis}
-.btSign{display:inline-block;vertical-align:middle;position:relative;flex-shrink:0;color:var(--side)}
-.sign-c{width:11px;height:11px;background:currentColor;box-shadow:inset 0 0 0 2px var(--war-paper);border:2px solid currentColor;border-radius:50%}
-.sign-p{width:13px;height:15px;background:currentColor;clip-path:polygon(0 0,100% 25%,17% 61%,17% 100%,0 100%)}
-.sign-u{height:12px;width:16px;border:1.7px solid currentColor;background:linear-gradient(to right top,transparent 44%,currentColor 46% 54%,transparent 56%),linear-gradient(to left top,transparent 44%,currentColor 46% 54%,transparent 56%)}
-#campaignDesk .btPin[aria-pressed=true],#campaignDesk .btTargets button[aria-pressed=true]{background:var(--side,#223832);color:#fff9e9;box-shadow:0 0 0 2px #f9efcd}
-#campaignDesk :is(.btTargets,.battleFlags) button[aria-pressed=true] i{color:#fff6d2}
-#campaignDesk :is(.btTargets,.battleFlags) button[aria-pressed=true] .sign-c{box-shadow:none}
-.battleStrip{min-height:48px;padding-right:10px;gap:4px}
-.btLegend{gap:16px;flex-wrap:wrap;font-size:13px}
-.btLegend span{color:var(--side,#554d38);display:flex;align-items:center;gap:5px;white-space:nowrap}
-.btLegend span:before{content:"";width:20px;border-top:2px dashed}
-.btLegend span[class]:before{content:"➝";font:700 22px/1 system-ui;border:0}
-.btLegend span:nth-child(4):before{border-top:2px dotted}
-.btTools{margin-left:auto}
-.btTools button{height:42px;width:44px;font-size:23px}
-.battleTimeline{min-height:74px;gap:12px;border-top:1px solid #babba980;background:#f8f5ea;padding-inline:14px}
-.battleTimeline button{width:44px;height:44px;border-radius:50%;flex-shrink:0}
-#campaignDesk [data-bt=play]{background:#a42f1e;color:white}
-.battleRange{position:relative;min-width:0;flex:1;height:44px}
-.battleRange input{position:absolute;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;width:100%;height:100%;z-index:1;touch-action:pan-y;accent-color:#a42f1e;background:linear-gradient(90deg,#a42f1e var(--done),#c5bda8 var(--done)) center/100% 3px no-repeat}
-.battleRange input::-webkit-slider-thumb{appearance:none;background:#a42f1e;border:2px solid #fff8e8;border-radius:50%;width:19px;height:19px;box-shadow:0 0 0 4px #bd40202b}
-.battleRange input::-moz-range-thumb{background:#a42f1e;border:2px solid #fff8e8;border-radius:50%;width:16px;height:16px;box-shadow:0 0 0 4px #bd40202b}
-.battleRange>div{position:absolute;inset:0 5px;display:flex;align-items:center;justify-content:space-between}
-.battleRange b{width:9px;height:9px;border-radius:50%;background:#b5a992}
-.battleRange b.past{background:#a42f1e}
-.battleText{padding:26px clamp(20px,2.2vw,34px) 36px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c7bda7 transparent}
-.btCase,.btReport .btBack{font:650 14px/1.55 var(--sans,system-ui);color:#94402c;gap:8px}
-#campaignDesk .btBack{min-height:41px;color:#84412d;font-weight:650;float:right;margin-top:-8px}
-.btReport h2{clear:both;font-size:clamp(22px,1.85vw,28px);margin:10px 0 13px;letter-spacing:.02em}
-.btReport p{font:550 clamp(16px,var(--body-size,18px),20px)/1.88 var(--song);color:#2c3029}
-.btReport{padding-bottom:19px;border-bottom:1px solid #ccc5b1}
-.battleDetails h3{font:700 14px/1.55 var(--sans,system-ui);margin:17px 0 9px;color:#4c584a;letter-spacing:.06em}
-.btTargets,.btRoutes{gap:7px;flex-wrap:wrap}
-#campaignDesk .btTargets button,#campaignDesk .btRoutes button{gap:6px;padding:7px 10px;min-height:40px;background:#fff9eb;border:1px solid #cec6b1;font-size:14px;border-radius:2px;text-align:left}
-#campaignDesk .btRoutes button{background:transparent}
-.btRoutes b,.btSides b{color:var(--side)}
-#campaignDesk .btRoutes button[aria-pressed=true]{border-color:#424f46;background:#e5dbc2}
-.btNotes{margin-top:19px;color:#565343;font-size:14px;line-height:1.8}
-.btNotes summary,.btNotes a{min-height:44px;display:flex;align-items:center;color:#8d3621;font-weight:600;text-decoration:none}
-.btNotes summary{border-top:1px solid #ccc5b1;margin-top:16px;justify-content:space-between}
-.btNotes summary:after{content:"＋"}.btNotes [open] summary:after{content:"−"}
-.btNotes p{margin-top:10px}
-.btNotes a{padding:6px 0}
-.btNotes .btRead{border-top:1px solid #ccc5b1}
+/* 胜利以后 · 车站全幅照片与原片题记 */
+.postHero{height:clamp(555px,43vw,740px);background:#171614}
+.postHero .art{background:#191816;inset:0 0 0 29%}
+.postHero .art img{width:100%;height:100%;object-fit:cover;object-position:48% 40%}
+.postHero .art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171614,rgba(23,22,20,.85) 9%,transparent 55%),linear-gradient(0deg,rgba(15,14,13,.75),transparent 22%)}
+.postHero .heroText p{max-width:26em}
+.postHero .heroActions{margin-top:1.65em}
+.postLast,.postTail a{display:inline-flex;align-items:center;gap:12px;line-height:1.6;font-size:15px;color:#ff937e;padding:.7em 0;margin-top:12px}
+.postLast:hover,.postTail a:hover,.postRecords a:hover{color:var(--paper)}
+.postTail{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding-block:48px;border-top:1px solid #fff2}
+.postTail small,.postCalc small{color:#ff816b;letter-spacing:.075em}
+.postTail h2{font-size:clamp(28px,3vw,45px);margin:.36em 0}
+.postTail img{width:100%;max-height:320px;object-fit:cover}
+.postTail p{font:18px/1.95 var(--song)}
+.postRead .readHead h1{max-width:17em;font-size:clamp(33px,4vw,64px);text-wrap:balance}
+.postRead .readHead img{object-position:center 37%}
+.postRead .prose h2{text-wrap:balance}
+.postCite{color:#ff947e;font:600 .69em/1.4 var(--roman);min-height:1.9em;min-width:1.6em;vertical-align:.33em;margin:0 1px;display:inline-block;white-space:nowrap;letter-spacing:0;border-radius:2px}
+.postCite sup{font-size:inherit;vertical-align:baseline}
+.postCite:hover,.postCite:focus-visible{background:#953824;color:white}
+.postNote{overflow-wrap:anywhere}
+.postNote .ref{display:block;padding:1.5em 0}
+.postNote .ref p{margin:1em 0}
+.postNote .ext{display:block}
+.postRecords{margin:.8em 0 2em;display:grid;border-left:2px solid #b64736}
+.postRecords a{padding:10px 15px;display:flex;align-items:center;gap:12px;color:#d2c5b4;font-size:15px}
+.postRecords span{flex:1}
+.postCalc{padding:clamp(17px,4vw,40px);background:#26231f;border-top:3px solid #cb4532;margin:2em 0 3em}
+.postCalc h2{font-size:clamp(24px,2.4vw,37px);margin:.35em 0}
+.postCalc p{color:#ded8cf;line-height:1.85}
+.postCalc label,.postScale{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.postCalc label{margin-top:1.6em;font-weight:bold}
+.postCalc output{color:#ff917a;white-space:nowrap}
+.postCalc input{width:100%;accent-color:#ee6652;height:40px;cursor:ew-resize;touch-action:pan-y}
+.postScale{color:#cbc2b4;font:14px var(--roman)}
+.postBalance{height:12px;margin:1.6em 0 1em;background:linear-gradient(90deg,#e76a53 var(--postgain),#555048 var(--postgain))}
+.calcTotal{font:700 1.4em/1.8 var(--song)}
+.postCalc details{margin-top:1.5em;border-top:1px solid #fff3;padding-top:.8em}
+.postCalc details p{font-size:15px;margin-top:.8em}
+@media(max-width:900px){
+ .postHero .heroText{width:66%}
+ .postHero .art:after{background:linear-gradient(90deg,#171614,rgba(23,22,20,.74) 30%,transparent 88%),linear-gradient(0deg,#171614,transparent 33%)}
+ .postHero .heroText p{max-width:21em}
+}
+@media(max-width:680px){
+ .postHero{height:auto;min-height:0;padding:0}
+ .postHero .art{height:clamp(270px,77vw,400px);inset:0 0 auto}
+ .postHero .art:after{background:linear-gradient(0deg,#171614 1%,rgba(23,22,20,.75) 18%,transparent 56%)}
+ .postHero .heroIn{height:auto;padding-top:clamp(178px,51vw,270px);display:block;padding-bottom:23px}
+ .postHero .heroText{width:100%;padding:0}
+ .postHero h1{font-size:clamp(50px,14vw,77px);margin-block:.08em}
+ .postHero h2{font-size:20px}
+ .postHero .heroText p{max-width:30em;margin-top:10px;width:100%;font-size:16px}
+ .postHero .heroActions{margin-top:20px;gap:10px}
+ .postHero .heroActions>*{padding-inline:12px}
+ .postHero .credit{position:absolute;top:12px;right:0;bottom:auto;padding:5px 8px;font-size:11px;background:#141312ad}
+ .postTail{grid-template-columns:1fr;gap:15px;padding-block:26px}
+ .postRead .readHead h1{font-size:clamp(26px,7vw,39px)}
+ .postRead .readHead small{flex-wrap:wrap;row-gap:3px}
+ .postRead .pageTurns{gap:3px}
+ .postRead .pageTurns>*{white-space:nowrap;padding-inline:1px}
+ .postRead .endNav>a:last-child{max-width:72%}
+ .postRecords a{padding-inline:10px;gap:7px}
+ .postCalc{font-size:15px}
+}
 @media(prefers-reduced-motion:no-preference){
- #campaignDesk[open],.btReport h2,.btReport p{animation:btEnter .3s ease-out}
- @keyframes btEnter{from{opacity:0;transform:translateY(6px)}}
-}
-@media(hover:hover){#campaignDesk button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #73826d}#campaignDesk .btPin:hover{border-color:var(--side);box-shadow:0 0 0 2px var(--side)}}
-
-@media(max-width:1020px){
- .battleClock{height:53px;padding-inline:13px}
- .battleClock>div{gap:8px}
- .battleClock time{font-size:20px}
- .battleStrip{padding-inline:12px 4px}
- .btLegend{font-size:12px;gap:9px}
- .btLegend span{gap:3px}
- .btLegend span:before{width:15px}
- .btLegend span[class]:before{font-size:17px}
- .btTools button{width:38px}
- .battleTimeline{min-height:60px;gap:6px;padding-inline:7px 12px}
- #campaignDesk .btPin{font-size:13px;max-width:148px}
- .battleText{padding:20px}
-}
-@media(max-width:820px) and (orientation:portrait),(max-width:640px){
- #campaignDesk{width:100%;height:100vh;height:100dvh;max-height:100dvh;overflow-y:auto}
- .battleBar{position:sticky;top:0;gap:11px;height:56px;padding:0 4px 0 13px}
- .battleBar button span,#battleLabel svg{display:none}
- #battleLabel{font-size:16px;letter-spacing:0}
- .battleBar select{flex:1;height:39px;font-size:14px;padding-inline:5px}
- .battleLayout{height:auto;display:block}
- .battleLeft{border:0}
- .battleSurface{flex:none;height:clamp(258px,42svh,470px)}
- .battleClock{height:46px;gap:6px}
- .battleClock time{font-size:clamp(16px,4.5vw,21px);letter-spacing:0}
- .battleCount{font:14px var(--roman)}
- .battleClock button{font-size:13px;padding-inline:5px;gap:4px}
- .battleStrip{min-height:44px;padding-inline:10px 4px}
- .btLegend{line-height:1.25;gap:2px 9px}
- .battleTimeline{min-height:56px;gap:4px;padding-inline:3px 12px;border-block:1px solid #beb49d77}
- .battleTimeline button{width:42px;height:42px}
- .battleText{overflow:visible;padding:18px max(16px,5vw) calc(32px + env(safe-area-inset-bottom))}
- .btReport p{font-size:clamp(16px,var(--body-size,17px),21px);line-height:1.85}
- .btReport h2{margin:4px 0 9px}
- .btCase{font-size:13px}
- .battleEntry{grid-template-columns:1fr 29%;gap:0}
- .battleEntry>div{padding:14px}
- .battleEntry small{font-size:12px;gap:6px;letter-spacing:.02em}
- .reading .battleInvite h2{font-size:19px;margin:7px 0}
- .battleEntry span{font-size:12px}
- .battleInvite nav{gap:0 10px;padding:4px 12px}
- .battleInvite nav a{font-size:13px;padding:6px 1px}
- .battleHere a{font-size:14px}
-}
-@media(max-width:490px){
- #campaignDesk .btPin{max-width:125px;font-size:12px;gap:4px;padding-inline:5px}
- .battleScale{left:9px;bottom:8px;font-size:12px}
- .battleNorth{left:9px;top:9px}
- .btLegend span{font-size:11.5px}
- .btLegend{gap:1px 7px}
-}
-@media(max-width:370px){
- .battleBar{gap:6px;padding-left:9px}
- .battleBar select,.battleClock button{font-size:12px}
- .battleClock{padding-inline:8px}
- .battleClock>div{gap:6px}
- .battleClock button svg{display:none}
- .btLegend span{font-size:11px}
- .btTools button{width:36px}
- #campaignDesk .btPin{max-width:112px}
-}
-@media(orientation:landscape) and (min-width:641px) and (max-height:600px){
- #campaignDesk{width:100vw;max-height:100dvh}
- .battleBar{height:44px}
- .battleBar select{height:35px;font-size:13px}
- #battleLabel{font-size:16px}
- .battleLayout{height:calc(100dvh - 44px);grid-template-columns:minmax(0,1.65fr) minmax(253px,1fr)}
- .battleClock,.battleStrip,.battleTimeline{min-height:38px;height:38px}
- .battleClock{padding-inline:9px}
- .battleClock time{font-size:17px}
- .battleTimeline button{height:34px;width:34px}
- .battleText{padding:12px}
- .btReport p{font-size:15px}
- .btReport h2{font-size:19px}
- #campaignDesk .btPin{font-size:11px;min-height:25px;max-width:115px}
-}
-#campaignDesk #battleLabel:focus{outline:none}
-#campaignDesk .btCompare{gap:2px}
-#campaignDesk [data-bt=lock][aria-pressed=true]{background:#dee4db;color:#20382f}
-#campaignDesk .btUnmute{position:absolute;top:6px;right:6px;min-width:54px;height:34px;padding-inline:6px;background:#f9f5e8cc;font-size:12px;border:1px solid #847b5d80;border-radius:2px;z-index:1;touch-action:manipulation}
-#campaignDesk .btUnmute[aria-pressed=false]{background:#273e37;color:#ffe1aa}
-#campaignDesk .btPin{max-width:172px}
-@media(max-width:1100px){
- #campaignDesk [data-bt=lock] span{display:none}
- #campaignDesk [data-bt=lock]{min-width:39px}
- .battleClock>div{gap:8px}
-}
-@media(max-width:530px){
- #campaignDesk .btPin{max-width:148px}
- .btPin span{white-space:normal;overflow-wrap:anywhere}
- #campaignDesk .btCompare button{height:38px}
- #campaignDesk .battleClock{gap:3px;padding-inline:8px}
- .battleClock time{font-size:clamp(15px,4.1vw,21px)}
- #campaignDesk .battleClock>div:first-child{flex-wrap:wrap;gap:0 8px}
- .battleClock .battleCount{font-size:13px}
-}
-@media(max-width:370px){
- #campaignDesk .btPin{max-width:121px}
- #campaignDesk [data-bt=lock] svg{display:block}
- .battleClock>div:first-child{align-items:flex-start;flex-direction:column}
- .battleClock .battleCount{font-size:12px}
-}
-
-.btWhen{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:36px;white-space:nowrap}
-.btWhen:after{content:"";border-right:2px solid;border-bottom:2px solid;width:6px;height:6px;transform:translateY(-2px) rotate(45deg);color:#825439}
-.btWhen select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
-.btWhen:focus-within{outline:1px dashed #915324;outline-offset:3px}
-.btSelected{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 100px);font-size:13px;line-height:1.4;padding:6px 8px;background:#fff9ebed;border-left:2px dotted #564c39;color:#524129;pointer-events:none}
-#campaignDesk .btPin span{white-space:normal;overflow-wrap:anywhere}
-@media(max-width:410px){
- .btWhen{min-height:0;gap:5px}
- .btWhen select{min-height:30px;top:-5px}
- .battleClock time{font-size:15px}
- .btWhen:after{width:5px;height:5px}
- .btSelected{font-size:12px}
-}
-
-/* Detailed plates use a second, fine-grained date selector under the scrubber. */
-.isOperation .battleTimeline{min-height:51px}
-.isOperation .battleRange>div{inset-inline:10px}
-.isOperation .battleRange b{position:absolute;transform:translateX(-50%)}
-.isOperation .battleRange .minor{width:3px;height:10px;border-radius:0}
-.isOperation .battleRange .major{width:11px;height:11px;background:#6d644d}
-.isOperation .battleRange .past{background:#a42f1e}
-#campaignDesk.isOperation .btPin{padding:3px 6px;font-size:13px;min-height:29px;gap:4px}
-#campaignDesk.isOperation .bt-u{color:#fff7db;background:var(--side)}
-#campaignDesk.isOperation .bt-u i{color:inherit}
-#campaignDesk.isOperation .btPin[aria-pressed=true]{outline:2px solid #352a1d;outline-offset:2px}
-#campaignDesk.isOperation .btUnmute{background:#fff9ea;color:#364236}
-#campaignDesk.isOperation .btUnmute[aria-pressed=true]{background:#273e37;color:#ffe1aa}
-.opDate{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#293e38;color:#fff8eb;padding-inline:9px;min-height:58px}
-#campaignDesk .opDate button{height:44px;width:44px;flex:none;color:#ffe2ad}
-.opDate label{position:relative;display:block;text-align:center;flex:1;min-width:0;padding-block:4px}
-.opDate label:focus-within{outline:1px solid #ffe2ad}
-.opDate span{font:600 12px/1.6 var(--sans,system-ui);color:#f2cc8e;font-variant-numeric:tabular-nums}
-.opDate span:after{content:" ▾"}
-.opDate strong{display:block;font:650 16px/1.5 var(--song);text-wrap:balance}
-.opDate select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-.opLayers{position:absolute;right:6px;top:41px;display:grid;grid-template-columns:1fr 1fr;width:min(294px,95%);padding:6px;gap:4px;background:#f6f1e1;box-shadow:0 6px 25px #38290f44;border:1px solid #847b5d80;z-index:2;max-height:calc(100% - 49px);overflow:auto}
-#campaignDesk .opLayers button{min-height:42px;font-size:13px;justify-content:flex-start;gap:6px;padding-inline:7px;color:#352f23}
-#campaignDesk .opLayers button:before{content:"";border:1px solid #625946;width:15px;height:15px;display:inline-grid;place-items:center;line-height:1}
-#campaignDesk .opLayers [aria-pressed=true]:before{content:"✓";background:#284139;color:white}
-.opLayers i{display:inline-block;width:16px;height:2px;background:#73523e}
-.opLayers [data-opkey=rivers] i{background:#599099;height:4px}
-.opLayers [data-opkey=rails] i,.opLayers [data-opkey=defenses] i{outline:1px dashed #665741}
-.opLayers [data-opkey=defenses] i{outline:2px dashed #586126;background:#586126}
-.opLayers [data-opkey=cities] i{border:1px solid;border-radius:50%;width:8px;height:8px;margin-inline:4px;background:transparent}
-.opLayers [data-opkey=units] i{height:10px;background:#2c5470}
-.opLayers [data-opkey=people] i{border:1px solid;height:10px;background:transparent}
-.opLayers [data-opkey=moves] i{height:auto;background:none}
-.opLayers [data-opkey=moves] i:before{content:"➝";color:#ac3926;font-size:16px}
-.opFile,.opGazette{font:500 16px/1.8 var(--song);color:#343328;margin-top:18px;overflow-wrap:anywhere}
-.opFile h3{font:750 20px/1.5 var(--song);margin-bottom:5px}
-.opFile dl,.opFile dd{margin:0}
-.opFile dt,.opFile h4{font:700 14px/1.5 var(--sans,system-ui);letter-spacing:.04em;color:#903721;margin:0 0 4px}
-.opFile dt{margin-top:12px;padding-top:12px;border-top:1px solid #c8bfa7}
-.opFile section{padding:13px 15px;background:#ebe5d5;border-left:3px solid #a84c35;margin-top:15px}
-.opFile section+section{border-color:#39584b;background:#e4e6d9}
-.opFile section+section h4{color:#355548}
-.opFile sup{line-height:1}
-.opFile a,.opGazette a{color:#953e2a;text-decoration:underline;text-underline-offset:3px;font:600 13px/1.4 var(--sans,system-ui);padding:3px}
-.opFile details a,.opGazette details>a{display:block;padding:9px 0;font-size:14px}
-.opFile details,.opGazette details{border-top:1px solid #ccc5b1}
-.opFile details{margin-top:16px}
-.opGazette p{font:500 14px/1.75 var(--sans,system-ui);margin:0 0 10px}
-.opGazette summary,.opFile summary{cursor:pointer;font:650 15px/1.6 var(--sans,system-ui);padding:11px 0;color:#39584b}
-#campaignDesk .opGazette button{min-height:40px;font:700 15px/1.5 var(--sans,system-ui);text-align:left;color:#903721}
-.opGazette details>div{padding-bottom:9px}
-.opGazette div p{display:inline;margin-right:4px}
-.opGazette div button:has(+p){display:flex!important}
-@media(max-width:660px),(max-height:570px){
- #campaignDesk.isOperation .btPin{font-size:12px;min-height:27px;padding:3px 5px}
- .isOperation .battleTimeline{min-height:46px}
- .opDate{padding-inline:2px;min-height:55px;gap:0}
- .opDate strong{font-size:14px}
- .opDate span{font-size:11px}
-}
-@media(max-width:370px){
- .opDate strong{font-size:13px}
- #campaignDesk.isOperation .btPin{font-size:11.5px}
-}
-@media(orientation:landscape) and (min-width:641px) and (max-height:600px){
- .isOperation .battleTimeline,.opDate{min-height:36px}
- .isOperation .battleRange,#campaignDesk .opDate button{height:35px}
- .opDate label{display:flex;align-items:center;justify-content:center;gap:8px;padding-block:2px}
- .opDate strong{font-size:12px;line-height:1.25}
- .opDate span{font-size:11px;white-space:nowrap}
- #campaignDesk.isOperation .btPin{font-size:11px;min-height:23px;padding:2px 4px}
- #campaignDesk .opLayers button{min-height:29px}
+ .postHero .art img{animation:postArrival 1.4s ease-out both}
+ @keyframes postArrival{from{opacity:.68;transform:scale(1.022)}to{opacity:1;transform:none}}
 }

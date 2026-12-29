@@ -273,5 +273,5 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
 .turnIn a{font:600 16px/1.55 var(--song);border-top:1px solid var(--stroke)}
 .turnIn small{flex:none}
 .turnIn svg{flex:none;margin-left:auto}
-.turnSlim{color:var(--text)}
+.turnHome+.turnHome{border-top:0;margin-top:-32px}.turnSlim{color:var(--text);flex-wrap:wrap;gap:6px 24px}.turnSlim a{padding:10px 0}
 @media(max-width:680px){.turnHome{grid-template-columns:1fr;gap:18px}.turnCover img{aspect-ratio:2.2}.turnHome>div>div{gap:0 20px}.turnIn small{font-size:12px}.turnIn a{font-size:15px}}
