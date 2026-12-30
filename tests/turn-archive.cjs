@@ -16,7 +16,22 @@ module.exports=(generate,stories,css,h)=>{
   '9.26':'口述与回忆转引 · 薇拉和古多夫的经历',
   '10.6':'回忆录节引 · 红色普梯洛夫工厂的公开信',
   '10.9':'工人回忆 · 罗伯特·罗宾逊的续约经历',
-  '10.11':'军邮摘报 · 维丘加装卸工写给兄弟的信'
+  '10.11':'军邮摘报 · 维丘加装卸工写给兄弟的信',
+  '11.1':'焊工回忆 · 约翰·斯科特在电车上遇见老上司',
+  '11.11':'机关转报 · 轧机电工加夫里洛夫算面包钱',
+  '11.14':'地方报告 · 安费罗夫发放限购单',
+  '12.2':'大会发言 · 斯达汉诺夫谈井下支护工',
+  '12.21':'署名来信 · 维诺格拉多娃重回织机旁',
+  '12.26':'会议转述 · 第一七二厂工长谈升职后的降薪',
+  '13.20':'特报 · 萨利斯克装卸工和苏林厂工长的议论',
+  '13.21':'内务局报告 · 莫斯科印刷工谈基洛夫遇害',
+  '13.37':'工人回忆 · 科辛斯基母子离开列宁格勒',
+  '14.18':'全会转述 · 女车工季亚琴科要求继续参加公共工作',
+  '14.19':'干部发言 · 波斯特舍夫收回对绳索厂长的举荐',
+  '14.39':'狱中求赦 · 布哈林愿意改名继续工作',
+  '15.1':'家庭申诉 · 列维娜为教师丈夫作证',
+  '15.7':'地方调查 · 切尔尼亚科夫谈退回区里的花名册',
+  '15.10':'儿子回忆 · 瓦季姆·奥尔洛夫追查父亲的案卷'
  }
  const records=new Map()
  for(const book of stories)for(const [id,n] of Object.entries(book.notes)){
@@ -35,7 +50,7 @@ module.exports=(generate,stories,css,h)=>{
  r.rows.map(n=>'<div data-part="'+n.book+'">'+(n.witness?'<strong>'+h(n.witness)+'</strong>':'')+'<p>'+h(n.why)+'</p>'+n.places.map(([k,t])=>'<a href="'+n.book+'.html#'+(k?'s'+k:'start')+'">第'+n.book+'篇 · '+h(t)+' →</a>').join('')+'</div>').join('')+'</li>').join('\n')
  generate('data/turn/archive.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>两辑史料索引 · 布尔什维克</title>
+<title>三辑史料索引 · 布尔什维克</title>
 <style>${css}
 main{max-width:880px;padding:44px 0}h1{margin:8px 0 20px}
 form{display:grid;gap:12px;grid-template-columns:1.5fr 1fr;align-items:center;margin-block:30px 8px}
@@ -50,22 +65,26 @@ li p{color:var(--dim);margin:4px 0}
 li div a{display:inline-block;font-size:15px;padding:10px 16px 4px 0}
 @media(max-width:650px){form{display:flex;flex-direction:column;align-items:stretch}label{padding:0}}
 </style></head><body id="top">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="1.html#series">第一辑</a><a href="6.html#series">第二辑</a><a href="#top">页首 ↑</a></div></header>
-<main><small>1927—1933　 /　 档案长篇</small><h1>两辑史料索引</h1>
+<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="1.html#series">第一辑</a><a href="6.html#series">第二辑</a><a href="11.html#series">第三辑</a></div></header>
+<main><small>1927—1939　 /　 档案长篇</small><h1>三辑史料索引</h1>
 <p>按链接合并为 ${list.length} 条，其中 ${local.length} 条来自苏俄历史原始文献库。点击题名查阅外站材料，点击节名回到用过这份材料的正文。书目信息可离线查看。</p>
-<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份、档案编号或节名" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">两辑十篇</option><option value="set1">第一辑 · 新经济政策的终局</option><option value="set2">第二辑 · 集体化、饥荒与新工人阶级</option><option value="voices">第二辑选读 · 家书、申诉与回忆</option>${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
-<p id="voicesNote" hidden>下列十五条选读包括亲笔来信的摘抄、机关转述和事后回忆。点击节名可读中文叙述，点击题名可核对来源。</p><output aria-live="polite"></output><ol>${cards}</ol></main>
+<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份、档案编号或节名" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">三辑十五篇</option><option value="set1">第一辑 · 新经济政策的终局</option><option value="set2">第二辑 · 集体化、饥荒与新工人阶级</option><option value="set3">第三辑 · 工业化、战争威胁与大清洗</option><option value="voices3">第三辑选读 · 工人、干部与家属证言</option><option value="voices">第二辑选读 · 家书、申诉与回忆</option>${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
+<p id="voicesNote" hidden>本辑十五条选读包括当时的发言与书信、机关转述和事后回忆。点击节名可读中文叙述，点击题名可核对来源。</p><output aria-live="polite"></output><ol>${cards}</ol></main>
 <script>
 const form=document.querySelector('form'),rows=[...document.querySelectorAll('li')]
 form.hidden=false
 form.style.display=''
 form.onsubmit=e=>e.preventDefault()
 const scope=form.querySelector('select')
-if(/^#(set[12]|voices)$/.test(location.hash))scope.value=location.hash.slice(1)
-const chosen=(value,no,personal)=>value==='voices'?personal:!value||(value==='set1'?no<=5:value==='set2'?no>5:value===no)
+if(/^#(set[123]|voices3?)$/.test(location.hash))scope.value=location.hash.slice(1)
+const chosen=(value,no,personal)=>{
+ const part=Math.ceil(Number(no)/5)
+ if(value.startsWith('voices'))return personal&&part===(value==='voices3'?3:2)
+ return !value||value==='set'+part||value===no
+}
 function filter(){
  const [q,book,source]=form.elements
- document.getElementById('voicesNote').hidden=book.value!=='voices'
+ document.getElementById('voicesNote').hidden=!book.value.startsWith('voices')
  const words=q.value.trim().toLowerCase().split(/\\s+/)
  let found=0
  for(const item of rows){
@@ -84,7 +103,7 @@ function filter(){
 }
 form.oninput=filter
 scope.addEventListener('change',()=>{
- if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(scope.value.startsWith('set')||scope.value==='voices'?'#'+scope.value:''))
+ if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(scope.value.startsWith('set')||scope.value.startsWith('voices')?'#'+scope.value:''))
 })
 filter()
 </script></body></html>\n`)

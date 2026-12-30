@@ -23,6 +23,19 @@
  }
  style()
  if(d.showModal){
+  // Keep adjacent source anchors intact for readers without dialog support.
+  for(const first of document.querySelectorAll('article sup')){
+   if(!first.isConnected)continue
+   const run=[first]
+   while(run.at(-1).nextSibling?.tagName==='SUP')run.push(run.at(-1).nextSibling)
+   if(run.length<3)continue
+   const ids=run.map(s=>s.querySelector('a').dataset.note)
+   const a=first.querySelector('a')
+   a.textContent='注·'+ids.length
+   a.setAttribute('aria-label','查看这 '+ids.length+' 条资料与注释')
+   a.dataset.notes=ids.join(',')
+   run.slice(1).forEach(s=>s.remove())
+  }
   type.hidden=false
   type.onclick=()=>{
    const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
@@ -40,7 +53,9 @@
    const n=a.dataset.note
    if(n){
     e.preventDefault()
-    show('资料与注释　'+n,$('#n'+n).innerHTML)
+    if(a.dataset.notes){
+     show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
+    }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.classList.contains('tocLink')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])

@@ -23,6 +23,7 @@ h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20
 .title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
 #continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
 figure img{display:block;width:100%}
+body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
 .hero img{height:clamp(245px,26vw,360px);object-fit:cover;filter:grayscale(100%);border-radius:1px}
 figcaption{margin-top:10px;font-size:13px}
 .layout{display:grid;grid-template-columns:240px minmax(0,695px);gap:clamp(30px,5vw,85px);padding:36px 0 84px;align-items:start}
@@ -40,7 +41,7 @@ section p,.lead p{margin:1.08em 0}
 .lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
 .lead::first-letter{color:var(--red);font-weight:700}
 sup{font:600 13px/0 var(--sans);color:var(--red);white-space:nowrap}
-sup a{display:inline;padding:10px 3px;text-decoration:underline;text-underline-offset:2px}
+sup a{display:inline;padding:10px 5px;text-decoration:underline;text-underline-offset:2px}
 .parallel{border-left:3px solid var(--red);background:var(--panel);padding:.6em 1em;font-size:.93em}
 .parallel summary{font:600 15px/1.8 var(--sans);color:var(--red)}
 blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .6em}
@@ -48,6 +49,10 @@ blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .
 .plate img{max-height:550px;object-fit:contain;background:var(--panel)}
 .plate figcaption p{margin:.25em 0}
 .chart{padding:24px 0;border-block:1px solid var(--rule)}
+.noteItem+.noteItem{margin-top:1.6rem}
+.noteItem small{margin-bottom:.4em}
+sup a[data-notes]{font-size:14px;padding:10px 7px}
+.plateDate{display:inline-block;max-width:100%}
 .chart h3{font-size:1.24em}
 .chart>small{margin:0 0 22px}
 .bar{display:grid;grid-template-columns:6.7em 1fr 4.3em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
@@ -91,6 +96,9 @@ body:has(dialog[open]){overflow:hidden}
  #type span{display:none}
  .front{grid-template-columns:1fr;padding:32px 0 20px;gap:24px}
  .title small{font-size:12px}
+ .title .line{display:block}
+ .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
+ .title .line span{display:none}
  h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
  .title a{margin-top:18px}
  .hero img{height:auto;max-height:56vw}

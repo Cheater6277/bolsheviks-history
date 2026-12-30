@@ -26,6 +26,7 @@ h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20
 .title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
 #continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
 figure img{display:block;width:100%}
+body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
 .hero img{height:clamp(245px,26vw,360px);object-fit:cover;filter:grayscale(100%);border-radius:1px}
 figcaption{margin-top:10px;font-size:13px}
 .layout{display:grid;grid-template-columns:240px minmax(0,695px);gap:clamp(30px,5vw,85px);padding:36px 0 84px;align-items:start}
@@ -43,7 +44,7 @@ section p,.lead p{margin:1.08em 0}
 .lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
 .lead::first-letter{color:var(--red);font-weight:700}
 sup{font:600 13px/0 var(--sans);color:var(--red);white-space:nowrap}
-sup a{display:inline;padding:10px 3px;text-decoration:underline;text-underline-offset:2px}
+sup a{display:inline;padding:10px 5px;text-decoration:underline;text-underline-offset:2px}
 .parallel{border-left:3px solid var(--red);background:var(--panel);padding:.6em 1em;font-size:.93em}
 .parallel summary{font:600 15px/1.8 var(--sans);color:var(--red)}
 blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .6em}
@@ -51,6 +52,10 @@ blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .
 .plate img{max-height:550px;object-fit:contain;background:var(--panel)}
 .plate figcaption p{margin:.25em 0}
 .chart{padding:24px 0;border-block:1px solid var(--rule)}
+.noteItem+.noteItem{margin-top:1.6rem}
+.noteItem small{margin-bottom:.4em}
+sup a[data-notes]{font-size:14px;padding:10px 7px}
+.plateDate{display:inline-block;max-width:100%}
 .chart h3{font-size:1.24em}
 .chart>small{margin:0 0 22px}
 .bar{display:grid;grid-template-columns:6.7em 1fr 4.3em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
@@ -94,6 +99,9 @@ body:has(dialog[open]){overflow:hidden}
  #type span{display:none}
  .front{grid-template-columns:1fr;padding:32px 0 20px;gap:24px}
  .title small{font-size:12px}
+ .title .line{display:block}
+ .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
+ .title .line span{display:none}
  h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
  .title a{margin-top:18px}
  .hero img{height:auto;max-height:56vw}
@@ -116,7 +124,7 @@ h1{line-break:strict}
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-3.html#chapter/19">主线 · 第19章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small>档案长篇 · 第二辑　/　集体化、饥荒与新工人阶级</small><h1>从农家到高炉，谁建造了马格尼托哥尔斯克</h1><p><strong>第 09 篇</strong>　1931—1933　·　16,618 字　·　约 56 分钟</p>
-<a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v3/archive/ore.png" target="_blank"><img src="../../assets/thumbs/480/v3/archive/ore.webp" alt="从高处看马格尼托哥尔斯克钢铁联合企业"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Магнитогорский_комбинат_1932.png">从高处看马格尼托哥尔斯克钢铁联合企业　1932 ↗</a></figcaption></figure></div>
+<a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v3/archive/ore.png" target="_blank"><img src="../../assets/thumbs/480/v3/archive/ore.webp" alt="从高处看马格尼托哥尔斯克钢铁联合企业"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Магнитогорский_комбинат_1932.png">从高处看马格尼托哥尔斯克钢铁联合企业　<span class="plateDate">1932 ↗</span></a></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="#s1"><i>01</i>木工班长在家乡的三公顷地</a><a href="#s2"><i>02</i>沿着矿石往东，跟着炼焦煤往西</a><a href="#s3"><i>03</i>一座钢厂的几批图纸</a><a href="#s4"><i>04</i>财政人民委员部为什么要为同一座厂再出钱</a><a href="#s5"><i>05</i>世界市场上的粮价与苏联到期的外债</a><a href="#s6"><i>06</i>特别移民村的木料</a><a href="#s7"><i>07</i>十七号工棚里的一天</a><a href="#s8"><i>08</i>砌一座平炉要多少天</a><a href="#s9"><i>09</i>科利亚工长的力学课</a><a href="#s10"><i>10</i>八百个人的两千份午饭</a><a href="#s11"><i>11</i>调去修拖拉机的航空技术员</a><a href="#s12"><i>12</i>给家里写信的人</a><a href="#bibliography">资料与注释　30</a><a href="#series">本辑五篇</a><a href="archive.html#voices">家书、申诉与回忆</a><a href="archive.html#set2">史料索引 ↗</a></details></aside>
 <article id="start"><nav class="turn"><a href="8.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="10.html">下一篇 →</a></nav><div class="lead"><p>阿·彼·斯皮里多诺夫在乌拉尔山南段建钢铁厂。他领的木工班得过两次奖金和一张奖状。在他家乡，妻子为应付征收卖掉了马厩。等到丈夫也寄不出更多的钱，家里的马、犁、澡堂和粮仓都陆续脱了手。一九三一年，家人迁往他的工地，村里还有一个儿子。后来，连最后一头奶牛和房子的消息也传了过来。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p></div><section id="s1"><small>01　/　12　　 约 4 分钟</small><h2>木工班长在家乡的三公顷地</h2><p>这位木工给全俄中央执行委员会主席秘书处写过一份申诉。它是在一九三二年八月五日的一份核查农民申诉的综述里保存下来的，编在第二十四项。秘书处先讲他的税，最后才提他的手艺。站在工地上编一本厂史，材料的次序很可能正好倒过来。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>在原来的村子，斯皮里多诺夫家播种三公顷，养一匹马、一头奶牛和四只羊。照他的回忆，一九三〇年以前交过七到十一卢布的农业税。后来收割时给他家下了硬任务，妻子把粮送去，自家的口粮还得花钱买。再派来三十五普特，她卖掉马厩，买进粮食交了。接着又按单独核定的办法征税二百卢布，另加四十普特粮。按一普特十六点三八公斤算，后两笔已经超过一千二百公斤。前一道任务在俄文转录中用卢布记，不能顺手一并加成粮食。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
@@ -172,7 +180,7 @@ h1{line-break:strict}
 <p>市里还要工地管事的人停止随意调工，清查算错和拖欠的工资。一个工人今天归甲班，明天调给乙班，到了结算的时候，若没有人把甲班干过的活登上去，除了找原先的领班争辩，还有什么办法？检查记录把困难说得极简短。<sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup><sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
 <details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Отсутствие у многих рабочих расчетных книжек.</blockquote>许多工人手里没有记工结算簿。<sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup></details><p>鞑靼人、楚瓦什人当中，有些连俄语也听不明白。按什么规矩折算一天的劳动，需要通译，带病儿去看医生也需要通译。儿童患腹泻、麻疹、肺炎，儿科病房一张床要睡两个孩子。当地唯一的儿科医生警告，再照这样下去，往后几个月里大批孩子会死。这是一位急于求援的医生对前景的估计，不能拿来充作事后登记的死亡率。那两个签名的干部在同一份报告里认为，移民的政治情绪大致可以放心。报告送到上级手里，证明社会秩序尚好的依据，与要求立即进行救助的依据，出自同一排工棚。</p>
 <p>罗波托娃就是在这样的巡访中拿出了儿子在第五十三团炮兵部队当红军的书面证明。检查组当场下令让她全家回乡，给钱，也给了路上吃的粮食。另一名声称自己一九二九年才退伍、无故被逐的男子，得到的是一封发往原籍查询情况的电报。就报告所及，他还得等。靠一张服役证能够走的路，靠发明一部机器未必能走通。沃尔科夫家得到的改善就停在那几个字上，工地往后有没有放他回去，文件里找不到下文。<sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup></p>
-<figure class="plate"><a href="../../assets/v3/archive/tent.jpg" target="_blank"><img loading="lazy" src="../../assets/thumbs/480/v3/archive/tent.webp" alt="马格尼托哥尔斯克建设者帐篷里的政治讲解"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Палатка_первостроителей_Магнитогорска._Первая_политинформация.jpg">马格尼托哥尔斯克建设者帐篷里的政治讲解　1930 年代 ↗</a><p>窗边有斯大林的肖像，讲解者坐在铺位旁，面前摊着纸。几个人的床和开会的座位挤在同一顶帐篷里。工地可以把最新的决定送到床头。住在这里的人要怎样才能把意见送回去？</p></figcaption></figure></section>
+<figure class="plate"><a href="../../assets/v3/archive/tent.jpg" target="_blank"><img loading="lazy" src="../../assets/thumbs/480/v3/archive/tent.webp" alt="马格尼托哥尔斯克建设者帐篷里的政治讲解"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Палатка_первостроителей_Магнитогорска._Первая_политинформация.jpg">马格尼托哥尔斯克建设者帐篷里的政治讲解　<span class="plateDate">1930 年代 ↗</span></a><p>窗边有斯大林的肖像，讲解者坐在铺位旁，面前摊着纸。几个人的床和开会的座位挤在同一顶帐篷里。工地可以把最新的决定送到床头。住在这里的人要怎样才能把意见送回去？</p></figcaption></figure></section>
 <section id="s7"><small>07　/　12　　 约 5 分钟</small><h2>十七号工棚里的一天</h2><p>过了一年多，到一九三三年一月，斯科特住进的十七号工棚，和安置村里的大通铺已有许多不同。清晨六点钟，发电厂的汽笛把他叫醒。他照例要捶几下室友的肩膀，才能把这位叫科利亚的工长弄醒。屋里冷得看得见呼出的白气，套好棉裤、羊皮袄、毡靴，两人都没吃早饭就出了门。桌边的铁炉子能烧热水，土豆还剩几个，可是点着炉子再等到吃完，约三公里外高炉底下等着开工的人就要久候了。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>斯科特还穿着从美国带来的羊毛内衣。科利亚贴身的一层只有单薄的棉织品。一个人是外国人，一个人是工长，工地给他们的房间已经比工友波波夫的宽敞，多一张凳子，还有个小壁橱。波波夫的窄铁床上直接搁着木板。十七号工棚从前还有厨房，后来搬进去一户人家，烧饭的地方只好由各家自己设法。工地添了一户有地方栖身的人家，同屋几十口人从此要分头烧火。这种改善与损失落在不同的人身上，若按安置的户数往上报，只有前一种进得了表格。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>工地上的生活用品，一直是莫斯科也得设法过问的事。早在一九三一年五月，莫洛托夫就把一份关于工作服和鞋靴的决定送交政治局。煤矿、冶金、大型新建工程等处优先，为危险、肮脏、有害作业专配的衣服免费发放，另有一种保护自家衣服免受磨损的工装要付钱。前一种属于企业，按规定不许带出厂区。工人的结算簿里应该记上发放和交回的日期。这样精细地区分一件衣服的用途，是要让一双耐用的靴子赶在最容易出事故的地方派上用场。至于工人迎着冷风走到厂门以前该穿什么，大部分得看他进厂时携来的一包家当。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
@@ -228,7 +236,7 @@ h1{line-break:strict}
 </section>
 <a class="next" href="10.html"><small>下一篇　/　1931—1933 →</small><b>从纺织厂的罢工到工会改组，谁代表工人</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set2">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-37739">中央执行委员会主席秘书处核查农民申诉工作综述摘录，1932年8月5日 ↗</a><p>《苏联农村的悲剧》第3卷，第446—452页，第24项。保存申诉片段和处理摘要，地名与复查机关有出入，缺少退还财产的签收凭证。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://web.english.upenn.edu/~cavitch/pdf-library/Scott_Behind_the_Urals.pdf">约翰·斯科特《乌拉尔山后》，1942年 ↗</a><p>书内第3—5、9—10、17—19、37—41、49—50、68—75、78—80页。焊工回忆兼工厂史，表中工资为约数，砌炉进度限于砌砖工序。人物对话经过追述，不能作速记稿用。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54473">苏联一九三一年国民经济计划控制数字 ↗</a><p>《苏联法令汇编》1931年第5期第60条，第62—73页。冶金和燃料任务，规定预期投产条件。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://www.marxists.org/history/international/comintern/ci/vol-8/v08-n19-nov-15-1931-CI-grn-riaz.pdf#page=26">《共产国际》英文刊关于十月革命十四周年的报道，1931年11月15日 ↗</a><p>乌拉尔与库兹巴斯煤铁对运的对外说明，里程取约数，未提供实际回程装载率。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-56934">苏联一九三二年国民经济计划控制数字 ↗</a><p>《苏联法令汇编》1931年第75期第500条，第836—844页。运输部门拟集中建设的线路，不能据此推出已竣工的里程。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-8148">苏联财政人民委员部一九三一年度国家预算执行报告说明摘录 ↗</a><p>工业建设部分，区分已经开动和准备投产。年度总结略去了各设备试车时间。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-8149">苏联财政人民委员部一九三二年度国家预算执行报告说明摘录 ↗</a><p>重工业、基本建设和流动资金部分，参见表8、9及附近文字。年初任务、调整后任务、实际完成额均为当年口径，全行业数字不可当作磁钢单厂账。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://mmk.ru/ru/about/history/">马格尼托哥尔斯克钢铁联合企业厂史年表 ↗</a><p>1932、1933年各炉投产及院校开办日期。第一炉出铁、出钢纪念日不意味着全厂满负荷运行。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://www.ucpress.edu/books/magnetic-mountain/paper">斯蒂芬·科特金《磁山》，1995年 ↗</a><p>加州大学出版社书目及内容提要。采用其把工厂建设、移民和城市生活联系起来的研究视角，具体班组经历另据斯科特。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28855">苏联中央执行委员会主席团秘书处关于获勋外国专家的材料，1933年10月4日 ↗</a><p>《苏联工业化》新文献集第2部分，第225—226页。俄国国家经济档案馆7297宗38目60卷第1页及背面，系查询地址的一批获奖者。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://libbabr.com/?book=2289">尼古拉·布哈林《经济学家札记》，1928年9月30日 ↗</a><p>俄文论战文章，提出积累速度、不同部门比例和建设周期问题。后来的财政数据只用来查验他所担心的机制。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://bannedthought.net/USSR/Magazines-SocialistEra/SovietUnionReview/SovietUnionReview-V10-1932-Complete-OCR-sm.pdf#page=143">《苏联评论》一九三一年对外贸易，1932年6月 ↗</a><p>英文刊第143页，苏联商会公布口径。出口不含黄金，逆差取进出口两项相减的约数，原刊逆差行与分项有微小差异。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://djvu.online/file/n0NXM2p9pgeh8">戴维斯、哈里森、惠特克罗夫特编《苏联的经济转型，一九一三至一九四五》，1994年 ↗</a><p>外贸章关于统计、外贸卢布、黄金和信贷的讨论。此处取结算和计价原则，未以外贸额倒推国内资本积累。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://newcoldwar.org/wp-content/uploads/2015/06/Tauger-The-1932-Harvest-and-the-Famine-of-1933-Slavic-REview-1991.pdf#page=20">马克·陶格尔《一九三二年的收成与一九三三年的饥荒》，1991年 ↗</a><p>《斯拉夫评论》第50卷第1期，第88页，按年和半年观察粮食出口。采用文中列数，关于实际收成和饥荒成因的争论仍须另证。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://academic.oup.com/cornell-scholarship-online/book/42772">叶莲娜·奥索金娜《斯大林的黄金追求》，2021年 ↗</a><p>康奈尔大学出版社研究专著的出版提要，说明外汇商店收兑金饰、汇款的制度。文中没有为某个工人家庭虚设兑换经历。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://istmat.org/node/47073">菲加特涅尔和别尔曼关于磁钢工地特别移民状况的报告，1931年10月5日 ↗</a><p>《政治局与农民》第1册，第429—435页，俄联邦总统档案馆3宗30目195卷第137—147页。含随迁家庭、儿童医疗、工资、申诉，调查人员兼有管理责任。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://istmat.org/node/47048">马格尼托哥尔斯克市委局关于检查特别移民安置状况的决定，1931年9月30日 ↗</a><p>市委对马匹、饲料、奶牛、菜地、调工及清欠工资的安排。计划中的调拨仍须查验交接记录。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://www.susu.ru/sites/default/files/book/istoria_yuzhnogo_urala_tom_8.pdf#page=175">《南乌拉尔史》第8卷，马格尼托哥尔斯克钢铁联合企业建设史研究 ↗</a><p>南乌拉尔国立大学所刊研究，参照特别移民与建设人口部分。其中转引的1931年10月检查报告同第16条同源。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-51692">莫洛托夫关于专用工作服的便函及人民委员会决定，1931年5月5日 ↗</a><p>政治局第36号记录第21项附件5，第1—4条。服装的所有权和发放原则，不能证明工棚里每件衣物的来源。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://meganorm.ru/mega_doc/dop1/74/postanovlenie_sovmina_sssr_ot_07_12_1978_N_1007_o_priznanii/0/postanovlenie_tsik_sssr_N_53_snk_sssr_N_1682_ot_15_11_1932.html">苏联中央执行委员会及人民委员会关于无正当理由缺勤予以解雇的决定，1932年11月15日 ↗</a><p>第53及1682号，链接为1933年6月27日修订本。正文仅据原有的缺勤、票证及本单位住房规定，未将后增的合作社住宅条款提前。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-3919">苏联财政人民委员部一九三三年度国家预算执行报告说明摘录 ↗</a><p>新企业投产及掌握生产能力部分。列举车里雅宾斯克厂造价及磁钢第三号高炉，未提供完整的逐月材料。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/stalin/works/1931/06/23.htm">斯大林《新的环境和新的经济建设任务》，1931年6月23日 ↗</a><p>向经济工作人员的讲话英译本，第二部分谈人员流动和工资差别。解释政策主张，不能代替实发工资。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58482">落实扩大厂方工人供应权及改进票证制度决定的具体措施，1932年12月 ↗</a><p>政治局第127号记录第30/12项附件15，第1—6条。文件落实12月4日的决定，规定接管时限、附属机构与家属的供应资格。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-57807">联共（布）中央关于红军、城市和工厂肉类供应计划的决定，1932年10月23日 ↗</a><p>政治局第120号记录第22项附件5，十五个月汇总表第2类。个人购领和食堂服务对象可能重叠，不能把两类人数相加。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58579">联共（布）中央及苏联人民委员会关于拖拉机修理及备件生产的各项决定，1933年1月29日 ↗</a><p>政治局第129号记录第99/81项附件7之2—5。包括给地方和厂长的指示、调派名单及首季度分厂任务，姓名列入派遣表不证明已经抵达。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://djvu.online/file/T6BiEVu2yGWmf">戴维·霍夫曼《农民的大都会，莫斯科的社会身份，一九二九至一九四一》，1994年 ↗</a><p>村落关系与劳动组合、初进工厂、迁居城郊等段。薇拉的口述与古多夫的回忆由作者转述，用作莫斯科的比较材料。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://nzdr.ru/data/media/biblio/enc/bse/%D0%91%D0%A1%D0%AD%2C%201-%D0%B5%20%D0%B8%D0%B7%D0%B4%2C%20%281926-1947%29%2066%20%D1%82%D0%BE%D0%BC%D0%BE%D0%B2/%D0%91%D0%A1%D0%AD%201-%D0%B5%20%D0%B8%D0%B7%D0%B4.%20%D1%82.38%20%281938%29%20%D0%9C%D0%B0%D0%BC%D0%BC%D0%B8%D0%BB%D1%8F%D1%80%D0%B8%D1%8F%20-%20%D0%9C%D0%B5%D1%80%D0%B0%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8.pdf#page=150">《苏联大百科全书》第一版第38卷，平炉炼钢条，1938年 ↗</a><p>平炉剖面、蓄热室及各部位用砖，说明当时的通用技术原理，未据此推定磁钢各炉用料相同。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-42525">西部州领导关于粮食供应情况的呈文，1933年11月2日 ↗</a><p>《苏联饥荒》第3卷，第198—200页，第142号文件和编注132。涉及超额交售的地方提留与11月9日决定，区分已交和预计交售。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/ph/phba.htm">黑格尔《精神现象学》主人与奴隶一节，1807年 ↗</a><p>英译本第195—196段关于劳动赋形及局部技艺的限度。此处用于解释劳动经验，不能据此断言当事人读过这部书。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/merleau-ponty/">《斯坦福哲学百科全书》梅洛-庞蒂条 ↗</a><p>关于身体、运动和习惯的研究综述。用来分析共同劳动中学会的判断，砌砖班的分工例子是分析性说明。</p></li></ol></section>
-<section id="series"><small>第二辑　/　1931—1933</small><h2>集体化、饥荒与新工人阶级</h2><a href="6.html"><i>06</i><span>农户入庄以后，1931—1933</span></a><a href="7.html"><i>07</i><span>哈萨克草原的饥荒，1928—1933</span></a><a href="8.html"><i>08</i><span>乌克兰与北高加索的饥荒，1932—1933</span></a><a href="9.html" aria-current="page"><i>09</i><span>从农家到高炉，谁建造了马格尼托哥尔斯克</span></a><a href="10.html"><i>10</i><span>从纺织厂的罢工到工会改组，谁代表工人</span></a><a href="1.html#series">← 第一辑　新经济政策的终局</a></section><nav class="turn"><a href="8.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="10.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第二辑　/　1931—1933</small><h2>集体化、饥荒与新工人阶级</h2><a href="6.html"><i>06</i><span>农户入庄以后，1931—1933</span></a><a href="7.html"><i>07</i><span>哈萨克草原的饥荒，1928—1933</span></a><a href="8.html"><i>08</i><span>乌克兰与北高加索的饥荒，1932—1933</span></a><a href="9.html" aria-current="page"><i>09</i><span>从农家到高炉，谁建造了马格尼托哥尔斯克</span></a><a href="10.html"><i>10</i><span>从纺织厂的罢工到工会改组，谁代表工人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a></section><nav class="turn"><a href="8.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="10.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-3.html#chapter/19">回到第19章</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
@@ -256,6 +264,19 @@ h1{line-break:strict}
  }
  style()
  if(d.showModal){
+  // Keep adjacent source anchors intact for readers without dialog support.
+  for(const first of document.querySelectorAll('article sup')){
+   if(!first.isConnected)continue
+   const run=[first]
+   while(run.at(-1).nextSibling?.tagName==='SUP')run.push(run.at(-1).nextSibling)
+   if(run.length<3)continue
+   const ids=run.map(s=>s.querySelector('a').dataset.note)
+   const a=first.querySelector('a')
+   a.textContent='注·'+ids.length
+   a.setAttribute('aria-label','查看这 '+ids.length+' 条资料与注释')
+   a.dataset.notes=ids.join(',')
+   run.slice(1).forEach(s=>s.remove())
+  }
   type.hidden=false
   type.onclick=()=>{
    const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
@@ -273,7 +294,9 @@ h1{line-break:strict}
    const n=a.dataset.note
    if(n){
     e.preventDefault()
-    show('资料与注释　'+n,$('#n'+n).innerHTML)
+    if(a.dataset.notes){
+     show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
+    }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.classList.contains('tocLink')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
