@@ -26,6 +26,7 @@ h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20
 .title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
 #continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
 figure img{display:block;width:100%}
+body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
 .hero img{height:clamp(245px,26vw,360px);object-fit:cover;filter:grayscale(100%);border-radius:1px}
 figcaption{margin-top:10px;font-size:13px}
 .layout{display:grid;grid-template-columns:240px minmax(0,695px);gap:clamp(30px,5vw,85px);padding:36px 0 84px;align-items:start}
@@ -43,7 +44,7 @@ section p,.lead p{margin:1.08em 0}
 .lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
 .lead::first-letter{color:var(--red);font-weight:700}
 sup{font:600 13px/0 var(--sans);color:var(--red);white-space:nowrap}
-sup a{display:inline;padding:10px 3px;text-decoration:underline;text-underline-offset:2px}
+sup a{display:inline;padding:10px 5px;text-decoration:underline;text-underline-offset:2px}
 .parallel{border-left:3px solid var(--red);background:var(--panel);padding:.6em 1em;font-size:.93em}
 .parallel summary{font:600 15px/1.8 var(--sans);color:var(--red)}
 blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .6em}
@@ -51,6 +52,10 @@ blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .
 .plate img{max-height:550px;object-fit:contain;background:var(--panel)}
 .plate figcaption p{margin:.25em 0}
 .chart{padding:24px 0;border-block:1px solid var(--rule)}
+.noteItem+.noteItem{margin-top:1.6rem}
+.noteItem small{margin-bottom:.4em}
+sup a[data-notes]{font-size:14px;padding:10px 7px}
+.plateDate{display:inline-block;max-width:100%}
 .chart h3{font-size:1.24em}
 .chart>small{margin:0 0 22px}
 .bar{display:grid;grid-template-columns:6.7em 1fr 4.3em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
@@ -94,6 +99,9 @@ body:has(dialog[open]){overflow:hidden}
  #type span{display:none}
  .front{grid-template-columns:1fr;padding:32px 0 20px;gap:24px}
  .title small{font-size:12px}
+ .title .line{display:block}
+ .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
+ .title .line span{display:none}
  h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
  .title a{margin-top:18px}
  .hero img{height:auto;max-height:56vw}
@@ -116,7 +124,7 @@ h1{line-break:strict}
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-2.html#chapter/15">主线 · 第15章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small>档案长篇 · 第一辑　/　新经济政策的终局</small><h1>粮食危机与新经济政策的政治边界</h1><p><strong>第 02 篇</strong>　1925—1928　·　16,075 字　·　约 54 分钟</p>
-<a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v2/archive/full-market.jpg" target="_blank"><img src="../../assets/thumbs/480/v2/archive/market.webp" alt="莫斯科苏哈列夫市场"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Sukharev_Market_in_1924_year.jpg">莫斯科苏哈列夫市场　1924 年夏 ↗</a></figcaption></figure></div>
+<a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v2/archive/full-market.jpg" target="_blank"><img src="../../assets/thumbs/480/v2/archive/market.webp" alt="莫斯科苏哈列夫市场"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Sukharev_Market_in_1924_year.jpg">莫斯科苏哈列夫市场　<span class="plateDate">1924 年夏 ↗</span></a></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="#s1"><i>01</i>零售价究竟降了没有</a><a href="#s2"><i>02</i>新经济政策留下的两种承诺</a><a href="#s3"><i>03</i>一九二五年秋，收购计划少了一亿普特</a><a href="#s4"><i>04</i>统计局拒绝填写的一栏</a><a href="#s5"><i>05</i>斯米尔加怎样列出一份削减预算的清单</a><a href="#s6"><i>06</i>从纺织厂到鄂木斯克的柜台</a><a href="#s7"><i>07</i>加里宁的四十俄里</a><a href="#s8"><i>08</i>饲料、肉价和粮食的另一条去路</a><a href="#s9"><i>09</i>十二月一日的粮食账</a><a href="#s10"><i>10</i>粮食在收购站以外的旅程</a><a href="#s11"><i>11</i>莫洛托夫在火车上听到的汇报</a><a href="#s12"><i>12</i>一万普特粮食换什么</a><a href="#bibliography">资料与注释　19</a><a href="#series">本辑五篇</a><a href="archive.html#set1">史料索引 ↗</a></details></aside>
 <article id="start"><nav class="turn"><a href="1.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="3.html">下一篇 →</a></nav><div class="lead"><p>一九二七年一月三日，莫斯科的一次政治局会议谈起了一双靴子。靴子摆在一家合作社里，标价很低。检查降价工作的委员会来了，店里就把这双靴子拿给委员看。瓦西里·曼采夫讲到这里，才说出买鞋的人要付另一个高得多的价钱。会议记录没留下那家店的地址。这个很难再去查账的故事，出现在苏联最高决策机关讨论农民为什么不容易买到便宜工业品的地方。离当年那场席卷苏联的战争恐慌还有几个月，离给各地发出紧急收粮指令还有一年。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p></div><section id="s1"><small>01　/　12　　 约 4 分钟</small><h2>零售价究竟降了没有</h2><p>故事的来头比结论更有意思。当天主持会议的是苏联人民委员会主席阿列克谢·李可夫。先作报告的是负责对外和国内贸易的阿纳斯塔斯·米高扬。两人身上都担着把工业品降价的任务。曼采夫从检查机关的立场，质疑米高扬用来说明成绩的一批指数。他先给与会者念了一段报上的通讯，再请他们想一想，下面有多少办法能让一项没有完成的任务显得已经完成。李可夫插了一句，没人买的东西按低价算，大家买的东西却按高价算。随后才有了那双靴子。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>会场上没有一笔关于这双靴子的进货成本和真实售价的记录。把它当成合作社普遍造假的实证，分量还不够。可它能说明，在这些天天读价格报表的人中间，已有相当清醒的认识，价格命令、统计结果和实际成交之间隔着很长一段路。决定下一季度是否有必要让工业部门再降一轮价钱，取决于他们认为问题出在哪一段路上。</p>
@@ -150,7 +158,7 @@ h1{line-break:strict}
 <p>波波夫的辩护有一个尤其重要的部分。统计机关可以根据家计调查估算人口消费、饲料和种子的用量。扣除以后，还有一定数量的余额。它可以出售，留作储备，也可以用于扩大经营。这三部分各占多少，取决于商业行情和政府的价格政策。检查方为什么一定要让统计人员在行情还不知道以前，就替每组农户规定一个必定不会出售的储备数？</p>
 <p>对预算和工业计划的编制者说来，拒绝再填一栏，几乎等于在最要紧的地方停止提供帮助。明年要修多少公里铁路，向国外订多少台机器，国营粮食系统能用多少资金，总得有一个可以据以开工的数字。只给一个很大的余粮总数，再说其中不知多少能够拿来买卖，等到买卖发生才算得准，哪一家负责安排投资的机关会感到满意？</p>
 <p>这里有一个关于计划知识的难题。政府打算依据农民愿意出售的粮食来安排工业生产。农民则要看工业生产拿出了什么东西，才决定愿意出售多少粮食。倘若把后一项视为预先给定的数字，计划制订起来很方便，执行时却很容易发现用作起点的条件已被自己的决定改变。波波夫捍卫的统计界限，实际触到了谁来承担这种不确定性的问题。</p>
-<figure class="plate"><a href="../../assets/v2/archive/cooperative.jpg" target="_blank"><img loading="lazy" src="../../assets/thumbs/480/v2/archive/cooperative.webp" alt="“合作社供应价廉质优的商品”"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Кооперация_снабжает_дешёвыми_и_доброкачественными_товарами.jpg">“合作社供应价廉质优的商品”　约 1925 ↗</a><p>画中人怀里抱着货物，伸手指向合作社。印刷者选择用顾客拿得到的东西来说明入社的好处。档案对年份留有疑问，画里的承诺也仍须拿各地的货源与售价来检验。</p></figcaption></figure></section>
+<figure class="plate"><a href="../../assets/v2/archive/cooperative.jpg" target="_blank"><img loading="lazy" src="../../assets/thumbs/480/v2/archive/cooperative.webp" alt="“合作社供应价廉质优的商品”"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Кооперация_снабжает_дешёвыми_и_доброкачественными_товарами.jpg">“合作社供应价廉质优的商品”　<span class="plateDate">约 1925 ↗</span></a><p>画中人怀里抱着货物，伸手指向合作社。印刷者选择用顾客拿得到的东西来说明入社的好处。档案对年份留有疑问，画里的承诺也仍须拿各地的货源与售价来检验。</p></figcaption></figure></section>
 <section id="s5"><small>05　/　12　　 约 5 分钟</small><h2>斯米尔加怎样列出一份削减预算的清单</h2><p>争论不到一个月，国家计划委员会副主席伊瓦尔·斯米尔加在一份写给斯大林、供政治局委员阅读的材料里，换了一个方向看粮食问题。一九二六年一月九日，他写到，夏天收成前景还很好的时候，曾可以期待谷价回落，国内商品市场跟着好转。后来恰逢收割、脱粒时天气不利，工业部门送往市场的货又不够。秋初的粮价下跌不久便告结束，国外某些商品的价格也不利于苏联出口。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></p>
 <p>按斯米尔加的说法，同农业相比，工业已经落在后面。他特地补充一句，农村的收支有相当大的顺差，离农民已经富裕相差甚远。这个分别对理解新经济政策非常要紧。一个家庭卖掉一部分农产品，市面上却找不到合适的靴子和镰刀，手里便可能留下几张钞票。这个家庭可以住得相当窘迫，孩子们轮流穿一件过冬的衣服，它在商业账上仍然表现为有未用完的购买力。后一个例子只是顺差的经济含义，不能替代对具体村户的调查。</p>
 <p>贸易机关一头得在国内凑齐出口物资，一头要在世界市场按别人也能接受的价格出售。若在产地多付一点钱，加上转运、仓储和装船各项费用，出口机构就可能亏本。中央急于取得外汇，出口机构自己却按盈亏考核。斯米尔加主张在必要时由国家财政弥补这部分亏损，某些情况下甚至要给予奖励。要求出口机构克服只顾自己打算盘的习性，对付不了一种由国家自己规定的经营责任。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></p>
@@ -234,7 +242,7 @@ h1{line-break:strict}
 </section>
 <a class="next" href="3.html"><small>下一篇　/　1928 →</small><b>斯大林的西伯利亚之行与刑法第107条</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set1">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-63715">联共（布）中央政治局价格问题会议速记，1927年1月3日 ↗</a><p>米高扬报告、曼采夫发言及李可夫、加里宁、柳比莫夫、斯大林等人的交锋。会中引用的地方报道与实地统计分开处理。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://warwick.ac.uk/fac/soc/economics/staff/mharrison/public/politburo2008.pdf">马克·哈里森《政治局里的价格，1927年》 ↗</a><p>华威大学研究论文。结合政治局速记讨论短缺、价格和强制。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.marxists.org/archive/lenin/works/1921/apr/21.htm">列宁《论粮食税》，1921年4月 ↗</a><p>讨论内战结束后向实物税、地方交换和合作社过渡时的政策选择。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58855">政治局关于收购运动的讨论，1925年10月26日 ↗</a><p>沙因曼报告与答问。七亿八千万、六亿八千万普特均为计划讨论中的数值。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-59169">古比雪夫和波波夫关于粮食饲料平衡表的争论，1925年12月10日 ↗</a><p>政治局速记。分区、面积修正和家庭储备口径均在争论中，保留双方意见。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-59389">斯米尔加给斯大林的呈文，1926年1月9日 ↗</a><p>供政治局委员阅读的意见书。所列削减项目是作者主张。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://istmat.org/node/29577">苏联贸易人民委员部关于粮食收购和供应的报告，1928年12月29日 ↗</a><p>《苏联农村的悲剧》第一卷，第473—479页。限用可核对同期汇总和黑麦小麦分表，转录月表个别项目存疑。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/28804">莫洛托夫关于乌克兰、乌拉尔及巴什基尔收购工作的报告，1928年1月25日 ↗</a><p>行程及乌克兰部分，12月30日决定所列比例是命令值。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28581">国家政治保卫总局第8033号电报，1927年12月29日 ↗</a><p>对工业品去向的监督要求，详见下一篇。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://istmat.org/node/25758">国家政治保卫总局关于1928年1月苏联政治状况的综报 ↗</a><p>沃罗涅日省持粮户提出的购机条件，经过情报机关选择和转述。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔《法哲学原理》市民社会一节 ↗</a><p>参看第182至208节。本文对交易时间的解释由历史材料引出。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-60286">政治局工业品分配计划，1929年9月28日 ↗</a><p>第100号会议记录第15项附件二，原文以不含中亚的市场货源为基数。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://warwick.ac.uk/fac/soc/economics/staff/mharrison/public/ep80postprint.pdf#page=3">马克·哈里森《新经济政策为何失败》 ↗</a><p>作者存档本第3—4页，牲畜存量、农产品相对价格与国家采购份额。牲畜增速不能直接换算为饲料耗粮。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://www.cambridge.org/core/books/abs/political-economy-of-stalinism/collectivization-accumulation-and-power/7A1A26096E3AD292593BDFC2BD5F3857">保罗·格雷戈里《斯大林主义的政治经济学》第二章 ↗</a><p>第33页表2.1，采用每公担小麦的两项价格自行计算差额，区别于谷物综合指数。链接为出版社章节页。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://www.nber.org/system/files/chapters/c3367/c3367.pdf#page=7">耶日·卡尔奇《计划经济国家农业转型比较研究》 ↗</a><p>第240页，区分供应危机的现实性与政策造成危机的可能，参见其关于粮食问题的早期论文。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://doi.org/10.1006/exeh.1993.1008">格雷戈里、莫赫塔里《国家收购、相对价格与苏联粮食收购危机》，1993年 ↗</a><p>《经济史探索》第30卷第2期182—194页。区域横截面分析，私人余粮含自留与私人交易，结论据论文摘要。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://istmat.org/node/29637">国家政治保卫总局情报和政治监督部门关于中央黑土州收购运动的第28号汇报，1929年1月9日 ↗</a><p>俄文记录中的十二月事件属1928年。人数和负重为报告人所列，吨数按一普特约16.38公斤推算，不能视为铁路核准货运量。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://istmat.org/node/25773">国家政治保卫总局《1928年9月苏联政治状况综述》 ↗</a><p>《绝密，卢比扬卡向斯大林报告国内情况》1928年卷。关于村内收购人、背袋客和私商的观察，视角偏重计划收购受阻地区。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prstate.htm">黑格尔《法哲学原理》第260节 ↗</a><p>具体自由与特殊利益。文中借此衡量计划形成中各方利益的表达能力。</p></li></ol></section>
-<section id="series"><small>第一辑　/　1927—1930</small><h2>新经济政策的终局</h2><a href="1.html"><i>01</i><span>1927年的战争恐慌与社会主义建设的时间压力</span></a><a href="2.html" aria-current="page"><i>02</i><span>粮食危机与新经济政策的政治边界</span></a><a href="3.html"><i>03</i><span>斯大林的西伯利亚之行与刑法第107条</span></a><a href="4.html"><i>04</i><span>布哈林的失败与工业化道路的选择</span></a><a href="5.html"><i>05</i><span>村庄里的阶级斗争，1929—1930</span></a><a href="6.html#series">第二辑 →　集体化、饥荒与新工人阶级</a></section><nav class="turn"><a href="1.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="3.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第一辑　/　1927—1930</small><h2>新经济政策的终局</h2><a href="1.html"><i>01</i><span>1927年的战争恐慌与社会主义建设的时间压力</span></a><a href="2.html" aria-current="page"><i>02</i><span>粮食危机与新经济政策的政治边界</span></a><a href="3.html"><i>03</i><span>斯大林的西伯利亚之行与刑法第107条</span></a><a href="4.html"><i>04</i><span>布哈林的失败与工业化道路的选择</span></a><a href="5.html"><i>05</i><span>村庄里的阶级斗争，1929—1930</span></a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a></section><nav class="turn"><a href="1.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="3.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-2.html#chapter/15">回到第15章</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
@@ -262,6 +270,19 @@ h1{line-break:strict}
  }
  style()
  if(d.showModal){
+  // Keep adjacent source anchors intact for readers without dialog support.
+  for(const first of document.querySelectorAll('article sup')){
+   if(!first.isConnected)continue
+   const run=[first]
+   while(run.at(-1).nextSibling?.tagName==='SUP')run.push(run.at(-1).nextSibling)
+   if(run.length<3)continue
+   const ids=run.map(s=>s.querySelector('a').dataset.note)
+   const a=first.querySelector('a')
+   a.textContent='注·'+ids.length
+   a.setAttribute('aria-label','查看这 '+ids.length+' 条资料与注释')
+   a.dataset.notes=ids.join(',')
+   run.slice(1).forEach(s=>s.remove())
+  }
   type.hidden=false
   type.onclick=()=>{
    const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
@@ -279,7 +300,9 @@ h1{line-break:strict}
    const n=a.dataset.note
    if(n){
     e.preventDefault()
-    show('资料与注释　'+n,$('#n'+n).innerHTML)
+    if(a.dataset.notes){
+     show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
+    }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.classList.contains('tocLink')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
