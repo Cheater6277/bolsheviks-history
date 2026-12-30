@@ -89,6 +89,21 @@ $('#footer').innerHTML=`<div class="wrap foot">${brand}<span>${volumeName} · ${
 function headLine(title,right=''){
   return `<div class="lineTitle"><h2>${title}</h2>${right}</div>`
 }
+const turnIssues=[
+ {photo:'v2/archive/rub',alt:'1928 年 1 月，斯大林在鲁布佐夫斯克',years:'1927 — 1930',
+  description:'一家人留下的过冬粮，到了收购站的账上，怎样成了应当上交的余粮？从政治局的速记、法庭的判决和村民的家书，追踪一场收购危机怎样改变苏联。'},
+ {photo:'v3/archive/giant',alt:'马格尼托哥尔斯克钢铁厂的工人',years:'1931 — 1933',
+  description:'一名女学生带着证明四处求粮，一位有二十年工龄的女工出院后仍在挨饿。从库班的家书到维丘加的罢工，追问工人阶级壮大以后，谁能代表它作决定。',
+  voices:'家书、申诉与回忆'},
+ {photo:'v3/archive/miner',alt:'斯达汉诺夫向同伴讲解采煤方法',years:'1934 — 1939',
+  description:'井下的采煤纪录由谁创造，工厂里谁敢说新定额办不到？从矿工、女车工和教师家属的记录，读到基洛夫遇刺后布尔什维克对自己人的清洗。',
+  voices:'工人、干部与家属证言'},
+ {photo:'v4/archive/volunteer',alt:'1941 年 6 月 23 日，莫斯科十月区兵役机关登记志愿者',years:'1939 — 1941',
+  description:'十年备战，为什么没能挡住边境上的溃败？从布列斯特没有拉出要塞的炮，到图拉卸车就参战的坦克，再到莫斯科没赶上疏散列车的两名司机，追踪一支军队和一座城市怎样重新组织抵抗。',
+  voices:'平民与军人的战争经历',credit:'volume-4.html#photo/v4-volunteer'}
+]
+const turnPart=b=>Math.ceil(b.i/5)
+const turnLabel=b=>'第'+numeral[turnPart(b)]+'辑'
 function longRead(ch){
  const books=window.TURN_BOOK||[]
  if(!books.length)return ''
@@ -96,21 +111,26 @@ function longRead(ch){
  if(ch){
   const matches=books.filter(b=>b.chapters?.includes(ch))
   if(!matches.length)return ''
-  return '<nav class="turnIn" aria-label="档案长篇">'+matches.map(b=>'<a href="'+series+b.i+'.html"><small>档案长篇　'+pad(b.i)+'</small><span>'+esc(b.title)+'</span>'+icon('next',16)+'</a>').join('')+'</nav>'
+  return '<nav class="turnIn" aria-label="档案长篇">'+matches.map(b=>'<a href="'+series+b.i+'.html"><small>档案长篇　'+pad(b.i)+'</small><span><small>'+turnLabel(b)+' · '+esc(b.set)+'</small><br>'+esc(b.title)+'</span>'+icon('next',16)+'</a>').join('')+'</nav>'
  }
  let last
  try{last=books.find(b=>b.i===Number(localStorage.getItem('turn-last')))}catch{}
  const issues=[...new Set(books.map(b=>b.set))].reverse()
- if(current.no>3)return '<nav class="wrap turnSlim" aria-label="档案长篇">'+issues.map(set=>'<a href="'+series+books.find(b=>b.set===set).i+'.html#series">档案长篇　/　'+esc(set)+'　→</a>').join('')+'</nav>'
+ if(current.no>4)return '<nav class="wrap turnSlim" aria-label="档案长篇">'+issues.map(set=>'<a href="'+series+books.find(b=>b.set===set).i+'.html#series">档案长篇　/　'+esc(set)+'　→</a>').join('')+'</nav>'
  return issues.map(set=>{
-  const entries=books.filter(b=>b.set===set),start=entries[0],part=issues.length-issues.indexOf(set)
+  const entries=books.filter(b=>b.set===set),start=entries[0],part=turnPart(start)
   const intro=last?.set===set?last:start
   const resume=last===intro
   const link=series+intro.i+'.html'+(resume?'#resume':'')
   const action=(resume?'续读第 '+pad(intro.i)+' 篇':'从第 '+pad(start.i)+' 篇读起')+'　→'
-  const description=part===3?'井下的采煤纪录由谁创造，工厂里谁敢说新定额办不到？从矿工、女车工和教师家属的记录，读到基洛夫遇刺后布尔什维克对自己人的清洗。':part===2?'一名女学生带着证明四处求粮，一位有二十年工龄的女工出院后仍在挨饿。从库班的家书到维丘加的罢工，追问工人阶级壮大以后，谁能代表它作决定。':'一家人留下的过冬粮，到了收购站的账上，怎样成了应当上交的余粮？从政治局的速记、法庭的判决和村民的家书，追踪一场收购危机怎样改变苏联。'
-  const photo=part===3?['v3/archive/miner','斯达汉诺夫向同伴讲解采煤方法','1934 — 1939']:part===2?['v3/archive/giant','马格尼托哥尔斯克钢铁厂的工人','1931 — 1933']:['v2/archive/rub','1928 年 1 月，斯大林在鲁布佐夫斯克','1927 — 1930']
-  return '<section class="wrap turnHome"><a class="turnCover" href="'+link+'"><img loading="lazy" src="assets/thumbs/480/'+photo[0]+'.webp" alt="'+photo[1]+'"><span>'+photo[2]+'</span></a><div><small>档案长篇　/　第'+'一二三'[part-1]+'辑</small><h2><a href="'+link+'">'+esc(set)+'</a></h2><p>'+description+'</p><div><a href="'+link+'">'+action+'</a><details><summary>本辑五篇</summary>'+entries.map(b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>').join('')+(part===3?'<a href="data/turn/archive.html#voices3">工人、干部与家属证言 ↗</a>':part===2?'<a href="data/turn/archive.html#voices">家书、申诉与回忆 ↗</a>':'')+'<a href="data/turn/archive.html#set'+part+'">本辑史料索引 ↗</a></details></div></div></section>'
+  const {photo,alt,years,description,voices,credit}=turnIssues[part-1]
+  const testimony=voices?'<a href="'+series+'archive.html#voices'+(part===2?'':part)+'">'+voices+' ↗</a>':''
+  const source=credit?'<a href="'+credit+'">封面照片与署名 ↗</a>':''
+  return `<section class="wrap turnHome"><a class="turnCover" href="${link}"><img loading="lazy" src="assets/thumbs/480/${photo}.webp" alt="${alt}"><span>${years}</span></a>
+   <div><small>档案长篇　/　${turnLabel(start)}</small><h2><a href="${link}">${esc(set)}</a></h2><p>${description}</p>
+   <div><a href="${link}">${action}</a><details><summary>本辑五篇</summary>
+   ${join(entries,b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>')}
+   ${testimony}<a href="${series}archive.html#set${part}">本辑史料索引 ↗</a>${source}</details></div></div></section>`
  }).join('')
 }
 function home(){
