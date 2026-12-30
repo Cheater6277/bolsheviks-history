@@ -62,13 +62,30 @@ async function check(browser,base,width,server){
  await opening()
  assert.equal(await page.evaluate(()=>navigator.onLine),false)
  const longPage=await context.newPage()
- for(const part of ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','archive']){
+ longPage.setDefaultTimeout(10000)
+ longPage.on('pageerror',e=>errors.push(e.message))
+ for(const part of [...Array.from({length:20},(_,i)=>i+1),'archive']){
   const doc=await longPage.goto(base+'data/turn/'+part+'.html')
   if(server)assert.ok(doc.fromServiceWorker(),'档案长篇离线缓存 '+part)
   await longPage.waitForSelector(part==='archive'?'main li':'article section h2')
+  if(part>=16){
+   assert.equal(await longPage.getAttribute('body','data-story'),String(part))
+   assert.equal(await longPage.locator('.chart').count(),2)
+   assert.ok(await longPage.locator('.parallel').count()>=4)
+   assert.ok(await longPage.locator('#bibliography li').count()>=30)
+   const photos=longPage.locator('.hero img,.plate img')
+   assert.equal(await photos.count(),2)
+   await photos.evaluateAll(images=>Promise.all(images.map(img=>{img.loading='eager';return img.decode()})))
+  }
  }
+ await longPage.selectOption('select','voices4')
+ assert.equal(await longPage.locator('li:visible strong:visible').count(),15)
+ await longPage.selectOption('select','set4')
+ await longPage.fill('input[type=search]','67042')
+ await longPage.tap('[data-part="17"]:visible a[href="17.html#start"]')
+ await longPage.waitForURL('**/17.html#start')
  await longPage.close()
- console.log('三辑十五篇档案长篇与史料索引均可断网使用')
+ console.log('四辑二十篇档案长篇、第四辑图版与史料索引均可断网使用')
  const [volume]=await Promise.all([
   page.waitForResponse(r=>r.request().isNavigationRequest()&&r.url().endsWith('/volume-4.html')),
   tap('#header .switchVolume[href="volume-4.html"]')

@@ -31,7 +31,22 @@ module.exports=(generate,stories,css,h)=>{
   '14.39':'狱中求赦 · 布哈林愿意改名继续工作',
   '15.1':'家庭申诉 · 列维娜为教师丈夫作证',
   '15.7':'地方调查 · 切尔尼亚科夫谈退回区里的花名册',
-  '15.10':'儿子回忆 · 瓦季姆·奥尔洛夫追查父亲的案卷'
+  '15.10':'儿子回忆 · 瓦季姆·奥尔洛夫追查父亲的案卷',
+  '16.38':'难民口述 · 苏珊向父亲许下归期',
+  '16.41':'迁徙证言 · 贡谢夫斯基记下伐木定额',
+  '16.47':'战俘日记 · 索尔斯基在林中记下两种时间',
+  '17.17':'童年回忆 · 安妮在空袭中祈祷',
+  '17.25':'问讯记录 · 维诺格拉多夫谈第四十四师的给养',
+  '17.36':'童年回忆 · 彭蒂·佩萨里同母亲登上疏散列车',
+  '18.8':'老兵口述 · 阿卜迪尔达耶夫从吉尔吉斯前往远东',
+  '18.23':'来信 · 鲁达科夫谈装甲和发言机会',
+  '18.43':'童年口述 · 瓦瑟尔曼家在六月深夜接到迁移通知',
+  '19.1':'使馆日记 · 施塔克记录六月二十二日的清晨',
+  '19.7':'士兵口述 · 科瓦连科谈布列斯特要塞里取水的危险',
+  '19.27':'干部日记 · 波普德连科在切尔尼戈夫的空袭之夜',
+  '20.1':'市民日记 · 米勒在莫斯科等电车',
+  '20.17':'职工联署 · 没赶上列车的两名司机',
+  '20.18':'工人团回忆 · 连长图尔金和地下室里的战士'
  }
  const records=new Map()
  for(const book of stories)for(const [id,n] of Object.entries(book.notes)){
@@ -46,65 +61,95 @@ module.exports=(generate,stories,css,h)=>{
  const list=[...records.values()],local=list.filter(r=>r.source==='sorgesu.com')
  if(list.flatMap(r=>r.rows).filter(row=>row.witness).length!==Object.keys(witnesses).length)throw Error('核对家书与回忆索引')
  const options=stories.map(b=>'<option value="'+b.i+'">'+b.i+'　'+h(b.title)+'</option>').join('')
- const cards=list.map(r=>'<li data-books="'+r.rows.map(n=>n.book).join(' ')+'" data-site="'+r.source+'"><small>'+r.source+'　'+h(r.url.match(/ISTMAT-\d+/)?.[0]||r.url.match(/istmat\.org\/node\/(\d+)/)?.[1]||'')+'</small><h2><a target="_blank" rel="noopener" href="'+h(r.url)+'">'+h(r.rows[0].label)+' ↗</a></h2>'+
- r.rows.map(n=>'<div data-part="'+n.book+'">'+(n.witness?'<strong>'+h(n.witness)+'</strong>':'')+'<p>'+h(n.why)+'</p>'+n.places.map(([k,t])=>'<a href="'+n.book+'.html#'+(k?'s'+k:'start')+'">第'+n.book+'篇 · '+h(t)+' →</a>').join('')+'</div>').join('')+'</li>').join('\n')
+ const cards=list.map(r=>'<li data-books="'+r.rows.map(n=>n.book).join(' ')+'" data-site="'+r.source+'"><small>'+r.source+'　'+h(r.url.match(/ISTMAT-\d+/)?.[0]||r.url.match(/istmat\.org\/node\/(\d+)/)?.[1]||'')+'</small><h2><a target="_blank" rel="noopener" href="'+h(r.url)+'">'+h(r.rows[0].label)+' ↗</a></h2>'+
+ r.rows.map(n=>'<div data-part="'+n.book+'" data-label="'+h(n.label)+'">'+(n.witness?'<strong>'+h(n.witness)+'</strong>':'')+'<p>'+h(n.why)+'</p>'+n.places.map(([k,t])=>'<a href="'+n.book+'.html#'+(k?'s'+k:'start')+'">第'+n.book+'篇 · '+h(t)+' →</a>').join('')+'</div>').join('')+'</li>').join('\n')
  generate('data/turn/archive.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三辑史料索引 · 布尔什维克</title>
+<title>四辑史料索引 · 布尔什维克</title>
 <style>${css}
 main{max-width:880px;padding:44px 0}h1{margin:8px 0 20px}
-form{display:grid;gap:12px;grid-template-columns:1.5fr 1fr;align-items:center;margin-block:30px 8px}
+form{display:grid;gap:12px;grid-template-columns:minmax(0,1.5fr) 1fr;align-items:center;margin-block:30px 8px}
 input,select{max-width:100%;min-width:0;font:inherit;padding:10px;background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
 input[type=search]{grid-column:1/-1}
 label{padding:12px 0;cursor:pointer}
 ol{list-style:none;padding:0}
 li{border-top:1px solid var(--rule);padding:20px 0}
-h2{margin:.24em 0;font-size:22px}
+h2{margin:.24em 0;font-size:22px;text-wrap:balance}
 li strong{display:block;color:var(--red);font:600 16px/1.6 var(--sans);margin-top:12px}
 li p{color:var(--dim);margin:4px 0}
 li div a{display:inline-block;font-size:15px;padding:10px 16px 4px 0}
-@media(max-width:650px){form{display:flex;flex-direction:column;align-items:stretch}label{padding:0}}
+header a{white-space:nowrap}
+@media(max-width:650px){
+ header div{gap:clamp(3px,calc(9vw - 25px),14px);justify-content:space-between}
+ header a:not(.logo){font-size:14px;min-width:44px;text-align:center;padding-block:12px}
+ .logo{font-size:16px}
+ main{padding-block:25px}
+ form{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:18px 0 8px}
+ select,input[type=search]{width:100%;min-height:46px;font-size:16px;text-overflow:ellipsis}
+ label{display:flex;align-items:center;gap:6px;padding:8px 0;min-height:44px}
+ input[type=checkbox]{width:18px;height:18px}
+ li div a{display:block;min-height:44px;padding:10px 0}
+}
+@media(max-width:360px){.logo{font-size:14px}header a:not(.logo){font-size:13px}}
 </style></head><body id="top">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="1.html#series">第一辑</a><a href="6.html#series">第二辑</a><a href="11.html#series">第三辑</a></div></header>
-<main><small>1927—1939　 /　 档案长篇</small><h1>三辑史料索引</h1>
+<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="1.html#series">第一辑</a><a href="6.html#series">第二辑</a><a href="11.html#series">第三辑</a><a href="16.html#series" title="从边境到莫斯科">第四辑</a></div></header>
+<main><small id="period">1927—1941　 /　 档案长篇</small><h1>四辑史料索引</h1>
 <p>按链接合并为 ${list.length} 条，其中 ${local.length} 条来自苏俄历史原始文献库。点击题名查阅外站材料，点击节名回到用过这份材料的正文。书目信息可离线查看。</p>
-<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份、档案编号或节名" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">三辑十五篇</option><option value="set1">第一辑 · 新经济政策的终局</option><option value="set2">第二辑 · 集体化、饥荒与新工人阶级</option><option value="set3">第三辑 · 工业化、战争威胁与大清洗</option><option value="voices3">第三辑选读 · 工人、干部与家属证言</option><option value="voices">第二辑选读 · 家书、申诉与回忆</option>${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
-<p id="voicesNote" hidden>本辑十五条选读包括当时的发言与书信、机关转述和事后回忆。点击节名可读中文叙述，点击题名可核对来源。</p><output aria-live="polite"></output><ol>${cards}</ol></main>
+<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份或档号" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">四辑二十篇</option><option value="set1">第一辑 · 新经济政策的终局</option><option value="set2">第二辑 · 集体化、饥荒与新工人阶级</option><option value="set3">第三辑 · 工业化、战争威胁与大清洗</option><option value="set4">第四辑 · 从边境到莫斯科</option><option value="voices4">第四辑选读 · 平民与军人</option><option value="voices3">第三辑选读 · 工人、干部与家属证言</option><option value="voices">第二辑选读 · 家书、申诉与回忆</option>${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
+<p id="voicesNote" hidden>选读收录当时的发言、书信、日记、机关转述与事后回忆。点击节名可读中文叙述，点击题名可核对来源。</p><output aria-live="polite"></output><ol>${cards}</ol></main>
 <script>
-const form=document.querySelector('form'),rows=[...document.querySelectorAll('li')]
+const form=document.querySelector('form')
+const rows=Array.from(document.querySelectorAll('li'),item=>{
+ const source=item.querySelector('small').textContent
+ const parts=Array.from(item.querySelectorAll('[data-part]'),part=>({
+  part,personal:!!part.querySelector('strong'),
+  text:(source+' '+part.dataset.label+' '+part.textContent).toLowerCase()
+ }))
+ return {item,parts,heading:item.querySelector('h2 a')}
+})
 form.hidden=false
 form.style.display=''
 form.onsubmit=e=>e.preventDefault()
 const scope=form.querySelector('select')
-if(/^#(set[123]|voices3?)$/.test(location.hash))scope.value=location.hash.slice(1)
+const fromHash=()=>{
+ const value=location.hash.slice(1)
+ scope.value=Array.from(scope.options).some(o=>o.value===value)?value:''
+ filter()
+}
 const chosen=(value,no,personal)=>{
  const part=Math.ceil(Number(no)/5)
- if(value.startsWith('voices'))return personal&&part===(value==='voices3'?3:2)
+ if(value.startsWith('voices'))return personal&&part===Number(value.slice(6)||2)
  return !value||value==='set'+part||value===no
 }
 function filter(){
  const [q,book,source]=form.elements
+ const fourth=book.value==='set4'||book.value==='voices4'||Number(book.value)>=16
+ document.getElementById('period').textContent=fourth?'1939—1941　 /　 第四辑 · 从边境到莫斯科':'1927—1941　 /　 档案长篇'
  document.getElementById('voicesNote').hidden=!book.value.startsWith('voices')
  const words=q.value.trim().toLowerCase().split(/\\s+/)
  let found=0
- for(const item of rows){
-  const title=(item.querySelector('small').textContent+' '+item.querySelector('h2').textContent).toLowerCase()
-  let ok=false
-  for(const part of item.querySelectorAll('[data-part]')){
-   const haystack=title+' '+part.textContent.toLowerCase()
-   part.hidden=!chosen(book.value,part.dataset.part,!!part.querySelector('strong'))||!words.every(word=>haystack.includes(word))
-   if(!part.hidden)ok=true
+ for(const {item,parts,heading} of rows){
+  if(source.checked&&item.dataset.site!=='sorgesu.com'){item.hidden=true;continue}
+  let label=''
+  for(const {part,personal,text} of parts){
+   const hidden=!chosen(book.value,part.dataset.part,personal)||!words.every(word=>text.includes(word))
+   if(part.hidden!==hidden)part.hidden=hidden
+   if(!hidden&&!label)label=part.dataset.label
   }
-  if(source.checked&&item.dataset.site!=='sorgesu.com')ok=false
-  item.hidden=!ok
-  if(ok)found++
+  const hidden=!label
+  if(item.hidden!==hidden)item.hidden=hidden
+  if(label){
+   if(heading.textContent!==label+' ↗')heading.textContent=label+' ↗'
+   found++
+  }
  }
  document.querySelector('output').textContent=found?'找到 '+found+' 条材料':'未找到匹配的材料，请更换关键词或取消筛选。'
 }
 form.oninput=filter
 scope.addEventListener('change',()=>{
- if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(scope.value.startsWith('set')||scope.value.startsWith('voices')?'#'+scope.value:''))
+ if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+(scope.value?'#'+scope.value:''))
 })
-filter()
+window.addEventListener('hashchange',fromHash)
+fromHash()
 </script></body></html>\n`)
 }
