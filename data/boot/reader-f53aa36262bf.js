@@ -238,7 +238,7 @@ function coreGuide(){
  <p>困难在于，临时放弃一项政策，与夺走别人要求改变政策的能力，后果很不一样。1928 年已有地方干部写信反对把不肯卖粮的农户当作投机犯。1933 年也有人把饥饿和外逃的情形报告中央。批评这些政策，无须要求当事人预知几十年后的结局。只要承认同时代的异议也属于当时已经具备的知识，便得追究谁读到了警告、谁有权改变决定、谁被迫承受等待的代价。</p>
  <p>战后，这个问题从车间跟到了复员站、食堂和矿区。一家工厂有责任给退伍军人安排工作，工人却未必有权离开这家工厂。第五卷追究这种不对称怎样影响人们度过饥荒、参与重建和要求改变劳动条件的机会。</p>
  ${sceneLink(22)}${sceneLink(37)}<p>1956 年的秘密报告承认领导人可能滥权，1964 年的中央全会又让在任第一书记离开了职位。可是，如果一座工厂的工资规定不合理，工人能循着哪一条路去换掉替他们作决定的人？第六卷从这个反差进入解冻年代。</p>${sceneLink(47)}${sceneLink(50)}<p>1966 年，干部轮换不再规定最低比例。此后十多年，苏联与美国坐到一张谈判桌前，也为让商店里有肉卖而在海外筹粮。追踪一个部长能改变什么，再看一名矿工要找谁才能改变自己的处境。</p>${sceneLink(51)}${sceneLink(55)}${sceneLink(57)}${sceneLink(58)}</section>
- <aside class="methodNote"><small>阅读方法</small><p>${a.method}</p></aside>
+ <a class="studyLink" href="data/turn/index.html">独立卷　档案长篇 ${icon('next',18)}</a><aside class="methodNote"><small>阅读方法</small><p>${a.method}</p></aside>
  <div class="volumeArguments">${join(volumes,v=>{const x=window.VOLUME_ARGUMENTS[v.no];return `<a href="${dest(v.no)}"><small>第${numeral[v.no]}卷 · ${v.period}</small><h2>${x.title}</h2><p>${x.thesis}</p><strong>进入本卷 ${icon('open',16)}</strong></a>`})}</div></article><div id="progress"></div>`
 }
 function worldLinks(chapter){
@@ -848,7 +848,7 @@ function partner(t){
 const groups={chapter:CHAPTERS,person:PEOPLE,event:EVENTS,doc:DOCS,photo:PHOTOS,essay:ESSAYS,path:trips,trail:stories.filter(t=>t.vol===current.no),world:window.WORLD_DOSSIERS||[]}
 const labels={chapter:'历史主线',person:'历史人物',event:'关键事件',doc:'原始文献',photo:'图像档案',essay:'思想专题',trail:'时代侧面',path:'跨卷路线',world:'国际专题'}
 const paths={chapter:'home',person:'people',event:'events',doc:'archive',photo:'archive/photos',essay:'essays',trail:'explore',path:'explore',world:'world'}
-const nav={home:'主线',guide:'总论',world:'世界与苏联',sound:'声音',people:'人物',archive:'档案'}
+const nav={home:'主线',guide:'总论',world:'世界与苏联',sound:'声音',people:'人物',archive:'史料'}
 const validPages=new Set([...Object.keys(nav),'explore','events','essays','research','society'])
 const pageNames={...nav,society:'人间苏联',people:'历史人物',events:'关键事件',essays:'思想专题',archive:'史料档案',research:'史学与文献'}
 const get=(type,id)=>groups[type]?.find(i=>i.id==id)
@@ -874,7 +874,7 @@ const available=Object.entries(groups).flatMap(([type,items])=>items.map(item=>(
 prepareExperience()
 const headNav=active=>join(Object.entries(nav),([key,label])=>`<a href="${key==='world'?'world.html':'#'+key}" ${active===key?'class="active" aria-current="page"':''}>${label}</a>`)
 function refreshHeader(active){
-  $('#header').innerHTML=`<div class="wrap top"><div class="series">${brand}${otherVolume}</div><nav aria-label="主导航">${headNav(active)}</nav><div class="tools"><button data-action="music" aria-label="听歌" title="声音档案与唱片机">${icon("music",21)}</button><button data-action="search" aria-label="搜索" title="搜索 ( / )">${icon('search',22)}</button><i></i><button data-action="saved" title="我的收藏" aria-label="我的收藏">${icon('bookmark',21)}<span>我的收藏</span></button><button class="mobile" data-action="menu" aria-label="菜单">${icon('menu',23)}</button></div></div>`
+  $('#header').innerHTML=`<div class="wrap top"><div class="series">${brand}${otherVolume}</div><nav aria-label="主导航">${headNav(active)}<a class="archiveVolume" href="data/turn/index.html">档案卷</a></nav><div class="tools"><button data-action="music" aria-label="听歌" title="声音档案与唱片机">${icon("music",21)}</button><button data-action="search" aria-label="搜索" title="搜索 ( / )">${icon('search',22)}</button><i></i><button data-action="saved" title="我的收藏" aria-label="我的收藏">${icon('bookmark',21)}<span>我的收藏</span></button><button class="mobile" data-action="menu" aria-label="菜单">${icon('menu',23)}</button></div></div>`
 }
 $('#footer').innerHTML=`<div class="wrap foot">${brand}<span>${volumeName} · ${volumeTitle}</span>${otherVolume}<button data-action="intro">卷首导言</button><a href="#archive/refs">参考资料</a><button data-action="about">编写说明</button></div>`
 function headLine(title,right=''){
@@ -906,7 +906,7 @@ const turnIssues=[
   voices:'归乡者、建设者与平民的证言',credit:'volume-5.html#photo/v5-plate-37'},
  {photo:'turn9/t903b',alt:'1952 年，莫斯科斯大林汽车厂的装配线',years:'1949 — 1953',
   description:'约八十匹马，挽具只够五匹用。米罗诺夫写信给斯大林，追问秋收为什么一再耽搁。斯大林去世后，北极圈内的囚犯停下凿岩机，要求莫斯科派人来听他们申诉。在农庄、保密工厂和矿井里，一封信能走多远？',
-  voices:'农户、医生、囚犯与工人的证言',credit:'data/turn/903.html#s11'},
+  voices:'农户、医生、囚犯与工人的证言',credit:'data/turn/903.html#s4'},
  {photo:'v6/47',alt:'1959 年，莫斯科住宅工地',years:'1953 — 1964',
   description:'一名军官的遗孀要为丈夫讨回名誉，一个农户得重新计算菜地的税。莫斯科承认往日犯了错，哪些事能在一家人有生之年改过来？',
   voices:'申诉人与工人的回忆',credit:'volume-6.html#photo/v6-plate-47'},
@@ -954,7 +954,7 @@ function turnGuide(part){
 function turnFront(){
  const groups=turnCatalogue()
  const item=groups.find(g=>g.part===9)||groups.find(g=>turnGuide(g.part))
- return item?'<a class="moreLink turnFront" href="'+turnGuide(item.part)+'">档案长篇 · '+turnLabel(item.entries[0])+'　'+esc(item.set)+' '+icon('open',15)+'</a>':''
+ return '<div class="turnFront"><a href="'+turnRoot+'index.html">档案长篇 '+icon('open',15)+'</a>'+(item?'<a href="'+turnGuide(item.part)+'">'+turnLabel(item.entries[0])+' · '+esc(item.set)+'</a>':'')+'</div>'
 }
 function turnReading({entries}){
  const start=entries[0]
@@ -993,7 +993,7 @@ function turnShelf(groups){
  const options=join(groups,g=>'<option value="'+g.part+'"'+(g===active?' selected':'')+'>'+turnLabel(g.entries[0])+'　'+esc(g.set)+'</option>')
  const years=turnMeta(groups[0])?.years.split(' — ').pop()
  const count=groups.reduce((s,g)=>s+g.entries.length,0),surveys=groups.reduce((s,g)=>s+g.entries.filter(b=>turnNo(b)==null).length,0)
- return '<section class="wrap turnShelf" data-issue="'+active.part+'" aria-labelledby="turnHeading"><header><h2 id="turnHeading">档案长篇</h2><span>'+(years?'1927 — '+years+'　':'')+numeral[groups.length]+'辑 · '+(count-surveys)+' 篇'+(surveys?' · '+surveys+' 篇通读':'')+'</span></header>'+
+ return '<section class="wrap turnShelf" data-issue="'+active.part+'" aria-labelledby="turnHeading"><header><h2 id="turnHeading"><a href="data/turn/index.html">档案长篇 '+icon('open',22)+'</a></h2><span>'+(years?'1927 — '+years+'　':'')+numeral[groups.length]+'辑 · '+(count-surveys)+' 篇'+(surveys?' · '+surveys+' 篇通读':'')+'</span></header>'+
  '<div class="turnLayout"><div class="turnMenu" role="group" aria-label="切换辑次">'+menu+'</div><label class="turnSelect"><span>换辑</span><select aria-controls="turnPreview">'+options+'</select>'+icon('down',17)+'</label>'+
  '<div id="turnPreview" aria-live="polite" aria-atomic="true">'+turnPreview(active)+'</div></div></section>'
 }
@@ -1018,7 +1018,7 @@ function turnLater(groups){
 }
 function longRead(ch){
  const groups=turnCatalogue()
- if(!groups.length)return ch?'':'<nav class="wrap turnIn"><a href="'+turnRoot+'archive.html">档案长篇 · 史料与目录 '+icon('open',16)+'</a></nav>'
+ if(!groups.length)return ch?'':'<nav class="wrap turnIn"><a href="'+turnRoot+'index.html">档案长篇 · 史料与目录 '+icon('open',16)+'</a></nav>'
  if(ch){
   const matches=[]
   for(const {entries} of groups)for(const b of entries)if(b.chapters?.includes(ch))matches.push(b)
@@ -1033,15 +1033,18 @@ function longRead(ch){
   })+'</nav>'
  }
  if(current.no>=5)return turnShelf(groups)
- return join(groups.filter(g=>g.part<=9),group=>{
+ const issues=groups.filter(g=>g.part<=9)
+ if(!issues.length)return turnShelf(groups)
+ const card=group=>{
   const {entries,set,part}=group
   const {link,action,guide,testimony,sources,credit,cover,description}=turnCoverInfo(group)
   const label=turnLabel(entries[0]),summary=entries.some(b=>turnNo(b)==null)?'本辑五篇与通读':'本辑五篇'
   return '<section class="wrap turnHome">'+cover+'<div><small>档案长篇　/　'+label+'</small><h2><a href="'+link+'">'+esc(set)+'</a></h2><p>'+description+'</p>'+
    '<div><a href="'+link+'">'+action+'　→</a>'+(part>=8?guide:'')+'<details><summary aria-label="'+label+' · '+esc(set)+' · '+summary+'">'+summary+'</summary>'+
    join(entries,b=>'<a href="'+turnRoot+b.i+'.html"><small>'+turnNumber(b)+'</small>'+esc(b.title)+'</a>')+
-   (part===7?guide:'')+testimony+sources+credit+'</details></div></div></section>'+(part===9?turnLater(groups):'')
- })
+   (part===7?guide:'')+testimony+sources+credit+'</details></div></div></section>'
+ }
+ return '<div class="wrap volumeLink"><a href="data/turn/index.html">档案长篇 '+icon('open',21)+'</a><a href="data/turn/index.html#paths">专题选读 '+icon('next',16)+'</a></div>'+card(issues[0])+'<details class="olderIssues"><summary class="wrap">在本页翻阅其他各辑</summary>'+turnLater(groups)+join(issues.slice(1),card)+'</details>'
 }
 function home(){
   return (extended?volumeHero(last):`<section class="hero">
@@ -1263,7 +1266,7 @@ function show(name){
  case 'sections':dossierJump();break
  case 'typeset':typePanel();break
  case 'searchAll':show('search');$('[data-scope=all]',panel).click();break
- case 'menu':showPanel('探索',`<nav>${headNav(activePage)}<a href="people.html">人物传记</a><a href="#society">人间苏联</a></nav><button data-action="intro">卷首导言</button><button data-action="saved">我的收藏</button><button data-action="music">唱片机</button>`,'menuPanel');break
+ case 'menu':showPanel('探索',`<nav><a href="data/turn/index.html">档案长篇 · 独立卷</a>${headNav(activePage)}<a href="people.html">人物传记</a><a href="#society">人间苏联</a></nav><button data-action="intro">卷首导言</button><button data-action="saved">我的收藏</button><button data-action="music">唱片机</button>`,'menuPanel');break
  case 'search':
    searchTerm=''
    showPanel('搜索',`<div class="filters scope"><button data-scope="local" aria-pressed="true">本卷全文</button><button data-scope="all" aria-pressed="false">七卷索引</button></div><label class="query">${icon('search')}<input aria-label="输入关键词" placeholder="搜索人物、事件、章节或俄文原句" type="search"></label><div id="results"></div>`);results(name);$('input',panel).focus();break

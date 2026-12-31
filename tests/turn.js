@@ -58,12 +58,38 @@
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.classList.contains('tocLink')){
     e.preventDefault()
-    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
   })
  }
  const posts=Array.from(document.querySelectorAll('article section[id^="s"]:not(#series)'))
  posts.forEach(s=>Array.from(s.querySelectorAll(':scope > p')).forEach((p,j)=>p.id=s.id+'p'+(j+1)))
+ // Use stable article IDs, not the essay number printed in the table of contents.
+ for(const s of posts){
+  const tag=s.querySelector(':scope > small')
+  if(!tag)continue
+  const id='turn-mark-'+document.body.dataset.story+'-'+s.id
+  const button=document.createElement('button')
+  tag.className='sectionNumber'
+  button.className='sectionMark'
+  button.title='在档案卷目录的「书签」中查看'
+  function update(){
+   const on=!!safeRead(id)
+   button.setAttribute('aria-pressed',String(on))
+   button.setAttribute('aria-label',(on?'移除书签　':'添加书签　')+s.querySelector('h2').textContent)
+   button.innerHTML='<svg aria-hidden="true" width="15" height="18" fill="none" viewBox="0 0 16 18"><path d="M2 1h12v15l-6-4-6 4z" stroke="currentColor" stroke-width="1.5"/></svg>'+(on?'已收藏':'书签')
+  }
+  button.addEventListener('click',()=>{
+   try{
+    if(safeRead(id))localStorage.removeItem(id)
+    else localStorage.setItem(id,'1')
+    update()
+   }catch{button.textContent='无法保存'}
+  })
+  tag.append(button)
+  update()
+  window.addEventListener('pageshow',update)
+ }
  const point=safeRead(key)
  if(point&&/^s\d+p\d+$/.test(point)&&document.getElementById(point)){
   const restore=()=>{if(location.hash==='#resume')location.replace('#'+point)}

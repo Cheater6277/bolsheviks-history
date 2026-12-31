@@ -26,7 +26,7 @@ small,.title strong{color:var(--red);font-weight:650}
 .title p span{white-space:nowrap}
 .title p span+span:before{content:"·";margin-right:.85em}
 h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20px 0}
-.title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
+.title>a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
 #continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
 figure img{display:block;width:100%}
 body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
@@ -43,6 +43,12 @@ i{font:italic 17px/1.45 Georgia;color:var(--red)}
 section,.lead{font:var(--font)/1.94 var(--serif);text-align:justify}
 section{margin-top:3.3em}
 section small{display:block}
+section>.sectionNumber{display:flex;align-items:center;justify-content:space-between}
+.sectionMark{display:flex;align-items:center;gap:5px;font:14px var(--sans);min-height:44px;color:var(--dim);padding:6px 0 6px 8px}
+.sectionMark[aria-pressed=true]{color:var(--red)}
+.sectionMark[aria-pressed=true] svg{fill:currentColor}
+.title small a:hover{text-decoration:underline;text-underline-offset:4px}
+@media print{.sectionMark{display:none}}
 section h2{font-size:1.53em;line-height:1.45;margin:.3em 0 .9em;text-align:left}
 section p,.lead p{margin:1.08em 0}
 .lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
@@ -118,7 +124,7 @@ body:has(dialog[open]){overflow:hidden}
  .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
  .title .line span{display:none}
  h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
- .title a{margin-top:18px}
+ .title>a{margin-top:18px}
  .hero img{height:auto;max-height:56vw}
  .title p{font-size:13px}
  .bar{font-size:13px}
@@ -142,9 +148,9 @@ h1{line-break:strict}
 @media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}</style></head><body id="top" data-story="10">
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-3.html#chapter/19">主线 · 第19章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
-<main><div class="front"><div class="title"><small>档案长篇 · 第二辑　/　集体化、饥荒与新工人阶级</small><h1>从纺织厂的罢工到工会改组，谁代表工人</h1><p><strong>第 10 篇</strong><span>1931—1933</span><span>17,925 字</span><span>约 60 分钟</span></p>
+<main><div class="front"><div class="title"><small><a href="index.html#issue2">档案长篇 · 第二辑 ↖</a>　/　集体化、饥荒与新工人阶级</small><h1>从纺织厂的罢工到工会改组，谁代表工人</h1><p><strong>第 10 篇</strong><span>1931—1933</span><span>17,925 字</span><span>约 60 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v3/archive/weaver.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v3/archive/weaver.webp" alt="格鲁吉亚丝织厂的女工库纳什维利"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Стахановка_Кунашвили._Шелкоткацкая_фабрика_(cropped).jpg">格鲁吉亚丝织厂的女工库纳什维利　<span class="plateDate">1930 年代 ↗</span></a></figcaption></figure></div>
-<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="#s1"><i>01</i>五年计划结束时的两种工人统计</a><a href="#s2"><i>02</i>红色普梯洛夫工厂的来信</a><a href="#s3"><i>03</i>同一部机床的两班人</a><a href="#s4"><i>04</i>定量供应怎样划分工人和家属</a><a href="#s5"><i>05</i>从维丘加寄到军营的四封信</a><a href="#s6"><i>06</i>从沙戈夫厂到红色工会国际厂</a><a href="#s7"><i>07</i>四月十日，寻找尤尔金</a><a href="#s8"><i>08</i>卡冈诺维奇在厂门的两边</a><a href="#s9"><i>09</i>无故缺勤一天，住房和饭票怎么办</a><a href="#s10"><i>10</i>十二月二十八日的接管期限</a><a href="#s11"><i>11</i>医务室写下疟疾，工厂委员会收到另一种诊断</a><a href="#s12"><i>12</i>一九三三年，劳动人民委员部并入工会</a><a href="#s13"><i>13</i>列宁在新经济政策初年预见的冲突</a><a href="#s14"><i>14</i>争执结束以后，推举出来的人还能做什么</a><a href="#bibliography">资料与注释　30</a><a href="#series">本辑五篇</a><a href="archive.html#voices">家书、申诉与回忆</a><a href="archive.html#set2">史料索引 ↗</a></details></aside>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue2">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>五年计划结束时的两种工人统计</a><a href="#s2"><i>02</i>红色普梯洛夫工厂的来信</a><a href="#s3"><i>03</i>同一部机床的两班人</a><a href="#s4"><i>04</i>定量供应怎样划分工人和家属</a><a href="#s5"><i>05</i>从维丘加寄到军营的四封信</a><a href="#s6"><i>06</i>从沙戈夫厂到红色工会国际厂</a><a href="#s7"><i>07</i>四月十日，寻找尤尔金</a><a href="#s8"><i>08</i>卡冈诺维奇在厂门的两边</a><a href="#s9"><i>09</i>无故缺勤一天，住房和饭票怎么办</a><a href="#s10"><i>10</i>十二月二十八日的接管期限</a><a href="#s11"><i>11</i>医务室写下疟疾，工厂委员会收到另一种诊断</a><a href="#s12"><i>12</i>一九三三年，劳动人民委员部并入工会</a><a href="#s13"><i>13</i>列宁在新经济政策初年预见的冲突</a><a href="#s14"><i>14</i>争执结束以后，推举出来的人还能做什么</a><a href="#bibliography">资料与注释　30</a><a href="#series">本辑五篇</a><a href="archive.html#voices">家书、申诉与回忆</a><a href="archive.html#set2">史料索引 ↗</a></details></aside>
 <article id="start"><nav class="turn"><a href="9.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="11.html">下一篇 →</a></nav><div class="lead"><p>一九三三年春，巴雷什区列宁呢绒厂的女工杰维亚特金娜出院后向人求助。她有二十年工龄，是厂里党组织的领导成员。她和孩子都因饥饿浮肿。二月份应发的口粮有一部分拖到三月才发，家属的供应时有时无。关于她的消息从厂区传到莫斯科，最后出现在国家政治保卫总局秘密政治处四月五日的一份报告里。摘报保留了她求助时的绝望，没说她后来领到多少粮。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><p>当时苏联能拿出来说明工人阶级地位的数字十分惊人。大工业的工人和职员在四年间增加了一倍有余。仅斯大林格勒拖拉机厂，就有过共青团中央动员七千名青年的记录。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup>掌管生产和分配的机关中，工人出身的人担任了从前很难想象的职务。恰在这时候，一位做工比苏维埃政权存在还久的党员，已经很难凭自己的资历替家属取得按期发粮的保证。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p><p>有必要给“工人当家”一个能够在厂里核实的含义。工人发现一项决定将使家属断炊，能否把同伴召集起来，推举他们自己信得过的人，摊开供应账，请决定者说明别的办法为什么行不通？交涉失败后，工人能否换掉代表，保留自己的组织，等下次再提？只有跟着一场真正的争执从开头走到散会以后，才有可能辨认出哪些权力随工业增长，哪些权力在增长中消失。</p></div><section id="s1"><small>01　/　14　　 约 4 分钟</small><h2>五年计划结束时的两种工人统计</h2><p>苏联一张比较各国劳动者构成的统计表，把一九二八年大工业里的工人和职员列为三百零九万六千人，到一九三二年达到六百四十八万一千人。这个增加量超过了第一个年份的全部人数。在表内整个国民经济的工人和职员中，大工业所占比例却只从百分之二十六点七上升到百分之二十八点二。分母也在剧烈增长，从一千一百五十九万九千人升到二千二百九十四万二千人。建筑业、运输通信业、农林部门同样要招工，建设一个大工厂，远在厂墙之外也要改变许多人的职业。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
 <p>这种统计有两个容易误读的地方。表中包括职员，账房里替工人计算工资的人，和去窗口领钱的车工都可能记在大工业栏下。两个年份的人数差也没有告诉人事科一共办过多少次招收。甲工人离开工地，乙工人顶上，同一个名额就有两个人经历过工业劳动。在一个流动频繁的社会里，尝过做工滋味的家庭，可以远比一个时点上领取工资的人数所显示的多。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
 <p>财政人民委员部一九三二年度的预算执行说明换了一个问法。它在重工业部分单列相对稳定的骨干工人，报告一年间增加十七万人，比上一年增长百分之十一点五。拖拉机、煤炭、黑色和有色冶金以及耐火材料这些部门增长都在平均数以上。前一张表里四年间增加的三百多万人同这一年增加的十七万，时间、行业和人员口径都不同。财务干部还专门提到工程技术人员和职员，他们是工资基金的另一笔负担。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
@@ -259,7 +265,7 @@ h1{line-break:strict}
 <a class="next" href="11.html"><small>进入第三辑　/　1933—1937 →</small><b>第二个五年计划，钢厂怎样才能养活一座城</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set2">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-30262">国家政治保卫总局关于中伏尔加企业粮食困难的特别报告，1933年4月5日 ↗</a><p>《苏联的饥荒》第二卷505—506页，截至4月2日。杰维亚特金娜等人的处境与厂医的诊断经警察转述。就诊按人次，不推作全行业比例。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://istmat.org/files/uploads/59743/vestnik_kommunisticheskoy_akademii._1931._no_7.pdf#page=46">瓦因茨魏格《斯大林格勒拖拉机厂的教训》，1931年6月27日 ↗</a><p>《共产主义学院通报》1931年第7期，参见扫描件第46至55页。讲到压缩空气、青年工人流失、各类计件及四五月产量。对工人动机的讽刺是报告者的评价。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://istmat.org/files/uploads/22518/sssr_i_kap_strany_rabochiy_klass.pdf#page=1">苏联统计汇编《工人阶级》章，苏联部分 ↗</a><p>印本112页首表，按工人和职员人数计算国民经济各部门构成。大工业包含职员，非纯产业工人序列。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-8149">财政人民委员部关于1932年国家预算执行的说明摘录 ↗</a><p>核重工业一节“劳动”“成本”两段，кадровые рабочие 译作骨干工人。该段没有按工龄进一步分组。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.marxists.org/archive/marx/works/1867-c1/ch23.htm">马克思《资本论》第一卷，简单再生产 ↗</a><p>英文版第二十三章。借用劳动力日常更新问题，不据此预判苏联所有制性质。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://djvu.online/file/xjAuLvDrpjs1R">米哈伊尔·沃多拉金回忆斯大林格勒拖拉机厂建设，收入《工业往事》，1973年 ↗</a><p>俄文文集，第59至63页，作者曾任建厂机构人事部门副职。工人公开信为回忆录节引，四月会议及五月安排与正式命令对读，人员进出统计不能认作同一批工人的去留比例。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://istmat.org/node/51742">苏联最高国民经济委员会关于斯大林格勒拖拉机厂的命令，1931年5月6日获政治局批准 ↗</a><p>政治局第37号会议记录第45/2项附件5。交接日重叠，保留第二十一项各档日产下限，不能直接当月产实绩。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.marxists.org/russkij/stalin/t13/t13_13.htm">斯大林《新环境和经济建设的新任务》，1931年6月23日 ↗</a><p>俄文《著作》第十三卷，经济工作人员会议演说，第二至四部分。说明领导层对工资、间断工作制及技术人员的主张。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://strana-oz.ru/2007/5/chernyy-na-krasnom-kak-ya-prozhil-44-goda-v-sovetskom-soyuze">罗伯特·罗宾逊《红色背景上的黑人》回忆录俄译节本，2007年 ↗</a><p>《祖国纪事》第5期，“莫斯科”段开头回顾在斯大林格勒续约、墙报和产量公示。合同工的个人见闻，不能据以推算全厂待遇。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://iriran.ru/sites/default/files/2024-03/ZaFasadomIzobiliya_Osokina_1999.pdf#page=245">叶莲娜·奥索金娜《斯大林式丰裕的背后》，1999年 ↗</a><p>见附表1931年供应定量及注。工人、职员及家属分列，个别职业另有特供，均非实际消费量。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://istmat.org/node/25222">白俄罗斯军区政治部致红军政治部关于鲍里索夫事件后情绪的报告，1932年4月19日 ↗</a><p>《苏联的饥荒》第一卷下册第146—149页。俄罗斯国家军事档案馆第9全宗第36目录第409卷第2—6叶。所用材料在“寄到军营里的信”一节。巴拉绍夫兄弟等来信为政治部门摘抄，现场人数和伤亡消息未经核对。库库什金答话为指导员谈话转录。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/25113">伊万诺沃工业州党委书记诺索夫关于四地罢工的报告，不早于1932年4月20日 ↗</a><p>伊万诺沃州国家档案馆第П-327全宗第4目录第514卷第18—27叶。根据中央内部信为报告定年。参加者约数与工厂总人数有别，诺金厂二月缺额按配给份数统计。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://cornellpress.cornell.edu/book/9780801439834/">罗斯曼《斯大林统治下的一场工人罢工，1932年4月的维丘加起事》，2002年 ↗</a><p>载琳恩·维奥拉主编《与斯大林主义抗争》第44—83页。链接为出版社书目。逐日细节参用下一条的研究转述，同军区报告及审讯摘录互校。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://libcom.org/article/vichuga-uprising-1932">迈克·哈曼《1932年的维丘加起事》，2007年 ↗</a><p>对罗斯曼研究的英文转述，参看三月底停工、四月初逐班交接、十一日推举起草人及十二日会议。人数和死伤按估计处理。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://doi.org/10.4159/9780674042902">杰弗里·罗斯曼《斯大林时期的工人反抗，车间里的阶级与革命》，2005年 ↗</a><p>哈佛大学出版社。伊万诺沃工业州工人抗争研究，参照不同工种、性别和组织经历。全州罢工规模与单一广场当时在场数不可互换。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://istmat.org/node/62243">国家政治保卫总局经济管理局致卡冈诺维奇关于维丘加事件侦查结果的第40408号报告，1932年7月13日 ↗</a><p>《绝密，卢比扬卡向斯大林报告国内局势》所收第2全宗第10目录第20卷第530—532叶核证抄件。尤尔金的话出自审讯，追究责任人数有特定办案范围，不等同全部拘捕人数。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://istprof.cc/1870.html">М. Л.《维丘加骚乱及其后果》，工会史资料站 ↗</a><p>俄文地方叙事，核对厂名、民警局冲突、宵禁和复工会议。与罗斯曼的英文转述有共同材料，不能算两名独立证人。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://books.google.com/books/about/%D0%A5%D0%BE%D0%B7%D1%8F%D0%B8%D0%BD.html?hl=ru&amp;id=TZn6SAAACAAJ">奥列格·赫列夫纽克《主宰，斯大林与斯大林独裁的确立》，2010年 ↗</a><p>俄罗斯政治百科出版社，参看“跃进政策的失败”一节注21—25附近。斯大林批注、阿库洛夫附言与十四日州里决定均据作者转述。链接为俄文书目。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://namednibook.ru/vichugskiy-bunt.html">《往年纪事》1932年卷的维丘加条目 ↗</a><p>俄文通史条目，只参照十二、十三日到访和恢复配给等措施。其面包数字与军区来信所载面粉口径有别。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://istmat.org/node/30859">党中央组织指导部关于维丘加与伊万诺沃纺织企业工人情绪的材料，1933年2月14日 ↗</a><p>俄罗斯国家经济档案馆第8043全宗第11目录第73卷第164—165叶。报告追述一月交涉，所记再度罢工的警告不能当作实际停工记录。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://lawrussia.ru/texts/legal_346/doc346a242x688.htm">苏联中央执行委员会、人民委员会关于无正当理由旷工的决定，1932年11月15日 ↗</a><p>《苏联法令汇编》1932年第78期475条，核原判定条件和第一条，不把所有停工自动归到这项法令下。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://istmat.org/node/58456">劳动人民委员部第二〇六号执行指示，1932年11月26日 ↗</a><p>政治局12月19日批准。第1至10项依次说明认定、收回证件、搬迁、申诉和再就业。标题所据法令日期与转录首行有异，按法令本身。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-36861">关于旷工解雇决定第二条的补充，1933年6月27日 ↗</a><p>查俄文对住房建筑合作社房源的限定，仅及合同划给企业直接安置的部分。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58482">关于扩大厂方供应权限和改进凭票供应的实施措施，1932年12月19日 ↗</a><p>政治局第127号记录附件15。十二月四日决定的落实办法。接管对于不同类别企业的适用范围有别，不能据此断言所有合作社都已转交。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-37608">《消息报》二三月未刊来信综述，1932年 ↗</a><p>重读新切尔卡斯克区古谢夫的信。关于离村做工的说法不代表全国，参看第八篇第一节。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58938">关于劳动人民委员部和全苏工会中央理事会合并，政治局1933年6月20日批准 ↗</a><p>政治局第140号记录附件8。核俄文两条决议。批准日与后续转交日期分开。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://istmat.org/node/37340">政府和工会中央理事会关于合并程序的决定，1933年9月10日 ↗</a><p>《苏联法令汇编》1933年第57期333条。重点对读保险、劳动监察、合同登记与提出计划意见的不同权限。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.marxists.org/archive/lenin/works/1921/dec/30.htm">列宁《新经济政策条件下工会的作用和任务》，1921年末至1922年初 ↗</a><p>按英文转录有关经济核算、国营企业利益冲突与罢工的段落转述。比较两个时期的难题，不能据此断定维丘加参与者读过提纲。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prstate.htm">黑格尔《法哲学原理》第260节 ↗</a><p>据英译讨论具体自由、特殊利益和普遍目的。对工人代表权的检验为本文引申。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/lacan/">《斯坦福哲学百科全书》拉康条 ↗</a><p>参考象征秩序、语言与主体部分。说话位置的分析属于历史解释，不是对当事人作心理诊断。</p></li></ol></section>
 <section id="series"><small>第二辑　/　1931—1933</small><h2>集体化、饥荒与新工人阶级</h2><a href="6.html"><i>06</i><span>农户入庄以后，1931—1933</span></a><a href="7.html"><i>07</i><span>哈萨克草原的饥荒，1928—1933</span></a><a href="8.html"><i>08</i><span>乌克兰与北高加索的饥荒，1932—1933</span></a><a href="9.html"><i>09</i><span>从农家到高炉，谁建造了马格尼托哥尔斯克</span></a><a href="10.html" aria-current="page"><i>10</i><span>从纺织厂的罢工到工会改组，谁代表工人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="9.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="11.html">下一篇 →</a></nav></article></div></main>
-<footer><a href="../../volume-3.html#chapter/19">回到第19章</a><a href="#top">页首 ↑</a></footer>
+<footer><a href="../../volume-3.html#chapter/19">回到第19章</a><a href="index.html#issue2">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
@@ -321,12 +327,38 @@ h1{line-break:strict}
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.classList.contains('tocLink')){
     e.preventDefault()
-    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
   })
  }
  const posts=Array.from(document.querySelectorAll('article section[id^="s"]:not(#series)'))
  posts.forEach(s=>Array.from(s.querySelectorAll(':scope > p')).forEach((p,j)=>p.id=s.id+'p'+(j+1)))
+ // Use stable article IDs, not the essay number printed in the table of contents.
+ for(const s of posts){
+  const tag=s.querySelector(':scope > small')
+  if(!tag)continue
+  const id='turn-mark-'+document.body.dataset.story+'-'+s.id
+  const button=document.createElement('button')
+  tag.className='sectionNumber'
+  button.className='sectionMark'
+  button.title='在档案卷目录的「书签」中查看'
+  function update(){
+   const on=!!safeRead(id)
+   button.setAttribute('aria-pressed',String(on))
+   button.setAttribute('aria-label',(on?'移除书签　':'添加书签　')+s.querySelector('h2').textContent)
+   button.innerHTML='<svg aria-hidden="true" width="15" height="18" fill="none" viewBox="0 0 16 18"><path d="M2 1h12v15l-6-4-6 4z" stroke="currentColor" stroke-width="1.5"/></svg>'+(on?'已收藏':'书签')
+  }
+  button.addEventListener('click',()=>{
+   try{
+    if(safeRead(id))localStorage.removeItem(id)
+    else localStorage.setItem(id,'1')
+    update()
+   }catch{button.textContent='无法保存'}
+  })
+  tag.append(button)
+  update()
+  window.addEventListener('pageshow',update)
+ }
  const point=safeRead(key)
  if(point&&/^s\d+p\d+$/.test(point)&&document.getElementById(point)){
   const restore=()=>{if(location.hash==='#resume')location.replace('#'+point)}

@@ -4,6 +4,14 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
+## 档案长篇独立卷
+
+[翻开档案卷](https://cheater6277.github.io/bolsheviks-history/data/turn/index.html)　·　[沿五条线索选读](https://cheater6277.github.io/bolsheviks-history/data/turn/index.html#paths)　·　[检索史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)　·　[七卷主线引注与补订记录](notes/main-sources.md)
+
+从 1927 年到 1991 年，十三辑共 45 篇长文、5 篇通读。封面照片支持左右滑动、方向键翻页和放大查看出处。正文每节可留书签，回到卷首页可接上次停下的段落。阅读进度和书签保存在当前浏览器。解压后可以从 `data/turn/index.html` 打开，关闭脚本仍能逐辑查找正文。
+
+卷首页由 `tests/turn-volume.cjs` 与同名样式、脚本生成。执行 `npm run index` 更新全站，`npm run test:archive` 测试浏览和篇内跳转，`npm run audit:main` 刷新七卷引注报告。若增改标题，可在已装有 `fonttools[woff]` 的环境用 `python tests/turn-font.py` 更新本地标题字库，之后再运行一次 `npm run index`。常规构建不依赖 Python。
+
 ## 档案长篇第九辑《斯大林的最后几年》
 
 [从第九辑导读开始](https://cheater6277.github.io/bolsheviks-history/data/turn/guide9.html)　·　[家庭](https://cheater6277.github.io/bolsheviks-history/data/turn/guide9.html#home)　·　[组织者](https://cheater6277.github.io/bolsheviks-history/data/turn/guide9.html#voice)　·　[国家](https://cheater6277.github.io/bolsheviks-history/data/turn/guide9.html#border)　·　[证言](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#voices9)

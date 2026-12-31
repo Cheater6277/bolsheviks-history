@@ -124,7 +124,7 @@ li h3{text-wrap:balance}
 }`:''}
 @media print{section[hidden]{display:block}nav{display:none}}
 </style></head><body id="top">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-${volume}.html#chapter/${chapter}">主线 · 第${chapter}章</a><a href="${archive}">史料</a></div></header>
+<header><div><a class="logo" href="index.html"><b>★</b> 档案长篇</a><a href="../../volume-${volume}.html#chapter/${chapter}">主线 · 第${chapter}章</a><a href="${archive}">史料</a></div></header>
 <main>${jump}<div class="front"><div><small>${h(series)}导读　 /　${h(years)}</small><h1>${h(title)}</h1>
 ${intro.map(p=>'<p>'+h(p)+'</p>').join('\n')}</div>${hero}</div>
 <nav aria-label="选择阅读线索">${choices}</nav>${panes}

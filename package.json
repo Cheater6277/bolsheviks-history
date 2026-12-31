@@ -8,6 +8,8 @@
     "test:ui": "node tests/browser.cjs && node tests/browser.cjs --second && node tests/browser.cjs --third && node tests/browser.cjs --fourth",
     "index": "node tests/build-index.cjs && node tests/build-offline.cjs",
     "test:turn": "node tests/turn.cjs",
+    "test:archive": "node tests/turn-volume.test.cjs",
+    "audit:main": "node tests/main-sources.cjs",
     "test:cache": "node tests/cache.cjs",
     "test:load": "node tests/mobile-load.cjs",
     "test:performance": "node tests/performance.cjs && node tests/performance.cjs --3g",

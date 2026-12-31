@@ -64,6 +64,19 @@ async function check(browser,base,width,server){
  const longPage=await context.newPage()
  longPage.setDefaultTimeout(10000)
  longPage.on('pageerror',e=>errors.push(e.message))
+ await longPage.goto(base+'data/turn/index.html')
+ await longPage.waitForSelector('#modes')
+ for(let i=0;i<6;i++){
+  await longPage.locator('#print').evaluate(m=>m.decode())
+  await longPage.click('#next')
+ }
+ await longPage.tap('[data-view="paths"]')
+ await longPage.locator('.track summary').first().tap()
+ await longPage.tap('#paths a[href="6.html#s5"]')
+ await longPage.waitForSelector('#s5 .sectionMark')
+ await longPage.tap('#s5 .sectionMark')
+ await longPage.goto(base+'data/turn/index.html#marks')
+ await longPage.waitForSelector('#marks a[href="6.html#s5"]')
  const ninth=[901,902,903,904,905],surveys=[41,42,43,44,45]
  for(const part of [...Array.from({length:40},(_,i)=>i+1),...ninth,...surveys,'archive']){
   const doc=await longPage.goto(base+'data/turn/'+part+'.html')

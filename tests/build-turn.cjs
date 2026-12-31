@@ -185,6 +185,7 @@ module.exports=function build(generate){
  }
  const index=stories.map(b=>({i:b.i,part:group(b.i)+1,no:ordinal(b.i),set:sets[group(b.i)],chapters:Object.keys(parts).filter(ch=>parts[ch].includes(b.i)).map(Number),title:b.title,date:b.date,count:b.words,topics:b.sections.map(s=>s.name)}))
  generate('data/turn-index.js','window.TURN_BOOK='+JSON.stringify(index)+'\n')
+ require('./turn-volume.cjs')(generate,{photos,images,index,h,issue,sets,periods})
  const passages=require('./turn-guide.cjs')(generate,stories,css,photo,h)
  for(const b of stories){
   const {title,i,words,sections,notes,lead,date,back}=b
@@ -218,14 +219,14 @@ module.exports=function build(generate){
 <style>${css}${guided?read('tests/turn-path.css'):''}</style></head><body id="top" data-story="${i}">
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="${path(back)}">主线 · 第${back}章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
-<main><div class="front"><div class="title"><small>档案长篇 · ${issue(part)}　/　${name}</small><h1>${heading}</h1><p>${summary}</p>
+<main><div class="front"><div class="title"><small><a href="index.html#issue${part+1}">档案长篇 · ${issue(part)} ↖</a>　/　${name}</small><h1>${heading}</h1><p>${summary}</p>
 <a href="#start" id="continue">开始阅读 ↓</a>${guided?'<a href="guide'+(part+1)+'.html">导读与选篇 ↗</a>':'<a href="#series">浏览五篇</a>'}</div>${photo(image[0])}</div>
-<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary>${guideLink}${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">${collection}</a>${witnessLink(part)}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue${part+1}">档案卷 · 全卷目录 ↗</a>${guideLink}${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">${collection}</a>${witnessLink(part)}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
 <article id="start">${nav}<div class="lead">${lead}</div>${prose}
 <a class="next" href="${forward}"><small>${next?(group(next.i)!==part?'进入'+issue(group(next.i)):'下一篇')+'　/　'+next.date:'接读　/　第七卷第'+resume.id+'章'} →</small><b>${forwardText}</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set${part+1}">按人物、机构或文献检索全辑 →</a><ol>${refs}</ol></section>
 <section id="series"><small>${issue(part)}　/　${periods[part]}</small><h2>${name}</h2>${book}${sets.map((s,k)=>k===part?'':'<a href="'+firstIn[k]+'.html#series">'+issue(k)+'　'+h(s)+' →</a>').join('')}</section>${nav}</article></div></main>
-<footer><a href="${path(back)}">回到第${back}章</a><a href="#top">页首 ↑</a></footer>
+<footer><a href="${path(back)}">回到第${back}章</a><a href="index.html#issue${part+1}">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>${js}</script></body></html>\n`)
  }

@@ -209,7 +209,7 @@ header .logo{display:flex;align-items:center;margin-right:auto;gap:6px}
  header a[data-short]::after{content:attr(data-short);font-size:clamp(12px,3.8vw,14px)}
 }
 </style></head><body id="top">
-<header><div><a class="logo" href="../../index.html" aria-label="布尔什维克首页"><b>★</b><span> 布尔什维克</span></a>${links}</div></header>
+<header><div><a class="logo" href="index.html" aria-label="档案长篇卷首"><b>★</b><span> 档案长篇</span></a>${links}</div></header>
 <main><small id="period">${range}　 /　 档案长篇</small><h1>${heading}</h1>
 <p>按链接合并为 ${list.length} 条，其中 ${local.length} 条来自苏俄历史原始文献库。点击题名查阅外站材料，点击节名回到用过这份材料的正文。书目信息可离线查看。</p>
 <form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份或档号" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">${issue(sets.length-1).slice(1)} · 全部文章</option>${series}${readings}${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
