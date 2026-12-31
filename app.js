@@ -109,7 +109,10 @@ const turnIssues=[
   voices:'官兵、居民与归乡者的证言',credit:'volume-4.html#photo/v4-kursk'},
  {photo:'v4/archive/berlin',alt:'1945 年 5 月，红军在柏林勃兰登堡门前集会',years:'1944 — 1945',
   description:'坦克上的步兵记得，波兰人把鲜花投向车队。华沙人从废墟中掘出家当，过河却要先让苏联内务部队查验证件。从多瑙河到柏林，苏联怎样把击败德国的力量用在了决定邻国的未来上？',
-  voices:'解放与占领的亲历者',credit:'volume-4.html#photo/v4-berlin'}
+  voices:'解放与占领的亲历者',credit:'volume-4.html#photo/v4-berlin'},
+ {photo:'v5/37',alt:'1945 年 8 月 25 日，莫斯科勒热夫车站迎接复员军人',years:'1945 — 1949',
+  description:'通信兵利莫娃下了复员列车，想躲在门后给母亲一个惊喜。巴什基尔乡下的扎基娅瞒着母亲申请进儿童院，想给家里省下一份口粮。从回家的路走到布拉格的街头和封锁中的柏林，战时许下的承诺，到了和平年代由谁兑现？',
+  voices:'归乡者、建设者与平民的证言',credit:'volume-5.html#photo/v5-plate-37'}
 ]
 const turnPart=b=>Math.ceil(b.i/5)
 const turnLabel=b=>'第'+numeral[turnPart(b)]+'辑'
@@ -125,8 +128,11 @@ function longRead(ch){
  let last
  try{last=books.find(b=>b.i===Number(localStorage.getItem('turn-last')))}catch{}
  const issues=[...new Set(books.map(b=>b.set))].reverse()
- if(current.no>4)return '<nav class="wrap turnSlim" aria-label="档案长篇">'+issues.map(set=>'<a href="'+series+books.find(b=>b.set===set).i+'.html#series">档案长篇　/　'+esc(set)+'　→</a>').join('')+'</nav>'
- return issues.map(set=>{
+ // The postwar volume features the issue that continues its chapters.
+ const featured=issues.filter(set=>current.no<=4||(current.no===5&&turnPart(books.find(b=>b.set===set))===8))
+ const compact=issues.filter(set=>!featured.includes(set))
+ const shelf=compact.length?'<nav class="wrap turnSlim" aria-label="档案长篇">'+compact.map(set=>'<a href="'+series+books.find(b=>b.set===set).i+'.html#series">档案长篇　/　'+esc(set)+'　→</a>').join('')+'</nav>':''
+ return featured.map(set=>{
   const entries=books.filter(b=>b.set===set),start=entries[0],part=turnPart(start)
   const intro=last?.set===set?last:start
   const resume=last===intro
@@ -139,10 +145,10 @@ function longRead(ch){
   const source=credit?'<a href="'+credit+'">封面照片与署名 ↗</a>':''
   return `<section class="wrap turnHome"><a class="turnCover" href="${link}"><img loading="lazy" src="assets/thumbs/480/${photo}.webp" alt="${alt}"><span>${years}</span></a>
    <div><small>档案长篇　/　${turnLabel(start)}</small><h2><a href="${link}">${esc(set)}</a></h2><p>${description}</p>
-   <div><a href="${link}">${action}</a><details><summary aria-label="${turnLabel(start)} · ${esc(set)} · 本辑五篇">本辑五篇</summary>
+   <div><a href="${link}">${action}</a>${part===8?'<a class="turnGuide" href="'+series+'guide8.html">第八辑导读 '+icon('open',15)+'</a>':''}<details><summary aria-label="${turnLabel(start)} · ${esc(set)} · 本辑五篇">本辑五篇</summary>
    ${join(entries,b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>')}
    ${part===7?'<a href="'+series+'guide7.html">第七辑导读 · 三条选读线索 ↗</a>':''}${testimony}<a href="${series}archive.html#set${part}">本辑史料索引 ↗</a>${source}</details></div></div></section>`
- }).join('')
+ }).join('')+shelf
 }
 function home(){
   return (extended?volumeHero(last):`<section class="hero">
@@ -158,6 +164,7 @@ function home(){
         <h2>从第一次世界大战到俄国内战</h2>
         <p>世界革命迟迟未至，布尔什维克如何熬过战争与饥荒？当工人纷纷离厂，以工人名义建立的政权又将依靠谁？</p>
         <div class="heroActions"><a class="primary" href="#chapter/${last||1}">${last?'继续阅读':'开始阅读'}${icon('next',21)}</a><button class="outline" data-action="intro">${icon('book',19)}卷首导言</button></div>
+        ${window.TURN_BOOK?.some(b=>turnPart(b)===8)?'<a class="moreLink" style="min-height:44px;width:fit-content;margin-top:4px" href="data/turn/guide8.html">档案长篇 · 第八辑　胜利以后的生活 '+icon('open',15)+'</a>':''}
       </div>
       <a class="credit" href="#photo/speech" aria-label="查看封面拼贴的原始照片及说明" title="查看封面拼贴的原始照片及说明">${icon('photo',16)}封面原图 · 莫斯科，1920 年 5 月${icon('open',13)}</a>
     </div></section>`) + `

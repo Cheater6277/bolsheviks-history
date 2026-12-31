@@ -583,7 +583,12 @@ const turnKeywords={
  32:'维斯瓦河—奥得河战役 维斯瓦河—奥德河战役 维斯瓦河奥得河战役 维斯瓦河奥德河战役 波兰 华沙起义 国家军 马格努谢夫 桑多梅日 奥斯维辛集中营 比克瑙 科涅夫 舍韦廖夫 谢莱维奇 武尔 上西里西亚 波兹南 库斯特林 解放者与占领者 巴齐克 波美拉尼亚 库亚瓦 波兹南要塞 架桥',
  33:'雅尔塔会议 克里米亚会议 波兰 普鲁什库夫 十六人审判 寇松线 卡廷 斯大林 罗斯福 丘吉尔 联合国 安理会 否决权 利沃夫 迁居 乌克兰 伦巴尔斯基 扎泰 炉头 弗罗茨瓦夫',
  34:'柏林战役 柏林攻坚战 朱可夫 科涅夫 泽洛高地 哈尔贝 库斯特林 国会大厦 涅韦任 兰斯 卡尔斯霍斯特 德国投降 魏德林 德恩贝格 劝降 扩音车',
- 35:'柏林军管 苏占区 德国占领区 占领军 解放者与占领者 弗兰肯施泰因 柏林居民 德国妇女与红军 配给 拆迁赔偿 波茨坦会议 多伊特曼 赫尔塔 清墟妇女 粮卡 清运车 安托尼克 政治权利'
+ 35:'柏林军管 苏占区 德国占领区 占领军 解放者与占领者 弗兰肯施泰因 柏林居民 德国妇女与红军 配给 拆迁赔偿 波茨坦会议 多伊特曼 赫尔塔 清墟妇女 粮卡 清运车 安托尼克 政治权利',
+ 36:'复员法 退伍军人 退役 军人安置 复员列车 伤残军人 残疾人 军属 住房 申诉 就业 女兵 利莫娃 加莉娜 乌拉尔斯克 基涅什马 列宁格勒 利沃夫 卡累利阿 阿尔捷米耶夫',
+ 37:'斯大林格勒重建 战后重建 恢复生产 住房 住宅 公寓 公共住宅 巴甫洛夫楼 拖拉机厂 西蒙诺夫 第四个五年计划 工业 工会 集体合同 货币改革 储蓄 配给制',
+ 38:'战后饥荒 大饥荒 1946年 1947年 干旱 征粮 粮食征集 粮食出口 粮票 粮卡 种子 救济 营养不良 儿童院 配给制 货币改革 索罗卡 乌克兰 基辅 摩尔达维亚 摩尔多瓦 沃罗涅日 科瓦利 扎基娅 伊沙里娜 布拉诺娃 马列耶夫 齐马 黑格尔',
+ 39:'东欧 人民民主 波兰 农民党 匈牙利 小农党 布达佩斯 捷克斯洛伐克 布拉格 二月事件 二月政变 莱萨克 贝奈斯 南斯拉夫 铁托 苏南冲突 共产党情报局 拉伊克',
+ 40:'柏林封锁 柏林危机 柏林空运 空中走廊 糖果轰炸机 梅赛德斯 维尔德 西柏林 分区占领 铁幕 富尔顿 凯南 长电报 诺维科夫 冷战 马歇尔计划 德国货币改革 美苏关系 萨拉托夫 荣誉法庭 反犹 犹太反法西斯委员会 北约 黑格尔 齐泽克 政治主体性'
 }
 function searchOutside(){
  const terms=searchTerm.trim().toLowerCase().split(/\s+/)
@@ -595,7 +600,7 @@ function searchOutside(){
   return terms.every(t=>text.includes(t))
  })
  const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第六辑”“第28篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第八辑”“第38篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')
@@ -877,7 +882,10 @@ const turnIssues=[
   voices:'官兵、居民与归乡者的证言',credit:'volume-4.html#photo/v4-kursk'},
  {photo:'v4/archive/berlin',alt:'1945 年 5 月，红军在柏林勃兰登堡门前集会',years:'1944 — 1945',
   description:'坦克上的步兵记得，波兰人把鲜花投向车队。华沙人从废墟中掘出家当，过河却要先让苏联内务部队查验证件。从多瑙河到柏林，苏联怎样把击败德国的力量用在了决定邻国的未来上？',
-  voices:'解放与占领的亲历者',credit:'volume-4.html#photo/v4-berlin'}
+  voices:'解放与占领的亲历者',credit:'volume-4.html#photo/v4-berlin'},
+ {photo:'v5/37',alt:'1945 年 8 月 25 日，莫斯科勒热夫车站迎接复员军人',years:'1945 — 1949',
+  description:'通信兵利莫娃下了复员列车，想躲在门后给母亲一个惊喜。巴什基尔乡下的扎基娅瞒着母亲申请进儿童院，想给家里省下一份口粮。从回家的路走到布拉格的街头和封锁中的柏林，战时许下的承诺，到了和平年代由谁兑现？',
+  voices:'归乡者、建设者与平民的证言',credit:'volume-5.html#photo/v5-plate-37'}
 ]
 const turnPart=b=>Math.ceil(b.i/5)
 const turnLabel=b=>'第'+numeral[turnPart(b)]+'辑'
@@ -893,8 +901,11 @@ function longRead(ch){
  let last
  try{last=books.find(b=>b.i===Number(localStorage.getItem('turn-last')))}catch{}
  const issues=[...new Set(books.map(b=>b.set))].reverse()
- if(current.no>4)return '<nav class="wrap turnSlim" aria-label="档案长篇">'+issues.map(set=>'<a href="'+series+books.find(b=>b.set===set).i+'.html#series">档案长篇　/　'+esc(set)+'　→</a>').join('')+'</nav>'
- return issues.map(set=>{
+ // The postwar volume features the issue that continues its chapters.
+ const featured=issues.filter(set=>current.no<=4||(current.no===5&&turnPart(books.find(b=>b.set===set))===8))
+ const compact=issues.filter(set=>!featured.includes(set))
+ const shelf=compact.length?'<nav class="wrap turnSlim" aria-label="档案长篇">'+compact.map(set=>'<a href="'+series+books.find(b=>b.set===set).i+'.html#series">档案长篇　/　'+esc(set)+'　→</a>').join('')+'</nav>':''
+ return featured.map(set=>{
   const entries=books.filter(b=>b.set===set),start=entries[0],part=turnPart(start)
   const intro=last?.set===set?last:start
   const resume=last===intro
@@ -907,10 +918,10 @@ function longRead(ch){
   const source=credit?'<a href="'+credit+'">封面照片与署名 ↗</a>':''
   return `<section class="wrap turnHome"><a class="turnCover" href="${link}"><img loading="lazy" src="assets/thumbs/480/${photo}.webp" alt="${alt}"><span>${years}</span></a>
    <div><small>档案长篇　/　${turnLabel(start)}</small><h2><a href="${link}">${esc(set)}</a></h2><p>${description}</p>
-   <div><a href="${link}">${action}</a><details><summary aria-label="${turnLabel(start)} · ${esc(set)} · 本辑五篇">本辑五篇</summary>
+   <div><a href="${link}">${action}</a>${part===8?'<a class="turnGuide" href="'+series+'guide8.html">第八辑导读 '+icon('open',15)+'</a>':''}<details><summary aria-label="${turnLabel(start)} · ${esc(set)} · 本辑五篇">本辑五篇</summary>
    ${join(entries,b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>')}
    ${part===7?'<a href="'+series+'guide7.html">第七辑导读 · 三条选读线索 ↗</a>':''}${testimony}<a href="${series}archive.html#set${part}">本辑史料索引 ↗</a>${source}</details></div></div></section>`
- }).join('')
+ }).join('')+shelf
 }
 function home(){
   return (extended?volumeHero(last):`<section class="hero">
@@ -926,6 +937,7 @@ function home(){
         <h2>从第一次世界大战到俄国内战</h2>
         <p>世界革命迟迟未至，布尔什维克如何熬过战争与饥荒？当工人纷纷离厂，以工人名义建立的政权又将依靠谁？</p>
         <div class="heroActions"><a class="primary" href="#chapter/${last||1}">${last?'继续阅读':'开始阅读'}${icon('next',21)}</a><button class="outline" data-action="intro">${icon('book',19)}卷首导言</button></div>
+        ${window.TURN_BOOK?.some(b=>turnPart(b)===8)?'<a class="moreLink" style="min-height:44px;width:fit-content;margin-top:4px" href="data/turn/guide8.html">档案长篇 · 第八辑　胜利以后的生活 '+icon('open',15)+'</a>':''}
       </div>
       <a class="credit" href="#photo/speech" aria-label="查看封面拼贴的原始照片及说明" title="查看封面拼贴的原始照片及说明">${icon('photo',16)}封面原图 · 莫斯科，1920 年 5 月${icon('open',13)}</a>
     </div></section>`) + `
