@@ -150,7 +150,7 @@
    </div></article><div id="progress"></div>`
  }
  // 每个主线段落最多接一份展开的材料，其他材料可按需展开。
- const after=[0,9,11,13,7,6,3,7,4,2,1,1,2,1,2,2,2,2,2,2,3,3,2,2,1,3,3,4,1,3,3,3,3,3,3,5]
+ const after=[0,9,11,13,7,6,3,7,4,5,8,7,10,7,5,3,6,2,2,2,3,3,2,2,1,3,3,4,1,3,3,3,3,3,3,5]
  function insert(c,i){
   const items=forChapter(c.id)
   if(!items.length||i!==Math.min(c.sections.length,after[c.id])-1)return ''

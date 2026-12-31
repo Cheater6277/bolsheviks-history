@@ -4,6 +4,12 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
+## 第二卷第二轮重编　1922—1928
+
+[列宁病中的值班记录](https://cheater6277.github.io/bolsheviks-history/volume-2.html#chapter/9)　·　[一国社会主义的提出](https://cheater6277.github.io/bolsheviks-history/volume-2.html#chapter/12)　·　[新经济政策的退场](https://cheater6277.github.io/bolsheviks-history/volume-2.html#chapter/16)　·　[八章校记](notes/volume-two.md)
+
+八章共 100 节，正文 44,544 个汉字。从格鲁吉亚的申诉、乡村教师的欠薪、铁路工人的联署，一直写到一九二八年粮食收购和电站改建。每章附两座文献库的分节引注和一处《档案长篇》对读。[文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-2.html#chapter-9)可直接按章阅读。
+
 ## 第一卷第二轮重编　1914—1922
 
 [从黑海造船厂读起](https://cheater6277.github.io/bolsheviks-history/index.html#chapter/1)　·　[喀山战线和铁路工人](https://cheater6277.github.io/bolsheviks-history/index.html#chapter/5)　·　[内战后的工人与工会](https://cheater6277.github.io/bolsheviks-history/index.html#chapter/7)　·　[八章校记](notes/volume-one.md)
