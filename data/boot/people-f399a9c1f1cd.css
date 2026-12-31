@@ -864,7 +864,7 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
 .turnIn a>span{min-width:0;overflow-wrap:anywhere}
 .turnCover img[src$="/v5/44.jpg"]{object-position:center 82%}
 .turnIn svg{flex:none;margin-left:auto}
-.turnHome+.turnHome{border-top:0;margin-top:-32px}
+:is(.turnLater,.turnHome)+.turnHome{border-top:0;margin-top:-32px}
 @media(max-width:680px){
  .turnHome{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:22px}
  .turnCover img{aspect-ratio:2.2}
@@ -872,18 +872,36 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
  .turnHome>div>div{gap:0 18px;margin-top:6px}
  .turnHome>div>div>a,.turnHome summary,.turnHome details a{min-height:46px}
  .turnHome details[open]{flex-basis:100%}
- .turnHome+.turnHome{grid-template-columns:32% minmax(0,1fr);gap:4px 14px}
- .turnHome+.turnHome>div{display:contents}
- .turnHome+.turnHome .turnCover{grid-row:1/3;align-self:center}
- .turnHome+.turnHome .turnCover img{aspect-ratio:1.35}
- .turnHome+.turnHome .turnCover span{font-size:12px;padding:4px 6px}
- .turnHome+.turnHome>div>small{align-self:end;font-size:12px}
- .turnHome+.turnHome h2{margin:0;font-size:clamp(19px,5vw,24px)}
- .turnHome+.turnHome p,.turnHome+.turnHome>div>div{grid-column:1/-1}
- .turnHome+.turnHome p{margin-top:8px;font-size:16px}
+ :is(.turnLater,.turnHome)+.turnHome{grid-template-columns:32% minmax(0,1fr);gap:4px 14px}
+ :is(.turnLater,.turnHome)+.turnHome>div{display:contents}
+ :is(.turnLater,.turnHome)+.turnHome .turnCover{grid-row:1/3;align-self:center}
+ :is(.turnLater,.turnHome)+.turnHome .turnCover img{aspect-ratio:1.35}
+ :is(.turnLater,.turnHome)+.turnHome .turnCover span{font-size:12px;padding:4px 6px}
+ :is(.turnLater,.turnHome)+.turnHome>div>small{align-self:end;font-size:12px}
+ :is(.turnLater,.turnHome)+.turnHome h2{margin:0;font-size:clamp(19px,5vw,24px)}
+ :is(.turnLater,.turnHome)+.turnHome p,:is(.turnLater,.turnHome)+.turnHome>div>div{grid-column:1/-1}
+ :is(.turnLater,.turnHome)+.turnHome p{margin-top:8px;font-size:16px}
  .turnIn small{font-size:12px}
  .turnIn a{font-size:15px;gap:8px}
 
+}
+
+/* 第九辑之后的四篇通读 */
+.turnLater{margin-bottom:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 3%;padding-bottom:24px;border-bottom:1px solid var(--stroke)}
+.turnLater>a{grid-column:1/-1}
+.turnLater small{font:500 13px/1.5 system-ui;color:var(--soft)}
+.turnLater a{display:flex;align-items:center;gap:.45em;min-height:44px;font:600 clamp(17px,1.5vw,23px)/1.5 var(--song)}
+.turnLater svg{flex:none}
+.turnLater a:last-child{font:500 14px/1.5 system-ui;color:var(--light)}
+.turnLater a:hover,.turnLater a:focus-visible{color:var(--paper);text-decoration:underline;text-underline-offset:.26em}
+@media(max-width:930px){.turnLater{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){
+ .turnLater{grid-template-columns:1fr;gap:10px;padding-bottom:8px}
+ .turnLater>div{display:grid;grid-template-columns:1fr auto;gap:0 4px}
+ .turnLater>div+div{border-top:1px solid var(--stroke);padding-top:12px}
+ .turnLater small{grid-column:1/-1}
+ .turnLater a{font-size:16px;gap:4px}
+ .turnLater a:last-child{font-size:13px}
 }
 
 /* 人物册对读、主线插页、国际史人物小节 */

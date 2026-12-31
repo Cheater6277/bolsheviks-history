@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>留在农庄的人，进了城的人 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
+<style>*{box-sizing:border-box}
+:root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
+:root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:none;padding:8px}
+summary{cursor:pointer}
+a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
+header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
+header div,footer{margin:auto;max-width:1280px;padding:0 5vw;display:flex;align-items:center;gap:26px;height:65px;font-size:15px}
+.logo{font:bold 21px var(--serif);margin-right:auto}
+.logo b{color:var(--red)}
+#type{font:bold 19px Georgia,serif}
+#type span{font:14px var(--sans)}
+#progress{display:block;height:3px;background:var(--red);width:0;position:absolute;bottom:-1px}
+main{width:min(1170px,90vw);margin:auto}
+.front{padding:64px 0 44px;display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;border-bottom:2px solid}
+small,.title p,figcaption,#bibliography p{font:14px/1.7 var(--sans);color:var(--dim)}
+h1,h2,h3,p,figure,blockquote{margin:0}
+small,.title strong{color:var(--red);font-weight:650}
+.title small{letter-spacing:.12em}
+.title p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.85em}
+.title p span{white-space:nowrap}
+.title p span+span:before{content:"·";margin-right:.85em}
+h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20px 0}
+.title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
+#continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
+figure img{display:block;width:100%}
+body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
+.hero img{height:clamp(245px,26vw,360px);object-fit:cover;filter:grayscale(100%);border-radius:1px}
+body:is([data-story="902"],[data-story="903"],[data-story="42"],[data-story="43"],[data-story="44"]) .hero img{height:auto;max-height:clamp(300px,65vw,420px);object-fit:contain;background:var(--panel)}
+figcaption{margin-top:10px;font-size:13px}
+.layout{display:grid;grid-template-columns:240px minmax(0,695px);gap:clamp(30px,5vw,85px);padding:36px 0 84px;align-items:start}
+aside{position:sticky;top:83px;max-height:calc(100vh - 108px);overflow:auto;font-size:14px}
+aside summary{font-weight:700;margin:8px auto 14px}
+aside a,#series a,#panelBody a{border-top:1px solid var(--rule);display:flex;padding:10px 0;gap:12px}
+i{font:italic 17px/1.45 Georgia;color:var(--red)}
+.turn,footer{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px}
+.turn a,header a{padding-block:10px}
+section,.lead{font:var(--font)/1.94 var(--serif);text-align:justify}
+section{margin-top:3.3em}
+section small{display:block}
+section h2{font-size:1.53em;line-height:1.45;margin:.3em 0 .9em;text-align:left}
+section p,.lead p{margin:1.08em 0}
+.lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
+.lead::first-letter{color:var(--red);font-weight:700}
+sup{font:600 13px/0 var(--sans);color:var(--red);white-space:nowrap}
+sup a{display:inline;padding:10px 5px;text-decoration:underline;text-underline-offset:2px}
+.parallel{border-left:3px solid var(--red);background:var(--panel);padding:.6em 1em;font-size:.93em}
+.parallel summary{font:600 15px/1.8 var(--sans);color:var(--red)}
+blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .6em}
+.plate,.chart{margin:2.2em 0;text-align:left}
+.plate img{max-height:550px;object-fit:contain;background:var(--panel)}
+.plate figcaption p{margin:.25em 0}
+.chart{padding:24px 0;border-block:1px solid var(--rule)}
+.noteItem+.noteItem{margin-top:1.6rem}
+.noteItem small{margin-bottom:.4em}
+sup a[data-notes]{font-size:14px;padding:10px 7px}
+.plateDate{display:inline-block;max-width:100%}
+.chart h3{font-size:1.24em;text-wrap:balance}
+.bar span:first-child{text-wrap:balance}
+.chart>small{margin:0 0 22px}
+.bar{display:grid;grid-template-columns:6.7em minmax(0,1fr) 5.4em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
+.bar b{white-space:nowrap;text-align:right;font:600 17px Georgia;font-variant-numeric:tabular-nums}
+.bar small{grid-column:2/4;font-weight:400;color:var(--dim)}
+.scale{background:var(--rule);margin-right:6px}
+.chart[data-wide] .bar{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+.chart[data-wide] .bar span:first-child{grid-area:1/1}
+.chart[data-wide] .bar b{grid-area:1/2}
+.chart[data-wide] .bar .scale{grid-area:2/1/3/-1;margin:0}
+.chart[data-wide] .bar small{grid-area:3/1/4/-1}
+.scale i{background:var(--red);height:12px;display:block;min-width:1px;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.scale i{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
+@keyframes grow{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+.next{display:block;padding:24px 0;border-block:2px solid;margin-top:60px}
+.next b{font:700 25px/1.4 var(--serif);display:block;margin-top:8px}
+ol{padding-left:1.7em}
+#bibliography,#series{font:16px/1.6 var(--sans);text-align:left}
+#bibliography h2,#series h2{font-family:var(--serif)}
+li{padding-block:10px}
+li::marker{color:var(--red)}
+li a,#panelBody a[target]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+li:target{background:var(--panel)}
+#bibliography p{margin:4px 0}
+#series{margin-bottom:36px}
+footer{border-top:1px solid var(--rule)}
+dialog{background:var(--page);color:var(--ink);width:min(510px,94vw);border:1px solid var(--rule);padding:0;max-height:85vh}
+dialog::backdrop{background:#100d09a8}
+body:has(dialog[open]){overflow:hidden}
+.panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
+#panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
+#panelBody p{color:var(--dim);margin:12px 0}
+#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
+#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+@media(max-width:940px){
+ .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
+ aside{position:static;max-height:none;margin:10px 0}
+ aside summary{padding:6px 0;margin:0}
+ .front{padding:38px 0;gap:28px}
+}
+@media(min-width:671px){
+ body:is([data-story="26"],[data-story="29"]) .title .line{display:block}
+ body:is([data-story="26"],[data-story="29"]) .title .line span{display:none}
+ body[data-story="29"] .title h1{font-size:clamp(28px,4.1vw,56px)}
+}
+@media(max-width:670px){
+ :root{--font:18px}
+ header div,footer{font-size:13px;gap:15px;padding:0 4vw;height:54px}
+ .logo{font-size:17px}
+ #type{padding:7px 0}
+ #type span{display:none}
+ .front{grid-template-columns:1fr;padding:32px 0 20px;gap:24px}
+ .title small{font-size:12px}
+ .title .line{display:block}
+ .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
+ .title .line span{display:none}
+ h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
+ .title a{margin-top:18px}
+ .hero img{height:auto;max-height:56vw}
+ .title p{font-size:13px}
+ .bar{font-size:13px}
+ section{margin-top:2.6em;line-height:1.88}
+ section h2{font-size:1.38em}
+ .turn{font-size:13px}
+ dialog{width:100vw;max-width:100vw;margin:auto 0 0;max-height:82vh;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ #panelBody{max-height:calc(82dvh - 80px - env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+ .title p{column-gap:.5em}
+ .title p span+span:before{margin-right:.5em}
+}
+@media(max-width:350px){header div{gap:10px}.logo{font-size:15px}.title p{font-size:12px}}
+@media print{header,.turn,aside,.title a,footer{display:none}.layout,.front{display:block}body{background:white;color:black}.bar{break-inside:avoid}h2{break-after:avoid}}
+
+aside i, #series i, #panelBody i{white-space:nowrap;flex:none;min-width:1.45em}
+h1{line-break:strict}
+#bibliography>a{color:var(--red)}
+@media(min-width:941px){aside a{padding:7px 0}}
+@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
+.pathway summary{padding:14px 0;color:var(--red);font-weight:600}
+.pathway a{display:block;padding:11px 0;border-top:1px solid var(--rule)}
+@media print{.pathway{display:none}}</style></head><body id="top" data-story="901">
+<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-5.html#chapter/40">主线 · 第40章</a>
+<a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
+<main><div class="front"><div class="title"><small>档案长篇 · 第九辑　/　斯大林的最后几年</small><h1><span class="line">留在农庄的人<span>，</span></span>进了城的人</h1><p><strong>第 41 篇</strong><span>1949—1953</span><span>18,097 字</span><span>约 61 分钟</span></p>
+<a href="#start" id="continue">开始阅读 ↓</a><a href="guide9.html">导读与选篇 ↗</a></div><figure class="hero"><a href="../../assets/turn9/t901a.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/turn9/t901a.webp" alt="“共同劳动”集体农庄收马铃薯，叶尔莫洛沃村"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Миронова_М.П._1947.jpg">“共同劳动”集体农庄收马铃薯，叶尔莫洛沃村　<span class="plateDate">约 1950 ↗</span></a><p>卡车停在地里，庄员正把马铃薯从桶里装进麻袋。右下题记称左一为玛尔法·巴甫洛夫娜·米罗诺娃。文件名有 1947，题记和日期栏均作 1950。署名 54 Миронов В。网页缩放。 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0 ↗</a></p></figcaption></figure></div>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="guide9.html">第九辑导读 ↗</a><a href="#s1"><i>01</i>雪下的七万公顷</a><a href="#s2"><i>02</i>庄员的劳动日从哪里算起</a><a href="#s3"><i>03</i>秋后的粮食怎样回到一户人家</a><a href="#s4"><i>04</i>一头牛和两只羊的税</a><a href="#s5"><i>05</i>区检察官替一户农家提出了抗议</a><a href="#s6"><i>06</i>合庄以后，谁在村里作主</a><a href="#s7"><i>07</i>赫鲁晓夫要把人家也迁到一起</a><a href="#s8"><i>08</i>会耕地的机器，留在地里的马铃薯</a><a href="#s9"><i>09</i>维里亚季诺村的女饲养员</a><a href="#s10"><i>10</i>劳动日的公榜</a><a href="#s11"><i>11</i>一百户农家，四十二个不在家的人</a><a href="#s12"><i>12</i>到城里住上第六天</a><a href="#s13"><i>13</i>厂长可以开除一个要走的人吗</a><a href="#s14"><i>14</i>切尔诺科夫家的五本工资簿</a><a href="#s15"><i>15</i>五年降价和一台卡马牌收音机</a><a href="#s16"><i>16</i>八台织机同时停下来的危险</a><a href="#s17"><i>17</i>谁在交班牌上签字</a><a href="#s18"><i>18</i>没有修好的三号楼</a><a href="#s19"><i>19</i>织工当了区委委员以后</a><a href="#s20"><i>20</i>二月二十二日，谁知道投票站在哪里</a><a href="#s21"><i>21</i>家庭以外的另一重保障</a><a href="#bibliography">资料与注释　44</a><a href="#series">五篇长文与通读篇</a><a href="archive.html#voices9">农户、医生、囚犯与工人的证言</a><a href="archive.html#set9">史料索引 ↗</a></details></aside>
+<article id="start"><nav class="turn"><a href="40.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="902.html">下一篇 →</a></nav><div class="lead"><p>一九五二年秋天，雅罗斯拉夫尔州的城里派人到乡下收庄稼。有些人到了农庄，连吃饭和睡觉的地方都没有安顿好。维·伊·米罗诺夫十一月十一日从罗斯托夫城写给斯大林的信里，用了一个平淡得很的动词。这些人算起来都在农庄干活。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">люди числились на работе в колхозах</blockquote>人在册子上都算到农庄出工了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>同一封信里，还有一位老太太。家里的壮劳力在城里做工，乡下的好处全靠她一人下地才保得住。在米罗诺夫看来，这又是一本假账。领着庄员好处的一家子，究竟有几个人给农庄出了力？他的信后来进了斯大林的个人档案。老太太没有姓名，米罗诺夫用她来概括他在这一带看见的许多人家。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p><p>城里的人到了田头，庄稼还在地里。庄员离开了村子，家却没有散。这两个使一名老党员发火的事实，多少可以解释苏联在胜利后遇到的一个难题。工业恢复得越快，国家越有办法从乡下找工人，也越要从乡下取得粮食。要使这两件事能一同办下去，留下来的人得比以前养活更多的人。留在村里替全家出工的那位老太太，能靠什么养活自己？</p></div><section id="s1"><small>01　/　21　　 约 3 分钟</small><h2>雪下的七万公顷</h2><p>米罗诺夫算总账的日子是十月三十日。照他的数目，州里七万公顷谷物、一万七千公顷马铃薯没收上来。等他写信，雪已经盖上了地面。他接着就把面积折成吨，把吨折成了卢布，得出了国家损失数百万的结论。信里没有分地区的单产，没有刨出来的薯块受冻的程度。十月底还没收的面积，可以用来估计抢收还有多少活要干，直接拿来结一年的收成就早了一点。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>米罗诺夫要追究的事在八九月。地方上有人会怪罪天气，他声称那两个月天气允许干活，早些把人手调齐，派来的人有人管，就不至于有今日的损失。接着，他问起了去年的饲料。牲畜死亡，干部的解释是饲料生产跟不上畜牧业的发展。他问，还有多少草甸子没割过草，休耕地为什么不种野豌豆？这些问题是可以按块查地、按队查工的。他家住苏维埃广场八号，写得出门牌、党证号码，举了许多例子，却没有留下可以按图索骥的农庄名。眼下只能看清他的质问，没法替挨告的人答辩。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>把一部分人手提前拨去割草，拿来抢收的劳力也许还会少一些。要弄明白这笔账，先得知道两件活怎样挤在同一家人身上。梁赞州德米特里耶沃村的塔季扬娜·维克托罗娃，生在一九三四年，十四岁起跟大人一道干农活。从她的讲述里，倒可以跟着走一回。出门收黑麦、燕麦，走五公里，路上提一桶饮水。收了工回去，肩头多一捆草。家里有祖父母、父母、两个兄弟。她没有说这捆草最后喂了谁家的什么牲畜，倒说了赶不上别人的滋味。干活的人互相赶着，有时候上厕所的工夫都没有，做不到定额就挣不到那一笔。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">а после работы несли домой вязанку травы</blockquote>干完活，再背一捆草回家。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></details><p>梁赞距雅罗斯拉夫尔很远，维克托罗娃说的是整个战后年代，不能请她证明米罗诺夫那年秋天的天气。她的回忆能使信里的一句话变得难答。没割完的草，真能靠再调一些劳力来收拾干净吗？一头是农庄牲口整个冬天的口粮，另一头是五公里路上带的一桶水和回程时还能背多少东西。要使一个人在田里多留两小时，家中那两小时的活也须另有人去做。</p>
+</section>
+<section id="s2"><small>02　/　21　　 约 3 分钟</small><h2>庄员的劳动日从哪里算起</h2><p>维克托罗娃把一天的报酬叫作一道小竖杠。梁赞州另一个村子的谢尔盖·波利库申比她大七岁多，记得队长在天快黑时画杠。等收成下来，他家分黑麦、小麦，她家记得领过胡萝卜、马铃薯和甜菜。两人说起那段日子都说没发钱。比他们小几岁的尼古拉·扎戈罗德诺夫从阿列梅涅沃村的童年记下的却是收获后粮食都给运走了。三个村子，三种记忆。劳动日的手续容得下这样不同的收场。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>从三十年代起，大部分农庄采用农业劳动组合的组织形式。土地给组合长期使用，社员合在一起经营主要生产资料，家里另有小块宅旁地和一定数量的牲畜。公田种什么、播种和翻地等任务怎样完成，国家下达计划。到一九四八年四月，部长会议第1259号决议又责成各地把定额和记工好好整顿一次。某一件活，做多少才够一份，够一份该记几个劳动日，这是两道分开的手续。提高第一道的要求，同样一亩地能记的份数便会减少。提高第二道的折价，农庄是在用多一点的分配权招人做急需做的活。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup><sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">председателю колхоза принимать работу от бригад не реже одного раза в неделю</blockquote>农庄主席至少每周验收各队的工作一次。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></details><p>决议照顾到一个颇有实际用处的区别。队长每天记到人，农庄主席按周或更勤地向队验收。队里临时把一件工交给谁，先得有一个在场的人认这笔账。因而，劳动日这三个字虽有个日字，一天可以不满一个，也可以超过一个，甚至可以倒扣。部长会议拿养马提出一套供庄员大会采用的示范办法。饲养十匹成年马，每月每匹给三个劳动日，马厩里养的马，膘好的一匹再加一个，低于中等膘情的一匹扣掉一个。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>这就有了米罗诺夫信里的那批马。他见过或者听说过一处农庄，大约八十匹马，挽具够五匹用。这七十五匹的差额不能拿来算闲置的役马，种马、幼驹、能干活的成年马各占多少，并无明细。但挽具配不齐，割下的草就未必运得回来。要是采用那套按膘情计酬的办法，掌握购置挽具经费的人和因马掉膘而少记劳动日的人，恰好可以是两个人。饲养员知道草料不济，最切身的理由是这件事迟早要记到他名下。一个月以后看到减记的劳动日，再去追究是谁没有给马置办用具，为时已晚。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+</section>
+<section id="s3"><small>03　/　21　　 约 3 分钟</small><h2>秋后的粮食怎样回到一户人家</h2><p>战前订下的示范章程把分配庄稼和分配现金写在相邻的两条。先看粮食。得向国家履行交售义务，归还借来的种子，为国营机器拖拉机站按合同干的活付实物报酬。下一年要用的种子、饲料要留足，还得有备荒的储备。大会可以决定拿出一部分供养无力劳动的人和托儿所，再决定拨出多少拿去卖。末了出现一句话，农庄把余下的收成和畜产品按劳动日分给各户。分现钱另有顺序，纳税、付保险、开销生产费用、补充不得分给个人的公积金等，也排在庄员分现款的前面。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">всю остальную массу урожая артели и продуктов ее животноводства</blockquote>组合收成和畜产品的全部余数。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></details><p>账上的余数包含两种极不相同的东西。多留一点种子，庄员明春自己用得着。为拖拉机作业付的粮食已经运走，站里给这个庄派多少机器、哪一天到达，另有安排。把所有先扣的份额都算成国家拿了，便连庄上牲口吃的粮都没了去处。把所有扣除都理解成庄员自愿为了将来少吃一点，又会把章程里特意划定的大会权限抹去。国家收的、农庄留的、带回家的，三者在歉收时让哪一头，庄员能商量的余地很不相同。</p>
+<p>沙茨克区一家姓沙穆欣的庄户，在梁赞州的回忆录里占了很短的一段。格里戈里参军前已有三个孩子，战时在汽车拖拉机修理单位干活。回村后开过拖拉机，在伐木场开过车，还管过奶牛场。妻子叶夫多基娅一直在胜利农庄干活。战后又生了五个孩子。整理人记的退伍月份和服役截止日期互相抵牾，连孩子们分别哪一年出生也没有写。可是从五月到十月，这一家怎样分配时间，倒留下了清楚的记录。庄里分下一块甜菜田，全家下田去管。秋后凭劳动日领粮。粮带回家，拿去喂自家牲口。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>家里养牛、羊、猪、鸡，鹅多的时候有四十只。剩下的出产拿到市场，卖了给孩子添衣。女人们把羊毛纺了，给家里织袜子、连指手套、分指手套，也接旁人的活。一个孩子套到手上的毛手套，从田里的甜菜算起，经过一次集体分配、一次家内饲养和纺织，到给别人做活、拿东西上市场这一步，还可能经过买卖。把这副手套当成庄员从个人副业里得到的好处是说得通的。问题在于，账算到这里，给羊备的饲料和五月里下田的人都消失了。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>米罗诺夫恰恰想把头一笔分配往前挪。他主张先答应庄员，每个劳动日给一公斤粮食、两公斤马铃薯、一卢布现钱，年底有余再添。这是建议的例数。他没说若碰上前一年那样的饲料荒，由国家减免交售，给庄里贷款，还是改动给牲口留的份额。要使沙穆欣家敢于在五月份就按这笔收入安排冬天，担保要在歉收的时候也管用。动一动余数的位置，就有人得在年初承认自己也要承担庄稼歉收的风险。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+</section>
+<section id="s4"><small>04　/　21　　 约 4 分钟</small><h2>一头牛和两只羊的税</h2><p>还有一种钱在章程里排得相当靠前。种甜菜这种经济作物的组合，按原章程第十六条，交出一批产品就须从所得款中拿六成分发，至少一周一次。开镰脱粒后也可以预发一部分粮。沙穆欣家留下的叙述只有秋粮。凭这一点既查不出胜利农庄付了几次钱，也难以断定每笔现金都等到了年底。旧章程本身已经考虑到庄员不能一整年没有进项。庄里能从国家拿到几笔钱，庄员也要跟着分几次。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
+<p>庄员欠国家的反倒有两份。彼得·德沃伊尼科夫记得征购员上门数鸡，算母鸡下了多少蛋。养牛要交奶，养羊要交毛。波利亚内村克拉夫季娅·尼基季娜记得要交的有羊毛、蛋和肉。自家凑不齐，怎么办？<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Покупали и сдавали.</blockquote>买来再交。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></details><p>她说起税负，连着讲了这一串苦处。进她家来办事的机关却要分清。强制交售有实物品种、数量和期限，国家照规定的价钱给付。自家不出这一样东西，到市集上去买，只要市价高过交售价，这趟买卖就会蚀本。农业税则另计一笔货币数。哪怕一件东西也没拿去卖，财政人员也能替一家人算出一笔收入。一九四八年七月修改农业税法第八条时特别申明，从庄上按劳动日拿到的钱和东西免交这项税。宅旁地、牲畜等依规定计入本户应税收入。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup><sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup><sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">сельскохозяйственным налогом не облагаются</blockquote>不征农业税。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></details><p>这就有了一个费解的现象。农庄分回来的粮食不在这笔税里。用粮食养起来的牲畜，却可以让应税数目上升。法律规定每种牲畜按一年能给一户人家带来多少收入来计算，这个核定的收入有它自己的行情。奥列格·马里斯金考察莫尔多瓦自治共和国的税务，列出一九五二年五月俄罗斯联邦调整的两个数。一头母牛的推定收入从二千五百四十卢布降到二千四百卢布，一只绵羊或山羊从一百八十卢布升到二百五十卢布。一户人家若恰好有一头牛两只羊，撇开地方调整和优免，只看这三头牲畜，新旧两算都得二千九百卢布。牛的核定收入下来了，这户人的纳税依据分文未减。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>另有一道变动较难看出。假设一家核定年收入四千五百卢布，又无减免，一九四八年表上前四千收五百一十卢布，余下五百每卢布收二十一戈比，共六百一十五卢布。到一九五〇年八月，余下那五百按二十四戈比收，总数变成六百三十卢布。第二年，连全年不超过两千卢布的最低一档也从每卢布十一戈比升到了十二。应税数和征收比例各自变动，合到年末，养畜的实际收入哪怕减少，应交的现钱也可能增加。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup><sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>米罗诺夫想让牲口过冬，得有草。尼基季娜说她们偷偷备草，随意割草会受罚。她说起穷日子，接下去又说战胜德国以后只要不再打仗，什么苦都肯吃。若经由这一句同意便推断她情愿用市价买东西低价交出去，未免把她对战争的记忆估得太轻了。按她晚年的说法，肯承受的代价以一件近乎无价的事为尺度。征收员交给她的却是一笔可以计较的数。有一份极深的共同愿望，人们照样可以为谁家少一只羊、给谁家减多少而相争。</p>
+</section>
+<section id="s5"><small>05　/　21　　 约 3 分钟</small><h2>区检察官替一户农家提出了抗议</h2><p>同一家人交东西、缴税时常常合在一起算，到了农忙，谁在原地参加过劳动，还得逐个查。在申报全家收入以前，还有一道关系到这一家能否留在农庄的审查。自战前实行最低劳动日以来，庄里既要问今天完成多少定额，还要年终清点这个人挣得的劳动日。战时一度加重的劳动义务延续到了战后。算在能够劳动的人头上，未达到最低数又拿不出正当理由，会累及全家。进城的儿子若从名册上消失，和他仍在册上却没有回来出够工，后果可以大不相同。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<p>一九五三年四月二十一日，坦波夫州沙普基诺区苏维埃执行委员会处理了库佐夫金家。依据是上一年没够最低劳动日。母亲达里娅·季莫费耶芙娜和儿子弗拉基米尔一起丧失了庄员身份。五月十六日，区检察官对这项决定提出抗议。历史学者米哈伊尔·瓦西里耶夫从州档案馆案卷里摘出了到当地核查的结果。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<p>达里娅夫妇在一九三一年入庄。丈夫从普通庄员做起，当过仓库保管员、管总务的干部，还当过农庄主席。一九四一年应征，上前线后牺牲了。达里娅在一九四二年就评了二级残疾，此后仍参加过农庄的劳动。弗拉基米尔在苏军服役。这一家的经历，一直都在公家的簿册上。把区里的决定同几份簿册摆在一起，一个应当被问到的问题才出现。发一张通知叫他们回来补工，指望谁回来呢？</p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Сама Кузовкина, получив инвалидность 2-й группы</blockquote>库佐夫金娜本人，已经评为二级残疾。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></details><p>检察官用了她曾经勤恳参加劳动的事实。靠这层补充，她当年的劳动还在战后保护她。反过来也有一个危险。倘若另有一名同样残疾的妇女，丈夫没做过主席，邻人也记不起她做过什么，她要求按劳动能力核算的理由，是否还一样充分？早年肯不肯干，和眼下做不做得了，是两个问题。档案让人看见了一次有人出面分辨的机会。谁先向检察机关反映，抗议以后区里有没有发还这家应得的东西，现有摘录没有交代。</p>
+<p>同一个州，当年四月三日还通过了一项用人决定，拟从农村征调五百人，四月十日至十月一日之间到遥远的科米自治共和国放排运木，付给工钱。从国家看，木材得赶水期运出。从一个农庄看，春天派出的人，收获时也未必能回得来。按决议，男的十八岁至五十五岁、女的十八岁至四十五岁都在征调范围。米罗诺夫要求从十六岁起普查农庄全部劳力，规定工时，制止外流。在他的办法付诸实行之前，国家不同机关自己已经把同一批人列进了好几份用工计划。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+</section>
+<section id="s6"><small>06　/　21　　 约 3 分钟</small><h2>合庄以后，谁在村里作主</h2><p>到一九五〇年，集中使用散在各家的劳力，已经是一次大改组要解决的问题。五月三十日联共中央就小农庄合并和党组织的任务作了决议。两年多以后，中央统计局把一九五二年农庄年报初步汇总，呈给部长会议主席马林科夫。扣除渔业等另计的集体经营单位，一九五〇年初二十五万一千七百个农庄，一九五二年初九万九千四百个，一九五三年初九万四千八百个。最后一个时点，平均一个农庄有二百零八户，播种面积一千三百四十八公顷。先大幅减少，随后变动渐小。田地和人家并没有跟着少掉六成，少掉的是各村据以单独开会、选举理事会和办理决算的单位。<sup><a href="#n9" data-note="9" aria-label="注 9">9</a></sup><sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Общее число колхозов</blockquote>农庄总数。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></details><p>一个小村子为牛场养一头种畜，为犁地去请一台拖拉机，为脱粒去盖一个棚，都有孤立经营的难处。隔壁村子可能有现成的棚，两个庄一合，田块调一调，长年轮作、集中饲养和大机器连片作业都好打算。尤其是国家向乡下派农艺师和有经验的主席，总共也派不出那么多。合庄还给了区委一个机会，把几处原来总摆脱不了的弱班子换成一套较强的理事会。这些预期都能在一九五一年四月中央发给下级党组织的内部信里找到。信里另有几句，说明中央已经知道合得太快的危险。干部拿合庄搞竞赛，合完之后轮作还没安排，连生产队也没配强。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></p>
+<p>米罗诺夫看到的正是这种人事变动。他说从前一个村子有一个农庄主席，几个相隔很远的村子合起来，留在原地顶这份差事的是生产队长。主席原来人在村里，队长如今也在村里，差别究竟在哪里？示范章程给庄员大会选举主席和理事会的权力，生产队长由理事会任命。合庄前，村里的人若对庄务有意见，按章可以在本村庄员大会上形成多数。合庄后，还得让另外几个村子相信，花钱先修这里的马厩、给这里买几副挽具确实有益于全庄。村里最清楚底细的队长，自己就得向外面的理事会交代。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
+<p>这也可能有它的好处。原来只由本村几家人作主，跟他们有嫌隙的户，到了大庄上多了听他们说话的人。区里派来的主席也可能有能力从县区机关要到一批皮革。合并究竟扩大了哪一群人过问公事的能力，很难仅凭农庄数目的锐减就下断语。可以确切说的是，原来在一个村里能够解决的事，有一批现在得靠代表别村的人点头。反过来，新庄要履行对国家的交售义务，却仍得靠每个村的队长把人手召来。</p>
+</section>
+<section id="s7"><small>07　/　21　　 约 3 分钟</small><h2>赫鲁晓夫要把人家也迁到一起</h2><p>在莫斯科领导党务的尼基塔·赫鲁晓夫从乌克兰带来一种设想。在合成大农庄的土地上，人家仍散住十处，要修自来水，便得铺十处管线，要送孩子上学，有的孩子得往返走上十几公里。农业劳动能用城市的机器，庄员为什么要过祖父母的日子？一九五一年一月十八日，他在讲话里谈到学校、医院、托儿所、俱乐部、农艺服务，街上有照明、人行道，住处可以是供几家合住的楼房。许多人把这种前景称为农业城。<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<p>宅旁地却占地方。设想中的聚落在屋旁留一小块地，其余另划在村外。对只想在屋后种一点葱的人，这差别不大。对沙穆欣一家，倘若要走出村外给薯田除草，转身回家照看孩子，隔一会再跑出来，原先一天兼顾的活便会散开。若真有方便的托儿所，把孩子送过去也许能省下更多工夫。风险在于搬家、重新划地和托儿所开门，这三件事不由这家人选定日期。谁先搬走，谁把旧屋拆了，谁就先把眼前能维持的一套生活交给了尚待兑现的许诺。</p>
+<p>三月四日《真理报》刊出了赫鲁晓夫的《论农庄的建设与整顿》。第二天登报更正，说编辑部漏印说明，这篇文章供讨论。三月六日他已经给斯大林写了信，承认发表前有条件跟中央商量，偏偏没有商量，请求获准亲自撰文批评自己的主张。两天工夫，一篇容易被下级当成指示来读的讲话先成为一项可争的意见，再成为作者自己请求收回的错误。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Я готов выступить в печати и раскритиковать свою статью</blockquote>我愿在报刊上撰文批评自己的文章。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></details><p>四月二日中央内部信的论据颇值得细看。信里明说合庄不能一概要求合村，反对屋边只留零点一或零点一五公顷地、把剩余部分挪到村外。组合尚不能满足庄员全部个人需要，眼下得保留家庭副业，硬拆成两块会让庄员以为地要收走。尼基季娜那些乡亲们偷偷割草喂养的牲畜，在这场争论里也有了来自上面的保护。可同一封信把急于改善生活批作从消费出发，要求投资和劳动首先用在畜舍、渠道、水塘、电站和开垦上。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></p>
+<p>赫鲁晓夫愿意把庄员当作理应享有城市便利的人，却可能使一些人丢掉眼下赖以为生的便利。驳斥他的文件肯保护庄户现有的园地，所讲的理由又使生活改善随时可以往后排。一九五八年中央撤销这封信时，倒过来指责它把建设住宅同发展生产对立起来，促使人口外流。政策翻了个身，受影响的人仍得从报纸的一个小小的更正里，猜测哪一种意见从今天起可以拿到会上讲。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n13" data-note="13" aria-label="注 13">13</a></sup></p>
+<details class="pathway"><summary>选读　一份命令能走到哪里　·　1 / 5</summary><a href="902.html#s12">接读　江桥的哪一头准许轰炸 →</a><a href="guide9.html#border">返回第九辑导读 ↗</a></details></section>
+<section id="s8"><small>08　/　21　　 约 3 分钟</small><h2>会耕地的机器，留在地里的马铃薯</h2><p>草为什么总也割不完，在中央统计局的年报里还可以查到一种回答。一九五二年，苏联集体农庄里秋耕的机械化程度是百分之九十八点四，割干草是百分之四十二点六，马铃薯的收获是百分之五点七。翻到同一张表右边的一栏，中央非黑土地带的秋耕列为百分之百，割草只到百分之九点四，收马铃薯百分之八点三。割下来的草归拢拖集，百分之零点六，堆成垛一项，表上写着零点零。原表只列到小数点后一位，不能断言这整个地区连一垛草也没有用过机器。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">В зачаточном состоянии находится механизация уборки картофеля</blockquote>收马铃薯的机械化还在起步。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></details><p>犁铧能在地里一趟接一趟地走，播下去的面积扩大了。挖土豆要从土里把块茎翻出来，得有人收拾、挑拣、装车运走。草甸里割草、拢草、拖集、堆垛，一道活省了工，后几道照旧要人。这一年，从国营机器拖拉机站送到各庄的作业总量，据统计比一九四〇年增加了八成。对米罗诺夫而言，叫人恼火的是在机器已经如此之多的时候，城里还得派人去干乡下的活。年报使这件事有了另一种解释。最有把握按计划完成的工序，可以把下几道难办的工序越推越大。等到地里几样东西同时成熟，再宽的犁也帮不上忙。</p>
+<p>这一年九月二十八日，斯大林答复两位经济学者萨宁娜和温热尔。他们建议把机器拖拉机站的主要生产工具卖给农庄，庄里自己负担维护和发展这些机器的责任。小农具本来就在买卖之列，界线为什么要划在这里？斯大林拿轮式拖拉机换履带拖拉机、旧联合收割机成批报废更新的开支作答。按他的估计，这样的大笔投资六至八年才收得回来，富裕农庄也难承担，国家却能等。他还担心大机器进入买卖，会把商品流通扩大到他希望逐步退出的领域。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">расходы, которые могут окупиться лишь через 6–8 лет</blockquote>六至八年才可能收回的开支。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></details><p>把机器卖给农庄，未必就能给雅罗斯拉夫尔添一辆运草的车。在机站的机器真的要按价买下时，先付得出钱的很可能是最不缺粮的庄。可是拿国家的六年同庄员的一个秋天相比，恰好有一笔开支放错了地方。国家能等六年收回机器的本钱，为什么不能替庄员把今年饲料不足的风险先担下一部分？留下大机器的所有权，仍可以让农庄对派工次序有更大的发言权，或让机站同庄员一起对错过农时承担损失。斯大林答复了由谁垫付机器更新的钱。至于机器未到，谁去替它完成许诺给国家的工作，来信的那一册城里人名单已经作了答复。</p>
+<figure class="chart"><h3>中央非黑土地带的机器用在了哪道工序</h3><small>1952 年集体农庄 · 各项农活的机械化率，%</small><div class="bar"><span>冬前秋耕</span><span class="scale"><i style="width:100%"></i></span><b>100</b></div><div class="bar"><span>春播</span><span class="scale"><i style="width:64.4%"></i></span><b>64.4</b></div><div class="bar"><span>谷物收获</span><span class="scale"><i style="width:49.5%"></i></span><b>49.5</b></div><div class="bar"><span>割干草</span><span class="scale"><i style="width:9.4%"></i></span><b>9.4</b></div><div class="bar"><span>收马铃薯</span><span class="scale"><i style="width:8.3%"></i></span><b>8.3</b></div><div class="bar"><span>干草拖集</span><span class="scale"><i style="width:0.6%"></i></span><b>0.6</b></div><div class="bar"><span>干草堆垛</span><span class="scale"><i style="width:0%"></i></span><b>0</b><small>原表列为 0.0，保留一位小数</small></div><figcaption>中央统计局年报初步汇总第 4 页右栏。每一项以本工序为分母，不能相加。覆盖中央非黑土地带，范围比米罗诺夫来信所谈的雅罗斯拉夫尔州更广。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></figcaption></figure></section>
+<section id="s9"><small>09　/　21　　 约 4 分钟</small><h2>维里亚季诺村的女饲养员</h2><p>中央统计局把另一个不大好解释的变化也写进了年报。一九五一年平均每个劳动日拟分一点四公斤粮食，下一年一点八公斤。增长将近三成，照说有理由使米罗诺夫放心。可在中央非黑土地带，同期每个劳动日能分的粮反而少了一成。全国一千八百七十三个庄没按劳动日分粮，其中七百五十四个庄连钱也没分。再往下查到梁赞，约百分之五点七的庄没有按劳动日分粮，百分之三点一既没分粮也没分钱。后者已经在前者之内。表上没有列出这部分庄给没给别的产品，何时预支了多少。维克托罗娃说起萝卜和薯块时的那种仔细，在这里显得格外要紧。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">ни зерна, ни денег</blockquote>既无粮食，也无货币。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></details><p>要看一个报酬好得多的村子，可以沿铁路走到坦波夫州索斯诺夫卡站，再走十二公里，到维里亚季诺。苏联科学院民族学研究所一批研究人员从一九五二年到一九五四年夏冬两季来村里，一住几个月，抄会议记录，查看年报，问各家的收支。到一九五八年书印出来，有些账已经接到一九五六年。读到调查人笔下的现在，每每得停一停。赫鲁晓夫执政后才有的收入，不能都用来说明斯大林生前庄员过得怎样。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup><sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup></p>
+<p>调查者喜欢这个村子。一九四六年动工的水电站两年便修成了。列宁之路农庄主席谢·米·奥若金生于一九〇七年，小时候只读过几年书，后来进成人学校，服役回来，庄上又送他学畜牧。一九三五年当选主席，三年后进梁赞农业中专，战时上前线，复员后再当选。奥若金愿意给客人谈他种的一百五十公顷林子。等他人不在了，孙辈还会记起种树的祖父。说到村里什么时候该歇工，叙述就换了个方向。老年庄员要过宗教节日，主席得去劝他们改天。书里专门称赞他劝得有分寸。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>他身边有个女人，名字叫叶卡捷琳娜·彼得罗芙娜·斯塔罗杜博娃，专门带牛犊。她对研究者讲起一家刚入庄的时候。丈夫、公公、家里的女人全都下地，分的粮多，一家人挺喜欢这样的日子。丈夫战前在理事会任过职，在农场干活，战争中死了。战后她自己去学畜牧，后来还跟区里的兽医上课。她回忆的好光景里，有一个此后再也没有回到这张饭桌旁的人。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">и муж, и свекор, и мы, женщины</blockquote>丈夫、公公，还有我们这些女人。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></details><p>一九五一年，她当选村苏维埃代表。一九五三年，庄员又推举她进理事会。她先后进入的是两个班子。村苏维埃问农业税收齐没有，办选举，给个别庄户安排帮助。开扩大会议，奥若金要来汇报备耕、收获、交售。理事会手上则有庄内的日常差事，调配牲畜、任命农场负责人、分派劳动。对一个带牛犊的妇女来说，哪一项先变成她能影响的决定，书里没有写。只是从这个年月起，那个每日领受派工的饲养员，至少有了一处照章可以听取主席报告的席位。</p>
+</section>
+<section id="s10"><small>10　/　21　　 约 3 分钟</small><h2>劳动日的公榜</h2><p>工资表关乎个人的收入，劳动日榜却使相隔很远的两件活彼此发生关系。一本苏联农庄工作读物解释报酬制度，按九等分工，最轻的一等一份记半个劳动日，最难的第九等记两个半。书里举例，一名熟练的拖拉机手在一天里能挣四个甚至更多，一个看守干足一整天，可能只挣半个。到年底，庄里能分的东西一定，多给一个队记上去，别的队每个劳动日就可能分薄一点。多记有时自有道理。赶在雨前多割下的草，也可能使大家在下一季分得更多。<sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Трудодень не является измерителем рабочего времени</blockquote>劳动日并不用来计量劳动时间。<sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup></details><p>原章程要求理事会每月公布各人上月的劳动日。年底的账，除了会计，还得队长和主席签证。决定分配收入的大会至少提前两个星期给全庄看劳动日清单。一九四八年的整顿又规定，农技人员、队长、组长、先进庄员都要参加拟订定额，庄员大会批准，送区执行委员会监督审查。到一九五〇年六月，为了多打草，多做青贮饲料，中央建议上述工作超额的部分记双份。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup><sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup><sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup></p>
+<p>于是，一个庄员至少能从三个地方对自己的收入提出异议。队长忘记昨天干的活，得在记工的时候找他。照管十头成年马和照看一批未断奶的犊子怎样折算，两边的人要在定额定下来以前开口。已经按同一标准计了工，到了快分配时却又有一个队的劳动日多起来，这回要把两张榜都找来对一对。三种争执需要的东西都很寻常。有人在场，认得字，留着上一张账，开会的时辰允许本人赶到，受批评的那个人无权把会议取消。章程给了其中几条依据，能不能凑齐这些条件，要到每个庄里去看。</p>
+<p>斯塔罗杜博娃有比一般庄员更多的机会知道本场一头犊子生病的缘故，知道它在断奶前长了多少。她也有理由关心隔壁队是否多记了工。一个能替全庄照料牲畜的人，正因为有专业经验，才有力量指出一个貌似公允的奖惩标准放到哪些牲口身上会出错。她若成了定标准的人，别人又得有同样的机会来查她的账。革命后关于管理的老问题到了这里，向前走了一步。让劳动者进入管理机关，一度被寄望于消除工人农民和官员之间的距离。她进入这个机关以后，她和其他庄员之间也有了一段需要制度来往返的距离。</p>
+<p>正因此，维克托罗娃晚年说到邻人怎样互相帮衬，恨不得回到那个年月，随后添的几句话尤其动人。她记得那时谁也不写申诉，有人害怕，有人觉得写了也没用。同一批人，愿意替邻人撑腰，却未必相信纸面上会有人来替他们作主。在本村受到保护和在区里有把握讨个说法，相隔还很远。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+</section>
+<section id="s11"><small>11　/　21　　 约 3 分钟</small><h2>一百户农家，四十二个不在家的人</h2><p>第二次世界大战后，一个丈夫永久缺席，和一个丈夫到顿巴斯挣工钱，村民最知道两者的不同。统计工作也不得不承认，人属于这个家，眼下却不在这里，是一种值得另列的状态。中央统计局一九五四年三月报给马林科夫的家庭预算调查，开头回列了一九五二年的人口。平均一百户庄员家庭有四百三十一人，实有三百八十九人在家。余下四十二个人到哪里去了，这张表没有逐人列去处。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<p>实际在家的这一栏，十六至五十九岁有劳动能力的男性七十三人，十六至五十四岁有劳动能力的女性一百二十四人。年老和残疾的人四十三，十二至十五岁五十二，十一岁及以下九十七。早在一九四〇年，一百户里在家的、有劳动能力的男子已有九十，女子一百一十二。十二年过去，两项合计从二百零二人降到一百九十七人，单看总数少了五人。内中男子少了十七，女子多了十二。性别年龄界限不同，战死、老去、迁出、参军、求学又各有缘由，谁也不能把那十七个男子从四十二个缺席者中直接勾出来。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Из них наличных</blockquote>其中实有人数。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></details><p>在维里亚季诺，调查者留下了十四户的一则附注。户主在外边干活，大半在顿巴斯。后来两户与村子和农庄断了联系，三户跟着父亲搬走，屋子仍留在村里。四户婚姻破裂，丈夫在外另有了家庭。四位户主又回到村子，其中三位在研究者写作时在农庄干活。只有一家的户主到一九五三年还在外干，家里人留村在庄上劳动。注里只对最后这一户明列了一九五三年，不能把其余人的去留都钉在同一天。这样小的一组人，也无从推算多少苏联矿工在外另行成家。<sup><a href="#n20" data-note="20" aria-label="注 20">20</a></sup></p>
+<p>现在再读米罗诺夫的指控，寄信人把丈夫已经走了、妻儿可能跟着走、也可能永远等不回来的这段时间看得太短了。他认为罗斯托夫一城能找出两三千双闲手，一九五一年新建的一百六十幢私人住宅，依他说全从乡下搬来，有原主运来的，也有卖给别人的。他把木屋的移动和人口移动合算在一起。维里亚季诺那三户人家，假如只查村里的房子，还全都在。另一个在城里买了旧房的人，也未必刚从乡下出来。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>一个儿子矿上有活干，母亲在本村保住房子，两地之间就还有一条退路。城里没有给全家安顿好以前，把母亲叫作白占便宜的人，实际上是让这个家庭替迁移的失败担保，却又不让它留下担保的东西。到战后第七年，国家已有能力按百万计地登记工人，劳动者从哪里来、年老生病回哪里去，仍要看家里有人肯不肯再出一个秋天的工。</p>
+<figure class="chart"><h3>每百户庄员家里有谁留在村中</h3><small>1952 年受调查庄员家庭 · 每百户平均实有人数</small><div class="bar"><span>有劳动能力的男性</span><span class="scale"><i style="width:58.87096774193549%"></i></span><b>73</b><small>16 至 59 岁</small></div><div class="bar"><span>有劳动能力的女性</span><span class="scale"><i style="width:100%"></i></span><b>124</b><small>16 至 54 岁</small></div><div class="bar"><span>老人及残疾人</span><span class="scale"><i style="width:34.67741935483871%"></i></span><b>43</b></div><div class="bar"><span>12 至 15 岁</span><span class="scale"><i style="width:41.935483870967744%"></i></span><b>52</b></div><div class="bar"><span>11 岁及以下</span><span class="scale"><i style="width:78.2258064516129%"></i></span><b>97</b></div><figcaption>五组合计 389 人。家庭成员总数为 431 人，另有 42 人未列入实有人数。表中未给出去向，不能算作 42 个进城务工者。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></figcaption></figure></section>
+<section id="s12"><small>12　/　21　　 约 3 分钟</small><h2>到城里住上第六天</h2><p>罗斯托夫的街上来一个卖菜的庄员，住几天再回去，手续同把房子搬来的人不同。一九四〇年九月人民委员会批准的国内护照条例，要求十六岁起在城市、工人镇、区中心、机器拖拉机站所在地等处常住的人持证，莫斯科州等地还有整片地区的规定。大量乡村在这张常住发证的网外。住在这些村里的庄员要在本州城里停留五天以内，须按住址登记，享有短住例外。拿一张本州集市上的照片来证明农民能随时迁居，便会把短期来往和迁居混在一起。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">по месту своего прежнего жительства</blockquote>在本人原居住地办理。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></details><p>从没有实行护照制的地方迁居，条例让他在原居地的区或市民警机关领证。证明常住地的材料，乡下要当地苏维埃认证，另需工作、就学或说明职业的文件等。到了新住处，还有登记护照的期限。标题里的第六天，只说那一类短住的例外有个边界，没有一条规定说住到第六天就能在城里领证。恰恰相反，决定久住之前，他得先在家乡同管户籍、能出具证明的人把手续办好。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<p>人们常用一句农民没有护照来说明这个年代的不自由。若一律走不了，城市从哪里招到那么多新工人？若当真来去自由，何必在原来的村子里给未来的职业找证明？在维里亚季诺，调查过的一户四口之家，祖父母同阵亡儿子的妻子、小孙女住在一起。大孙女一九五三年念完七年制学校，去莫斯科参加生产。书里没有她办证的卷宗。对这个家庭，女孩子能凭一张毕业证书找到怎样的工作，单位肯不肯接收、能不能落脚，都会影响祖母以后还须养活几个人。她在户口上的一次迁移，和那一张饭桌逐年变小，是一件事的两个日期。<sup><a href="#n20" data-note="20" aria-label="注 20">20</a></sup></p>
+<p>她到工厂里去，还会遇见一道进城时未必想过的手续。庄里最怕一个人年终不够最低劳动日。城里的厂长关心的却是，人来了，有一天上了工，从此他能不能自行决定换一家工厂。</p>
+</section>
+<section id="s13"><small>13　/　21　　 约 3 分钟</small><h2>厂长可以开除一个要走的人吗</h2><p>胜利后的工厂需要新人，也需要留住学成的人。自一九四〇年六月起，职工擅离企业和无故旷工都要受审。战争又使一些国防企业有过更严厉的规定。到一九五一年七月十四日，最高苏维埃主席团宣布，劳动纪律已有改进，通常的旷工可以改用纪律处分和集体教育的办法处理。厂长可以照章处罚，可以在有工龄津贴的单位停发一定时期的津贴或减少一次性工龄奖金，可以开除，劳动手册上写明无故旷工。他也可以把案子交同志审判会，让同事们评议。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">по его усмотрению</blockquote>由他自行斟酌。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup></details><p>厂里人的评议和正式法院的刑事判决有一道界线。三个月内超过两次，或一次持续超过三天，厂长可以送交法院追究，判在本单位做至多六个月的劳动改造，扣工资至多四分之一。职工自己擅自离厂则另列一款，仍要交法院，除了上述限度的劳动改造和扣薪，还可能改判监禁二至四个月。原来的厂长能以旷工为由把人开掉，那个人却不能凭自己的一纸通知得到同样的结果。找一份前景好一点的工作，得先跟现在给自己派工的人商量。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup></p>
+<p>翻到一封写在一九五〇年元旦次日的信，还能看见留在岗位上受刑的另一种情形。化学工程师、联共中央委员伊·克·谢金承认，在安排巴布斯基教授一家迁居时违法擅断，受到党内严厉处分。按他自己给斯大林的交代，最高法院判他在工作单位劳动改造六个月，扣去收入的四分之一。按信中所述，一九四九年十月中央免去他轻工业部副部长的职务，当月又批准他做卡拉恰罗沃塑料厂厂长。他现在四十三岁，精力够用，盼望交给他一件比管理一座厂更大的差事。<sup><a href="#n23" data-note="23" aria-label="注 23">23</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Мне 43 года, я здоров.</blockquote>我四十三岁，身体健康。<sup><a href="#n23" data-note="23" aria-label="注 23">23</a></sup></details><p>谢金所犯的事与旷工无关，判决也早于七月法令。他的来信没有交代扣了几次钱，坐上厂长的位子时刑期还剩几天。这一封有求于人的信，拿来说明干部一律受到宽宥，并不稳妥。值得留意的是他眼中什么才算对能力的浪费。党花十三年让他积累了管理经验，眼前只管一厂，他以为国家可以从他身上得到更多。那位刚进城的姑娘若想换个地方学一门新手艺，同样可以说留在原岗有损国家的利益。两个人能把自己的理由一直说到哪一级，找不找得到愿意为之调动人事关系的上级，将大大影响这个理由的分量。</p>
+</section>
+<section id="s14"><small>14　/　21　　 约 4 分钟</small><h2>切尔诺科夫家的五本工资簿</h2><p>在弗拉基米尔州，有座工人镇用了本地纺织厂名字的缩写，叫奥尔格特鲁德。全称翻成中文是有组织的劳动。一九五二年十二月七日，当地报纸刊出伊·克利亚济明记的一篇家访。十月九日街二十五号一室，有三间大屋、独立的厨房，地板铺着彩色长条毯，床架镀镍。记者交代下班汽笛在一小时以前响过。斯捷潘·瓦西里耶维奇·切尔诺科夫和另外四个家人从厂里回来，刚吃过饭。斯捷潘坐在沙发上给客人讲了这个家从乡下到厂里来的经过。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup><sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup></p>
+<p>他的父亲瓦西里十五岁以前给人帮着放牧，夏天全村轮流供饭，入冬就失了饭碗，出村去商人尼基京的织布厂找工。母亲也织布。父母带三个孩子占一小间屋的四分之一，孩子们睡在天花板下面的通铺。轮到斯捷潘自己进厂，距今已有三十多年。他当过织工，上过职业技术课，升为工长助手，负责一组织机的调试和运转。到这时，厂里已有他家的第三代人。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+<p>记者请他算一算。斯捷潘拿出五本结算簿。他自己连超额累进报酬在内，每月一千二百五十至一千三百卢布。女婿康斯坦丁·列别杰夫也是工长助手，平均一千。女儿柳德米拉看六台织机，五百。儿媳安东尼娜看八台，七百。儿子拉法伊尔当电工，至少六百。斯捷潘报出全家平均月工资四千一百。按他给自己的上数、儿子的下数，一加正好是这个数。工资有高有低，报纸没有刊印五本簿子的逐月记录。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">В руках Степана Васильевича пять расчётных книжек.</blockquote>斯捷潘·瓦西里耶维奇手里拿着五本结算簿。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></details><p>同年，中央统计局后来列的工业生产人员平均货币月薪是七百五十四卢布，其中工人为七百三十八卢布。后一个数在一九五〇年为七百零九，次年七百二十五。全厂里会有哪些人挣得像斯捷潘一样多，单凭这五本结算簿无从查起。两个工长助手的合计已经过了全家工资的一半。女儿和儿媳都在全国工业工人平均线以下，不能仅凭相差两台织机、两百卢布就开出每多看一台加一百的价钱。出勤、布种、机器好坏、超产累进都可能不同。<sup><a href="#n26" data-note="26" aria-label="注 26">26</a></sup></p>
+<p>隔壁房间响起孩子们的声音。两个小儿子放学回来了，阿列克谢上四年级，叶夫根尼刚上一年级。妻子克拉夫季娅·亚历山德罗芙娜过去也织布，已经丧失劳动能力，每月另领一百六十卢布的抚恤金。柳德米拉有一回病了，两星期不能上工，按父亲的说法，那些日子的工资保住了。斯捷潘自己到索契纺织工人的疗养院休养过，孩子们到克利亚济马河边过夏令营。最后还有他和女婿在厂里上的调机课，全家人都能借书的厂图书馆。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup><sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup></p>
+<p>五个人领工资，另有一人领抚恤，两个孩子上学。在预算调查的一百户工人家庭里，一九五二年平均一共只有一百五十三人在工作，十九人领助学金或养老金等，一百三十七人靠人供养。切尔诺科夫家的生活有好几个条件同时具备。三代积下来的本厂资历，一次有用的技术晋升，子女成家后两对夫妇仍可以同进一厂，五份工钱可以并在一起算。即使把广告式的赞美全去掉，这套安排也有相当的力量。失去一份工资，家里还有四份。相反，厂里若有一件大事弄错了，饭桌旁最有收入的五个人可能一同受影响。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<details class="pathway"><summary>选读　一本工资簿能养几口人　·　1 / 5</summary><a href="902.html#s3">接读　女化学家和她的邻居 →</a><a href="guide9.html#home">返回第九辑导读 ↗</a></details></section>
+<section id="s15"><small>15　/　21　　 约 4 分钟</small><h2>五年降价和一台卡马牌收音机</h2><p>斯捷潘接着向来客解释，结算簿上看不出真正的收入。国家五次降低零售价，他家买吃穿用品比五年前省了一半。光靠降价省下来的钱，今年就买了卡马牌收音机一台、自行车两辆。收音机有牌子，车也有辆数。唯独省下的一半，是一句可以从国家报表里原样找回来的话。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+<p>中央统计局后来汇编历次降价的指数，把一九四七年十二月十六日以前的国家零售价定作一百，全部商品一栏，一九四八年是八十三，一九四九年三月七十一，一九五〇年三月五十七，一九五一年三月五十三，一九五二年四月正好五十。斯捷潘的记者已经在文中插入马林科夫向十九大作的报告。究竟是受访者亲自在平日的开销中认出了全国那个数，还是记者用全国的数来替他算家账，刊本没有办法告诉人。何况这五年正是两个男孩开始上学、全家经济状况发生变化的年月，无法假定这家人一直买着完全相同的东西。<sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">В процентах к ценам на предыдущую дату</blockquote>以上一个日期的价格为百分之百。<sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup></details><p>同一张表下一行换了算法。只拿前一次降价后的价格来比，一九五二年四月是九十四点三。这个春天新省的，平均是百分之五点七。若到商店单买一条黑麦面包，标价按三月底的决定降百分之十二，买牛肉、猪肉和黄油等降百分之十五，鲜奶降一成。后三项都比总数好看。拿全部工资涨幅再加上某几样食品降价的百分数当成日子好转的幅度，既不顾那家人买多少肉，也不顾还有钱用来买没有同样降价的东西。<sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup><sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>为了解释这样的差别，统计局后来专给主管贸易的米高扬写了一份算法。粗粒小麦粉、珍珠大麦米和燕麦制品降两成，别的米谷杂粮和豆类降一成半。头一类占计算所用销售份额的百分之五十七，后一类占四十三，合算降了约百分之十七点九。这个数既不在第一包粮上，也不在第二包粮上。到了糖果点心，更有一桩奇事。拿一九五二年第二季度同上年同季比，城乡各自的降幅都是百分之十二点三，合起来却只有百分之十二点一。乡村另有一套价格，按乡村价成交的比重从百分之二十七点六上升到二十九点五。把两个不同的起点连同销量的变化一块算进去，平均数便能跑到两个降幅之外。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup></p>
+<p>回到沙穆欣家的鹅和羊毛。纺织工人拿工钱来买布，一定的货币可以换回较多布匹。庄员卖了东西也想给孩子买衣。若国营商店的降价把集市上他出售的东西的行情也拉下来，赶集一趟能换几米布，就得同时看两张价单。一九五二年受调查工人户全年平均购入各类衣料等织物三十六点九米，庄员户二十八米，平均人数却分别是三点零九和四点三一。按户均数相除，前者一人约十二米，后者六米半。家里自己织、送给亲友、穿前一年的旧衣，另当别论。这份调查量得出买布能力的一段差距，量不出穿在孩子身上的那件毛衣够不够暖。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup><sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<figure class="plate"><a href="../../assets/turn9/t901b.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/thumbs/480/turn9/t901b.webp" alt="收音机旁的斯塔罗夫一家，加里宁格勒州“胜利”集体农庄"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Семья_колхозника_Старова_В.В._в_своем_доме.jpg">收音机旁的斯塔罗夫一家，加里宁格勒州“胜利”集体农庄　<span class="plateDate">1950 ↗</span></a><p>父亲和儿子分站在收音机两边。塔斯社把这台电器放在一幅农家合影的中心，照片没有注明型号和售价。亚历山大·季特洛夫摄，俄国家博物馆藏品目录 22852303。维基共享资源标为公有领域。</p></figcaption></figure></section>
+<section id="s16"><small>16　/　21　　 约 3 分钟</small><h2>八台织机同时停下来的危险</h2><p>一九五三年一月三十日，奥尔格特鲁德又刊出一名织工的自述。瓦·卡拉什尼科娃从厂办技工学校毕业八年，照看八台织机，刚过去的十二月完成定额的百分之一百二十八点九，一等布占百分之九十九点五。她想做到百分之一百三十，布匹全部头等。父亲替儿媳安东尼娜报工资时只说了八台，卡拉什尼科娃把同样数目的机器怎样转得起来讲给了同行。<sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></p>
+<p>梭子穿过经线，里头的纬纱管逐渐放空。八台织机若一道用完纬纱，一个人手快一倍也来不及。她的办法有个先决条件，工长助手把各机调到高而均匀的转速。各处开始用一管新纱的时刻要错开，她沿一定路线走过去，预计到哪台机器的纬纱将尽，趁它快停的时候换梭。脚下的距离相当于梭子还能来回的次数。省下的时间又去照料经线，减少断头。机件失调怎么办？<sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">На разлаженном станке я работать не стану, останавливаю его</blockquote>调不好的织机我不开，我把它停下来。<sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></details><p>十二月，同厂第三组的工长助手阿法纳西耶夫已经公开对比过两位女工。他说瓦连京娜·马特韦耶娃能使八台机器依她的路线先后停下，完成定额的百分之一百二十八，处理断线只需十四秒。另一位同名的瓦连京娜·斯莫林斯卡娅，依他判断，因掌握不好换梭的时机，损失了百分之八到十的产量。他在同一篇文章里还谈到，木工间加工的打纬部件装配不准，也会引起断线。关于斯莫林斯卡娅那一班的机器究竟怎样，并没有刊出她的说明。<sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<p>从知觉上看，织工学会一门手艺，变化最深处在于她开始能看见尚未发生的停顿。八台机器同时在响，生手只在响声断掉时知道哪一台要人。熟手已经沿着几秒以后才会出现的次序在走。工长助手把机器调匀，她就可以把下一台也纳入自己来得及照料的范围。木工间的一处偏差，能在她本人丝毫没有变慢时把这一片范围打散。一个人的本领，原来有一部分在另一个车间里。<sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup><sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<p>这份共同创造的本领若只留下两行个人完成率，最容易转成两个人品高下的故事。十一月就完成全年定额的卡拉什尼科娃，仍要找工长助手亚历山大·伊萨耶夫商量，才决定进一步给自己加码。她在公开发表的讲述里坚持有失调先停机。若接班时机器就已经失调，等到布被降等才来说明，谁能证明这一点呢？</p>
+<details class="pathway"><summary>选读　谁能要求停下来　·　1 / 5</summary><a href="902.html#s7">接读　军代表拒收的五架飞机 →</a><a href="guide9.html#voice">返回第九辑导读 ↗</a></details></section>
+<section id="s17"><small>17　/　21　　 约 4 分钟</small><h2>谁在交班牌上签字</h2><p>一九五二年九月，厂里介绍过修理记录簿。机器修好，轮班工长验收，给个评价，签上名字。到了第二年二月四日，维·伊万诺夫又报道第八织机组发明的一块牌子。这一回提笔的是接班的织工。就在此前的十二月初，一名叫阿纳斯塔西娅·布卡廖娃的织工做的一段布被降为二等，生产会议上同行严厉批评了她。布卡廖娃答应以后只出一等布。没有证据说她就是第八组的人，或者工长助手们专为这桩事想出了新办法。同在一座厂里，先把毛病记下来能对谁有用，已经有了一个很实际的例子。<sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup><sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup><sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></p>
+<p>牌子是几名工长助手装起来的。每个机群跟前一块，划好几栏。接班的织工看见经纱边上缠结，填进第一栏。经纱、布面的张力不对，断经自停装置失灵，投梭用的皮结磨损，梭子上有毛刺，各有地方记。工长助手来看机器，先看牌，照女工查出的毛病一件件收拾。等到收拾停当，她才签字，认下这一班。<sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">ткачиха ставит на доске свою подпись</blockquote>织工在牌上签下自己的名字。<sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></details><p>先前她也可以喊一声机修。能不能马上等到人，喊过以后又断了一根线该算谁的，隔日再来问就难了。现在她指出的毛病走在责任的前面。按报道所说的顺序，只要有一项没销，接班就还没有完。她得到了一个短暂却有效的机会，让比她多领几百卢布的人停下手里的别样事，来看她发现的东西。若牌子只在事后追问她为什么没发现，就只会多一项可以记到她名下的过失。两种办法用得上同一块牌子，差别在签字的时刻。</p>
+<p>新闻稿说这个办法在第一车间传开了，强调的是产品升等和提高产量。它没说工长助手和织工意见相左时由谁复查，也没有给出拒签一班会不会少算工钱的实例。卡拉什尼科娃说自己见到毛病就停，究竟是因为她已有几张奖状，可以同相熟的工长助手说得上话，还是一个刚出学校的女孩子第一天来上班也能停，这还得另查。前一种是一个人在一处干熟了以后挣得的地位。后一种才有希望成为不论哪一个人来干这份活都能援用的权利。</p>
+<p>在立陶宛，检察员到涅穆纳斯厂查劳动法执行得怎样，厂长说从来也没人投诉过，书面、口头都没有。检察员要来的是厂里的调令。为什么熟练工常给调去工地做杂工？叫来问话的工人说，因为月底不肯加班。经查，一九五三年头两个季度，厂里确实隐下加班的时数，没按高一些的标准付钱。此外，四月十七日区执委会还出过一份第一七一号决定，叫工人下班以后参加厂区整修。正班的工时已经在厂里记过了，照这份后来被指违法的决定，第二份差事却在下班以后等着他们。<sup><a href="#n43" data-note="43" aria-label="注 43">43</a></sup></p>
+<p>工人说的调职缘故，检察员查实的加班，不能算成同一项结论。可是若只向厂长问有没有人投诉，查访就已经可以结束，熟练工为什么会到工地上去的事，根本不会成为一个问题。工人的姓名原是为调走他们才写进厂令的。一个熟悉工种的人若能拿到名单来问一遍，这些名字反过来就能帮人说清时间花到哪里去了。</p>
+<p>在俄罗斯南部拉宾斯克区的一座罐头厂，检察机关从另一头查起。有人投诉半年没了休息日，检察员调出厂长萨夫罗诺夫自己的命令。从一九五三年下半年的记录里，就能查到好些人被取消休息日，厂里既不给补休，又不肯另发报酬。这份报告倒写了追问后的结果，钱付了。已经过去的那些星期天，家里的活怎样设法做完，罐头厂的命令和补发的工钱都没有留下记录。<sup><a href="#n44" data-note="44" aria-label="注 44">44</a></sup></p>
+</section>
+<section id="s18"><small>18　/　21　　 约 4 分钟</small><h2>没有修好的三号楼</h2><p>在这个工人镇里，审查另一笔集体承诺的地方是厂俱乐部。组织者用的名称叫检查集体合同执行情况。战后这种合同有一段来历。一九四七年二月四日部长会议决定恢复在企业订立集体合同的工作。代表行政方面的是厂方，另一面是本厂工会委员会。各工业部门会同工会制定办法，有关生产计划、技术训练、职工生活、文化服务的事情都能写进去。一个合同承认工会可以就工人住的房子向厂长要账。它同时明文嘱咐各部和全苏工会中央理事会，不能把政府未批准的报酬制度写进去。谈不拢的事，自有上一级工会和部里共同解决，另有一些要归部长会议决定。<sup><a href="#n34" data-note="34" aria-label="注 34">34</a></sup><sup><a href="#n35" data-note="35" aria-label="注 35">35</a></sup></p>
+<p>一九五三年二月八日的区报记下了厂里检查上一年合同的会议。厂长列别杰夫向代表宣布国家计划完成百分之一百零一点二，多织出六十余万米好布，写给斯大林的保证已经兑现。他也承认合同里有几项厂方没有做完。工会的萨莫伊洛夫跟着汇报生活福利、卫生和休养。轮到讨论，住房生活委员会主席、工长助手诺维拿三号楼作了例子。大修将近一年，地板豁着缝，窗框合不上，天花板和墙皮往下掉。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">оконные рамы не прикрываются</blockquote>窗框合不严。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></details><p>另一位织工潘克拉托娃发言。她说大家都在为出一等布努力，厂方该供应的材料，却常常来晚，投梭用的零件不够，纬管上的纱也常绕得不对。这样一来，第八组那块牌子上的事越出了机群的范围。把全组的工长助手叫来，手里没有替换的零件，仍得等。原来在织工个人完成率上显示出来的损失，有人终于向可以管采购的人提了出来。新闻末尾说会议通过了一九五三年的合同。有没有把潘克拉托娃的要求写进去，三号楼的窗子几时再修，读到报道末尾都没有交代。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></p>
+<p>其实，一九五二年九月已经有一名姓西多罗夫的厂工上报纸指名批评另一位西多罗夫。后者是负责修房的工头。这一回说的是十月街二十二号楼，大修过两次，还在漏雨，窗框上没铰链。那幢房子同三号楼和切尔诺科夫家各有门牌。记者在一家见到的花窗帘，不能作另一家挡风的凭据。这个区的报纸名叫《弗拉基米尔集体农庄庄员报》，在这座工人镇也开过读者会。会上的一条意见恰好说，登了批评稿，编辑部不追着企业和农庄负责人要答复。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup></p>
+<p>劳动者开始有一处地方，可以把厂方答应的事和实际变成的样子摆在一起。切尔诺科夫家那篇家访所以有意义，还因为它给别处的住户提供了尺度。既然受过了国家的照顾就该有一扇好窗子，那就可以请厂方到每一间屋去试一试。可工厂对国家作的承诺，年底要报到小数点后一位。工厂对住户作的承诺，过了年仍能留在下一次发言里。假如还得由住户签一次字，大修经费才准结清，窗户合不上的后果就有一部分会落到另一头去。这是从交班牌引出的一个设想，报道里没有这笔手续。</p>
+</section>
+<section id="s19"><small>19　/　21　　 约 3 分钟</small><h2>织工当了区委委员以后</h2><p>安娜·伊万诺芙娜·西兰季耶娃，在有组织的劳动厂里织布约十五年。一九五二年九月，邻机的女工阿加福诺娃在区报说，自己照着西兰季耶娃的办法学会了接班。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup>一九五三年二月十一日，彼·切什科夫给区报写了西兰季耶娃的小传，说她换梭定额五秒，一次三点九秒，接经线断头二十八秒的动作她能在十三秒内做好。厂里把一台机器安在技术学习室，老织工和刚毕业的学生围着听她讲。报道说几个月里她教过三百多人，一九五二年织了六万二千一百三十三米布。写到最后，作者才说她还是这次区苏维埃代表选举的候选人，上一届已当过代表，又连续几年当选区党委委员。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Несколько лет подряд</blockquote>连续好几年。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></details><p>一九五二年九月，厂里另一则报道记了党员讨论新党章草案。党员丘利科夫对第十一条提了一个很有限的修改意见。区委、市委委员的组织关系在厂里，犯了错，能不能明白给厂里的基层党组织一项权力，准许同志们就这件事展开讨论？他没有点名西兰季耶娃。厂里另有一名会雕塑的工人也姓丘利科夫，报道未给这位发言人姓名首字母，不能把两个人贸然合在一起。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup></p>
+<p>草案第十一条规定基层组织不能决定开除这些委员。十月十九大通过的党章仍把开除或转为预备党员的决定排除在基层组织权限之外。对区委、市委等的委员，这样重的处分要经相应委员会全会三分之二多数同意。讨论一件错事，和掌握最后处分权，原有很大的区别。条文不把这种开除权授予基层，并没有因此禁止对上级的一切批评。恰是这个区别使丘利科夫的建议值得保留。哪怕处分权还在上头，他也希望下面能够先把什么算作失职议论清楚。新闻没有记载最后如何答复他。<sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup><sup><a href="#n39" data-note="39" aria-label="注 39">39</a></sup></p>
+<p>把前后两期报纸放在一起，女织工的升迁便有了比出身统计更丰富的意思。前些年大量妇女因为男子上前线而扛起生产，战后还有人能进到生产队和区委。一个技术过硬的人在两处都有声望，原班的伙伴很容易相信她会把厂里的事带上去。可等到她有了上面的职位，原班伙伴在她面前行使监督的手续又变了。上级要保护一名委员不致轻易受一个支部多数的摆布，自有防范挟私报复的理由。但如果没有明确办法让提出不同意见的人也获得保护，代表的地位升得越稳，原来托她办事的那群人反倒越要看交情。</p>
+</section>
+<section id="s20"><small>20　/　21　　 约 3 分钟</small><h2>二月二十二日，谁知道投票站在哪里</h2><p>那年一月，有组织的劳动厂开会推举州苏维埃代表候选人。萨莫伊洛夫提斯大林和马林科夫，织布车间主任接着提伏罗希洛夫和什维尔尼克。轮到一名署作瓦·伊·卡拉什尼科娃的织工，她拥护上述提名，又提出本地的区执行委员会主席彼得·谢苗诺维奇·乌先科夫。两篇稿子里织工的姓和名字首字母相同，讲织布技术的那一篇少了父称缩写。接着是列宁农庄第二种植队的队长也来参加了选区的会，支持五个人。会上通过的决议还要请被提名者答应在这个选区参选。<sup><a href="#n40" data-note="40" aria-label="注 40">40</a></sup></p>
+<p>报纸二月十一日所记来镇上见选民的州代表候选人是乌先科夫。有人叮嘱他要忠实为人民服务，他反过来对听众说，信任他，也就是信任列宁和斯大林的党。散会前，工人们请他帮忙解决一批经济、生活和文化问题。究竟有几个人最后登上州苏维埃第四十二选区的选票，不能拿上月台上的五个姓名去填。地方各级苏维埃同时选举，前面那位西兰季耶娃竞选的是区代表，和乌先科夫也不争同一个席位。<sup><a href="#n40" data-note="40" aria-label="注 40">40</a></sup><sup><a href="#n41" data-note="41" aria-label="注 41">41</a></sup></p>
+<p>宣传员去了三号楼。二月十八日发表的稿子说，这座青年纺织工的宿舍共一百一十七人，十二人头一回有投票权。第一投票所的宣传站设在一间亮堂屋子里，沙发上铺着白罩子，留声机放歌，墙报《女工之声》旁边贴了活动安排。有一回听人讲选举法的来了四十五人。十天以前住房委员会批评那幢修不好的楼，报的也是三号。两个报道都省了街名，楼号相合还不能断言窗框坏的就是铺白罩子的这一间。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+<p>两天以后，区报登了一封署名十月街三十二号楼一群选民的短函。他们从大街横幅知道投票日，见过乌先科夫的零星小传。在信里他们说离选举只剩三天了，连本楼归哪个选区、哪个投票所都不知道。宣传员一次也没来。他们要问，谁该告诉他们要选的人是谁？<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">но где они?</blockquote>可他们在哪儿？<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></details><p>二月二十二日清晨六点，第十三投票所开门，老工人巴佳耶娃头一个投票。记者把她说的一句庆贺劳动和祖国繁荣的话写在报道里。三十二号楼的人找到了没有，属于哪个投票所，那一则报道也没有告诉读者。称赞工人有了选举权的新闻，和工人抱怨不知道到哪里去行使这项权利的来信，在同一份区报上只隔了几天。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+</section>
+<section id="s21"><small>21　/　21　　 约 3 分钟</small><h2>家庭以外的另一重保障</h2><p>黑格尔在《法哲学原理》里论分工，有两次几乎相反的运动。个人做的事情越来越专，越来越熟，劳动可以渐渐让给机器。与此同时，这个人要养活自己，依靠别人的地方也越来越多。他为自己的利益劳动，却在为许多素不相识的人提供生活资料。靠相互依存结成的普遍财富，使每个人有机会用本领换得自己的一份。到下一节，黑格尔立刻添上限制。一个人本来有什么家底，有没有学到本领，又受种种偶然情形支配。<sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>切尔诺科夫的儿子是电工，女儿和儿媳会织布，五份收入使父亲在谈论自己的一生时可以把工厂看成一个家过三代人日子的所在。这是他父亲冬天失去放牧活计时根本不能指望的保障。黑格尔后来谈同业团体，把它叫作另一重家庭，理由正在于有人收徒传艺，有人生病时同业能接济，共同的事务有一群具备专长的人来料理。苏联国营纺织厂同那种团体相去很远。可以借来检验的是这份双重要求。人既有理由靠团体活下去，也应有机会在里面料理共同的事。<sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>在一九五三年初的工人镇，第二项能走多远，有时只相隔一个签字的先后。织工在修好以后才接班。工人代表通过下一份合同的时候，上一年的房子还有几处没修好。选民给代表托付了一批事情，能不能按他们的意思再开一次会，请受托人回来逐项回答，又得另想办法。由身边少不了她的那个动作开始，一个女人在整个工厂的生产中有了叫下一道工序等她的力量。到了她同旁人一起住的地方，要求修一扇窗，已经没有一台非等她点头才能转的机器。人们越离开本来那份手艺，去管越宽广的事情，就越得靠一种大家承认、随时可以再用的手续来保住自己的发言权。</p>
+<p>米罗诺夫写信的结尾又回去检点他最熟悉的那份工作。一九四三年他在坦克军主持军事法庭，遇到一宗逃兵案，报请批准以后在队列前处决了当事人。他相信严惩能救下更多的人，一面要求在农庄从下面开展批评，一面还要把不兑现保证的负责人当骗子交付审判。允许老兵把前线学来的办事本领带回地方，原来也包含这后一种可能。工人和庄员要争的，还包括哪几件事根本不能用临阵脱逃的尺度来裁断。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>这一年冬天，在罗斯托夫可能把一位老太太算成白领好处的人，在弗拉基米尔州倒可以把一家五份工钱的来历查到祖父放牧的年月。两地相隔不算远。只要把切尔诺科夫家的历史稍稍往前追一点，便会发现今日受称赞的工人世家，也从一个冬天在村里挣不到饭吃、只好出门的孩子开始。</p>
+</section>
+<a class="next" href="902.html"><small>下一篇　/　1949—1953 →</small><b>保密工厂和鸭绿江上空</b></a>
+<section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set9">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69069">维·伊·米罗诺夫致斯大林，1952年11月11日 ↗</a><p>苏俄历史原始文献库俄文全文。开头的收获、饲料和用工，合庄以下的四条建议及末署。农庄与房屋数字是来信人的说法。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://istmat.org/node/69069">米罗诺夫来信的俄文刊本和档案入口 ↗</a><p>Исторические материалы，同一文件，非另一个证人。对照来信后段对刑罚和战时经历的叙述。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://62info.ru/history/node/12758">梁赞州村民回忆战后的生活 ↗</a><p>地方史网站2011年刊载的回忆辑录。第1、3—7则，依人名分条。沙穆欣条记1945年6月已回乡，又载服役至11月1日，故取经历而未系月。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/Примерный_устав_сельскохозяйственной_артели">农业劳动组合示范章程，1935年2月17日 ↗</a><p>第二次全苏突击庄员代表大会通过。第2、4、6、11—12、14—15、19—23条。系组织、核算与议事规则，具体农庄执行另考。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://meganorm.ru/mega_doc/dop1/73/postanovlenie_sovmina_sssr_ot_06_03_1965_N_139_o_priznanii/0/postanovlenie_sovmina_sssr_ot_19_04_1948_N_1259_o_merakh_po.html">苏联部长会议关于整顿农庄劳动组织和报酬的第1259号决议 ↗</a><p>1948年4月19日，第1—8、16—17及28项。马匹膘情据第四部分养马各目，原文列为建议由庄员大会采用的示范办法。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/ussr_4700.php">苏联最高苏维埃主席团修改农业税法第八、二十三条等的法令 ↗</a><p>1948年7月13日，第一项税率表及表后免税规定。文中四千五百卢布是为对照税表选的算例。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://sciup.org/nalogooblozhenie-rossijskoj-derevni-v-19461953-gg-po-materialam-mordovskoj-14723626">奥·伊·马里斯金《1946—1953年俄国农村税收》 ↗</a><p>以莫尔多瓦自治共和国为例。检索1950年8月7日、1951年税率和1952年5月7日推定收入的调整。牛羊两算只取文中所引俄罗斯联邦标准。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.gramota.net/article/hss20112313/pdf#page=2">米·谢·瓦西里耶夫《五十年代初集体农庄农民的负担》 ↗</a><p>2011年第8期第3分册，第56—57页。转引坦波夫州档案馆全宗3443，目录1，案卷1602第38—40张，案卷1571第39—40张，另见征购员职责。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/246651-postanovlenie-tsk-vkp-b-30-maya-1950-g-ob-ukrupnenii-melkih-kolhozov-i-zadachah-partiynyh-organizatsiy-v-etom-dele">联共（布）中央关于合并小农庄和党组织任务的决议 ↗</a><p>1950年5月30日。俄国历史文献电子图书馆题名与日期。有关组织办法和缺陷据次年内部信。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://istmat.org/files/uploads/38543/rgae_1562.33.805_1-12.pdf#page=1">中央统计局呈马林科夫，1952年农庄年报简要结果 ↗</a><p>俄罗斯国家经济档案馆，РГАЭ，ф.1562，оп.33，д.805，л.1—12。初步汇总第1页，机械化表第4页，劳动日分配第6—7页。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://grachev62.narod.ru/stalin/t18/t18_276.htm">联共（布）中央关于合并小农庄后建设任务的内部信及所附文件 ↗</a><p>1951年4月2日，第676—682页。编者附录另载3月6日赫鲁晓夫信和1958年4月1日主席团会议第148号记录摘录，取文件正文。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://litresp.ru/chitat/ru/%D0%A2/taubman-uiljyam/hruschev/13">威廉·陶布曼《赫鲁晓夫》俄译本第九章 ↗</a><p>该章注102—106所系叙述。一月讲话、三月报纸更正据传记转述，未采用传记作者对动机的判断。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/441439-proekt-zapiski-n-s-hruscheva-i-v-stalinu-o-prinyatyh-merah-mk-vkp-b-v-svyazi-s-zakrytym-pismom-tsk-vkp-b-o-zadachah-kolhoznogo-stroitelstva-v-svyazi-s-ukrupneniem-melkih-kolhozov-ne-ranee-10-aprelya-1951-g">赫鲁晓夫致斯大林关于莫斯科州委措施的报告草稿 ↗</a><p>俄国历史文献电子图书馆题录，系于1951年4月10日或以后。为州委传达内部信的线索，撤销内部信的决定见注11所收1958年文件。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://www.marxists.org/russkij/stalin/t16/t16_33.htm">斯大林《苏联社会主义经济问题》答萨宁娜和温热尔 ↗</a><p>1952年9月28日，俄文版第218—222页。提议据斯大林转述，六至八年系他的估计。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://istmat.org/node/25141">苏联科学院民族学研究所《维里亚季诺村的今昔》 ↗</a><p>莫斯科，1958年，民族学研究所论丛新辑第41卷。全书目录，可连读田野调查与成书年份。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://istmat.org/node/25145">《维里亚季诺村的今昔》导言 ↗</a><p>调查组在1952—1954年驻村的方法、索斯诺夫卡车站距离及村庄资料。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://istmat.org/node/25158">《维里亚季诺村的今昔》第十一章，村里的公共生活 ↗</a><p>检索Ожогин、Стародубова。曾任主席的年份、水电站工期、饲养员家史和两次推举据本章。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://istmat.org/node/23766">苏联农庄劳动报酬释例，第四节 ↗</a><p>检索девятиразрядной、сено。九等折工例及1950年6月10日打草和青贮超定额部分的规定。据说明性文本，未将建议当作全国实发。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://istmat.org/node/18418">中央统计局报马林科夫，职工和庄员家庭预算调查 ↗</a><p>1954年3月5日，РГАЭ，ф.1562，оп.33，д.1768，л.177—203。第一部分第1、3项的1940年与1952年栏。调查户平均数，非全苏人口普查。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://istmat.org/node/25154">《维里亚季诺村的今昔》第七章，村庄的经济生活 ↗</a><p>附注41列十四户去向。检索сноха、семилетку，四人家庭为1954—1955年观察，大孙女1953年离村。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/Постановление_СНК_СССР_от_10.09.1940_№_1667">苏联人民委员会批准的国内护照条例 ↗</a><p>1940年9月10日第1667号决议所附条例，第1、4、10—11、21—22条。第22条例外须与当地登记的要求合看。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/ussr_4817.php">关于旷工处分和擅自离厂责任的法令 ↗</a><p>1951年7月14日，第一至七条。一般旷工、反复或持续旷工和擅自离厂分列，工资扣减与刑期取上限。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69068">伊·克·谢金请求另委重任，1950年1月2日 ↗</a><p>苏俄历史原始文献库，俄文署名信。呈报处分、免职、厂长任命。刑罚执行和巴布斯基家遭遇未见本人以外的证言。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://ok.ru/orgtrud/topic/156316409027941">克利亚济明记切尔诺科夫一家，上篇 ↗</a><p>奥尔格特鲁德地方史社群转录。按地址Улица Девятого Октября检索。五本工资簿和收音机在本页，署名与报纸日期见下一页。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://ok.ru/orgtrud/topic/156328518704485">切尔诺科夫家访的下篇和署名 ↗</a><p>同一社区所录俄文报刊《ВК》，1952年12月7日，И. Клязьмин。家访末段记夏令营、柳德米拉患病、妻子的抚恤金和借书。与上篇系同一次采访。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://istmat.org/node/18454">苏联中央统计局各业职工平均货币月薪 ↗</a><p>1940、1945及1950—1955年表。工业生产人员及其中工人两行，名义卢布，未按行业、地区或家庭人口调整。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://istmat.org/node/18468">苏联中央统计局国家零售价格历次降价指数 ↗</a><p>据俄罗斯国家经济档案馆1956年印表，第一组全部商品有两套基期，注意1947年第四季度列头下所注12月16日以前的价格。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://studfile.net/preview/6282892/page%3A100/">部长会议、联共（布）中央关于降低食品零售价的决定节文 ↗</a><p>1952年3月31日，4月1日起实行。资料汇编第5件，黑麦面包、肉、黄油和奶的个别降幅。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://istmat.org/node/18469">中央统计局给米高扬的国家零售价格指数算法说明 ↗</a><p>1953年9月12日。以1952年第二季度米谷、糖果点心销量权数为例，文中降幅和城乡口径依原件。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://lubovbezusl.ru/publ/istorija/o/m/106-1-0-8112">织工瓦·卡拉什尼科娃《全部织成一等布》 ↗</a><p>地方史网站汇录报刊《ВК》，1953年1月30日。检索Калашниковой、На разлаженном станке。参照同页十二月初她的计划与随后的一月自述。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://ok.ru/orgtrud/topic/156328518704485#:~:text=%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0%20%D0%9C%D0%B0%D1%82%D0%B2%D0%B5%D0%B5%D0%B2%D0%B0">工长助手阿法纳西耶夫谈第三织机组 ↗</a><p>1952年12月14日，见А. Афанасьев署名报道，须同一月三十日另一织工讲述区分。两位女工的表现系工长助手评价。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://lubovbezusl.ru/publ/istorija/o/p/106-1-0-8111">有组织的劳动厂九月、十一月消息及区报读者会 ↗</a><p>地方史网站所录《Владимирский колхозник》。检索Павлов、Сидоров、Тюльков、конференция читателей。区分党章讨论发言人与同姓工人。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://ok.ru/orgtrud/topic/156328518704485#:~:text=%D0%B4%D0%BE%D1%81%D0%BA%D0%B8%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%D0%BA%D0%B8%20%D1%81%D0%BC%D0%B5%D0%BD">维·伊万诺夫记第八组接班牌 ↗</a><p>1953年2月4日。布卡廖娃一事另据同页1952年12月14日阿法纳西耶夫的陈述，未把她归入第八组。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/246622-postanovlenie-soveta-ministrov-sssr-4-fevralya-1947-g-o-zaklyuchenii-kollektivnyh-dogovorov-na-predpriyatiyah">部长会议关于在企业订立集体合同的决议 ↗</a><p>俄国历史文献电子图书馆题录，1947年2月4日。与下列条文为同一文献。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://lawrussia.ru/texts/legal_346/doc346a409x707.htm">第226号决议条文 ↗</a><p>见第1至7项，尤其分歧处理、报酬制度及登记。1947年规定用以交代战后制度起点。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://lubovbezusl.ru/publ/istorija/o/m/106-1-0-8112#:~:text=%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%20%D0%BD%D0%B0%201953%20%D0%B3%D0%BE%D0%B4">库德里亚科夫报道检查集体合同的会议 ↗</a><p>1953年2月8日，检索Кудряков、Панкратова。厂长给出的完成率及住房委员会主席对三号楼的批评。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://ok.ru/orgtrud/topic/156336148602213">《弗拉基米尔集体农庄庄员报》1953年二月选举期间数篇报道 ↗</a><p>社区转录。2月11日西兰季耶娃，18日三号楼，20日三十二号楼选民来信，25日第十三投票所。引文中的他们指宣传员。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://istmat.org/files/uploads/52189/19_sezd_.pdf#page=21">十九大前的党章草案，第十一条 ↗</a><p>《联共（布）第十九次代表大会文件和材料》第21页。基层组织无权决定将有关委员开除出党。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://istmat.org/files/uploads/52189/19_sezd_.pdf#page=619">十九大通过的苏联共产党章程，第十一条 ↗</a><p>同书第619页。与草案比较，处分权限还明列转为预备党员。记录发言的区报只涉及讨论问题。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://ok.ru/orgtrud/topic/156328518704485#:~:text=%D0%A3%D1%81%D1%91%D0%BD%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%9F%D0%B5%D1%82%D1%80%D0%B0">奥尔格特鲁德选区的提名和候选人见面 ↗</a><p>1953年1月18、21日与2月11日的三则报道。会议提名、候选人见面和正式选票须分开。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://base.garant.ru/77672401/">俄罗斯联邦地方苏维埃选举条例 ↗</a><p>1950年10月2日批准。第65条起规定各级地方苏维埃选举共用投票所。本文未见本地实际选票。</p></li><li value="42" id="n42"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔《法哲学原理》，市民社会 ↗</a><p>第196—200节的分工、相互依存和资源差别，第250—253节同业团体的职责。对照苏联的适用范围及政治权利问题为本文分析。</p></li><li value="43" id="n43"><a target="_blank" rel="noopener" href="https://istmat.org/files/uploads/62595/zakonnost_no12_1953.pdf#page=61">《社会主义法制》1953年第12期，涅穆纳斯厂 ↗</a><p>检索Немунас。调职缘故来自工人说明，加班未按规定付酬和第171号决定为检察人员的调查叙述。</p></li><li value="44" id="n44"><a target="_blank" rel="noopener" href="https://istmat.org/files/uploads/62596/zakonnost_no10_1954.pdf#page=18">《社会主义法制》1954年第10期，拉宾斯克罐头厂 ↗</a><p>检索Лабинского、Сафронов。区分投诉所称的六个月和检察机关查明的范围。报告说明已经付钱，未列个人收据。</p></li></ol></section>
+<section id="series"><small>第九辑　/　1949—1953</small><h2>斯大林的最后几年</h2><a href="901.html" aria-current="page"><i>41</i><span>留在农庄的人，进了城的人</span></a><a href="902.html"><i>42</i><span>保密工厂和鸭绿江上空</span></a><a href="903.html"><i>43</i><span>收据上的活人</span></a><a href="904.html"><i>44</i><span>大赦之后，北极圈内的罢工</span></a><a href="905.html"><i>45</i><span>斯大林死后的六个月</span></a><a href="41.html"><i>通读</i><span>给斯大林写信的人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="40.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="902.html">下一篇 →</a></nav></article></div></main>
+<footer><a href="../../volume-5.html#chapter/40">回到第40章</a><a href="#top">页首 ↑</a></footer>
+<dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
+<script>// Navigation and citations also work without scripts.
+;(function(){
+ const $=q=>document.querySelector(q),root=document.documentElement
+ const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
+ const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
+ const key='turn-reading-'+document.body.dataset.story
+ const menu=$('#contents'),d=$('#panel'),inside=$('#panelBody')
+ const toc=menu.querySelector('details')
+ const mobile=matchMedia('(max-width:940px)')
+ if(mobile.matches)toc.open=false
+ const show=(name,html)=>{
+  $('.panelHead b').textContent=name
+  inside.innerHTML=html
+  d.showModal()
+  inside.scrollTop=0
+ }
+ const type=$('#type')
+ function style(){
+  const sz=Number(safeRead('turn-size'))||19
+  root.style.setProperty('--font',sz+'px')
+  root.dataset.theme=safeRead('turn-theme')||'paper'
+  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String([String(sz),root.dataset.theme].includes(b.value))))
+ }
+ style()
+ if(d.showModal){
+  // Keep adjacent source anchors intact for readers without dialog support.
+  for(const first of document.querySelectorAll('article sup')){
+   if(!first.isConnected)continue
+   const run=[first]
+   while(run.at(-1).nextSibling?.tagName==='SUP')run.push(run.at(-1).nextSibling)
+   if(run.length<3)continue
+   const ids=run.map(s=>s.querySelector('a').dataset.note)
+   const a=first.querySelector('a')
+   a.textContent='注·'+ids.length
+   a.setAttribute('aria-label','查看这 '+ids.length+' 条资料与注释')
+   a.dataset.notes=ids.join(',')
+   run.slice(1).forEach(s=>s.remove())
+  }
+  type.hidden=false
+  type.onclick=()=>{
+   const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
+   show('阅读设置','<h3>正文字号</h3>'+choices('size',[[17,'小'],[19,'标准'],[21,'大'],[24,'特大']])+'<h3>纸色</h3>'+choices('theme',[['paper','纸白'],['dark','夜读']])+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
+   style()
+  }
+  $('#close').onclick=()=>d.close()
+  d.onclick=e=>{
+   if(e.target.dataset.pref){save('turn-'+e.target.dataset.pref,e.target.value);style()}
+   if(e.target===d||e.target.closest('a'))d.close()
+  }
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a')
+   if(!a)return
+   const n=a.dataset.note
+   if(n){
+    e.preventDefault()
+    if(a.dataset.notes){
+     show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
+    }else show('资料与注释　'+n,$('#n'+n).innerHTML)
+   }else if(a.classList.contains('tocLink')){
+    e.preventDefault()
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+   }
+  })
+ }
+ const posts=Array.from(document.querySelectorAll('article section[id^="s"]:not(#series)'))
+ posts.forEach(s=>Array.from(s.querySelectorAll(':scope > p')).forEach((p,j)=>p.id=s.id+'p'+(j+1)))
+ const point=safeRead(key)
+ if(point&&/^s\d+p\d+$/.test(point)&&document.getElementById(point)){
+  const restore=()=>{if(location.hash==='#resume')location.replace('#'+point)}
+  window.addEventListener('hashchange',restore)
+  restore()
+  $('#continue').href='#'+point
+  $('#continue').textContent='续读第 '+point.split('p')[0].slice(1)+' 节 ↓'
+ }
+ let busy=false,prev,active
+ const bar=$('#progress')
+ function refresh(){
+  busy=false
+  const length=$('#bibliography').offsetTop-$('#start').offsetTop
+  bar.style.width=Math.min(100,Math.max(0,(scrollY-$('#start').offsetTop+100)*100/length))+'%'
+  let sec=null
+  for(const s of posts)if(s.getBoundingClientRect().top<135)sec=s
+  if(sec&&sec!==active){
+   if(active)menu.querySelector('[href="#'+active.id+'"]').removeAttribute('aria-current')
+   menu.querySelector('[href="#'+sec.id+'"]').setAttribute('aria-current','location')
+   active=sec
+  }
+  if(!sec||$('#bibliography').getBoundingClientRect().top<120)return
+  const ps=sec.querySelectorAll(':scope > p')
+  let p=ps[0]
+  for(const node of ps)if(node.getBoundingClientRect().top<135)p=node
+  if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
+ }
+ document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
+ window.addEventListener('load',()=>{
+  refresh()
+  if('serviceWorker' in navigator&&location.protocol!=='file:'){
+   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
+    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
+    r.active.postMessage({type:'reader-seed',urls})
+   }).catch(()=>{})
+  }
+ })
+})()</script></body></html>
