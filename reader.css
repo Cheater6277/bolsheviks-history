@@ -106,6 +106,7 @@ figure .imageProof a{display:inline;background:none;color:var(--note-flare);whit
 .reading .endNav,.copy .turn{margin:2em 0 3em;padding:1em 0;border-block:1px solid var(--note-line);gap:12px}
 .endNav a:first-child,.turn a:first-child{flex-shrink:0;min-height:44px}
 .reading .endNav a:last-child,.paperReader .inArticle main .endNav a:last-child,.copy .turn a:last-child{display:flex;align-items:center;text-align:right;background:#aa3223;color:#fff8ea;font:750 18px/1.5 var(--song);padding:14px 22px;gap:16px}
+.reading .endNav a:last-child span{text-wrap:balance;line-break:strict}
 .endNav small{display:block;font:600 12px/1.6 system-ui,sans-serif;color:#ffe6d9;margin-bottom:2px}
 .paperReader .inArticle main .endNav a:first-child{background:transparent}
 .afterword{display:flex;align-items:center;color:var(--note-dim);font:15px var(--song);gap:16px}

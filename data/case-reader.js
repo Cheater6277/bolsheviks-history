@@ -97,7 +97,7 @@
  function insert(n,part){
   if(n===1&&part===6)return (window.partyDebate?.render()||'')+readInternational(4,'战争拨款怎样分裂了欧洲社会主义者')
   const r=byId.get(n)
-  if(!r||part!==({3:5,4:13,5:12,22:0,36:0}[n]??1))return ''
+  if(!r||part!==({3:5,4:13,5:12,12:3,22:0,36:0}[n]??1))return ''
   return '<aside class="caseInsert" aria-label="人物与现场">'+(n===22?mine():'')+content(r,false)+voices(audioIds(n))+(n===3?readInternational('compare','对照彼得格勒与柏林'):n===12?readInternational(7,'德国革命为何没能走上俄国的道路'):'')+'</aside>'
  }
  const extra=k=>window.BORDER_TEXT?.[k]||window.EMPIRE_TEXT?.[k]

@@ -343,10 +343,10 @@ function topActions(type,t){
 const fig=(id,label='')=>`<figure><a href="#photo/${id}">${poster(id,'figure')}${icon('expand')}</a><figcaption>${label}${pic(id).title}　·　${pic(id).date}</figcaption>${id==='kalganov'?'<p class="imageProof">馆藏的俄文题名特意注明，右边两位是老卡尔加诺夫的儿子和孙女，都在工厂的车间工作。大战爆发前，乌拉尔的兵工厂已经可以见到几代人接续做工。<a href="#photo/kalganov">查阅原图与题记 ↗</a></p>':''}</figure>`
 const sources=refs=>`<details class="sources"><summary>资料与注释　${refs.split(' ').length} ${icon('down',16)}</summary>${join(refs.split(' '),refLine)}</details>`
 const proseParagraphs=text=>join(text.split('\n'),p=>'<p>'+p+'</p>')
-const figureAfter={1:2,2:6,3:8,4:7,5:13,6:5,8:9}
+const figureAfter={1:2,2:6,3:8,4:7,5:13,6:5,8:9,9:8,10:5,11:4,12:2,13:4,14:1,15:5,16:8}
 function archiveParallel({parallel:t}){
  if(!t)return ''
- return `<a class="archiveParallel" href="${turnRoot}${t.i}.html#s${t.n}"><small>档案对读　/　第${t.i}篇 · 第${t.n}节</small><strong>${esc(t.title)}</strong><span>${esc(t.question)}</span>${icon('next',21)}</a>`
+ return `<a class="archiveParallel" href="${turnRoot}${t.i}.html#s${t.n}"><small>档案对读　/　${t.i>=900?`${turnLabel(t)}第${numeral[t.i%100]}篇`:`第${t.i}篇`} · 第${t.n}节</small><strong>${esc(t.title)}</strong><span>${esc(t.question)}</span>${icon('next',21)}</a>`
 }
 const textSections=([title,a,b,refs],i)=>`<section class="prose"><h2 data-serial="${pad(i+1)}">${title}</h2>${proseParagraphs(a)}${proseParagraphs(b)}${sources(refs)}</section>`
 function lens(c){
