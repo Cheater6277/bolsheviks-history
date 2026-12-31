@@ -1,14 +1,14 @@
 'use strict'
 function seventhClosing(){
- return `<section class="wrap postTail"><div><small>1914 至今　/　全书终章</small><h2>谁有权代表劳动者</h2>
- <p>车轴厂的夜班工人举手表决，为了前线，每班多干两个钟头。战争结束了，那两个钟头留在了钟上。工人有力量改变世界，为什么无力收回自己的决定？</p>
- <a href="#chapter/58">从夜班的决议读起 ${icon('next',20)}</a></div>${poster('v7-plate-58')}</section>`
+ return `<section class="wrap postTail"><div><small>1914 — 1991　/　全书终章</small><h2>谁有权代表劳动者</h2>
+ <p>1941 年，十一名职工没等到厂车，十三人在控告书上签了名。到了 1989 年，五百多名矿工联名写信，只有五十名工人获邀参加工人大会。谁能把同伴的遭遇说出来，又有权替同伴作决定？</p>
+ <a href="#chapter/58">从两张名单读起 ${icon('next',20)}</a></div>${poster('v7-plate-58')}</section>`
 }
 function closingLinks(list){
  return `<div class="closingLinks">${join(list,([title,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ${icon('open',13)}</a>`)}</div>`
 }
 function closingGuide(c){
- const paths=[[1,'谁准许第一个人说“我们”'],[5,'战争结束以后，谁替工人保管权力'],[9,'从献身的满足到矿工的退场'],[14,'节省下来的时间归谁']]
+ const paths=[[1,'第四六八厂的两张名单'],[5,'一个工人国家要重新招募工人'],[9,'谁把命令署在斯大林名下'],[12,'矿工退出了工人大会'],[13,'三月的多数，十二月的多数'],[17,'格里申娜可以不签字']]
  const ref=n=>c.sources[n-1][1],mp=n=>ref(10).split('#')[0]+'#page='+n
  const books=[
   ['梅洛庞蒂《辩证法的历险》','从布列斯特的争论开始。第二章问演说者为何也鼓掌。第四章追到少数派服从的限度，第五章让工人干脆缺席。读到尾声，再回序言，看看批判掌权以后能否批判自身。页码依 1955 年法文版。',[
@@ -23,7 +23,7 @@ function closingGuide(c){
  <details><summary>从哪一节读起</summary>
  <div>${join(paths,([i,name])=>`<button data-hop="[data-endpart='${i}']"><span>${pad(i)}</span>${name}${icon('down',15)}</button>`)}</div>
  </details>
- <p>车轴厂的夜班是一个思想实验。正文沿着列宁、黑格尔、梅洛庞蒂、拉康和齐泽克留下的难题展开。对后来历史和当代劳动的推论由本书负责。</p></aside>
+ <p>本章回读九辑中的档案与口述。要先了解联盟解体的经过，可从<a class="inlineLink" href="data/turn/45.html">第 45 篇《联盟的最后一年》 ${icon('next',14)}</a>读起。</p></aside>
  <details class="closingShelf"><summary>${icon('book',19)} 读原著 <span>版本与章节定位</span>${icon('down',16)}</summary>
  <p>节末的摘译与导读可以离线阅读。以下链接打开原著，部分站点可能要求验证或登录。若电子本未自动跳页，可按所列纸本页码查找。</p>
  ${join(books,([name,desc,links])=>`<section><strong>${name}</strong><p>${desc}</p>${closingLinks(links)}</section>`)}

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>给斯大林写信的人 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
+<style>*{box-sizing:border-box}
+:root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
+:root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:none;padding:8px}
+summary{cursor:pointer}
+a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
+header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
+header div,footer{margin:auto;max-width:1280px;padding:0 5vw;display:flex;align-items:center;gap:26px;height:65px;font-size:15px}
+.logo{font:bold 21px var(--serif);margin-right:auto}
+.logo b{color:var(--red)}
+#type{font:bold 19px Georgia,serif}
+#type span{font:14px var(--sans)}
+#progress{display:block;height:3px;background:var(--red);width:0;position:absolute;bottom:-1px}
+main{width:min(1170px,90vw);margin:auto}
+.front{padding:64px 0 44px;display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;border-bottom:2px solid}
+small,.title p,figcaption,#bibliography p{font:14px/1.7 var(--sans);color:var(--dim)}
+h1,h2,h3,p,figure,blockquote{margin:0}
+small,.title strong{color:var(--red);font-weight:650}
+.title small{letter-spacing:.12em}
+.title p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.85em}
+.title p span{white-space:nowrap}
+.title p span+span:before{content:"·";margin-right:.85em}
+h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20px 0}
+.title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
+#continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
+figure img{display:block;width:100%}
+body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
+.hero img{height:clamp(245px,26vw,360px);object-fit:cover;filter:grayscale(100%);border-radius:1px}
+figcaption{margin-top:10px;font-size:13px}
+.layout{display:grid;grid-template-columns:240px minmax(0,695px);gap:clamp(30px,5vw,85px);padding:36px 0 84px;align-items:start}
+aside{position:sticky;top:83px;max-height:calc(100vh - 108px);overflow:auto;font-size:14px}
+aside summary{font-weight:700;margin:8px auto 14px}
+aside a,#series a,#panelBody a{border-top:1px solid var(--rule);display:flex;padding:10px 0;gap:12px}
+i{font:italic 17px/1.45 Georgia;color:var(--red)}
+.turn,footer{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px}
+.turn a,header a{padding-block:10px}
+section,.lead{font:var(--font)/1.94 var(--serif);text-align:justify}
+section{margin-top:3.3em}
+section small{display:block}
+section h2{font-size:1.53em;line-height:1.45;margin:.3em 0 .9em;text-align:left}
+section p,.lead p{margin:1.08em 0}
+.lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
+.lead::first-letter{color:var(--red);font-weight:700}
+sup{font:600 13px/0 var(--sans);color:var(--red);white-space:nowrap}
+sup a{display:inline;padding:10px 5px;text-decoration:underline;text-underline-offset:2px}
+.parallel{border-left:3px solid var(--red);background:var(--panel);padding:.6em 1em;font-size:.93em}
+.parallel summary{font:600 15px/1.8 var(--sans);color:var(--red)}
+blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .6em}
+.plate,.chart{margin:2.2em 0;text-align:left}
+.plate img{max-height:550px;object-fit:contain;background:var(--panel)}
+.plate figcaption p{margin:.25em 0}
+.chart{padding:24px 0;border-block:1px solid var(--rule)}
+.noteItem+.noteItem{margin-top:1.6rem}
+.noteItem small{margin-bottom:.4em}
+sup a[data-notes]{font-size:14px;padding:10px 7px}
+.plateDate{display:inline-block;max-width:100%}
+.chart h3{font-size:1.24em;text-wrap:balance}
+.bar span:first-child{text-wrap:balance}
+.chart>small{margin:0 0 22px}
+.bar{display:grid;grid-template-columns:6.7em minmax(0,1fr) 5.4em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
+.bar b{white-space:nowrap;text-align:right;font:600 17px Georgia;font-variant-numeric:tabular-nums}
+.bar small{grid-column:2/4;font-weight:400;color:var(--dim)}
+.scale{background:var(--rule);margin-right:6px}
+.chart[data-wide] .bar{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+.chart[data-wide] .bar span:first-child{grid-area:1/1}
+.chart[data-wide] .bar b{grid-area:1/2}
+.chart[data-wide] .bar .scale{grid-area:2/1/3/-1;margin:0}
+.chart[data-wide] .bar small{grid-area:3/1/4/-1}
+.scale i{background:var(--red);height:12px;display:block;min-width:1px;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.scale i{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
+@keyframes grow{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+.next{display:block;padding:24px 0;border-block:2px solid;margin-top:60px}
+.next b{font:700 25px/1.4 var(--serif);display:block;margin-top:8px}
+ol{padding-left:1.7em}
+#bibliography,#series{font:16px/1.6 var(--sans);text-align:left}
+#bibliography h2,#series h2{font-family:var(--serif)}
+li{padding-block:10px}
+li::marker{color:var(--red)}
+li a,#panelBody a[target]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+li:target{background:var(--panel)}
+#bibliography p{margin:4px 0}
+#series{margin-bottom:36px}
+footer{border-top:1px solid var(--rule)}
+dialog{background:var(--page);color:var(--ink);width:min(510px,94vw);border:1px solid var(--rule);padding:0;max-height:85vh}
+dialog::backdrop{background:#100d09a8}
+body:has(dialog[open]){overflow:hidden}
+.panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
+#panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
+#panelBody p{color:var(--dim);margin:12px 0}
+#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
+#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+@media(max-width:940px){
+ .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
+ aside{position:static;max-height:none;margin:10px 0}
+ aside summary{padding:6px 0;margin:0}
+ .front{padding:38px 0;gap:28px}
+}
+@media(min-width:671px){
+ body:is([data-story="26"],[data-story="29"]) .title .line{display:block}
+ body:is([data-story="26"],[data-story="29"]) .title .line span{display:none}
+ body[data-story="29"] .title h1{font-size:clamp(28px,4.1vw,56px)}
+}
+@media(max-width:670px){
+ :root{--font:18px}
+ header div,footer{font-size:13px;gap:15px;padding:0 4vw;height:54px}
+ .logo{font-size:17px}
+ #type{padding:7px 0}
+ #type span{display:none}
+ .front{grid-template-columns:1fr;padding:32px 0 20px;gap:24px}
+ .title small{font-size:12px}
+ .title .line{display:block}
+ .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
+ .title .line span{display:none}
+ h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
+ .title a{margin-top:18px}
+ .hero img{height:auto;max-height:56vw}
+ .title p{font-size:13px}
+ .bar{font-size:13px}
+ section{margin-top:2.6em;line-height:1.88}
+ section h2{font-size:1.38em}
+ .turn{font-size:13px}
+ dialog{width:100vw;max-width:100vw;margin:auto 0 0;max-height:82vh;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ #panelBody{max-height:calc(82dvh - 80px - env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+ .title p{column-gap:.5em}
+ .title p span+span:before{margin-right:.5em}
+}
+@media(max-width:350px){header div{gap:10px}.logo{font-size:15px}.title p{font-size:12px}}
+@media print{header,.turn,aside,.title a,footer{display:none}.layout,.front{display:block}body{background:white;color:black}.bar{break-inside:avoid}h2{break-after:avoid}}
+
+aside i, #series i, #panelBody i{white-space:nowrap;flex:none;min-width:1.45em}
+h1{line-break:strict}
+#bibliography>a{color:var(--red)}
+@media(min-width:941px){aside a{padding:7px 0}}
+@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
+.pathway summary{padding:14px 0;color:var(--red);font-weight:600}
+.pathway a{display:block;padding:11px 0;border-top:1px solid var(--rule)}
+@media print{.pathway{display:none}}</style></head><body id="top" data-story="41">
+<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-5.html#chapter/41">主线 · 第41章</a>
+<a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
+<main><div class="front"><div class="title"><small>档案长篇 · 第九辑　/　胜利者的下一代</small><h1>给斯大林写信的人</h1><p><strong>第 41 篇</strong><span>1949—1953</span><span>14,834 字</span><span>约 50 分钟</span></p>
+<a href="#start" id="continue">开始阅读 ↓</a><a href="guide9.html">导读与选篇 ↗</a></div><figure class="hero"><a href="../../assets/v5/41.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v5/41.webp" alt="从美国使馆一侧拍摄的斯大林葬礼"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Stalin%27s_funeral.jpg">从美国使馆一侧拍摄的斯大林葬礼　<span class="plateDate">1953.03.09 ↗</span></a><p>远处排开的人群与封闭的街道同属这场仪式。相机在楼上，无法替在街上等候的人说明，他们因何而来。 Martin Manhoff / U.S. Army · Manhoff Archive · 美国公有领域</p></figcaption></figure></div>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="guide9.html">第九辑导读 ↗</a><a href="#s1"><i>01</i>罗斯托夫的新房子从哪里来</a><a href="#s2"><i>02</i>一公斤粮食的保证</a><a href="#s3"><i>03</i>留在未完工品里的汽车</a><a href="#s4"><i>04</i>拆掉的铅字和没有出庭的证人</a><a href="#s5"><i>05</i>列宁格勒的干部怎样在口供中重新相聚</a><a href="#s6"><i>06</i>从儿童院去母亲的流放地</a><a href="#s7"><i>07</i>同在克里姆林宫受讯的人</a><a href="#s8"><i>08</i>关于朝鲜，要问几次莫斯科</a><a href="#s9"><i>09</i>库宾卡飞行员的朝鲜语小抄</a><a href="#s10"><i>10</i>战俘要去哪里</a><a href="#s11"><i>11</i>坦克军法庭庭长回忆一九四三年</a><a href="#s12"><i>12</i>一个犯人的工资单上该扣哪些钱</a><a href="#s13"><i>13</i>一封封存过的医疗报告</a><a href="#s14"><i>14</i>拉波波尔特夫人怎样准备丈夫入狱</a><a href="#s15"><i>15</i>哈巴罗夫斯克一张没有公章的照片</a><a href="#s16"><i>16</i>两次莫斯科的十月十六日</a><a href="#s17"><i>17</i>大赦名单的边界</a><a href="#s18"><i>18</i>两种离开监狱的办法</a><a href="#bibliography">资料与注释　43</a><a href="#series">本辑五篇</a><a href="archive.html#voices9">工人、囚犯与选民的证言</a><a href="archive.html#set9">史料索引 ↗</a></details></aside>
+<article id="start"><nav class="turn"><a href="40.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="42.html">下一篇 →</a></nav><div class="lead"><p>一九五二年十一月十一日，雅罗斯拉夫尔州罗斯托夫城，苏维埃广场八号。维·伊·米罗诺夫给斯大林写了一封信。他说有一个集体农庄，马大约有八十匹，挽具只够五匹马用。没有说农庄叫什么名字，倒把自己的住址、入党年份和党证号码写得很齐全。他是一九三九年入的党。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">В колхозе насчитывается примерно 80 лошадей, а сбруи на 5 лошадей.</blockquote>农庄里算下来约有八十匹马，挽具只够五匹马。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>若从寄信人的家门口派一个人出去调查，有几件事须分头办。先去看看那八十匹马里有多少是役马，再去查庄上的皮革、修理用具和管马的人手。还有一件事，得问问为什么一个农庄连缰绳和套具都配不齐，当地能拿主意的人又那么多，竟值得寄信去找六个星期以前还在给经济学家们指教怎样处置全国机器拖拉机站的那个人。</p></div><section id="s1"><small>01　/　18　　 约 3 分钟</small><h2>罗斯托夫的新房子从哪里来</h2><p>胜利以后运往乡下的东西中，有住宅贷款，有修房可用的林木。第八辑的开头曾经讲到国家如何打算叫从部队回来的农民重新安家。七年过去，米罗诺夫站在城里，看见房子正朝相反方向搬。他说一九五一年当地私人新盖住宅一百六十幢，都是从乡下搬来的，有房主自己运来的，也有卖给别人的。他着急的是房子里原先住的人跟着走了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>罗斯托夫在莫斯科东北，靠着涅罗湖，同南方顿河岸边那座同名大城相隔很远。在这座小城里，他认为至少能找出两三千双闲着的手。男子在城里找一份雇工的差事，家里还在集体农庄的名册上，留一位老太太去干活，好保住庄员一家能享有的那点好处。一个家庭若把两处的收入列出来，做这项安排的理由大概很清楚。米罗诺夫知道，许多庄子近几年用劳动日结算，一天所挣从年头往年尾等，到分手时才知道究竟有多薄。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>信里并排摆着两个农业年度。上年饲料不足，牲畜大批死亡。今年到十月三十日，他说全州还有七万公顷谷物、一万七千公顷马铃薯没有收。眼下雪已盖住地了。州里的干部打算拿天气作解释。他坚决不同意，认为八九月天气是许收割的，应该更早些从城里动员人手。这些面积和房屋数目都出自一个要求追究责任的人的笔下，未见州里逐项对账。就连他自己对城里闲人的估计，也经不住他接下来讲的一件事。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>人往乡下派过。有的农庄没有给派下去的人安排活，有的连住处、饭食也不管。要报出动过多少人，大家都在册。要在降雪之前把马铃薯刨出来，那些到了地头还要先解决一天三顿饭的人，在这一天里对农庄也有可能是个负担。他们在城里有住处、有买饭的地方，才显得可以随时抽出来使用。</p>
+<p>联共（布）中央在一九五〇年五月三十日作出了合并小农庄的决定。一架拖拉机在许多小块土地之间往返，在几处农庄先后议定的农时之间辗转，确实要耽误耕作。把庄子并大，有机会叫土地、机器和耕作的日程一并连起来。让这封信特别值得读下去的，是写信人指出了另一项随之发生的变化。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>过去每个村庄有个能负责任的主席。相互隔得很远的村子并成一家，留在原地管事的是生产队长。信里抱怨他们不顶用。可一个生产队长能决定临时调来的人今晚住谁家、粮食从哪个仓里支吗？他有多少权会同邻村换马，用几天工夫找人配好套具？这些问题没有答案以前，农庄数目的减少究竟替谁省了多少事，在州委和村里大概会有很不相同的算法。</p>
+<figure class="chart"><h3>降雪之前尚未收获的面积</h3><small>雅罗斯拉夫尔州，1952 年 10 月 30 日 · 公顷</small><div class="bar"><span>谷物</span><span class="scale"><i style="width:100%"></i></span><b>70,000</b></div><div class="bar"><span>马铃薯</span><span class="scale"><i style="width:24.285714285714285%"></i></span><b>17,000</b></div><figcaption>米罗诺夫十一月来信中举出的两个数。这里画的是他声称仍未收获的面积，不能据此算出实际减产量，也不能当作州统计部门的年终结算。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></figcaption></figure></section>
+<section id="s2"><small>02　/　18　　 约 4 分钟</small><h2>一公斤粮食的保证</h2><p>一九五二年，州委以全州庄员的名义给斯大林写过一封信。照米罗诺夫的说法，写定了要完成的任务，签完字，干部们便把它从肩头卸了下来。现在他用他自己的名字写信，要求斯大林追查上一封信里面算上了他的邻人们的那一份诺言。他替庄员想了个办法，眼下就可以把另外一种保证写进下一年的安排。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">допустим 1 кгр. зерна, 2 кгр.картофеля, 1 руб. деньгами.</blockquote>比方说，一公斤粮食，两公斤马铃薯，现钱一卢布。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></details><p>这是他拟的一个劳动日最低报酬。劳动日是按工种、定额与完成情形给庄员记的分，做一天工，账上不一定恰好记一天。年终扣掉各项应付的交售和留存，再按全庄的分数折算每一分值多少。米罗诺夫要把折算分成两次，干活前先说清楚低到什么地步为限，年底有多的还可以往上添。这个小小的改变，足以把一场歉收中的一部分危险从庄员的饭桌上移走。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup><sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
+<p>危险移给谁，写信人没有交代。倘若挪到农庄公积金，连着两年歉收，第二年未必还有钱买皮带。倘若允许少交国家一部分，城市里的粮食部门得设法找到替代的来源。倘若许诺的钱由国家直接发，国库便得为那些办得最坏的集体农庄承担最大的责任。也只有这时候，派谁去做主席、这个人能不能让机器在合用的日子开到地头，才同付钱的机关有了极密切的利害关系。</p>
+<p>把守信用的义务放到庄员的对面，这段话可以读作对集体农庄内部制度一次很有分量的批评。读到下一条，米罗诺夫又要清点满十六岁的劳动力，一律规定必须上工的时间和定额，不许人再流往城市。给了保证，就有理由把城里那几千双手留在地里。倘若保证一时付不出来，农庄还能把他们留多久，谁有权叫双方都暂时卸下各自的义务，纸面上没有留下这个位置。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>九月二十八日，斯大林给两位研究农业经济的人萨宁娜、温热尔的答复，已经从另一头靠近这笔账。两人提出把集中在国营机器拖拉机站手里的主要生产工具卖给农庄，国家可以少背一笔农业投资。斯大林反问，几代机器接连更新，轮式拖拉机要换成履带式的，几万台旧联合收割机要换。投下去的钱六至八年才能收回来。即使账上有上百万卢布的庄子，有本事经受这种损失吗？<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Эти расходы может взять на себя только государство</blockquote>这笔开支只有国家能担下来。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></details><p>谁有力气等得久，谁在技术上就有理由保有机器。这个判断足以提醒后来把拖拉机卖给农庄的人，价钱怎样定，钱几年付清，都会影响到庄员最终拿到什么。还有一层道理，斯大林希望从商品流通逐步走向产品交换，不愿把大量生产工具也变成可供买卖的商品。国家掌握的机器、农庄掌握的出产品，将来怎样成为全体共同支配的财产，他甚至考虑过由工业和农庄代表共同参加的全国性经济机关。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>农庄等不了六至八年，庄员有时等不了六个月。国家比农庄更能承担更新机器的风险，按这个道理，农庄和国家也比一户人家更能承受一年少收几斗粮的风险。可是越往下面追究，应得的那笔收入就越晚才能确定。十月里只剩下几天工夫好刨马铃薯的时候，先前看起来最没有本钱讨价还价的人，手里正好剩下一种能让整个计划停下来的东西。他可以跟着自家的房子一道走。</p>
+<details class="pathway"><summary>选读　复工以后，谁来催办承诺　·　1 / 5</summary><a href="42.html#s1">接读　谁推上了女营的门 →</a><a href="guide9.html#voice">返回第九辑导读 ↗</a></details></section>
+<section id="s3"><small>03　/　18　　 约 3 分钟</small><h2>留在未完工品里的汽车</h2><p>首都一家大厂的账簿上，跟着一位领导干部的命运变换过意义的，也有一样早就可以送出去了却留在原地的东西。一九五五年苏联总检察长鲁坚科和国家安全委员会主席谢罗夫给党中央做报告，承认在以斯大林命名的莫斯科汽车厂，过去确有把造好的汽车留在未完工品里作储备的办法。有的车型没经过适当试验便投进成批生产。两件事一快一慢，倘若厂长的第一件大事是让每一段考核期的数字都过得去，就都容易理解了。这是依据生产制度作的一种解释。检查人员没有给每一辆车的滞留写出动机。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">резервирования готовых автомобилей в незавершенном производстве</blockquote>把造好的汽车留在未完工品里作储备。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></details><p>原先负责把这些事情查明的机关，是国家安全部。部长阿巴库莫夫召集经办重要案件的侦查员，给他们布置了三个追问的方向，间谍活动、破坏活动和民族主义活动。这是原侦查部门干部索科洛夫在后来复查时说的。他所讲的次序很要紧。侦查员受指示的时候，人还没有开始审。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></p>
+<p>一九五一年十一月，最高法院军事审判庭判处汽车厂和汽车拖拉机工业部原有的一批工作人员共四十一人刑罚。其中十一人判处死刑。厂长助理艾季诺夫被指为一个犹太反苏民族主义集团的首领。总设计师菲捷尔曼、管汽车电气设备设计的戈利德贝格、副生产主任施密特也在被告中。一些人另有协助美国间谍、破坏工人医疗保健的罪名。给汽车留点余量，怎么会查到美国人身上？<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>这要从两位来访者说起。佩尔索夫和用热列兹诺娃这个名字发表作品的艾森施塔特，为犹太反法西斯委员会作报道，经艾季诺夫许可，几次进厂，找一些犹太职工谈话，把他们的生活和成就写成特写，登在美国报刊上。文章早就可以拿来核读。五五年的复查人员做了这件事，结论是其中没有秘密材料，内容也不反苏。至于当初供认谈过反苏民族主义话头的人，进了劳动营又翻供了。找到当时据说在场的证人，也没有得到这样的证词。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>在战时争取外国人帮助的工作中，最能让一位美国读者相信犹太工人正在保卫这个国家的，恰是能讲得出一间车间里的具体事情，遇到设计师肯同记者坐下来谈。把接触外国公众当成首先要提防的事情，谁在美国有读者，谁能找得到一群犹太职工，谁能让记者进门，便都有了嫌疑。一个国家两次求得自身安全的努力，在同一份职工履历上迎头碰到了一起。</p>
+</section>
+<section id="s4"><small>04　/　18　　 约 3 分钟</small><h2>拆掉的铅字和没有出庭的证人</h2><p>战后莫斯科有一家用意第绪文印书的出版社，叫《真理》，按原名读作德尔埃梅斯，和苏共中央机关报同名异语。一九四八年十一月二十五日，这家出版社被关闭，几天前当局刚决定解散犹太反法西斯委员会，停掉《团结报》。俄文《犹太百科全书》述及出版社时特别提到一件容易漏过的小事，在印的书，已经排好的版都拆散了。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">набор всех находившихся в работе книг был рассыпан</blockquote>凡正在排印的书，铅字全拆散了。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></details><p>一道决定由此获得了比下决定的人更长久的效力。日后给一个作家撤销判决，只要找回复查案卷，确定他的姓名和他受的处分便可以动手。要把一本书还给当时的读者，却得有存下来的底稿，有懂这种文字的校对，有愿意把书送进自己城镇的发行人。给这些人发薪水的那间办事处已经没有了。一个文学公众怎样消失，在这上面看得比在统计作家遇难人数的表里清楚些。</p>
+<p>那位战时曾赴美国奔走，后来死于明斯克的剧院负责人米霍埃尔斯，甚至没有一份通常意义的判决可供撤销。一九五三年四月，斯大林死后，贝利亚向中央主席团报告调查结果。据原国家安全部长阿巴库莫夫供述，斯大林听到米霍埃尔斯已到明斯克的消息，便指示在那里动手，布置成交通事故。白俄罗斯原国家安全部长察纳瓦则谈到接上级电话，接待来人，最后把米霍埃尔斯和同行的戈卢博夫送到自己城郊别墅院内杀害的经过。一个说的是命令的来源，一个说的是承办的手续。后一个人听来的斯大林指示经过转达。两种证词在贝利亚的报告里汇合，不能算成两人都在场听见最高领袖下令。<sup><a href="#n9" data-note="9" aria-label="注 9">9</a></sup></p>
+<p>委员会案拖到一九五二年五月才开庭。曾经主管苏联新闻局的洛佐夫斯基以一项很凶险的理由为自己辩护。他的活动受莫洛托夫等人监督，代表团出访有外交人民委员部的许可。倘若以对方的民族和同美国发生往来为罪状，到底哪些事需要许可，哪些事即使获准也会获罪？这项质问能把当年给他派工作的上级也牵进来。审判不公开，没有传唤证人。军法官切普佐夫对侦查手段起了疑问，试图把案件退回补查，交涉一直到了中央书记马林科夫那里。得到的答复是赶快结案。七月十八日，洛佐夫斯基等十三人被判处死刑。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></p>
+<p>退回去查，在审判者自己的经验里还是一个选项。选项能否成立，实际取决于退卷一方能不能经得住追问，为什么迟迟没有按要求把案件了结。要使一切冤狱都无从发生，并不必先有一个从来不犯错误的调查机关。为一个法官保住说还缺一个证人的权力，本来就能救命。切普佐夫的经历说明，连起疑的人也须去争取原先有理由希望定罪的人谅解。</p>
+</section>
+<section id="s5"><small>05　/　18　　 约 3 分钟</small><h2>列宁格勒的干部怎样在口供中重新相聚</h2><p>原先在列宁格勒共事过的一批干部，有的战后调往莫斯科，有的到别的州任职。共事的经历在围城时是组织人手的一条便利，旧上级了解下属在交通中断、粮食缺乏时办过什么事，知道谁能接一副担子。对党中央来说，它也提出了一个真实的难题。倘若有一天，一个重要工业城市的几个负责人互相掩护，一直把关系带到国家计划机关和中央书记处，靠谁来监督他们？</p>
+<p>一九四九年二月，列宁格勒州委和市委开联席全会，处理波普科夫等人的问题。人事上的清除和党纪处分还不足以使一个城市的干部成为叛国集团。前市委书记卡普斯京入狱之后，一名叫索罗金的侦查员奉派去问他在英国出差的经历。后来索罗金告诉复查人员，他接到的要求很具体，拿不到卡普斯京为英国从事间谍活动的供词，不许回部里去。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">я не мог им поверить и не записал это в протоколе допроса</blockquote>我没法相信那些话，也就没把它们记进讯问笔录。<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></details><p>卡普斯京挨过打，说了在英国怎样被情报机关招募，讲得实在不像真的。索罗金没有记。总检察长鲁坚科一九五四年五月六日到列宁格勒向党的积极分子讲这段经历时，又加了一句佐证。案卷里最后确实没有对卡普斯京提出间谍罪指控。仅从案卷的这种沉默，无论如何也想不到有过一场已经得到认罪答复的讯问。</p>
+<p>鲁坚科还给出了三个日期。一九四九年七月二十三日，卡普斯京已经被关进监狱。八月一日，办案人才取得检察官的逮捕许可。到八月四日，经过连续审讯，卡普斯京又在一份关于列宁格勒敌对活动的笔录上签了字，供出了库兹涅佐夫、波普科夫和原来在国家计划委员会任领导的沃兹涅先斯基等人。八月里，又有一批人被捕。关于出差英国的一段容易破绽百出，关于谁同谁从前来往密切的一段却能说得极细。办案人在这里有一种便宜。倘若拿出干部履历来核对，很可能连到任的月份、彼此的上下级关系都核得上。唯独需要证明的那个共同目的，反而能借着许多已经核准的关系混过去。<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<p>一九五〇年，军事审判庭判处六人死刑。另三名被告当中，图尔科判十五年，扎克尔热夫斯卡娅和米赫耶夫各判十年。这九个人的名字后来一起列在一九五四年四月三十日撤销原判的裁决里。五月三日，中央主席团仍对当年干部违反纪律的行为保留批评。纪律上的责任有多少成立，还得回到各人经手的事情上查。<sup><a href="#n13" data-note="13" aria-label="注 13">13</a></sup></p>
+</section>
+<section id="s6"><small>06　/　18　　 约 3 分钟</small><h2>从儿童院去母亲的流放地</h2><p>一九五三年十二月，内务部把这批案件中受处分的人按两种办法各数了一遍。按身份分，主要被告六十九人，远近亲属一百四十五人。按处分分，二十三人判死刑，八十五人判监禁或入营，一人被强制送进精神病院，一百零五人流放。两回加起来各是二百一十四人。扎克尔热夫斯卡娅有三个姐妹遭流放，其中一个姐妹的女儿、二十岁的泰西娅·巴拉绍娃也在内。<sup><a href="#n41" data-note="41" aria-label="注 41">41</a></sup></p>
+<p>判了十年的米赫耶夫家里，两个孩子在一九五〇年秋天分开了。瓦列里读十年级，跟母亲安娜一起被流放到哈萨克斯坦。弟弟格奥尔基才读三年级，被送进莫洛托夫州的一所儿童院。兄弟俩成年后一起整理父母的案卷，格奥尔基记得，父亲被捕后，母亲当了护士。<sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>十一月六日，安娜在讯问中承认丈夫同库兹涅佐夫、波普科夫有工作往来。至于犯罪上的联系，她说自己一无所知。四天后，侦查员列昂诺夫写下结论。他认定安娜同丈夫一起生活，受丈夫供养，因此对社会有危险。国家安全部特别会议决定将她流放八年，从十月二十日起算。她在十一月十五日签字，表示已经看过这项处分。<sup><a href="#n43" data-note="43" aria-label="注 43">43</a></sup></p>
+<p>格奥尔基在家史里用一句话交代了从儿童院出来的经过。<sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">После длительной переписки матери с различными инстанциями</blockquote>母亲同好几个机关长久通信之后<sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></details><p>一九五一年春，格奥尔基被送到科克切塔夫，回到母亲和哥哥身边。兄弟俩没有说母亲究竟写给了谁。她为家里办成的一件大事，是让小儿子也来到流放地。倘若只从刑期看，母亲写了这么久的信，境况毫无变化。可对一个念三年级的孩子说，放学回去能见到谁，一天的生活就有了分别。直到一九五四年，他们才得以离开。<sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>在列昂诺夫的结论里，一家人同住便足以把丈夫的罪名带到妻子身上。轮到安娜想把孩子接来同住，这一层亲属关系却远不足以让儿童院把人交还给她。对这个家庭，向国家机关申明自己有责任照料儿子，同否认自己负有丈夫的刑事责任，是两件得分头去做的事。前一件她在流放中就办成了。</p>
+</section>
+<section id="s7"><small>07　/　18　　 约 4 分钟</small><h2>同在克里姆林宫受讯的人</h2><p>图尔科原是列宁格勒州委第二书记，调走后当过雅罗斯拉夫尔州委书记。给斯大林写信的米罗诺夫就是这个州的党员。一个地方的领导人突然调走，几年后又从报纸上消失，州里的党员后来可以怎样弄清他究竟干了什么？鲁坚科在另外一座城市念了图尔科的陈述。图尔科说，侦查员普京采夫常在夜间提人，打过他的头和脸，有一次打得耳朵出血，打完送禁闭室，还用妻子和孩子的性命威胁他。他在法庭上也认了罪。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">подтвердил свою виновность на суде</blockquote>在法庭上又确认了自己有罪。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></details><p>以为只要法庭肯再问一遍，被告肯在法官面前多说几句话，错案就能揭穿，忽略了这名被告来法庭以前已经知道的一件事。判完案子后，妻子儿女还得在侦查员说得上话的地方过日子。他要考虑的时间比一次审判长得多。日后愿意重讲经过，除了性情和勇气，另有一个条件，原来负责整治他的那位部长本人已在受审查。</p>
+<p>汽车厂的案子里也有一个人受了询问，却可以回家。老厂长利哈乔夫已经离开原职。赫鲁晓夫晚年回忆，斯大林派他和贝利亚、马林科夫一道问话，用的地方就在克里姆林宫部长会议主席团开会的屋子。利哈乔夫听到指控，想为自己辩几句，随即昏了过去。人们用水把他弄醒，送回家，三个人去向斯大林交代，听斯大林骂了一顿利哈乔夫，事情也就过去了。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup></p>
+<p>赫鲁晓夫把这归于斯大林当时心情好。他能记得楼层，却已忘了那位被控领导间谍网的厂长助理的姓。他说自己看得心痛又无能为力，因为那些供词按规矩已算确凿的书面证据。这一段回忆给自己的位置留了很宽的余地。在图尔科的自述里，挨打和受威胁的人签了字，性命仍有危险。在赫鲁晓夫的自述里，协助追问的人有权认定对方已经不能再答，把人送走，然后直接见那个最后拿主意的人。两个人说自己做不了主，离能保住一个人性命的那一步却相距极远。</p>
+<p>等到汽车厂的案子再办，赫鲁晓夫已经可以在鲁坚科和谢罗夫联名的报告上写同意。两人建议，其中一批有具体工作过失的改按职务犯罪处理，适用大赦结案。三人因行为不构成犯罪撤案，包括电气设备总设计师。其余的因指控证据不足结案。工作上究竟错在什么地方，检察机关要负多少举证责任，三种办法各有说法。国家终于肯分开处理这些问题的时候，那些被判死刑的家庭已等过好几个年头。<sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup></p>
+<p>《法哲学原理》讨论君主的最后决定，黑格尔把决定终于要由一个具体的人作出，看成国家意志取得现实性的一环。很容易由此把最后落笔的那个人想成可以决定一切。可他在同一段落里列举的另外两项工作，先要有普遍的法律，又要有把眼前这个特例放在法律下审议的过程。利哈乔夫的经历恰能从反面说明它们各有多重。倘若最后做决定的人连调查应该得出什么结论也能预定，法官要重审、侦查员要空手回来，都得去请他另发一次善心。剩下一个人的决定，国家作出有理由、可预期的决定的能力倒萎缩了。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+</section>
+<section id="s8"><small>08　/　18　　 约 3 分钟</small><h2>关于朝鲜，要问几次莫斯科</h2><p>到克里姆林宫征得同意的还有一个外国执政党。若要检验斯大林在国际共产主义运动中究竟能决定多少事情，朝鲜半岛的例子有一个好处，政策改变的前后，提出要求的人没有变，莫斯科批复的意思却变了。</p>
+<p>日本战败，美苏军队在三八线两侧接受日军投降。受降的分界线后来隔开了两个政府，各自把整个半岛当作自己应当管辖的领土。南部的李承晚政府也以统一自任。在南方反政府的武装斗争和边境流血已持续一段时间的情形下，平壤不能确知，倘若它调动正规军大举向南推进，会有多大的力量从南方接应它。单凭在地图上看见一道国境，很容易低估了这场内战已有的根基。单凭内战早已开始，也回答不了是哪一边选择了在一九五〇年六月二十五日以主力越过三八线。<sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup></p>
+<p>一九四九年，毛泽东曾向斯大林转述自己劝朝鲜人暂取守势的经过。朝鲜北方期待的起义没有带来决定性的转机，斯大林复电也反对当时发动进攻。到了来年一月，金日成向苏联外交人员谈起中国内战的结局。过去中国共产党自己还在打仗，如今可以援助朝鲜了。三月，他提出要访问苏联和中国。在北京替他接洽的朝鲜大使听毛泽东说，要谈统一，就得秘密来。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<p>五月十三日双方见面。金日成带来斯大林已经同意的消息，北京仍须向莫斯科核实。十四日清早，斯大林给毛泽东的复电把同意的理由归于国际形势变化，并且留下一个条件，倘若中国同志有异议，应当推迟决定，最后由中朝两方共同决定。金日成等到的答复比一年前前进了一大步，却也附带了一项要由自己完成的外交工作。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<p>拿苏联承认中国革命的胜利作理由，要求自己也有权结束国家分裂，很容易得到革命者的同情。这里有一个难以由革命的正当性代答的问题。一旦美国人大规模参战，谁去挽救一场未能迅速取胜的军事行动？北京表示反对，要负担阻止邻国统一的政治代价。北京表示赞同，一旦战局逆转，还得考虑把战火挡在国境以外的军事代价。斯大林的同意有了实际效力，正因为他能把最后一道决定交出去。美苏两国把土地划开受降以后，朝鲜人没有就此失去发起战争的能力。中国革命的成功又给其中一方提供了改变局面的可能。把战争归结为一个人在莫斯科发号施令，最容易漏看的恰是盟友能自己生出多少要求。</p>
+<figure class="plate"><a href="../../assets/v5/40.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/thumbs/480/v5/40.webp" alt="板门店停战协定签字现场"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Korean_War_armistice_agreement_1953.jpg">板门店停战协定签字现场　<span class="plateDate">1953.07.27 ↗</span></a><p>左侧为联合国军代表哈里森，右侧为朝鲜人民军与中国人民志愿军代表南日。苏联没有坐到这两张桌子前。判断谁能决定战争持续多久，还要读谈判代表与后方之间的电报。 F. Kazukaitis / U.S. Navy · 美国国防部 · 美国公有领域</p></figcaption></figure></section>
+<section id="s9"><small>09　/　18　　 约 3 分钟</small><h2>库宾卡飞行员的朝鲜语小抄</h2><p>六月二十五日，朝鲜人民军发动进攻。联合国安理会当天要求退回三八线以北，两天后呼吁会员国提供军事援助。美国迅速干预。九月从仁川登陆打断了北方军队的后路，南方和美国等国的军队接着向北推进。十月，中国人民志愿军入朝。一个春天还在研究怎样秘密见面的同盟，此刻得安排众多军人穿过中国东北，决定由谁守住通往朝鲜的桥梁。<sup><a href="#n20" data-note="20" aria-label="注 20">20</a></sup></p>
+<p>谢尔盖·克拉马连科记得自己一九五〇年五一那天，在红场上空向全世界展示了苏联的新式米格十五战斗机。十月，莫斯科军区空军副司令来到郊外的库宾卡机场，对他们讲美国飞机在朝鲜村庄投下凝固汽油弹，政府允许志愿的人带飞机去。他在采访中说，大家都愿意，挑去的多半是打过卫国战争的人。战斗机拆开，装进货车。到了中国东北，部队开进从前日本人的机场，把飞机装起来，自己恢复战斗技能，兼带朝鲜学员。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Мы подчинялись только советскому командованию.</blockquote>我们只服从苏军的指挥。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></details><p>飞行员换上中国军服，飞机带朝鲜标志，一度还要求用朝鲜语在空中通话。克拉马连科举了一个动作作例子。想叫同伴左转，照着写在图板上的朝鲜话念出来，还不太难。等听到对方用朝鲜话回答，要自己在纸上找，刚才听到的究竟是哪一句。最后只得改说俄语。他以一个老飞行员的口吻来讲这件事，读来颇有喜剧意味。可一架高速飞行的飞机需要另一架掩护的时候，找字的片刻正是两个人都没有余裕让出的时间。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<p>苏军第六十四歼击航空军的任务，包括保护东北的工业城市、铁道枢纽、安东附近的电站和鸭绿江桥梁。按俄国军事史著作所列，一九五二年十一月一日在编飞行员四百四十人，飞机三百二十架。保障这些人能升空，还得有地面指挥所、雷达、机械员、油料和跑道。近两年过去，桥的安全仍由多国军事组织以极其复杂的分工维持着。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup></p>
+<p>克拉马连科在飞行中认得出美国飞机，也相信对方知道他们是谁。这还不足以推出美苏已愿意公开承担两国交战的一切后果。对方听得出俄语，和美国政府正式要求莫斯科为苏军攻击美国人负责，中间有一段双方都能利用的距离。红场上的阅兵要使新武器尽可能为人所见，到了作战的地方，反而要设法让使用武器的人不那么显眼。国家在这里保住一项事关生存的自由，限制战争扩大的自由。具体使用武器的人为了活下来，却非得偶尔破坏这项安排，开口用自己最熟悉的语言说话。</p>
+</section>
+<section id="s10"><small>10　/　18　　 约 2 分钟</small><h2>战俘要去哪里</h2><p>到一九五三年七月二十七日签订停战协定，最使谈判为难的一件事已经写成了相当细密的条文。第五十一款规定，坚持回到被俘时所属一方的人员，六十天之内分批直接交还。未按这一办法直接遣返的人员，由看押的一方解除其军事管辖，交给中立国遣返委员会。前一年还在东北上空飞行的苏联军人，由本国调遣就能回国。在半岛地面上丢了枪、进了铁丝网的人，哪一支军队有资格接他回去，竟成了要由第三方过问的国际问题。<sup><a href="#n23" data-note="23" aria-label="注 23">23</a></sup></p>
+<p>从一个国家的立场出发，本国派出去作战的人在停战后一个不漏地交还，是最容易理解的一项保障。它使俘获者不能随意留下战俘使用他们的劳力，也不能挑些最有宣传价值的人带到记者面前，声称他们都愿意留下。一旦有一批人真的害怕回去，整批交还的保证却立刻变成他们最害怕发生的事。允许本人选择，又该怎样把他的回答同看管者的意愿、营内同伴的威胁、对家人遭到追究的担忧分辨开来？</p>
+<p>协定的价值在于它使两件原先绑在一起的事情可以分开办理。停止向对面阵地开火，无须等到每一个在押人的归宿都有了定论。协定写得出由谁看管人，写不出一个人说愿意回去或者不愿回去的时候，还担心着哪些人的安全。战后欧洲已有同样的纠纷。现在从朝鲜带着这个问题回到苏联国内，可以看出在押者周围那道围墙的另一种作用。它也把墙外人的想象同墙里的情况长久地隔开了。</p>
+</section>
+<section id="s11"><small>11　/　18　　 约 3 分钟</small><h2>坦克军法庭庭长回忆一九四三年</h2><p>米罗诺夫写给斯大林的长信，从农民为什么不肯下地谈到干部说空话，最后一件要紧事，是他觉得监狱里的日子太好过了。犯人享受不错的居住和文化条件，按同样的单价领工资，除了行动受限制，什么都有保障。信里还讲了雅罗斯拉夫尔城内一次枪战，歹徒打死一个民警，打伤一个，躲进屋子继续开火。他认为国家让劳动者冒生命危险，却用法律保护杀他们的人。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">единственно только, что осужденный ограничен свободой передвижения</blockquote>只有一件事，被判刑的人来去不自由。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></details><p>一九四七年取消了和平时期的死刑。一九五〇年一月十二日的新法令已经对叛国者、间谍、从事破坏活动的人员恢复这项刑罚。这也就解释了为什么汽车厂里那些设计汽车的人会被判死刑，米罗诺夫却仍在为恢复死刑据理力争。他希望持械抢劫等情形中的杀人和大宗侵吞社会主义财产也适用死刑。前一项从民警遇害讲起，后一项在信里其实没有给出可以适用的数额。<sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup></p>
+<p>他有亲自执行过这项刑罚的经历。一九四三年，他奉派去当一个坦克军的军事法庭庭长，正赶上罗特米斯特洛夫的坦克集团军组建。到六月间，部队快要开赴前线的消息传开，摩托化步兵旅里有人开小差。政治工作人员找战士们谈过话，收效不大。有一次米罗诺夫同政治部主任、检察长到这个旅，听说有一名逃兵已在百公里外被抓住。他们就地侦查，法庭判处枪决。第二天他和政治部主任跑军事委员会取得批准，当天赶回来，当着全旅列队的人执行。他说，从此这个旅再没出过逃兵。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+<p>一九四四年全年，他所在军的法庭只判了十九名军人，他听说同一集团军别的军判了一百五十到一百八十人。他把这种差别归功于自己同时肯讲道理、敢下重手。信里没列各军补充过多少新兵，打了多少次硬仗，多少事情由指挥员处分，多少移交法庭。更值得注意的是，他用来试验重刑成效的对象，恰好是不能再告诉庭长自己怎样想的那个人。死者不再开小差，幸存者学会不让别人看到自己有逃跑的意思，部队真能同心抵抗敌人，三件事在一张案件减少的报表上并没有区别。</p>
+<p>这位老党员能在农庄看出一个劳动者今天有没有饭吃、明天能不能为孩子置办衣服，足以使他改变主意，宁肯去外地找活。轮到一个新兵，庭长很有把握，只须让他知道逃走的下场。他在乡下看见了谋生的许多条路，在队伍面前有意堵死其中一条。一九五二年，他仍认为自己在部队掌握的本领适合用来治理和平时期的社会。斯大林不必亲自到罗斯托夫去教人相信重刑，战争留给国家的干部已经能从各自的成功经历里论证它。</p>
+</section>
+<section id="s12"><small>12　/　18　　 约 3 分钟</small><h2>一个犯人的工资单上该扣哪些钱</h2><p>至少有一件事可以拿米罗诺夫的来信同当时内务部自己办理的公事核对。犯人确实领工资。一九五〇年三月十三日部长会议的决定，把国民经济各部门使用的累进计件和奖金办法引入内务部所属的劳动改造营和教养机构。一个挖土方的犯人从土里多运出一车，按制度也有机会从定额以上的那部分得到比较优厚的报酬。可起算的工价已经打了折扣。粮食、衣服、鞋和所得税，还要从工资里扣。<sup><a href="#n26" data-note="26" aria-label="注 26">26</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">исходя из пониженных ставок и должностных окладов</blockquote>依照调低了的工价和职务薪给计算。<sup><a href="#n26" data-note="26" aria-label="注 26">26</a></sup></details><p>依一九五一年十一月十七日劳改营总管理局副局长谢金的指示，实发到手的最低数为所得工资的一成。这是防备扣去各项开支以后人会拿不到钱。只看这道指示，还不知道有多少人领到的恰好是最低数。却足以明白，来信里所说的工资和生活保障不能作为两份优待相加。监狱管理者事先为囚犯安排的那份食宿，至少有一部分要由囚犯付账。他若是不满意饭钱，没法拿着自己的钱到街上换一家吃。</p>
+<p>转到编制食物预算的人的位置，这套制度又有一层很实际的道理。营里办食堂，要付运粮的钱、烧水点灯的钱，付给从外面招来的仓库主任、食堂负责人、厨师和保管员工资。连安排在供应岗位上做饭的犯人，做的工也要折钱入账。倘若兴建工程的人只用算给自由工人的工资，不必估计从几千公里外押来、喂养和看管上万囚徒的开支，这项工程有多便宜，几乎可以随意报。把这些开支逐一列出，财政部门才有机会看出到底是什么东西花了国家的钱。<sup><a href="#n26" data-note="26" aria-label="注 26">26</a></sup></p>
+<p>另有一项成本仍很难记到营里。扣去囚犯自己吃饭穿鞋用的钱，剩下的收入够不够让他原来供养的一家人过日子？如果一个母亲靠姊妹把小孩带到上学，一个原本在外面干活的老人得回家看孙子，工程向这些家庭借用的劳力，在它的工资单里连实发一成都没有。到斯大林死后第二十一天，内务部长给领导同僚送上一份请求大规模放人的文件，恰好讲到了这项开支。他说长期离家常使家庭破裂，影响会延及一个人的余生。这次内务部提出要削减的，是自己管辖下数目极大的一批人。<sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup></p>
+</section>
+<section id="s13"><small>13　/　18　　 约 3 分钟</small><h2>一封封存过的医疗报告</h2><p>一九五三年一月十三日，塔斯社的消息使全国读报的人都可以辨认一批从事谋害活动的医生。死去的中央书记日丹诺夫、谢尔巴科夫，成了据称遭到错误治疗而被有意缩短寿命的国家领导人。熟悉三十年代莫斯科审判的人还记得，那时已经有人因被控用医疗手段害死作家高尔基等人而受审。医生的诊断有过分歧，病人确实死亡，死亡以前有人开过药，有人反对过这种用药。只消把分歧发生时医生还不知道的结局放回最初一次会诊，便可能使每一次判断看上去都向死亡这个目标靠拢。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>国家安全机关手里有一件真的材料。一九四八年，医生季马舒克就日丹诺夫的治疗作过报告。依贝利亚一九五三年四月一日给马林科夫的说明，这份报告报过斯大林，由他转中央存档。后来侦查员留明提出，已经死在狱中的埃廷格教授曾作过一番有关医生团伙的供述，当时没记下来。一个已经无从找来核问的人留下的未记录口供，同一份当初并未引起这场大搜捕的医疗异议相互补足。据复查，后来组织鉴定，把国家安全机关的秘密工作人员安插在医学专家中间，另有重要的治疗经过没有告诉专家。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">утаило от экспертов некоторые существенные стороны лечебной процедуры</blockquote>向专家隐瞒了治疗过程中的若干重要情况。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup></details><p>提出异议的医生原来有一项很重要的作用。遇到上级已经判断过的病，资格较浅、只见到局部检查结果的人仍有机会提醒主治者，万一诊断错了怎么办。国家越看重领导人的健康，越有理由让这种异议很快传到能管事的人那里。把异议留作将来组织公诉的证据，又先把主治者的回答从鉴定材料里抽掉，下一次会诊的医生便得设想，自己落笔时，除了眼前病人的身体，还有几年后办案人的需要。那时多写一句保留意见究竟能救病人，还是能救自己，已不容易分得清楚。</p>
+<p>医生沃夫西供出的美国指示据说还经过米霍埃尔斯传递。两人是亲戚。米霍埃尔斯四年以前即已死于那场安排好的车祸，不能再来说明自己究竟给亲人带过什么消息。指控中也有非犹太姓氏，不能据此抹掉把犹太人的海外亲友、慈善组织和文化往来集中描成杀人网络的做法。公开报道有意把一场尚未结案的侦查送到每一个候诊的病人和家属面前。在那间候诊室里，政府并不需要另发一道叫患者提防某一民族的命令。<sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></p>
+</section>
+<section id="s14"><small>14　/　18　　 约 3 分钟</small><h2>拉波波尔特夫人怎样准备丈夫入狱</h2><p>病理解剖学家雅科夫·拉波波尔特教授后来写，消息本身来得并不意外。自头年十一、十二月起，同行被捕的消息就在传。到一月二十五日，轮到了泽列宁教授。他是内科医生，教过拉波波尔特夫妇，同他们又是朋友。夫人当时正在托罗佩茨看望大女儿。女儿刚从医学院毕业不久，分配在那里工作。丈夫在电话里提到泽列宁，她立即动身回来。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>夫妇二人早就讨论过，给他预备好两套换洗内衣、手绢和肥皂。他把这些东西叫作一套绅士行头。东西不难凑齐，难的是要不要答应妻子另一项要求。她相信熬不过刑罚在认罪书上签字的人会被枪毙，请他无论受什么折磨都要挺住。丈夫写道，整个坐牢期间，他记得这个请求，在最难忍的时候就是这句话帮的忙。</p>
+<p>一夜，两人从朋友家回来，已经过了平常电梯停开的钟点，女电梯工居然还在，旁边站着一个外貌像拳击手的便衣男人。上楼时丈夫说，这人大概是国家安全部的。妻子不同意，她常在自家楼梯的平台上见到他们大模大样监视院里的人，样子和这个不同。后来知道这人确是来逮捕他的小组成员。作者还猜测为什么得有个人守着那位电梯工。这里不妨把猜测放一放。仅仅为了安稳地从朋友家回来上楼，这一家人已经练习了怎样分辨一个人在台阶上等谁、穿便服的警察通常生着怎样一副面孔。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>身在狱中，他记得晚上九点半来提审，正好离准许躺倒休息还差半小时。审到次日清晨五点，按监规还能睡一个小时。回到牢房，身体却像刚刚结束一场恶斗，兴奋得发抖。有一场争执，他记得格外仔细。他讲过有些大学不收犹太学生。下一次审问，对方作了解释，没收是因为这些人没有达到严格的社会条件。拉波波尔特说，倘若开庭，他就把侦查员的解释讲给法庭听，社会成分的筛选已经变成了按民族筛选。<sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">социальный отбор превратился в национальный</blockquote>社会成分上的选拔变成了民族上的选拔。<sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></details><p>这些话由医生多年后重新写出，没有双方签字的同期笔录。它们仍然使一件事清晰起来。来问话的人想把一句批评国家歧视犹太人的话拿来追究，说话的人却能要求把追问者的回答一并带到将来的法庭上。他想保住一次将彼此的说法公之于众的机会。医生还说，周日通常不提审。争得下一次回答的本领，也取决于他在这点剩余的时间里到底能睡多久。</p>
+<details class="pathway"><summary>选读　一家人怎样安排明天　·　1 / 5</summary><a href="42.html#s6">接读　一户人家的纳税面积 →</a><a href="guide9.html#home">返回第九辑导读 ↗</a></details></section>
+<section id="s15"><small>15　/　18　　 约 3 分钟</small><h2>哈巴罗夫斯克一张没有公章的照片</h2><p>三月初，斯大林在莫斯科近郊的别墅发生脑出血。三月五日晚八时，党中央全会、部长会议和最高苏维埃主席团举行联席会议，商定新的领导安排。八点四十分会议已经结束，正式记录的死亡时间是九点五十分。部长会议由马林科夫主持，贝利亚成为第一副主席之一，掌握合并后的内务部。那场很快要将留明投入监狱、把拉波波尔特放回家的权力调整，在斯大林咽气以前已有了组织上的起点。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup></p>
+<p>远东哈巴罗夫斯克边区一个劳改机构里，收到死讯的犯人当中有个亚历山大·瓦西里耶维奇·朱可夫。他是一九四三年被捕、判刑十年的，罪名同诋毁斯大林和苏军有关。等到他能讲起手边这张照片的来历时，还能指出站在左边第二个、戴一顶脏白帽子、穿黑棉布衣服的就是自己。他只有这一套。坐在右边，白衬衫，打领带，还戴着帽子的那位，是从马里乌波尔来的理发师阿列克谢·克拉夫琴科。<sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Мы работали полуголодные.</blockquote>我们干活的时候总是半饿着。<sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></details><p>理发师可以去给守卫人员和领导刮脸。那天他悄悄带进来一瓶伏特加，给他们一人倒了一份，提议快要出去的站着喝，还得坐牢的坐着喝，算给死者的灵魂送行。没有下酒的东西。朱可夫的叙述让人认出了照片里穿得最好的一位，也使那份关于实发工资的规定有了一点可以和它比照的日常经验。没有资料表明他这一队人究竟挣了多少钱。只知道住在这里的人得靠一个能越过警戒的职业，才凑得成一次小小的告别仪式。</p>
+<p>拿相机给他们留下照片的是内务部的一位军官，军衔直译为高级中尉，负责队上的教育工作。按朱可夫的讲法，军官也是战后被遣返回国的人，独自住在外面，说妻儿不肯来。他们信任他，什么都肯讲。说到这里，朱可夫忽又留了一句，也许他到我们中间来还负着别种任务，谁知道呢。</p>
+<p>一个囚犯后来能把自己欢庆领袖死亡的照片交给社会保存，竟靠一位负有管教职责的军官擅自按下快门。制度在营里把两个人分到界线两侧，生活在远方、同家人分离的经验，却容许两人建立起比纸面身份丰富得多的关系。这份信任有一项极严厉的限制。囚犯永远得保留一点判断朋友是否在替人打听消息的能力，连在晚年叙述一次友善举动的时候也不能完全放下。</p>
+</section>
+<section id="s16"><small>16　/　18　　 约 4 分钟</small><h2>两次莫斯科的十月十六日</h2><p>同一个消息传到莫斯科大学历史系学生玛丽娅·波格列博娃那里，她记得的一件大事是自己同未婚夫跑去登记结婚。他们交申请的那天恰逢宣布斯大林病重。死讯传来时，未婚夫给母亲叫醒，听到的第一句话竟是斯大林死了，婚礼办不成了。这是她转述日后丈夫讲的事。她不觉得他们家的人有理由特别爱戴这位领袖，也没有听见谁在家里说谢天谢地。<sup><a href="#n34" data-note="34" aria-label="注 34">34</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Сталин умер — свадьбы не будет!</blockquote>斯大林死了，婚礼办不成了！<sup><a href="#n34" data-note="34" aria-label="注 34">34</a></sup></details><p>两个规规矩矩的共青团员、大学同班同学，听说学校要组织大家去告别遗体，起初并不打算去。等听说想去的人太多，夜里也开放，两个人反而觉得新奇，从未婚夫家出来，走的时候似乎还包了几块夹面包。他们从小巷走下林荫道，朝特鲁布纳亚广场去，夜里混进浩浩荡荡的队列。有人高声说笑，一对老夫妇很生气。有一辆电车不知从哪里开来，没停车就过去了。她说像诗人古米廖夫写的那辆电车。两个年轻人后来走烦了，掉头回家，幸而没赶上那场大拥挤。<sup><a href="#n34" data-note="34" aria-label="注 34">34</a></sup></p>
+<p>她一生有过两次那样的感觉，一次是一九四一年十月十六日德军逼近莫斯科、城内发生恐慌的那天，一次就是这天夜里。她没有说当晚也怕有一支外国军队开进来。她记得街上看不见警察，仿佛突然所有的刹车都失灵了。第二十篇写过，那年十月十六日，莫斯科的职工有人想走，有人要守，有人得站在厂门口等领工钱。同一天里命令和实际能办到的事情隔得太远，许多人不晓得通常安排他们生活的那些人明早还在不在。</p>
+<p>对于这样一位才二十来岁的学生，说一个时代结束了，实在有些过于笼统。上回交通和供应紊乱，她还是个小孩子，这一回已经在张罗自己的家。她从每天怎样搭车、街边通常站着什么人、什么时候可以办婚礼这些极小的事上，懂得这个世界明天还会照旧。将这些事联结起来的政府组织大部分依旧照常运作。恰在这晚，教她懂得它们会长久存在的那个人却死了。她用两次出现过的同一种身体经验去说明一个政治事实。一个人能够在思想上盼着某种统治终结，又从来没试过在这个人不作主的世界上怎样辨认秩序。这份茫然足以使一个人落泪。它对领袖究竟有多值得爱戴，给不了统一的答案。</p>
+<p>三月六日，毛泽东以中国人民、政府和个人名义向什维尔尼克致唁电，把中国革命的胜利同三十多年来斯大林的关怀、指导、支持紧密相连。莫斯科的学生讲不出明天怎么样，友邦的国家元首却得立即给过去下个判断。倘若从十四个月前的战线和三年前关于统一朝鲜的往来电报读回这封唁电，就知道由一个人持续指导的概括，容得下双方实有过的保留、试探和相互催促。对仍在打仗的盟国而言，能宣布一种长久关系在这个人死后还会存在，本身就有迫切的用处。<sup><a href="#n35" data-note="35" aria-label="注 35">35</a></sup></p>
+</section>
+<section id="s17"><small>17　/　18　　 约 3 分钟</small><h2>大赦名单的边界</h2><p>三月二十六日，贝利亚说明内务部准备从哪些人开始放。劳改营、监狱和教养机构共关着二百五十二万六千四百零二人。紧随着这个精确到个位的数字，有四项按千人列报的刑期数字。五年以内五十九万，五年至十年一百二十一万六千，十年至二十年五十七万三千，二十年以上十八万八千。四项相加二百五十六万七千，比总数多出四万零五百九十八人。不同区间的端点怎样划，转录、填表和统计日期有无差错，单靠这一页没有把握回答。即使把千人以下的尾数都算进去，也很难凑出这么大的差额。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></p>
+<p>另有一个常被忽略的日期。报告说因一九四七年两道严惩侵犯国家、公共财产和盗窃公民个人财产的法令涉及的罪行而关在营里的，已经达到一百二十四万一千九百一十九人，用的是一月一日的数。特别营里另有被他划作特别危险的国事犯二十二万一千四百三十五人。后一个数不能当作全苏政治犯统计。一个因未经许可离开工作岗位而坐牢的人，国家写给他的罪名很可能同他的言论毫无关系。究竟谁能决定他应留在哪个工厂，却是这个政权在过去十几年用上极大气力才决定得了的政治问题。</p>
+<p>报告另列了女囚，其中有孕妇六千二百八十六人，随身带着两岁以下孩子的妇女三万五千五百零五人。还有许多不到十岁的孩子留在亲戚家或儿童院，这一项甚至没有数字。两个母亲若因同样的过失被判同样的刑，孩子碰巧过了随母收容的年纪，照看他的费用就会从这一张账上消失。贝利亚提议按家庭境况放人，也提到每年判处刑罚的总人数已超过一百五十万，其中多至六十五万要剥夺自由。刑法不改，过一两年还会关回来二百五十到三百万人。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Если этого не сделать, через 1-2 года общее количество заключенных опять достигнет 2,5-3 млн. человек.</blockquote>若不这样办，再过一两年，在押总人数又会达到二百五十万至三百万。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></details><p>次日的法令规定，判五年以下连五年在内的释放，部分职务、经济和军事罪行不论刑期，另列有十岁以下子女的母亲、孕妇、未成年人以及年老和患严重不治之症者等。刑期超过五年的一般减半。第七条却把因反革命罪、大宗盗窃社会主义财产、匪帮活动和故意杀人被判处超过五年刑期的人排除在这次大赦之外。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+<p>一个正在计算孩子哪一年过十岁生日的女人，还有一处得翻回判决书细看。法庭当初把她的行为写成经济上的失职，还是大宗侵吞财产？这个差别到三月二十七日忽然足以决定她能不能回家。汽车厂的复查所以要一件件改换定性，道理就在这里。大赦使许多家庭立刻看到了给亲人安排住处的必要，也使仍留下的人更清楚地明白，自己要求的得是把原来的案子翻出来重看。</p>
+<figure class="chart" data-wide><h3>内务部报告里的四种刑期</h3><small>贝利亚呈报中央，1953 年 3 月 26 日 · 在押人数</small><div class="bar"><span>五年以内</span><span class="scale"><i style="width:48.51973684210527%"></i></span><b>590,000</b></div><div class="bar"><span>五至十年</span><span class="scale"><i style="width:100%"></i></span><b>1,216,000</b></div><div class="bar"><span>十至二十年</span><span class="scale"><i style="width:47.12171052631579%"></i></span><b>573,000</b></div><div class="bar"><span>二十年以上</span><span class="scale"><i style="width:15.460526315789474%"></i></span><b>188,000</b></div><figcaption>按刊本区间照录，端点怎样归类待查。四栏合计 2,567,000，比同文所报总数 2,526,402 多 40,598。不能把四项按比例缩小凑齐总数，也不能用它们推算实际获释人数。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></figcaption></figure></section>
+<section id="s18"><small>18　/　18　　 约 3 分钟</small><h2>两种离开监狱的办法</h2><p>四月三日，苏共中央主席团接受内务部的建议，医生案被捕的医生和家属共三十七人，全部平反释放。这个数包括家属。中央还批准交给大报刊用的消息，决定追究一批办案人员。原国家安全部长伊格纳季耶夫在三月二十七日给贝利亚的解释中已经把斯大林本人的指示抬了出来。这个力图替自己开脱的官员要人记住的事情，在贝利亚四月一日力求把责任集中到留明身上的报告里，恰恰没有得到同等的地位。<sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">о полной реабилитации и освобождении из-под стражи врачей и членов их семей</blockquote>给医生及其家属彻底平反，解除羁押。<sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup></details><p>日后在荷兰，拉波波尔特的女儿娜塔莉娅有一次深夜找不到落脚的地方，好容易请人在阿姆斯特丹收留，睡在客厅地板上。醒来时，男主人背朝她坐在椅子里看新报，整版的四分之一竟是她父亲的肖像。她还躺在地上就喊了出来。主人把标题和照片说明遮住，考她这个人叫什么名字。她说出雅科夫·利沃维奇·拉波波尔特，说起当年他被当成坏医生抓走的事。对方站起来扶她，端出了咖啡和三明治。她在回忆录里打趣，遮字全属多余，连自己家的姓写成荷兰文她都认不得。<sup><a href="#n39" data-note="39" aria-label="注 39">39</a></sup></p>
+<p>三十七人中能把一段受审经历写成书，有女儿能在国外讲起它的，只是其中一家。对于仍以原罪名服刑的人，莫斯科报纸上的改正声明带来了一个以前很难取得的理由。向人民宣告抓住凶手的同一批机关，已经承认自己能把医生和亲属成批抓错。假如确实可以这样错，为什么不重新问问列宁格勒的干部，问问报上从来没出现过名字的一名犯人？这项要求能够从政府自己的话里生出来，用不着另外发明一套它从没承认过的正义。</p>
+<p>然而证明国家有义务纠正自己，同真正取得要求它重审的办法仍隔着很远。米罗诺夫写信时，把一个州尚未收割的谷物、城里的民警和八十匹马一并带到他认定最能管事的人面前。他在一九五二年十一月寄信。不到四个月，斯大林去世了。哪一个机关还负有查问那个农庄的义务，米罗诺夫能向谁索取答复？安娜的通信至少让孩子回到了身边，这封信留下的八十匹马，至今还看不出有谁去查过。到一九五三年五月末，北极圈里的囚犯想出了一种可以使自己写给莫斯科的要求产生效力的办法。他们暂且不去做莫斯科每天等着他们完成的工作。<sup><a href="#n40" data-note="40" aria-label="注 40">40</a></sup></p>
+<details class="pathway"><summary>选读　谁还承认这个政府　·　1 / 5</summary><a href="42.html#s9">接读　莫斯科两次议论布达佩斯 →</a><a href="guide9.html#border">返回第九辑导读 ↗</a></details></section>
+<a class="next" href="42.html"><small>下一篇　/　1953—1964 →</small><b>平反以后，谁能改变厂里的决定</b></a>
+<section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set9">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69069">米罗诺夫致斯大林，1952年11月11日 ↗</a><p>苏俄历史原始文献库俄文全文。检索Ростов、сбруи。住房、未收获面积均据来信，自估劳动力没有单独核计。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/446254-postanovlenie-tsk-vkp-b-ob-ukrupnenii-melkih-kolhozov-i-zadachah-partiynyh-organizatsiy-v-etom-dele-30-maya-1950-g">联共（布）中央关于合并小农庄的决议 ↗</a><p>俄国历史文献电子图书馆，1950年5月30日，题录。当地执行情况据注1。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://istmat.org/node/69069">米罗诺夫提出的四项办法 ↗</a><p>同信，第三、四项。俄文保留原转录的计量缩写。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://istmat.org/node/2222">农业劳动组合示范章程 ↗</a><p>1935年文本，参第六、十一条及劳动组织、劳动报酬部分。有关分配的制度起点。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.marxists.org/russkij/stalin/t16/t16_33.htm">斯大林《苏联社会主义经济问题》 ↗</a><p>1952年。对萨宁娜、温热尔的答复第218—221页及年初意见第164页，机器更新年限为斯大林所估。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-57924">鲁坚科与谢罗夫谈莫斯科汽车厂案件 ↗</a><p>文献库俄文第30件。索科洛夫所供、复查所列管理问题见报告中段。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://istmat.org/node/57924">汽车厂的采访与指控 ↗</a><p>同件开头至复查证词。人数按原判汇总，文中未将判处死刑人数当成已执行人数。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://eleven.co.il/jews-of-russia/state-and-anti-semitism/10244/">俄文《犹太百科全书》犹太反法西斯委员会条 ↗</a><p>按1948年11月分日叙述。关于出版社停业的物质影响是本文推论。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://istmat.org/node/26465">贝利亚报告米霍埃尔斯遇害经过，1953年4月2日 ↗</a><p>据报告所引阿巴库莫夫与察纳瓦等人口供。报告正文月份有误，参编者注。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://eleven.co.il/jews-of-russia/state-and-anti-semitism/10244/">犹太反法西斯委员会的审讯与判决 ↗</a><p>同条，参1952年5月至7月部分。审判长交涉据编者叙述，不采用有关各人动机的推测。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/425614">列宁格勒州委、市委联席全会材料 ↗</a><p>1949年2月，题录。党纪与刑事指控的区分对读注13。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://istmat.org/node/57850">鲁坚科在列宁格勒党的积极分子会议上的发言 ↗</a><p>1954年5月6日，校订速记稿。索罗金证词及卡普斯京讯问经过。鲁坚科事后追责有其政治背景。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-57848">苏共中央主席团关于列宁格勒案件的决定 ↗</a><p>1954年5月3日，第9件。九人原判及撤判日期见决定和编注。内务部按身份与处分统计的总数见注41。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://istmat.org/node/57850">图尔科向鲁坚科所作的陈述 ↗</a><p>同注12，搜Турко。由检察长在会上宣读的摘录。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://istmat.org/node/57924">赫鲁晓夫《回忆录》论利哈乔夫 ↗</a><p>编者注35录1997年莫斯科版第222—223页。位置、神态和送回家均据回忆。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-57924">汽车厂复查方案及传阅记录 ↗</a><p>见报告末尾三款及编者注，不以建议代替每个人的司法结论。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prstate1.htm">黑格尔《法哲学原理》君主权 ↗</a><p>第275、279节。这里借其区分理解苏联的决策，并非将两种国家形态等同。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://www.archives.gov/research/foreign-policy/cold-war/conference/stueck.html">威廉·斯图克论朝鲜战争研究的进展 ↗</a><p>参阅南部内战、美国撤军及北方进攻的讨论。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.wilsoncenter.org/blog-post/china-north-korea-and-origins-korean-war">威尔逊中心所编毛泽东、金日成和斯大林的往来 ↗</a><p>1949年苏中通信至1950年5月14日复电，沿用编者对中方同意过程的保留意见。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://www.unc.mil/History/1950-1953-Korean-War-Active-Conflict/">联合国军司令部的朝鲜战争年表 ↗</a><p>用于核日期、安理会第82及83号决议。对各方意图的解释与注19分开。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://airaces.narod.ru/korea/kramar2.htm">谢尔盖·克拉马连科访谈 ↗</a><p>库宾卡、航行图板及通信细节据当事人追忆。回忆所用丹东当时称安东，不采用双方击落统计。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/20c2/02.html">《二十世纪下半叶诸战争中的俄国与苏联》朝鲜篇 ↗</a><p>查64-й истребительный авиационный корпус及1952年11月1日。非单日出勤数。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state">朝鲜停战协定，1953年7月27日 ↗</a><p>美国国家档案馆英文文本，第三条第五十一款甲、乙项。意愿的判别是本文提出的问题。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69069">米罗诺夫回忆任军事法庭庭长的经历 ↗</a><p>同注1末段。军事法庭数字、枪战、逃兵案据本人叙述，未获军法机构独立复核。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/Указ_Президиума_ВС_СССР_от_12.01.1950_о_применении_смертной_казни_к_изменникам_Родины,_шпионам,_подрывникам-диверсантам">苏联最高苏维埃主席团恢复部分罪名死刑的法令 ↗</a><p>1950年1月12日。对照1947年5月26日的废止令。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://history.bgu.ru/dl.ashx?id=1451#page=1">古萨罗娃等《五十年代初劳改营和教养机构的财务计划与预算》 ↗</a><p>《伊尔库茨克历史经济年鉴》，参第264—265页及伙食预算。部长会议第1065-376号决定和1951年11月指示经作者转引。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://istmat.org/node/26458">贝利亚就大赦向中央主席团所作说明 ↗</a><p>1953年3月26日，查часто разрушает семью。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.lib.ru/MEMUARY/1953/rapoport.txt_with-big-pictures.html">雅·拉波波尔特《两个时代之交》 ↗</a><p>检索13 января、Зеленина、лифтерши。高尔基旧案是作者回忆的历史背景。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://istmat.org/node/26459">贝利亚关于医生案的呈文 ↗</a><p>1953年4月1日，第17/Б号，俄总统档案馆第3全宗目录58卷423页5—7。责任归属取呈文说法，须留意改组后的政治责任分配。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://fakty.ua/ru/24987-13-yanvarya-1953-goda-v-gazete-quot-pravda-quot-bylo-opublikovano-soobcshenie-tass-ob-areste-gruppy-vrachej-vreditelej">沃夫西的口供及塔斯社报道 ↗</a><p>参沃夫西与米霍埃尔斯关系、维诺格拉多夫的遭遇。通信指控不能当作事实。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://www.lib.ru/MEMUARY/1953/rapoport.txt_with-big-pictures.html">拉波波尔特狱中作息与关于高校的问答 ↗</a><p>同一回忆录，查21 час 30 минут和социальный отбор。对读为作者概述当时答话中的一句。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://istmat.org/node/172">斯大林去世前后的领导机关调整 ↗</a><p>《历史资料》刊本导言，另参3月5日第13号会议记录摘录。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://pmem.ru/index.php?id=1028">亚·瓦·朱可夫口述及营中合照 ↗</a><p>彼尔姆纪念协会整理，参克拉夫琴科职业、照片站位及末尾小传。“坐”在俄语也可指服刑。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://newtimes.ru/articles/detail/150471/">玛丽娅·波格列博娃谈莫斯科的夜间队列 ↗</a><p>《新时代》采访集，搜Погребова。婚礼一句据受访者转述。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54272">毛泽东致什维尔尼克的唁电，1953年3月6日 ↗</a><p>据文献库俄文转录第39件概述，不据外交辞令推定私下看法。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://istmat.org/node/26458">内务部在押人口与刑法改革估计，1953年3月26日 ↗</a><p>同注27开头及末尾。按刊本复加，四项合计2567000人，与总数不符。估计未作实绩引用。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://nkvd.tomsk.ru/content/editor/DOCUMENTS/ArhiwnDokuments/SSSR/SSSR_1918_1988/220-27-03-53-Ob-amnistii-Ukaz-Prezidiuma-Verhovnogo-Soveta-SSSR.pdf#page=1">苏联最高苏维埃主席团大赦令，1953年3月27日 ↗</a><p>第一至四、七条。年长者为超过55岁的男子及超过50岁的女子。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/57750">苏共中央主席团就医生案平反的决定 ↗</a><p>1953年4月3日，第一、二款、编者注11。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://imwerden.de/pdf/rapoport_avtograf_2018__izd.pdf#page=98">娜塔莉娅·拉波波尔特《亲笔签名》 ↗</a><p>2018年本，阿姆斯特丹一段。查Ришард、Это мой папа。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://nkvd.tomsk.ru/content/editor/DOCUMENTS/Statyi/Makarova-A-Norilskoe-vosstanie-1953g.pdf#page=5">阿·马卡罗娃论诺里尔斯克特别营罢工 ↗</a><p>见早期罢工委员会部分，详下篇。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://istmat.org/node/57796">克鲁格洛夫、谢罗夫关于列宁格勒案亲属平反问题给赫鲁晓夫的报告 ↗</a><p>1953年12月，ГАРФ，Ф. 8131，Оп. 32，Д. 3289，Л. 63–64。按内务部所掌握资料统计，另有审前死于狱中的两人，未计入两列合计。</p></li><li value="42" id="n42"><a target="_blank" rel="noopener" href="https://modernhistory.ru/d/mikheev.pdf#page=2">瓦·菲·米赫耶夫、格·菲·米赫耶夫记列宁格勒案与家庭离散 ↗</a><p>《俄国当代史》第215页。两兄弟合著，文中以弟弟为叙述者。原文节译通信一语，未列收信人或机关名称。</p></li><li value="43" id="n43"><a target="_blank" rel="noopener" href="https://modernhistory.ru/d/mikheev_0.pdf#page=13">米赫耶夫兄弟据案卷追述父母受审经过 ↗</a><p>《俄国当代史》2013年第1期，第190—192页。俄联邦安全局中央档案馆第10号档案第4118卷，讯问、侦查结论与特别会议处分的摘引。</p></li></ol></section>
+<section id="series"><small>第九辑　/　1949—1991</small><h2>胜利者的下一代</h2><a href="41.html" aria-current="page"><i>41</i><span>给斯大林写信的人</span></a><a href="42.html"><i>42</i><span>平反以后，谁能改变厂里的决定</span></a><a href="43.html"><i>43</i><span>一个班能不能停工</span></a><a href="44.html"><i>44</i><span>矿工的代表走进了会场</span></a><a href="45.html"><i>45</i><span>联盟的最后一年，谁还能代表苏联</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a></section><nav class="turn"><a href="40.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="42.html">下一篇 →</a></nav></article></div></main>
+<footer><a href="../../volume-5.html#chapter/41">回到第41章</a><a href="#top">页首 ↑</a></footer>
+<dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
+<script>// Navigation and citations also work without scripts.
+;(function(){
+ const $=q=>document.querySelector(q),root=document.documentElement
+ const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
+ const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
+ const key='turn-reading-'+document.body.dataset.story
+ const menu=$('#contents'),d=$('#panel'),inside=$('#panelBody')
+ const toc=menu.querySelector('details')
+ const mobile=matchMedia('(max-width:940px)')
+ if(mobile.matches)toc.open=false
+ const show=(name,html)=>{
+  $('.panelHead b').textContent=name
+  inside.innerHTML=html
+  d.showModal()
+  inside.scrollTop=0
+ }
+ const type=$('#type')
+ function style(){
+  const sz=Number(safeRead('turn-size'))||19
+  root.style.setProperty('--font',sz+'px')
+  root.dataset.theme=safeRead('turn-theme')||'paper'
+  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String([String(sz),root.dataset.theme].includes(b.value))))
+ }
+ style()
+ if(d.showModal){
+  // Keep adjacent source anchors intact for readers without dialog support.
+  for(const first of document.querySelectorAll('article sup')){
+   if(!first.isConnected)continue
+   const run=[first]
+   while(run.at(-1).nextSibling?.tagName==='SUP')run.push(run.at(-1).nextSibling)
+   if(run.length<3)continue
+   const ids=run.map(s=>s.querySelector('a').dataset.note)
+   const a=first.querySelector('a')
+   a.textContent='注·'+ids.length
+   a.setAttribute('aria-label','查看这 '+ids.length+' 条资料与注释')
+   a.dataset.notes=ids.join(',')
+   run.slice(1).forEach(s=>s.remove())
+  }
+  type.hidden=false
+  type.onclick=()=>{
+   const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
+   show('阅读设置','<h3>正文字号</h3>'+choices('size',[[17,'小'],[19,'标准'],[21,'大'],[24,'特大']])+'<h3>纸色</h3>'+choices('theme',[['paper','纸白'],['dark','夜读']])+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
+   style()
+  }
+  $('#close').onclick=()=>d.close()
+  d.onclick=e=>{
+   if(e.target.dataset.pref){save('turn-'+e.target.dataset.pref,e.target.value);style()}
+   if(e.target===d||e.target.closest('a'))d.close()
+  }
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a')
+   if(!a)return
+   const n=a.dataset.note
+   if(n){
+    e.preventDefault()
+    if(a.dataset.notes){
+     show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
+    }else show('资料与注释　'+n,$('#n'+n).innerHTML)
+   }else if(a.classList.contains('tocLink')){
+    e.preventDefault()
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+   }
+  })
+ }
+ const posts=Array.from(document.querySelectorAll('article section[id^="s"]:not(#series)'))
+ posts.forEach(s=>Array.from(s.querySelectorAll(':scope > p')).forEach((p,j)=>p.id=s.id+'p'+(j+1)))
+ const point=safeRead(key)
+ if(point&&/^s\d+p\d+$/.test(point)&&document.getElementById(point)){
+  const restore=()=>{if(location.hash==='#resume')location.replace('#'+point)}
+  window.addEventListener('hashchange',restore)
+  restore()
+  $('#continue').href='#'+point
+  $('#continue').textContent='续读第 '+point.split('p')[0].slice(1)+' 节 ↓'
+ }
+ let busy=false,prev,active
+ const bar=$('#progress')
+ function refresh(){
+  busy=false
+  const length=$('#bibliography').offsetTop-$('#start').offsetTop
+  bar.style.width=Math.min(100,Math.max(0,(scrollY-$('#start').offsetTop+100)*100/length))+'%'
+  let sec=null
+  for(const s of posts)if(s.getBoundingClientRect().top<135)sec=s
+  if(sec&&sec!==active){
+   if(active)menu.querySelector('[href="#'+active.id+'"]').removeAttribute('aria-current')
+   menu.querySelector('[href="#'+sec.id+'"]').setAttribute('aria-current','location')
+   active=sec
+  }
+  if(!sec||$('#bibliography').getBoundingClientRect().top<120)return
+  const ps=sec.querySelectorAll(':scope > p')
+  let p=ps[0]
+  for(const node of ps)if(node.getBoundingClientRect().top<135)p=node
+  if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
+ }
+ document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
+ window.addEventListener('load',()=>{
+  refresh()
+  if('serviceWorker' in navigator&&location.protocol!=='file:'){
+   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
+    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
+    r.active.postMessage({type:'reader-seed',urls})
+   }).catch(()=>{})
+  }
+ })
+})()</script></body></html>

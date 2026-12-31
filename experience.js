@@ -111,7 +111,7 @@ function pathCard(t){
 }
 function tripHome(){
  
- return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img ${bookImage(chapterEntry(n).src)} alt="">`).join("")}</div><div><small>七卷导读　 /　1914 — 1982</small><strong>七次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1982</small><strong>七卷导读</strong><p>七次转折，读懂历史主线</p></div>${icon('next',19)}</a>
+ return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img ${bookImage(chapterEntry(n).src)} alt="">`).join("")}</div><div><small>七卷导读　 /　1914 — 1991</small><strong>七次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1991</small><strong>七卷导读</strong><p>七次转折，读懂历史主线</p></div>${icon('next',19)}</a>
  <a href="#explore"><span class="atlasIcon">${icon('fork',24)}</span><div><small>从兴趣出发</small><strong>探索支线</strong><p>从人物、外交到日常生活</p></div>${icon('next',19)}</a>
  <button data-action="music"><span class="vinylMark"></span><div><small>听见俄罗斯</small><strong>民歌唱片</strong><p>边读边听，了解曲中故事</p></div>${icon('play',19)}</button></section>`
 }
@@ -120,11 +120,11 @@ function tripPreview(){
  return `<section class="wrap more">${headLine('另一条路',`<a class="moreLink" href="#explore">探索全部 ${icon('next',18)}</a>`)}<div class="trailGrid">${join(items.slice(0,3),storyCard)}</div></section>`
 }
 function introTop(word){
- return `<div class="kicker"><b>${word}</b><i></i><span>1914 — 1982</span></div>`
+ return `<div class="kicker"><b>${word}</b><i></i><span>1914 — 1991</span></div>`
 }
 function guide(){
  return `<article class="wrap atlasPage">${introTop('七卷导读')}<h1>革命以后，谁做了主人？</h1>
- <p class="atlasSub">从工厂、村庄和战场看七次转折。点选一个时期，或从头读到 1982 年。</p>
+ <p class="atlasSub">从工厂、村庄和战场看七次转折。七卷主线写到 1982 年，接读档案长篇与终章，读到 1991 年。</p>
  <div class="stages" role="group" aria-label="选择时期">${join(volumes,(v,i)=>`<button data-era="${i}" aria-pressed="${!i}"><span>${v.period.slice(0,4)}</span><i></i>${v.title}</button>`)}</div>
  <div id="panorama">${eraBody(0)}</div>
  <section class="more">${headLine('换一条线读')}<div class="pathGrid">${join(trips,pathCard)}</div></section></article>`
@@ -413,19 +413,32 @@ const turnKeywords={
  37:'斯大林格勒重建 战后重建 恢复生产 住房 住宅 公寓 公共住宅 巴甫洛夫楼 拖拉机厂 西蒙诺夫 第四个五年计划 工业 工会 集体合同 货币改革 储蓄 配给制',
  38:'战后饥荒 大饥荒 1946年 1947年 干旱 征粮 粮食征集 粮食出口 粮票 粮卡 种子 救济 营养不良 儿童院 配给制 货币改革 索罗卡 乌克兰 基辅 摩尔达维亚 摩尔多瓦 沃罗涅日 科瓦利 扎基娅 伊沙里娜 布拉诺娃 马列耶夫 齐马 黑格尔',
  39:'东欧 人民民主 波兰 农民党 匈牙利 小农党 布达佩斯 捷克斯洛伐克 布拉格 二月事件 二月政变 莱萨克 贝奈斯 南斯拉夫 铁托 苏南冲突 共产党情报局 拉伊克',
- 40:'柏林封锁 柏林危机 柏林空运 空中走廊 糖果轰炸机 梅赛德斯 维尔德 西柏林 分区占领 铁幕 富尔顿 凯南 长电报 诺维科夫 冷战 马歇尔计划 德国货币改革 美苏关系 萨拉托夫 荣誉法庭 反犹 犹太反法西斯委员会 北约 黑格尔 齐泽克 政治主体性'
+ 40:'柏林封锁 柏林危机 柏林空运 空中走廊 糖果轰炸机 梅赛德斯 维尔德 西柏林 分区占领 铁幕 富尔顿 凯南 长电报 诺维科夫 冷战 马歇尔计划 德国货币改革 美苏关系 萨拉托夫 荣誉法庭 反犹 犹太反法西斯委员会 北约 黑格尔 齐泽克 政治主体性',
+ 41:'斯大林的最后几年 斯大林晚年 领袖 政治犯 囚犯 劳改营 监狱 给斯大林写信 申诉 米罗诺夫 罗斯托夫 挽具 集体农庄',
+ 42:'解冻与工厂 赫鲁晓夫 工人 罢工 停工 工资 劳动定额 新切尔卡斯克',
+ 43:'工厂与石油 勃列日涅夫 经济改革 工人 石油工业 油田 停滞 萨莫特洛尔 波夫赫 谢尔比纳 停工',
+ 44:'改革年代 戈尔巴乔夫 改革与公开性 民主化 苏联改革 工人 选举',
+ 45:'联盟的最后一年 1991年 苏联解体 全联盟公投 全民公决 叶利钦 戈尔巴乔夫'
 }
+let crossVolumeRows
+const crossVolumeText=new WeakMap()
 function searchOutside(){
  const terms=searchTerm.trim().toLowerCase().split(/\s+/)
- const rows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
- const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
+ if(!crossVolumeRows)crossVolumeRows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
+ const items=terms[0]?crossVolumeRows.filter(t=>{
+  if(!crossVolumeText.has(t))crossVolumeText.set(t,[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase())
+  const text=crossVolumeText.get(t)
+  return terms.every(w=>text.includes(w))
+ }):crossVolumeRows
  const social=streetBook.results(searchTerm)
- const long=(window.TURN_BOOK||[]).filter(b=>{
-  const text=[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+turnPart(b)+'辑','第'+b.i+'篇','第'+numeral[b.i]+'篇',turnKeywords[b.i],...b.topics].join(' ').toLowerCase()
+ const long=(Array.isArray(window.TURN_BOOK)?window.TURN_BOOK:[]).filter(b=>{
+  if(!b||!Number.isInteger(b.i))return false
+  if(!crossVolumeText.has(b))crossVolumeText.set(b,[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+turnPart(b)+'辑','第'+b.i+'篇','第'+numeral[b.i]+'篇',turnKeywords[b.i],...(b.topics||[])].join(' ').toLowerCase())
+  const text=crossVolumeText.get(b)
   return terms.every(t=>text.includes(t))
  })
  const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第八辑”“第38篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第九辑”“第43篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')
@@ -466,7 +479,7 @@ function rememberScreen(){
  const count=$('[data-count][aria-pressed=true]')?.dataset.count
  const details=$$('main details').map(d=>d.open)
  const extra=extended?currentChoices():null
- const state={y:scrollY,filter,rail,lens,count,details,extra,custom:customState()}
+ const state={y:scrollY,filter,rail,lens,count,details,extra,custom:customState(),turnSelection:Number($('.turnShelf')?.dataset.issue)||undefined}
  positions.set(activeKey,state)
  return state
 }
