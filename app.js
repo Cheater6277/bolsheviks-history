@@ -141,7 +141,7 @@ function longRead(ch){
    <div><small>档案长篇　/　${turnLabel(start)}</small><h2><a href="${link}">${esc(set)}</a></h2><p>${description}</p>
    <div><a href="${link}">${action}</a><details><summary aria-label="${turnLabel(start)} · ${esc(set)} · 本辑五篇">本辑五篇</summary>
    ${join(entries,b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>')}
-   ${testimony}<a href="${series}archive.html#set${part}">本辑史料索引 ↗</a>${source}</details></div></div></section>`
+   ${part===7?'<a href="'+series+'guide7.html">第七辑导读 · 三条选读线索 ↗</a>':''}${testimony}<a href="${series}archive.html#set${part}">本辑史料索引 ↗</a>${source}</details></div></div></section>`
  }).join('')
 }
 function home(){

@@ -58,7 +58,7 @@ const stats=[
  ['维斯瓦河西岸的两个桥头堡','1945 年一月攻势前，炮弹和迫击炮弹的储备 · 万发',[['马格努谢夫',250],['普瓦维',130]],'据齐姆克引述的攻势前储备，两处合计 380 万发。各阵地实际领到和发射了多少，另须查阅部队的收发记录。',7,'从两个渡口'],
  ['内务部队六个师的编成期限','1944 年 12 月 18 日国防委员会决议 · 按编制累计人数',[['1945 年 1 月 15 日前',15000,'第一批三个师'],['2 月 15 日前',30000,'两批合计六个师']],'每师定员 5,000 人，辖三个团，不配炮兵。第二行已经包括第一批，实际到队情况尚须另查。',11,'六个没有炮兵的师'],
  ['朱可夫申请增拨的迫击炮弹','白俄罗斯第一方面军 1945 年 2 月 10 日计划 · 万发',[['82 毫米',50],['120 毫米',10],['160 毫米',2]],'只列三种口径的追加申请。已经拨给方面军的弹药另计，仅凭这份计划无法知道四月进攻前各部队的库存。',2,'库斯特林桥头堡'],
- ['柏林居民的面包定量','1945 年 5 月 15 日起 · 克／人日',[['重体力或有害工种',600],['其他工人',500],['职员',400],['儿童及其他居民',300,'包括未就业的家属']],'按配给类别列出一天的标准。居民能否换到足量的面包，还要看运粮、烘烤和发售情况。',14,'面包卡上的四种劳动']
+ ['柏林居民的面包定量','1945 年 5 月 15 日起 · 克／人日',[['重体力或有害工种',600],['其他工人',500],['职员',400],['儿童及其他居民',300,'包括未就业的家属']],'按配给类别列出一天的标准。居民能否换到足量的面包，还要看运粮、烘烤和发售情况。',14,'一张面包卡的四档定量']
 ]
 const extra=[
  [8,['北高加索儿童之家','1933 年 5 月报告 · 人',[['定员',15000],['实收超过',17500,'超额至少 2,500 人']],'只计已开办的儿童之家。实收人数取下限，临时需要食品援助者和新增计划不在内。',27,'离家的孩子']],
@@ -159,6 +159,7 @@ module.exports=function build(generate){
  }
  const index=stories.map(b=>({i:b.i,set:sets[group(b.i)],chapters:Object.keys(parts).filter(ch=>parts[ch].includes(b.i)).map(Number),title:b.title,date:b.date,count:b.words,topics:b.sections.map(s=>s.name)}))
  generate('data/turn-index.js','window.TURN_BOOK='+JSON.stringify(index)+'\n')
+ const passages=require('./turn-guide.cjs')(generate,stories,css,photo,h)
  for(const b of stories){
   const {title,i,words,sections,notes,lead,date,back}=b
   const image=images[i-1],next=stories[i],part=group(i),name=sets[part]
@@ -176,7 +177,9 @@ module.exports=function build(generate){
   const refs=Object.entries(notes).map(([num,n])=>'<li value="'+num+'" id="n'+num+'"><a target="_blank" rel="noopener" href="'+h(n.url)+'">'+h(n.label)+' ↗</a><p>'+h(n.why)+'</p></li>').join('')
   const plateSection=image[2]==='last'?sections.length:image[2]||(graphs.has(3)?6:4)
   if(plateSection>sections.length)throw Error('图版指定的小节不存在 '+i+' '+plateSection)
-  const prose=sections.map((s,j)=>'<section id="s'+(j+1)+'"><small>'+pad(j+1)+'　/　'+pad(sections.length)+'　　 约 '+Math.ceil(s.size/300)+' 分钟</small><h2>'+h(s.name)+'</h2>'+s.body+(graphs.get(j)||'')+(j+1===plateSection?photo(image[1],true):'')+'</section>').join('\n')
+  const guided=part===6
+  const guideLink=guided?'<a href="guide7.html">第七辑导读 ↗</a>':''
+  const prose=sections.map((s,j)=>'<section id="s'+(j+1)+'"><small>'+pad(j+1)+'　/　'+pad(sections.length)+'　　 约 '+Math.ceil(s.size/300)+' 分钟</small><h2>'+h(s.name)+'</h2>'+s.body+(graphs.get(j)||'')+(j+1===plateSection?photo(image[1],true):'')+(passages.get(i+'.html#s'+(j+1))||'')+'</section>').join('\n')
   const forward=next?next.i+'.html':path(resume.id)
   const forwardText=next?h(next.title):h(resume.title)
   const nav='<nav class="turn"><a href="'+(i===1?path(14):i-1+'.html')+'">← '+(i===1?'第14章':'上一篇')+'</a><a href="#bibliography">资料与注释</a><a href="'+forward+'">'+(next?'下一篇':'第'+resume.id+'章')+' →</a></nav>'
@@ -185,12 +188,12 @@ module.exports=function build(generate){
   generate('data/turn/'+i+'.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${h(title)} · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
-<style>${css}</style></head><body id="top" data-story="${i}">
+<style>${css}${guided?read('tests/turn-path.css'):''}</style></head><body id="top" data-story="${i}">
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="${path(back)}">主线 · 第${back}章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small>档案长篇 · ${issue(part)}　/　${name}</small><h1>${heading}</h1><p>${summary}</p>
-<a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div>${photo(image[0])}</div>
-<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary>${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">本辑五篇</a>${witnessLink(part)}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
+<a href="#start" id="continue">开始阅读 ↓</a>${guided?'<a href="guide7.html">导读与选篇 ↗</a>':'<a href="#series">浏览五篇</a>'}</div>${photo(image[0])}</div>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary>${guideLink}${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">本辑五篇</a>${witnessLink(part)}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
 <article id="start">${nav}<div class="lead">${lead}</div>${prose}
 <a class="next" href="${forward}"><small>${next?(i%5===0?'进入'+issue(part+1):'下一篇')+'　/　'+next.date:'接读　/　第四卷第'+resume.id+'章'} →</small><b>${forwardText}</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set${part+1}">按人物、机构或文献检索全辑 →</a><ol>${refs}</ol></section>

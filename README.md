@@ -6,7 +6,9 @@
 
 ## 档案长篇第七辑《红军越过国境》
 
-从[第四卷第 36 章](volume-4.html#chapter/36)可进入以下五篇。正文约 10.60 万汉字，附 77 组俄汉对读。
+从[第四卷第 36 章](volume-4.html#chapter/36)可进入以下五篇。正文约 11.74 万汉字，附 86 组俄汉对读。
+
+[第七辑导读](https://cheater6277.github.io/bolsheviks-history/data/turn/guide7.html)可按篇顺读，也可从战役、迁居、政治权利三个角度分别选读五节。每节末可接着读下一节，或回到导读改选。
 
 31. [多瑙河上的盟军与占领军](https://cheater6277.github.io/bolsheviks-history/data/turn/31.html)
 32. [从维斯瓦河到奥得河，红军为什么停下](https://cheater6277.github.io/bolsheviks-history/data/turn/32.html)
@@ -14,7 +16,7 @@
 34. [柏林战役，谁能让战斗停下来](https://cheater6277.github.io/bolsheviks-history/data/turn/34.html)
 35. [柏林的居民，谁来保护](https://cheater6277.github.io/bolsheviks-history/data/turn/35.html)
 
-[十五份证言选读](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#voices7)　[本辑史料索引](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#set7)
+[二十份证言选读](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#voices7)　[本辑史料索引](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#set7)
 
 [第一辑 · 新经济政策的终局](https://cheater6277.github.io/bolsheviks-history/data/turn/1.html)　[第二辑 · 集体化、饥荒与新工人阶级](https://cheater6277.github.io/bolsheviks-history/data/turn/6.html)　[第三辑 · 工业化、战争威胁与大清洗](https://cheater6277.github.io/bolsheviks-history/data/turn/11.html)　[第四辑 · 从边境到莫斯科](https://cheater6277.github.io/bolsheviks-history/data/turn/16.html)　[第五辑 · 工厂、围城与斯大林格勒](https://cheater6277.github.io/bolsheviks-history/data/turn/21.html)　[第六辑 · 从库尔斯克到明斯克](https://cheater6277.github.io/bolsheviks-history/data/turn/26.html)
 
