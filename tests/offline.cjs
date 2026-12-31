@@ -64,7 +64,7 @@ async function check(browser,base,width,server){
  const longPage=await context.newPage()
  longPage.setDefaultTimeout(10000)
  longPage.on('pageerror',e=>errors.push(e.message))
- for(const part of [...Array.from({length:25},(_,i)=>i+1),'archive']){
+ for(const part of [...Array.from({length:30},(_,i)=>i+1),'archive']){
   const doc=await longPage.goto(base+'data/turn/'+part+'.html')
   if(server)assert.ok(doc.fromServiceWorker(),'档案长篇离线缓存 '+part)
   await longPage.waitForSelector(part==='archive'?'main li':'article section h2')
@@ -102,8 +102,22 @@ async function check(browser,base,width,server){
  await longPage.tap('header a[href$="volume-4.html#chapter/32"]')
  await longPage.waitForURL('**/volume-4.html#chapter/32')
  await longPage.waitForSelector('.turnIn a[href="data/turn/22.html"]')
+ await longPage.tap('.turnIn a[href="data/turn/28.html"]')
+ await longPage.waitForSelector('body[data-story="28"]')
+ await longPage.tap('.tocLink')
+ await longPage.tap('#panelBody a[href="archive.html#voices6"]')
+ await longPage.waitForURL('**/archive.html#voices6')
+ await longPage.waitForFunction(()=>document.querySelector('select')?.value==='voices6')
+ assert.equal(await longPage.locator('li:visible strong:visible').count(),15)
+ await longPage.selectOption('select','set6')
+ for(let part=26;part<=30;part++)assert.ok(await longPage.locator('[data-part="'+part+'"]:visible').count()>=35)
+ await longPage.check('input[type=checkbox]')
+ await longPage.fill('input[type=search]','26207')
+ await longPage.tap('[data-part="28"]:visible a[href="28.html#s17"]')
+ await longPage.waitForURL('**/28.html#s17')
+ assert.ok((await longPage.locator('#s17').textContent()).includes('种薯'))
  await longPage.close()
- console.log('五辑二十五篇档案长篇、第四与第五辑图版、证言、史料索引和主线回读均可断网使用')
+ console.log('六辑三十篇档案长篇、第四至第六辑图版、证言、史料索引和主线回读均可断网使用')
  const [volume]=await Promise.all([
   page.waitForResponse(r=>r.request().isNavigationRequest()&&r.url().endsWith('/volume-4.html')),
   tap('#header .switchVolume[href="volume-4.html"]')

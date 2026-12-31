@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从第聂伯河两岸到基辅 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
+<style>*{box-sizing:border-box}
+:root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
+:root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:none;padding:8px}
+summary{cursor:pointer}
+a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
+header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
+header div,footer{margin:auto;max-width:1280px;padding:0 5vw;display:flex;align-items:center;gap:26px;height:65px;font-size:15px}
+.logo{font:bold 21px var(--serif);margin-right:auto}
+.logo b{color:var(--red)}
+#type{font:bold 19px Georgia,serif}
+#type span{font:14px var(--sans)}
+#progress{display:block;height:3px;background:var(--red);width:0;position:absolute;bottom:-1px}
+main{width:min(1170px,90vw);margin:auto}
+.front{padding:64px 0 44px;display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;border-bottom:2px solid}
+small,.title p,figcaption,#bibliography p{font:14px/1.7 var(--sans);color:var(--dim)}
+h1,h2,h3,p,figure,blockquote{margin:0}
+small,.title strong{color:var(--red);font-weight:650}
+.title small{letter-spacing:.12em}
+.title p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.85em}
+.title p span{white-space:nowrap}
+.title p span+span:before{content:"·";margin-right:.85em}
+h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20px 0}
+.title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
+#continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
+figure img{display:block;width:100%}
+body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
+.hero img{height:clamp(245px,26vw,360px);object-fit:cover;filter:grayscale(100%);border-radius:1px}
+figcaption{margin-top:10px;font-size:13px}
+.layout{display:grid;grid-template-columns:240px minmax(0,695px);gap:clamp(30px,5vw,85px);padding:36px 0 84px;align-items:start}
+aside{position:sticky;top:83px;max-height:calc(100vh - 108px);overflow:auto;font-size:14px}
+aside summary{font-weight:700;margin:8px auto 14px}
+aside a,#series a,#panelBody a{border-top:1px solid var(--rule);display:flex;padding:10px 0;gap:12px}
+i{font:italic 17px/1.45 Georgia;color:var(--red)}
+.turn,footer{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px}
+.turn a,header a{padding-block:10px}
+section,.lead{font:var(--font)/1.94 var(--serif);text-align:justify}
+section{margin-top:3.3em}
+section small{display:block}
+section h2{font-size:1.53em;line-height:1.45;margin:.3em 0 .9em;text-align:left}
+section p,.lead p{margin:1.08em 0}
+.lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
+.lead::first-letter{color:var(--red);font-weight:700}
+sup{font:600 13px/0 var(--sans);color:var(--red);white-space:nowrap}
+sup a{display:inline;padding:10px 5px;text-decoration:underline;text-underline-offset:2px}
+.parallel{border-left:3px solid var(--red);background:var(--panel);padding:.6em 1em;font-size:.93em}
+.parallel summary{font:600 15px/1.8 var(--sans);color:var(--red)}
+blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .6em}
+.plate,.chart{margin:2.2em 0;text-align:left}
+.plate img{max-height:550px;object-fit:contain;background:var(--panel)}
+.plate figcaption p{margin:.25em 0}
+.chart{padding:24px 0;border-block:1px solid var(--rule)}
+.noteItem+.noteItem{margin-top:1.6rem}
+.noteItem small{margin-bottom:.4em}
+sup a[data-notes]{font-size:14px;padding:10px 7px}
+.plateDate{display:inline-block;max-width:100%}
+.chart h3{font-size:1.24em;text-wrap:balance}
+.bar span:first-child{text-wrap:balance}
+.chart>small{margin:0 0 22px}
+.bar{display:grid;grid-template-columns:6.7em minmax(0,1fr) 5.4em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
+.bar b{white-space:nowrap;text-align:right;font:600 17px Georgia;font-variant-numeric:tabular-nums}
+.bar small{grid-column:2/4;font-weight:400;color:var(--dim)}
+.scale{background:var(--rule);margin-right:6px}
+.scale i{background:var(--red);height:12px;display:block;min-width:1px;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.scale i{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
+@keyframes grow{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+.next{display:block;padding:24px 0;border-block:2px solid;margin-top:60px}
+.next b{font:700 25px/1.4 var(--serif);display:block;margin-top:8px}
+ol{padding-left:1.7em}
+#bibliography,#series{font:16px/1.6 var(--sans);text-align:left}
+#bibliography h2,#series h2{font-family:var(--serif)}
+li{padding-block:10px}
+li::marker{color:var(--red)}
+li a,#panelBody a[target]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+li:target{background:var(--panel)}
+#bibliography p{margin:4px 0}
+#series{margin-bottom:36px}
+footer{border-top:1px solid var(--rule)}
+dialog{background:var(--page);color:var(--ink);width:min(510px,94vw);border:1px solid var(--rule);padding:0;max-height:85vh}
+dialog::backdrop{background:#100d09a8}
+body:has(dialog[open]){overflow:hidden}
+.panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
+#panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
+#panelBody p{color:var(--dim);margin:12px 0}
+#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
+#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+@media(max-width:940px){
+ .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
+ aside{position:static;max-height:none;margin:10px 0}
+ aside summary{padding:6px 0;margin:0}
+ .front{padding:38px 0;gap:28px}
+}
+@media(min-width:671px){
+ body:is([data-story="26"],[data-story="29"]) .title .line{display:block}
+ body:is([data-story="26"],[data-story="29"]) .title .line span{display:none}
+ body[data-story="29"] .title h1{font-size:clamp(28px,4.1vw,56px)}
+}
+@media(max-width:670px){
+ :root{--font:18px}
+ header div,footer{font-size:13px;gap:15px;padding:0 4vw;height:54px}
+ .logo{font-size:17px}
+ #type{padding:7px 0}
+ #type span{display:none}
+ .front{grid-template-columns:1fr;padding:32px 0 20px;gap:24px}
+ .title small{font-size:12px}
+ .title .line{display:block}
+ .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
+ .title .line span{display:none}
+ h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
+ .title a{margin-top:18px}
+ .hero img{height:auto;max-height:56vw}
+ .title p{font-size:13px}
+ .bar{font-size:13px}
+ section{margin-top:2.6em;line-height:1.88}
+ section h2{font-size:1.38em}
+ .turn{font-size:13px}
+ dialog{width:100vw;max-width:100vw;margin:auto 0 0;max-height:82vh;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ #panelBody{max-height:calc(82dvh - 80px - env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+ .title p{column-gap:.5em}
+ .title p span+span:before{margin-right:.5em}
+}
+@media(max-width:350px){header div{gap:10px}.logo{font-size:15px}.title p{font-size:12px}}
+@media print{header,.turn,aside,.title a,footer{display:none}.layout,.front{display:block}body{background:white;color:black}.bar{break-inside:avoid}h2{break-after:avoid}}
+
+aside i, #series i, #panelBody i{white-space:nowrap;flex:none;min-width:1.45em}
+h1{line-break:strict}
+#bibliography>a{color:var(--red)}
+@media(min-width:941px){aside a{padding:7px 0}}
+@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}</style></head><body id="top" data-story="27">
+<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/35">主线 · 第35章</a>
+<a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
+<main><div class="front"><div class="title"><small>档案长篇 · 第六辑　/　从库尔斯克到明斯克</small><h1>从第聂伯河两岸到基辅</h1><p><strong>第 27 篇</strong><span>1943</span><span>18,561 字</span><span>约 62 分钟</span></p>
+<a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/turn/t27a.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/turn/t27a.webp" alt="基辅方向的渡口，火炮与浮台上的红军官兵"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Переправа_действующих_частей_Красной_Армии_через_реку_Днепр.jpg">基辅方向的渡口，火炮与浮台上的红军官兵　<span class="plateDate">1943 ↗</span></a><p>叶菲姆·科皮特摄，俄罗斯档案网藏图，未详渡口、日期和部队番号。维基共享资源标注为俄罗斯公有领域作品。</p></figcaption></figure></div>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="#s1"><i>01</i>一九四三年九月，先走过两条河的游击队</a><a href="#s2"><i>02</i>南方集团军群退到五个渡口</a><a href="#s3"><i>03</i>曼施泰因的撤运清单与基辅一户人家的相册</a><a href="#s4"><i>04</i>第三〇九步兵师的侦察员在左岸看到了什么</a><a href="#s5"><i>05</i>一部浸过水的电台与布克林的一条壕沟</a><a href="#s6"><i>06</i>九月八日的进军方案和九月二十四日的夜航</a><a href="#s7"><i>07</i>一个无线电排怎样证明自己是苏军</a><a href="#s8"><i>08</i>瓦图京要借几对列车</a><a href="#s9"><i>09</i>克列缅丘格下游，草原方面军架桥</a><a href="#s10"><i>10</i>十月南翼的突破和布克林的两次进攻</a><a href="#s11"><i>11</i>近卫第三坦克集团军为什么要再过两次第聂伯河</a><a href="#s12"><i>12</i>日托米尔公路上的九辆坦克与十一月七日的消息</a><a href="#s13"><i>13</i>法斯托夫站，逃出车厢的一家人与冲上站台的坦克</a><a href="#s14"><i>14</i>十一月的基辅，房管处也要负责发面包票</a><a href="#s15"><i>15</i>相隔七个星期，最高统帅两次宣布攻克日托米尔</a><a href="#s16"><i>16</i>从斯特罗科瓦再征来的机枪手</a><a href="#s17"><i>17</i>法院传票和阵亡通知上同一个人的姓名</a><a href="#bibliography">资料与注释　45</a><a href="#series">本辑五篇</a><a href="archive.html#voices6">官兵、居民与归乡者的证言</a><a href="archive.html#set6">史料索引 ↗</a></details></aside>
+<article id="start"><nav class="turn"><a href="26.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="28.html">下一篇 →</a></nav><div class="lead"><p>九月十四日早晨九点，三个人赶到第聂伯河边催办渡船。其中一位少校，叫丹申，爱钓鱼。船还没齐，他就张罗人手，用手头的炸药炸鱼。船漏得打湿了脚，丹申浑然不觉，跪在船里，手上抄着网兜，船形帽转了九十度，嘴里一会儿往左，一会儿向右。捞上来约一普特半鱼。少校亲自动手，熬了满满一桶鱼汤，连他在内，五个人吃个精光。写下这顿饭的指挥员到了晚上七点才在日记里报出一个数。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Средства переправы готовы в количестве 11 лодок.</blockquote>渡河用的船备齐了，十一条。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details></div><section id="s1"><small>01　/　17　　 约 4 分钟</small><h2>一九四三年九月，先走过两条河的游击队</h2><p>吃鱼的米哈伊尔·舒卡耶夫有一桩担心，前些天已经记在本子上了。在切尔尼戈夫州的林子里再多待些日子，怕要给自己的红军当“俘虏”。一个月前，还很难设想追赶他的人会从东面来得这样快。八月二十七日，沃罗涅日方面军军事委员会所设的游击运动司令部下令，把涅任以西几支小队合成一支，交给舒卡耶夫。五个支队里有三个分别以苏沃洛夫、库图佐夫和亚历山大·涅夫斯基命名。名下各有十来个人，多数从苏方控制区跳伞过来，连一同投下的武器也没拿全。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>照舒卡耶夫的说法，收走这批武器的是一支已经在当地活动的游击队，名叫“为了祖国”。他同队长博夫昆交涉了几天，日记里怪对方连方面军军事委员赫鲁晓夫的命令都不理。到九月一两日，总算谈妥。博夫昆拨给他一百五十名带武器的游击队员作抵偿。枪没有原来的好，舒卡耶夫认了。他已经把四组爆破手派出去，往从涅任通向基辅等处的铁路上去。两边如何清算空投品，今天只能听到一方的说法。这笔交换倒把当时这个司令部怎样在敌人背后长出自己的手脚，留下了一点痕迹。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>舒卡耶夫得在德军后方行动，红军主力一追上来，他便要另找一处敌后。九月七日，他带队往西，第一道河是杰斯纳河，河比第聂伯河小，碰到的事情倒多。支队参谋长古欣带人先去看地形，筹备船只。大队穿越切尔尼戈夫到基辅的公路时，德国汽车正成群朝基辅走。侦察员在半道回来接应。十一日早晨五点开始渡河，直到正午才过完，淹死两匹马。日记里那匹走起路来像在水上漂的栗色大公马，是指挥员刚才还在夸赞的坐骑。到下午三点，传来三公里外马克西姆村的消息。四辆汽车开来，德国人要烧村子。按他的记述，两个排赶去，同当地游击队一起把来人赶走了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>次日，古欣又奉命带人先去找船。到十四日，才有开头那顿饭。晚上八点起渡，夜里两点渡完。舒卡耶夫记着右岸村民来迎，姑娘们唱起先前怕德国人听见而不敢敞开嗓子唱的歌。次日队伍已经往普里皮亚季河方向走了。能让船在六小时里一趟趟靠上来，能当面唱歌，岸上的人确有理由高兴。若从河岸上目送这支队伍远去，明天又有汽车开进村子，隔着三公里还有没有两个排肯赶来，日记就不能替村民作保了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>几天以后，另一群苏军官兵也得往西渡河。他们带来的麻烦恰好在船靠岸以后才开始。要能接来第二船，渡过去的人须留在河边，让对岸明天还认得出在哪儿拢岸。要能接来炮和坦克，步兵还得离开眼前能藏身的滩地，把德军的观察员从高处赶走。得了这块立脚地，军队才有可能给附近村庄一种比唱一晚歌持久的保障。可从八月红军重进哈尔科夫，到十一月进入基辅，中间最难办的一件事，便是留住第一批渡河的人，让他们活着等到后来的人。</p>
+</section>
+<section id="s2"><small>02　/　17　　 约 4 分钟</small><h2>南方集团军群退到五个渡口</h2><p>同一个九月十四日，德国第四装甲集团军也在试算还有几条路可以到第聂伯河边。它的司令赫尔曼·霍特在上一年冬天带兵去救保卢斯，七月还指挥德军从南边打向库尔斯克。现在，涅任是他的左翼通向基辅的路上最后一个可以组织抵抗的地方。罗科索夫斯基指挥的中央方面军正从东北逼近，瓦图京的沃罗涅日方面军则从东面突入，把他的军队截成几段。照霍特十四日向上级陈述的困难，德军可能一边打，一边被往南挤，沿河走，始终过不了河。基辅两侧的河岸反倒无人可守。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>这条将要救德国陆军于危难的防线八月十二日已经奉命开工。所谓东方壁垒，南起刻赤半岛，隔海从梅利托波尔一带接上陆地，沿第聂伯河再往北去。前一年冬天，苏军要在伏尔加河的西岸保住一块地，好在将来能从那里出发向西进攻。如今德军预备靠第聂伯河守住乌克兰西半部，也想在重要城市对面留下几块位于东岸的阵地。譬如扎波罗热，希特勒坚持要保住那块突出部，同下游尼科波尔的锰矿有关。军队向后退，仍须替德国的钢铁工业守住原料产地。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>九月八日，希特勒在扎波罗热答应，给霍特所属的南方集团军群调四个步兵师去看守渡口。到第二天，只剩一个有指望从遥远的北方集团军群开来。另有一批部队原定从邻近的中央集团军群抽调，交给霍特填补他同友邻第二集团军之间的缺口。四个师里，三个就得从第二集团军出。九日，罗科索夫斯基的部队渡过杰斯纳河，第二集团军自顾不暇。苏军在一处过了河，隔着一个集团军群的分界线，在另一处也减少了将来渡河时要碰上的德军。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>一年前，遇到这种两头都缺人的局面，常常是苏军总参谋部为难。现在红军已经能迫使德国人作出这种选择，还没把握每次都能从中获利。九月上旬，在更南面的顿巴斯，苏军近卫第一机械化军和第二十三坦克军一度冲到德国第一装甲集团军和第六集团军后方。两个德军集团军向后收拢，内侧的翼部两天走出七十英里左右，十二日又接上了。苏军突得最远的部队先失去补给，后来不得不掉头来找自己的步兵。把对方赶出工业区，和把撤出工业区的军队消灭在路上，仍是两件相差很远的事。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>十五日，曼施泰因和中央集团军群司令克卢格见了希特勒，总退却得到批准。曼施泰因已经叫霍特放开右翼同第八集团军的联系，先转向西掩护基辅。后退拉出的缺口，让第八集团军自己尽快退后腾出部队去遮护。十六、十七日两个夜晚，霍特的几个部分得以重新靠拢。他和他的友邻还得马上再分开一次。按美国陆军战史作者齐姆克核对德军情况报告的结果，在将近六百四十公里宽的正面上，南方集团军群这三个集团军可供大队人马通过的地方只有五处。自北往南数，基辅、卡涅夫、切尔卡瑟、克列缅丘格、第聂伯罗彼得罗夫斯克。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>一万人到了渡口，后面还有一万，前队得走得越快越好。过了河，却要重新散开，赶到没有桥的地方去守。切尔卡瑟的牲畜和辎重已经快把通道堵死，集团军群和第八集团军还在争论该由哪一级派出工兵和架桥器材。红军要找的地方就是两座桥之间。那里的德国守军还在路上，河边有船的渔民一时比后方带着整套桥材的工兵团还管用。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+</section>
+<section id="s3"><small>03　/　17　　 约 4 分钟</small><h2>曼施泰因的撤运清单与基辅一户人家的相册</h2><p>战后，曼施泰因想让读者看看这次退却在技术上多么了不起。他举出伤员约二十万人，装载军用和撤出物资的列车约二千五百列。至于跟着军队往西走的居民，大概有几十万。他承认在第聂伯河前方二三十公里的地带内，为叫红军找不到宿营处和食物，实行过焦土办法。他又申明，强迫过河的措施实际只施于可能立即应征的男子，许多人怕苏维埃政权回来，自己愿意走。提到从国营农场和工厂运走的财物，他觉得还应说明，那些东西原属国家所有。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
+<p>九月七日，党卫队全国领袖希姆莱在一封给驻乌克兰党卫队和警察头目普吕茨曼的信里，提到施塔普夫将军已就顿涅茨地区领到专门命令，要求收信人与他配合。按写信人的要求，人、牲口、粮食、铁轨一样都不该给对方留下，连水井也在破坏之列。<sup><a href="#n9" data-note="9" aria-label="注 9">9</a></sup>统帅的辩护和警察首脑的指令出自不同机关。后者说明有意做到怎样彻底，不能把它算成各村已经遭受的损失。</p>
+<p>南方集团军群地带有一笔从结果倒查的账。按齐姆克所引德方统计，军队和经济机关编入撤退行列的平民合计约六十万，估计终于到达并渡过第聂伯河的约二十八万。十个人里，连五个也没运过河去。两数之差没有给出死者人数。离队回家、在中途停留、被战斗隔开，都不能凭这张总表分辨。粮食一项，运过河二十六万八千吨，毁掉九十四万一千吨，留下约一百六十五万六千吨，里面还有许多长在地里的庄稼。下一批人能不能得到那些粮食，首先得看原来收割它的人和挽马还有多少留在村里。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>在右岸的基辅，九月二十六日，居民能在占领当局控制的《新乌克兰言论报》上读到卫戍司令的告示。沿河一带要设阵地，限期搬空，逾时没有特别通行证还留在禁区要受严惩。德方一份报告把禁区的界线标在离河约三公里处，最后期限为二十六日夜九点。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup>美术工作者伊琳娜·霍罗舒诺娃在当日日记里说，二十三日下午墙上和广播里就有了消息。大家忙着在棚子里挖坑，餐具放进桶，衣物装进筐，大盆和洗衣槽盖在上头，再埋上土。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></p>
+<p>另有一些东西放在棚内楼梯底下。头一天晚上，亲人的相册和沙发、扶手椅套都搬到了那里，同从菜地运来的土豆搁在一起。早晨再看，已经被偷得精光。她刚写完处在眼下的境地这些东西都不要紧，马上又添了一句。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Но кому понадобились мои фотографии?</blockquote>可谁会要我那些照片呢？<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></details><p>若是要相册，把相片扔下来也好。她说只剩平日总放在手提包里带在身边的那些了。日记没有说小偷是谁。按军队的账，房子如果完整，搬走的居民又没有过河，这里可能一点损失也算不出来。在这一户，重新找到旧家具、领回房间的钥匙，已经不足以恢复原来的家。她写下照片的时候，还有两个女人没收拾好东西，她不知道她们能往哪儿去。往后两岸的部队为能否在入冬前进城而争，屋里的人要等的那个日期，最初还有一层很实在的意思。哪天起，走回原来住的那条街不再需要德国人的特许。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></p>
+<figure class="chart"><h3>第聂伯河东岸的粮食去了哪里</h3><small>德军南方集团军群地带 · 吨</small><div class="bar"><span>运过河</span><span class="scale"><i style="width:16.1812981627585%"></i></span><b>268,000</b></div><div class="bar"><span>毁掉</span><span class="scale"><i style="width:56.815677504312504%"></i></span><b>941,000</b></div><div class="bar"><span>留在原地</span><span class="scale"><i style="width:100%"></i></span><b>1,656,233</b><small>包括尚未收割的庄稼</small></div><figcaption>齐姆克所引德方统计。留在原地的数字不能用作收复当地时仓内的实存量。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></figcaption></figure></section>
+<section id="s4"><small>04　/　17　　 约 4 分钟</small><h2>第三〇九步兵师的侦察员在左岸看到了什么</h2><p>沿河往基辅下游走，德军筑垒的工地已经能从左岸看见。红军第四十集团军所属第三〇九步兵师的战斗日志记下，九月二十日晚十时，先遣队拿下佩列亚斯拉夫以南的安德留希村。指挥员和侦察员查明，西岸只有小股掩护队，野战部队还没有赶到。勒日谢夫（Ржищев）到沃罗诺沃一段，强征来的当地居民正在构筑阵地。日志把眼前可以利用的渡具也记在同一段话里。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup><sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">имеется небольшое количество рыбачьих лодок, пригодных для переправы мелких групп пехоты.</blockquote>有少量渔船，能把小股步兵送过去。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></details><p>当年的河道和用今天的地图找到的水面大不一样。安德留希村后来淹没在卡涅夫水库里。战时基辅南面的若干河段，一条主槽宽不过几百米，两边却有数公里宽的漫滩，汊道、旧河床同小湖交替出现。岛上的柳丛挡住视线，小船可以分段靠岸。从东面赶到的炮车却要先穿过一道又一道浅水，才能来到大船可以下水的河槽边。再向西看，地势忽然抬起，西岸的观察员居高临下，分辨得出哪一股河汊后面堆满了器材。先遣队没等炮车，兴许就借柳丛到了那个人脚下。等炮来齐，对方可能已经替这一带的炮兵标好了目标。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup><sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>当时第四十集团军的司令员基里尔·莫斯卡连科，上一年六月在库皮扬斯克险些受到保卢斯合围，率领第三十八集团军主力撤过奥斯科尔河。现在他换了一支部队，又有一条河要过，任务却正好反过来。二十二日早上的命令要各师在自己的地段乘势强渡。北边，第三十八集团军司令部二十日命令各步兵师组织快速支队，给了一个颇详的编成办法。步兵和侦察兵各一个连，骑兵一个排或一个连，反坦克枪手一个排，反坦克炮和野炮各一个连，迫击炮一两个排，工兵和报务员也要带去。交通工具写的是马车。赶过德国人撤退的行列，从侧后打，夺下渡口，守到主力来接替。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup><sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<p>这个临时支队把一个步兵师在河边可能要用到的班底都列进去了。这样就有机会在敌人部署以前择地过河。可等到命令中列举的各种人员都到了岸上，渔船先带谁走，船头船尾该坐几个人，留下哪一件东西可以让船舷离水面再高出一点，仍得在河边决定。日志里的“小股步兵”四个字，给司令部惹出的麻烦就在这里。能偷渡的力量太小，能在西岸守到明天的力量又运不过去。</p>
+<p>大本营先把肯冒这个风险能得什么奖赏，通知了各方面军。九月九日的第三〇一八七号指令专门拿两条河作比。渡过规定地段的杰斯纳河，按指挥层级提请授予一至三级苏沃洛夫勋章。渡过斯摩棱斯克及其下游的第聂伯河，或者难度相当的河流，提请授予苏联英雄称号。受文部队须在接令一昼夜之内，让指定的指挥员知道这个办法。从集团军司令员到团长，连工兵、舟桥兵的营长也在内。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></p>
+<p>原文还有一个容易漏掉的条件，须把供此后进攻用的登陆场巩固下来。因此，单凭命令不能说军队已许诺给第一个游到西岸的士兵一颗金星。可是提名的手续在后，谁能首先过河，在其他部队还没找到船的时候就已经可以向上报告。指挥员在岸边要作的决定有两个，是否趁着天黑立即出发，和天亮后怎样把昨天夜里才许得下来的增援送到。前一个决定他有时在一个连的范围里就办得成，后一个往往要看几级上司能不能借到同一套桥材。</p>
+</section>
+<section id="s5"><small>05　/　17　　 约 4 分钟</small><h2>一部浸过水的电台与布克林的一条壕沟</h2><p>列昂尼德·科尔切姆金以为学完迫击炮，就能和一块儿受训的朋友编进同一个炮班。分配人员的上尉在人群里找报务员，单叫他出了列，送到团指挥排。部队隶属帕维尔·雷巴尔科指挥的近卫第三坦克集团军。他既得收发无线电，电话兵伤亡多了还得背着线盘去铺线。有一次他和比他年长、负过几回伤的季莫费伊·别洛夫一起往前拉线，眼看着一发炮弹像是照准额头飞来，一扑倒，肋旁剧痛。他甚至已经估摸好弹片有一个巴掌大。等着检查伤口，才弄明白是线盘的角硌着了自己。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></p>
+<p>访谈者问起从前线学来的那点经验后来管不管用，他讲起了布克林。他先说是十月渡的河，随即改口，十月已经打起来了，过河约在九月二十四日。有个叫伊万·费奥多罗维奇·杰米多夫的列兵，那天满十八岁。记日子有时得靠一个人的生日。排长让大家在一只舟桥用的小艇上坐好，解开大衣扣子，万一落水便于脱掉。电台放在身旁，卡宾枪也在身旁。讲到这里，他说渡得挺顺利，没挨着一下。访谈者又问团里损失大不大，他接着说起来。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Снаряд попал не в лодку, а где-то вблизи её. Лодка опрокинулась, мы все пошли на дно.</blockquote>炮弹落在小艇近旁，没直接打中。船翻了，大家一同沉到了底。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></details><p>幸亏是浅滩，脚踩得到底。电台封得相当严，他们上了干地，找着位置，立刻报告已经渡过第聂伯河。这个人能站在水里再爬起来，开机听见对方，再回想刚才一路，的确可以说走运。若要单从一封报平安的电报估计明天运一个团过河得损失几条船，刚才大家一齐沉下去的那一刻就不见了。一次访问中相隔几句话，他把这两种经历都留了下来。</p>
+<p>同一河曲一带，随部队过河的医务人员尼娜·斯克沃尔佐娃记得，游击队给了筏子和船，有人抱着树木下水。她理解自己所在营的任务是夜间过河，吸引德军火力，使坦克军能渡。保密只维持到头顶上悬起照明弹。后来她把伤员送到医疗卫生营，才从迎接她的同伴递过来的报纸上看到自己的姓名，获授红星勋章。她在访问里还提到很快架起的浮桥。河上的木筏和桥都在她的回忆里，不能由此断定第一批下水的士兵在岸上已有一座桥可以选。<sup><a href="#n13" data-note="13" aria-label="注 13">13</a></sup></p>
+<p>侦察兵瓦西里·波波夫记得，九月二十三日到二十四日夜里，他们到了河边，在舒钦卡村旁立足。按他对自己团的估量，正面约三公里，纵深各处只有一至三公里。有一条壕沟，左段是德军，右段归苏军，两头的人靠手榴弹争夺中间那一截。守了一个半月，竭力要把口子再撑开一点。他谈损失，连武器一起算进去。河在身后，抬一个失血的伤兵下去，搬一箱手榴弹上来，要经过同一段坡路。<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<p>科尔切姆金记得几个小立脚点终于接起来，大小布克林这两个村名合成了一个大的战役地名。刚上岸时觉得能要人性命的是水，到岸上才发现，到处有小高地和冲沟，坦克上来还是铺不开。对于波波夫，能把守壕沟的德国人再赶走几十米，就能让身后的人少挨几颗手榴弹。对于正在调来整支坦克集团军的方面军，把十来条这样的壕沟接在一起，也还找不出一条能让坦克成批开往基辅的路。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+</section>
+<section id="s6"><small>06　/　17　　 约 4 分钟</small><h2>九月八日的进军方案和九月二十四日的夜航</h2><p>布克林在图上相当诱人。河向东拱出一个弯，西岸的地面好像伸进了红军怀里，东岸炮兵能够从三面打过去。南边的部队倘若在这里扭头向西北，便有可能绕到基辅背后。莫斯卡连科在回忆里首先承认，正是这个弯使一批人借临时找到的渡具上了岸。至于一旦上岸，怎样从这块三面环水的地里打出去，军队认识得要慢得多。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>总参谋部军官什捷缅科曾经办过这一方向的作战文件。按他的回忆，瓦图京的计划在九月八日已画在图上，有大本营代表朱可夫的签字。各集团军同时向河边推进，把德军拉开。算到河岸一百六十至二百一十公里，预备花七八天。指向基辅郊区达尔尼察的第三十八集团军，准备抽三个师用汽车运，以免赶迟。把各部队的行程算得这么细，还有一件事，他承认只有一个方案。南面从布克林过河以后的主攻若走不通，总参谋部和方面军没有及时备下另一套打法。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup></p>
+<p>二十二日拂晓，近卫第三坦克集团军的先头摩托化步兵营到了河弯，渡河成功。紧跟上来向纵深发展的兵力尚未到场。原来有一支部队可以不走堤岸和滩地，从空中到西岸先占住路口，替正在过河的部队挡一阵。给空降兵预定的地带，按什捷缅科在图上列出的地名，从勒日谢夫一带伸往切尔卡瑟方向，正面约一百一十公里。这样的地带，要挑中德军正往前赶的哪几条路，得靠刚送来的情况。二十日第三〇九师从岸边看见的敌情，即使全部无误，到了二十四日也不能拿来给一架运输机划定投放场。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup><sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>空降兵临时合成一个军，辖近卫第一、第三和第五空降旅，计划涉及约一万人。远程航空兵司令戈洛瓦诺夫记得，这一趟要投大约五千人，另有六百七十九袋武器弹药。空降兵告知地面怎样找人，地面约好怎样找飞机，远比临时抽调几百个机组困难。九月十九日经朱可夫批准的计划出于保密，禁止用现成的电话电报线路谈这次行动。二十一日晚，仍有人问空降地点怎样标给机组看。舒耶夫少校十月十四日交给上级的报告记录了当时得到的答复，右岸有四个无人村，预备放火作标志，交给游击队和轰炸机办。这只是会上交代的办法，不能据此认定当晚哪些村子真点起了火。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup><sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup></p>
+<p>在斯莫罗季诺机场，有一个独立滑翔机团待命。通向机场的联络总算接上，却要经第二空军集团军转，报一次情况要两三个小时。更难补救的是，旅通信主任到了集结地，营与营之间用的联络资料还得现编，有些电台台长来不及听取交代。二十三日和二十四日，军部和第一、第三旅都在检查电台。到飞机起飞时，军官们手里有了若干张通信图，分散在陌生田野里的一个班，还得靠约好的呼号，让好几公里以外一个不认识自己的人相信他已经找到战友。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<p>出发日期的记录也出了岔子。戈洛瓦诺夫写预定二十四日凌晨以前那个夜晚，什捷缅科也把投放写在那一夜。通信军官保留下来的报告有登机人的姓名、机号和次晨的呼叫记录。按这些材料，实际大批投放在二十四日晚到二十五日晨，第三旅和约半个第五旅落地。弗拉基米尔·加夫里修克据档案汇总，出动二百九十六架次，投下四千七百八十三人，另有六百六十包弹药和集体使用的武器。人和装备落在约三十公里宽、九十公里长的一大片地方，有的直接落在刚刚赶来的德军头上。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup>没有多少士兵能在落地的地方同时找到自己的排长、全班同伴和那一包给他们用的武器。</p>
+</section>
+<section id="s7"><small>07　/　17　　 约 4 分钟</small><h2>一个无线电排怎样证明自己是苏军</h2><p>近卫第三空降旅无线电排长格里戈里·丘赫赖中尉坐的是第三十四号机。十六年后，他将作为导演，拍出一部讲普通士兵赶路回家探望母亲的电影《士兵之歌》。此刻他要弄清的是手下的人都去了哪里。九月二十四日晚七时，从列别金出发。按他的报告，机上有十五名报务员、六部电台。轮到说明军官们分乘的其他飞机是否都按原定计划带走了电台，他只肯说明自己走的是头一批，当时还有电台留在机场。一个月后，他写了份情况说明，讲到降落后发出约定信号，找回四个部下。其中三个人属于同一部电台，另一个带着一包电源，报告说另一包电源连同带着它的报务员都沉到第聂伯河里去了。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<p>二十五日上午，一个监听哨登记了四次呼叫。九点二十四分，第一旅呼叫第三旅，没有回答。九点四十八分，列别金的方面军司令部叫第一旅，值班员记下回话听得很清楚。九点五十三分和十点三十三分，方面军两次叫第三旅。这一回，记录者把自己放进了句子。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">10 часов 33 минуты — штаб фронта (г. Лебедин) вызывал 3 гвдбр, ответ не услышал.</blockquote>十时三十三分，方面军司令部（列别金市）呼叫近卫第三空降旅，未听到回答。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></details><p>隔河的树林里，丘赫赖说他们架好电台，听到了军部的呼号，刚同对面搭上话，德军搜林子的人就过来了。一梭子子弹打坏发射机，后来手榴弹破片又把电台彻底打坏。加夫里修克考证，他听见的也许是九点二十四分第一旅的呼叫。军部的台还是第一旅的台，证据不够排定。岸上的值班员没听见回答，同林子里的人确实听到了叫自己的声音，可以同时为真。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<p>二十六日，通信兵们同第五旅政治部主任列夫少校带的一群人会合。失散的电台又找回一部。连叫两天，旅里的电台都没答话。他们便去找河岸上正在通话的部队。这一回终于得到了回答。按丘赫赖的说明，他们试过报上空降兵司令卡皮托欣的名字，又试着说有重要情报。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Ватутин нас знает</blockquote>瓦图京知道我们。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></details><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Не мешайте работать</blockquote>别妨碍工作。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></details><p>有时只说这一句，有时对方便换到另一个波长去了。说话的人大概永远不会知道，在岸上忙着收报的报务员究竟把他当作敌人，还是另一个不肯守规矩的苏军报务员。对于一支部队，保守秘密要靠值班员不随便给陌生人回话。对于此刻这部同友军失去联系的电台，能靠的又只有某个值班员肯多听上一会儿，还能把一个听来十分可疑的请求送到认得这些人的上级手中。师、旅、军名下各配了几部电台，这份实力表没法记下还有多少人有权作这种通融。</p>
+<p>列夫终于让丘赫赖带几个人徒步穿过战线，到自己的部队里去恢复联系。第四十七集团军参谋长十月十三日为他出具的证明保存了下来。另一路，巴利亚什维利上士和报务员伊万诺夫终于叫通一家呼号为“灯”的炮兵团电台。十月五日，第五旅旅长西多尔丘克中校已经能借这条路向瓦图京要弹药、粮食和药品。六日，第四十七集团军又收到由另一部电台发来的、署西多尔丘克名字的电报。两天都有接通信号的凭证。哪天起各路幸存者可以稳定地得到上级指示和空中接济，则另当别论。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<p>戈洛瓦诺夫回忆，空降失败后，瓦图京、赫鲁晓夫和朱可夫曾联名向斯大林提出，要把斯克里普科将军等执行人送上法庭。斯大林回话，应当首先负责的正是署名发报的人。戈洛瓦诺夫本人派斯克里普科来管这几支航空部队，有理由替他辩护。<sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup>把责任一直追到批准计划的人，当然比惩办一名飞行员更接近事情的来历。可若要让下一次落地的报务员不必靠上司的姓名来证明身份，还得有人肯把那句不耐烦的回答原样写进向上递的报告里。</p>
+</section>
+<section id="s8"><small>08　/　17　　 约 3 分钟</small><h2>瓦图京要借几对列车</h2><p>送伞兵走的二十四日，瓦图京身后有一段铁路总算通了。从前面游击队出发的涅任到普里卢基，列车已经能走。一条线上，三个星期前方面军组织人在敌后破坏交通，现在工兵、铁道兵和居民正赶着恢复铁路。先前炸坏的究竟是哪一段，德军撤走又拆了哪几座桥，瓦图京在二十六日给斯大林的报告里没有逐一查究。他急着要求斯大林干预一件本应在铁路调度室里商定的事，给他每天再开几趟车。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>九月里，别尔哥罗德到第聂伯河之间，方面军、集团军两级后方拖了四百八十公里。能用的铁路到苏梅、列别金一带为止，剩下三百三十公里靠汽车。向河边运一吨汽油，车得自带足够往返六百多公里的油。这趟车要运桥材，下一趟车可能就得先运汽油。好容易从涅任起修通的那段路，得先从巴赫马奇开进涅任。偏偏这段铁路连同行车调度归北面的中央方面军管。瓦图京本来分到的波尔塔瓦往格列边卡一段，毁得太厉害，短期内指不上。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>他向红军后勤机关请求，每天借巴赫马奇至涅任这段路开四对列车，先到普里卢基。预计九月三十日线修到格列边卡，届时再开四对，总共八对。十月三日若能按预计通到佐洛托诺沙，仓库就可以一直跟到第聂伯河近旁。二十六日，后勤部门的回答送到方面军。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">нам разрешено только две пары</blockquote>只准给我们开两对。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></details><p>一对列车，有一趟开过去，也得给回头车留出一趟的位置。按眼下的请求，铁路只肯给他一半车次。等通到格列边卡，如果仍是这个数，便只有所需的四分之一了。他得把集团军的后方机关整个往前搬，接着还要赶在越过大河以前存下一批物资。后勤机关的理由也过得硬，中央方面军靠的正是这条干线。瓦图京便向斯大林开列罗科索夫斯基还用着哪几段铁路，要求批给八对。莫斯卡连科说后来获准了。他没有附上此后每日军运到达表。沿途各站几时真的能接住八对车，和获准使用别人的铁路还隔着一段距离。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>苏军已经能让退却的德国人明明有几个师可以增援，却迟迟不能交给霍特。在铁道上，这个本领也向自己提出了要求。若中央方面军停止进攻，眼下就能多让几趟列车出来。过不了多久，德军第二集团军也可能腾出兵力往南，瓦图京得用刚多运到的部队去对付他们。一个方面军独力把自己辖区内的运输安排得妥妥当当，未必给全军争得同样好的机会。即使斯大林决心在基辅方向优先用兵，也不能靠断了邻军的给养来保证基辅的胜利。</p>
+<figure class="chart"><h3>瓦图京申请的铁路运力</h3><small>1943 年 9 月 · 列车对／日</small><div class="bar"><span>后勤机关初准</span><span class="scale"><i style="width:25%"></i></span><b>2</b><small>9 月 26 日的答复</small></div><div class="bar"><span>方面军初请</span><span class="scale"><i style="width:50%"></i></span><b>4</b><small>先通至普里卢基</small></div><div class="bar"><span>延长后申请</span><span class="scale"><i style="width:100%"></i></span><b>8</b><small>预计通至格列边卡时，每天合计 8 对</small></div><figcaption>据莫斯卡连科所录呈报斯大林的文件。申请和批准各有条件，不能相加，也未说明列车实际抵达的班次。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></figcaption></figure></section>
+<section id="s9"><small>09　/　17　　 约 4 分钟</small><h2>克列缅丘格下游，草原方面军架桥</h2><p>同一条河的下游，伊万·科涅夫给红军工程兵首长沃罗比约夫打过一个电话，要他寄来所有能找到的第聂伯河军事地理资料。还问当年瑞典国王查理十二世和哥萨克首领马泽帕在波尔塔瓦兵败，从什么地方过了河。答，在佩列沃洛奇纳。那地方恰好落在科涅夫的作战地带里。电话里还有个要紧的请求，从远东把能架铁路桥的重型舟桥器材运来。科涅夫记得有这么一套东西，战前在远东任职时，他本人就是那套桥在泽雅河试验时的国家委员会主席。<sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup></p>
+<p>可等到他亲自沿岸探看，最先用上的器材还得去附近人家的院子里找。按科涅夫的回忆，约在九月二十二或二十三日，他在新奥尔利克见到了近卫第七集团军司令员舒米洛夫和工程兵将军普利亚斯金。三个人沿河走，估量水面宽七八百米，手上能用的只有几只橡皮艇。想扎木排，四下尽是草原，岸边长着柳条，找不到成片可伐的树林。他们决定用附近村庄里的东西。科涅夫在书里把它们列了出来。<sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">деревянные сараи, двери, крыши, бочки, плетни</blockquote>木棚、门、屋顶、桶、篱笆。<sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup></details><p>二十五日凌晨以前，近卫第七集团军的先头部队已在多莫特坎村旁立足。再往上游一点，月底才到河边的一名炮兵连长诺沃哈茨基，夜里把观察所设在沙岸的灌木丛里。天一亮，见到水面上的木排是什么做的。几只汽油桶拿铁丝捆住，上头架一扇棚门。夜里附近另有工兵在接浮桥，天亮又把它拆开，分段藏到水边灌木里。两位军官记的地段和日期有别，合在一起读，可以知道战时所谓就地筹集材料包含多少种去向。群众过去惯用的东西，有些能藏起来明晚接着用，有些在河里挨了炮，再也回不到院子里。<sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup><sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<p>村民当时是否在场，愿不愿给，部队是否开过收条，两位军官都没说。把它一概写成群众踊跃支前，会替屋主补上一份口供。把拆门过河等同于德军撤退时的毁村，则又抹去了一个对岸边居民性命攸关的差别。过河去的是一支有可能让德军不能再回来征走人口的军队。正因为这种可能值得付出代价，战后的村庄才有理由向自己的国家问起，哪户人家入冬前需要先给房子补上一扇门。</p>
+<p>另一个军的路上，汽车又遇到瓦图京抱怨的困难。九月二十四日，离河还有一百一十公里，科涅夫命令第三十七集团军急行军，二十七日要在对岸夺到立足地。第二梯队第八十二步兵军军长库兹涅佐夫到二十九日向集团军司令员沙罗欣报到，改由汽车牵引的火炮还在五六十公里以外，燃料没到供应站。沙罗欣告诉他，舟桥器材也因缺油停在路上。公路上走在步兵后面的，恰好是军队花了多年工夫才让它跑得比步兵快的兵种。<sup><a href="#n20" data-note="20" aria-label="注 20">20</a></sup></p>
+<p>从索洛希诺一带看，前队已经利用河心岛，把一次六百多米的航程分成两段，先过了两个团。科涅夫到来，限第二天早晨把要参加炮火准备的师属炮兵调上来。库兹涅佐夫原以为自己的军要在广大的正面上同时过河，三十日早上接到命令，得拆成几批走。集中使用的道理，军一级懂得很清楚，一个渡口一夜能送走几门炮，却规定了他们哪一天才能在西岸重新成为一个军。<sup><a href="#n20" data-note="20" aria-label="注 20">20</a></sup></p>
+</section>
+<section id="s10"><small>10　/　17　　 约 4 分钟</small><h2>十月南翼的突破和布克林的两次进攻</h2><p>红军的反攻推进到这里，各方面军已经很难按同一张日历行事。九月二十四日的大本营指令中，南方面军强渡第聂伯河另有自己的计划。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup>在梅利托波尔，同它交手的是德国第六集团军。城北的第聂伯河在扎波罗热拐了一道大弯，德国第一装甲集团军守着东岸的突出部。只要这里还留有兵力，苏军就不能放心把临河交通线交给后方。十月十日，近卫第八和近卫第三集团军恢复攻击，炮兵集中用到德军指挥员认为照这样打下去就没兵退过河的地步。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>到十三日夜里，苏军坦克由东北一角穿入，进抵扎波罗热城郊。这次担负突击的近卫第一机械化军和第二十三坦克军，正是九月在顿巴斯冲得太远、险些没能回来的两支部队。十四日，德军后卫过河，撤前还来得及爆破桥梁和大坝。苏军保住两支快速部队，能够让它们在一个月内再来一次，已是难得的成绩。若从城里生产和供电何时能恢复来算，战斗的最后几个钟头仍是一次重大的损失。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>德军原想把从一处阵地省出的坦克集中起来，消掉别处的苏军渡口。科涅夫从克列缅丘格下游向克里沃伊罗格推进，十月二十一日，德国第一装甲集团军司令马肯森不得不把准备用来反击的第十一装甲师和党卫军“骷髅”师分别填进防线。再过两天，苏军近卫第八集团军又从扎波罗热上游的一块小阵地打了出来，第四十六集团军从北面压来。到下旬，第聂伯罗彼得罗夫斯克也回到苏军手里。二十七日，曼施泰因调动第四十装甲军反击，科涅夫的部队没能在这一轮进攻中保住打到克里沃伊罗格城边的成果。德军还打得动，困难在于处处都有一场刚刚具备条件的反击可能要临时取消。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>沿河回到布克林，莫斯卡连科把十月十二日的第一天分两块来算。第四十集团军左翼的第四十七步兵军和邻军协同，向前进了五至八公里，占领霍多罗夫。波波夫所在的舒钦卡一带，另一个军只进了不到一公里，两块阵地没能接上。下午六点，参谋长巴秋尼亚转达瓦图京的命令，明早恢复进攻，左岸剩下的支援炮兵要在天亮以前过完河，弹药、油料也得运。司令员记着，光第十七炮兵师就有整套装备要搬。到了早晨，部队几乎照昨天的阵容上去，先打了一刻钟炮。重炮大半还在东岸。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>这时候，东岸可以从三面向河弯射击的地形优势也变了样。占住了头一道高地，再往前是背坡和一道比一道深的沟。炮弹飞得过去，观察哨眼睛看不到就难以校正。步兵离河岸越远，原来能掩护渡船的炮，越难替他们找到机枪。到十五日，四天里所得只是略微拓宽立足地，大本营取消了原拟十六日再打一次的安排。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup><sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>二十一日再攻。舒钦卡同布克林总算连上了。可以设想，波波夫那样守着一条壕沟的步兵会怎样看这次进展。至少搬运伤员和弹药不必事事先回东岸绕一大圈。可再打两天，坦克仍然出不去。到了这个地步，红军还要去解救的基辅，和已经花了这么多人命夺取的布克林，在作战图上已经相互妨碍了。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+</section>
+<section id="s11"><small>11　/　17　　 约 4 分钟</small><h2>近卫第三坦克集团军为什么要再过两次第聂伯河</h2><p>十月二十三日中午，瓦图京到了布克林的观察所，莫斯卡连科、雷巴尔科和第四十集团军军事委员叶皮舍夫正在那里指挥。莫斯科打来保密电话。据瓦图京事后转述，斯大林建议他们看看城北的柳捷日，那里地方虽小，却平坦，可以把雷巴尔科悄悄换到那里去。莫斯卡连科后来写道，当时连他自己在内，常到实地察看的几位将军，谁都没想出这一着。他很好奇，莫斯科用什么比例的地图，能把地形看得比脚下踩着这块地的人还清楚？<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>莫斯卡连科说过，他无法逐字复述谈话。总参谋部的什捷缅科却还记得，九月二十五日，朱可夫就曾向斯大林报告地形和弹药上的困难，建议另找一块地方。斯大林认为，眼前这块还没好好打过，新的又没把握拿到手。两段回忆里，斯大林各自保留了一个月前后他所作决定的一半。主张另觅渡口，同提议让整个坦克集团军折回去，向北绕过基辅，再渡到右岸，也确有一段距离。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup></p>
+<p>九月二十五日，第三十八集团军司令员奇比索夫还面临一个困难。对着基辅渡河，正好撞上德军的桥头工事。他获准把力量往北移。二十七日至二十九日，他的部队在斯瓦罗米耶和柳捷日抓住两小块地，随后才逐渐打通。十月第一轮攻势开始时，再往北的第六十集团军司令员切尔尼亚霍夫斯基有一座三十吨的低水桥可用，奇比索夫在斯瓦罗米耶连一座也没修完。大一些的渡船只有两条，一条载五十吨，一条三十吨。九月底斯大林对朱可夫提出的疑问，在河岸上花了将近一个月才有了答案。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup><sup><a href="#n23" data-note="23" aria-label="注 23">23</a></sup></p>
+<p>二十四日夜十一点，大本营给瓦图京发出第三〇二三二号指令。四天前，沃罗涅日方面军改称乌克兰第一方面军。现在，它的三个集团军要在北面一道打。大本营另拨两个步兵师，还叫瓦图京从自己左翼抽三四个师。布克林照旧要攻，打得进去尽管打。雷巴尔科部下行驶性能差的坦克留给近卫第八和第十坦克军，往后新补来的车优先归他。按第五、第六款，右翼原定十一月一日至二日开始进攻，雷巴尔科的近卫第三坦克集团军三日至四日参战。指令断定，先前失败在未能及时估计地形，拿弹药不足来解释没有根据。查过九月的行车账便知道，一道命令有权决定哪支部队先得补给，却无法单凭这句评语断定各炮兵阵地当时领到了多少发炮弹。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup><sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup></p>
+<p>新受重用的部队又遇到游击队九月走过的那两条河。十月二十八日夜里，到了杰斯纳河边的斯维诺耶德，沿河一条沙洲上，几个兵种的队伍都在等同一座低矮的桩桥。瓦图京赶到，指定第九十一坦克旅旅长雅库博夫斯基管这一带的通行、防空和隐蔽。德机已经在炸桥。到三十日夜里，坦克集团军开始从斯瓦罗米耶过第聂伯河，还是一座木桩桥，外加渡船。三日才用上北边四公里外的新桥，收尾的汽车能从那里过了。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+<p>据旅长战后估计，从十月二十五日到十一月三日，调到基辅以北的各部合起来，至多十五万人，约一千五百门火炮和迫击炮，坦克和自行火炮近五百辆。人走了，近卫第三坦克集团军的电台仍在旧地方发报，阵地上还摆着假炮和假坦克。可要让德国人把部队留在南边，还有一样比假坦克可靠。布克林留下来的第四十、第二十七集团军，接到的是真正准许他们突破德军阵地的命令。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup><sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+</section>
+<section id="s12"><small>12　/　17　　 约 4 分钟</small><h2>日托米尔公路上的九辆坦克与十一月七日的消息</h2><p>十一月一日，第四十和第二十七集团军的步兵攻进德军前沿战壕，二日一步也没能多走。德军有坦克留下来反击，在准备从柳捷日出发的司令员眼里，便是两天里最好的一条消息。莫斯卡连科从十月二十八日起已经在奇比索夫的指挥所里接班。现在离城才十公里。三日晨八点开炮，八点四十分，第三十八集团军中央的第五十步兵军向南出动，同时第六十集团军也开始打。两个集团军都在前进，都得停下来打反冲击，都没能按时候到达。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup><sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup><sup><a href="#n26" data-note="26" aria-label="注 26">26</a></sup></p>
+<p>带伤员回医疗卫生营的尼娜·斯克沃尔佐娃记得，斯大林有命令，十一月七日十月革命纪念日要解放基辅。马凯耶夫考察苏军是否惯于赶在节日攻城，找到三日傍晚大本营给瓦图京的第三〇二三六号指令。到五日，须截断基辅通科罗斯坚的铁路，最迟五六日就得拿下基辅。给的理由是，德国人能利用好路把预备队调到突破口，倘若拖到那时候，牺牲还要大得多。为避免将来有更大的伤亡，现在可以承受相当的牺牲。<sup><a href="#n13" data-note="13" aria-label="注 13">13</a></sup><sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup></p>
+<p>指挥部说的危险确实存在。四日中午，雷巴尔科的部队开始超过步兵，从西面包过去。到夜里，一辆坦克从城外驶向日托米尔公路，能截住朝西走的德国汽车，也会使自己暴露在公路周围的敌军炮火下。按近卫第六坦克军十一月五日作战日志，凌晨一点，近卫第五十二坦克旅开到公路上，九辆T-34截住大路，四面落下炮弹和迫击炮弹，九辆全部烧毁或被击伤。配属的自行火炮一辆中弹，另一辆去向不明。再报家底，全旅有四辆T-34，三辆有故障。军部没有逐辆开列车号，无法断定剩下的车里有几辆刚从公路上拖回来。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup><sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup><sup><a href="#n26" data-note="26" aria-label="注 26">26</a></sup></p>
+<p>翻到下一支部队，近卫第五十三坦克旅，十一点半一下子补进来十八辆T-34。下午一点，作战地区内共有三十三辆。补车的情形符合十月二十四日优先补充雷巴尔科的原则。这十八辆车究竟由哪一道调令拨来，战报没说。下一支部队赶上来，还能接着向前。至于把第一批九辆车开过去的乘员，军里没有在这一项下报告生死。这使三日晚上的命令留下了一个难解的问题。大本营估计，延误会带来更重的损失。可即使城拿下来了，日后也无法替这批乘员证实，当夜经过的每一小时都非这样赶不可。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup><sup><a href="#n26" data-note="26" aria-label="注 26">26</a></sup></p>
+<p>公路以南还有退路。五日夜里市街战已经打响，六日早晨最后一批守军向南撤走。七日，另一个还没让红军追上的游击队长米哈伊尔·瑙莫夫，住进茹布罗维奇村，打算给部下发一份节日命令。他刚在日记里承认，没能照愿望守在原来的活动地区直到七日，只好拿保存下来的这支队伍当节日献礼。无线电带来了基辅的消息。房东老太太耳背，瑙莫夫得凑到她耳朵边上，喊红军把基辅拿下来了。老太太转向屋里供圣像的角落，大大地画起十字。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup><sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Дай вам боже здоровья и силы</blockquote>愿上帝赐给你们健康和力量。<sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup></details><p>同在七日，一位苏联游击队长能把将士平安带回来，当作献给人民和政府的礼物。一位农妇可以请求上帝保佑红军。纪念日能把许多人的盼望聚在一起，甚至使人往后记起军令时也记得这个日子。军令里记载的理由，仍得沿着那条德国人尚能开车撤走的公路去找。</p>
+</section>
+<section id="s13"><small>13　/　17　　 约 4 分钟</small><h2>法斯托夫站，逃出车厢的一家人与冲上站台的坦克</h2><p>七日之前，茹布罗维奇的老太太尚在等消息，另一户人家的母亲已经把自己的十字架给了德国军官。她儿子谢尔盖·巴拉什科夫十七岁，在基辅一家药房当差，每天有一枚小印章盖在通行证上，免得被抓到德国去做工。二日早晨六点，党卫队进了院子，打了他父亲，一家人给赶上货运电车，送到火车站。谢尔盖会德语，在站上跟军官说，证上的章是昨天的，今天还没来得及去上班。对方说，反正都得走。母亲解开领口，露出嵌有钻石的金十字架。军官收下东西，放他们走了。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>药房主任自己也带着两个孩子，告诉他们明天有火车到文尼察，可以算自愿疏散，沿途找机会逃。头一站法斯托夫，夜里两点碰上苏军飞机来炸。谢尔盖一家刚跳下车就被逮住，德国人用手电筒往证件上一照，目的地写着文尼察。全家给押到炸坏了的车站，等着重新装进上了封的车厢。父亲离开了一阵，竟碰到一位过去在学院里教过的女学生。靠她指点，趁大雾和换岗的空当，一家人钻到车底下，穿过去便是法斯托夫的街道。谢尔盖记得，四日他们乘马车到了附近的斯涅京卡。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>曼施泰因要保住的正是这个车站。从基辅往西南六十多公里，一条供养南方集团军群中段的复线铁路从这里过。六日，他命令从西面来的第二十五装甲师去守。当天傍晚，前几天在沙洲上管过桥的雅库博夫斯基已经带着第九十一坦克旅打到东郊。他等不及近卫第六坦克军到齐，派主力绕道小斯涅京卡，从北面进城。另一路第三四五坦克营的斯塔罗斯京中尉带一个排直奔车站，头车驾驶员博博雷金把坦克开上站台，又开向道岔，堵住通向法斯托夫第二站的线路。七日凌晨约两点，旅长亲自到了站上。天亮后赶来的德国师长，到手的任务已经从守车站变成了夺回车站。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup><sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+<p>旅长开列保存下来的设施，站房就在里面。一个候车逃走的少年却两次记到车站已经炸坏。哪一处挨了炸弹，炸得还有多少能用，各自都没交代。两个人对同一座城的另一项记忆，也有轻重之别。雅库博夫斯基说，他们的消息有一部分来自当地居民。谢尔盖记着，他母亲出门去赶集，看见应该降落的飞机一架架飞向西边，停着的也在起飞，立即折了回来。就凭这么一点，她断定德国人要跑了。没有证据说这消息到过旅部。住在这里的人同样在侦察，得先知道今天该不该离家去买菜。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup><sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+<p>七日傍晚，谢尔盖见到了红军。起初对方有些猜疑，直到有人提起自己是列宁格勒人，他母亲在那边也有亲戚，彼此才亲热起来。半夜菜园里的火箭炮开了火。按他的记忆，苏军指挥员催他们往基辅走，等不到步兵增援，过两小时这里可能又有德国人。天亮迎面果然走来步兵。一辆卡车捎上他们，半途遭德机扫射，司机牺牲。到九日傍晚，他们才在莫托维洛夫卡登上一列用缴获的德国车厢和平板车编成的火车，回到基辅。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>日良斯卡亚街口的楼炸掉了。他们住的那幢还在。房门给砸开，连枕头都搬空了。书留下来了，谢尔盖讲起这件事时，连儿时读的几本都还留在身边。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+</section>
+<section id="s14"><small>14　/　17　　 约 5 分钟</small><h2>十一月的基辅，房管处也要负责发面包票</h2><p>七日，苏军最高统帅斯大林给一批部队授予“法斯托夫”荣誉名称。名单上有谢尔盖记得的近卫第五十一坦克旅，也有两天前在日托米尔公路上报过九辆车损失的近卫第五十二坦克旅。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup>八日，在给斯大林的报告里，赫鲁晓夫又开了一张损失清单。他提到基辅大学、市公共图书馆、电站、面包厂、供水设施，还有一家叫“布尔什维克”的工厂的两个车间。先头部队进城时，市党政机关和内务、国家安全两个人民委员部的工作人员已经跟来了。居民还在从树林、沼泽、沟壑里一小群一小群往家走，有人先前连墓穴也住过。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup></p>
+<p>还会从沟壑里回来的人，已经是这一城居民中的幸存者。基辅西北郊的巴比亚尔，照德国行动队报往柏林的数字，仅一九四一年九月二十九、三十两日就有三万三千七百七十一名犹太人被杀。其后被害的还有罗姆人、战俘和其他居民。一九四三年夏天，随着苏军逼近，德国人从附近的瑟列茨营地抓来约三百名囚犯，勒令掘开埋尸坑焚尸，事后又将其中大多数杀害。幸存者中有人逃出，得以向苏方作证。倘若接下来只看供粮表上人数的回升，会把一次屠杀造成的永久空缺，读成一场疏散留下的暂时困难。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></p>
+<p>到十三日，在乌克兰共产党中央书记科罗琴科主持的会上，宣传鼓动部门的李特文抱怨，找人谈话，一场只能聚起五个十个人。歌剧院还有《塔拉斯·布尔巴》的孤本乐谱，剧院职工埋起来的帷幕也保住了。要让市民坐下来看场电影却办不到。胶片有，放映机没有，等汽车运来流动放映设备。他谈到幸存的图书馆，特意说明科学院图书馆大致完好。两家图书馆的遭遇要分开。十三日还得清点科学院各所的财物，李特文预定到次日才能拿出完整的数目。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup></p>
+<p>供水部门面临的困难大得多。七个供水站毁了，集中排污和泵站停摆，原来的班底差不多散光，连要重开水井用的泵和电机也得先修或重造。市委书记达维多夫在十一月下旬报上去，已经开动五眼井和一座抽水站，全市每天能得八千立方米水。基辅供排水公司后来记载，到一九四四年底有二十五眼井在用，第聂伯河水厂却到次年才修复。河上能过坦克以后又过了一年多，河里的水才重新按原来那样经过处理，从这家水厂送出来。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup><sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></p>
+<p>同一份市委报告说，当时供应面包的有五万七千人，预期到十二月要供应二十万人。总得先知道谁回来了，住哪个区，有没有单位，家里还有谁要跟着吃饭。十六日市商业部门在各区设立食品经营机构，月底各区的票证和稽核人员忙起来了。在这之前，按名单和一次用完的票供应。乌克兰研究者奥夫西尤克找到的回忆说，刚进城那几天，分发点一天免费给二百克面包。后来固定下来的供应办法，家里有人工作的，通过工厂或机关领券，没跟着领到的孩子和家属，还可以去找房管处。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup><sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<p>仅靠面包，人活得很艰难。十一月，市场上一公斤黑麦面粉要四十七卢布，一公斤葱头七十七卢布。有人拿家里东西去旧货摊上换吃的。十三日的会上已经有人提议，去把德国人占领时做买卖的人找回来，准他们接着干。二十一日《基辅真理报》公开动员店主重新开业。十二月全市已有一百二十四个私人售货亭。<sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<p>有一件事紧跟着发生。恰好是这些苏维埃政权想尽快请回来开店的人，在新订的分组供应里同有劳动能力却没有工作的人一样，只领面包票。十二月，工人每天的面包定量是四百克，职员、家属、孩子三百克。其他几类食品起初只给在业人员。到次年二月，全市已有三十万五千人，定量供应才在全市铺开。靠着占领期间维持下来的民间买卖，市政机关赢得一段时间，得以恢复按职业分等的供应办法。等开店的人自己来买东西，才看得清这段时间究竟替谁赢到了什么。<sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<figure class="plate"><a href="../../assets/turn/t27b.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/thumbs/480/turn/t27b.webp" alt="带着家什返回基辅的难民"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Беженцы,_вернувшиеся_в_освобожденный_Киев.jpg">带着家什返回基辅的难民　<span class="plateDate">1943.11.07 ↗</span></a><p>帕维尔·特罗什金摄。车上的包袱和炊具清晰可见，图注未录姓名，不能指认为文中受访人一家。维基共享资源标注为俄罗斯公有领域作品。</p></figcaption></figure></section>
+<section id="s15"><small>15　/　17　　 约 4 分钟</small><h2>相隔七个星期，最高统帅两次宣布攻克日托米尔</h2><p>苏军最高统帅的第三十九号命令发于十一月十三日，第五十三号发于一九四四年元旦。两道命令都表扬乌克兰第一方面军拿下了同一座城。头一次是步兵和骑兵在十三日天亮以前突入日托米尔，第二次是步兵急攻，坦克迂回，在十二月三十一日拿下这个铁路枢纽。两次之间又住进过德国军队。对城里人而言，谢尔盖一家在斯涅京卡听到的那句警告，成了真事。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup><sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></p>
+<p>法斯托夫打起来的时候，霍特的第四装甲集团军已经分作三截，各朝不同方向退。北边第五十九军向西北退到科罗斯坚，中央的第七军和第十三军向西退往日托米尔，南面第二十四装甲军一头还靠着河，另一头往回收拢，顶住从基辅南下的红军。德国第二十五装甲师到晚了一步，在雨雪里打了三天也夺不回车站。得先救哪一头？曼施泰因打算把从西面新运来的三个装甲师和南边的两个装甲师一齐用在北翼。希特勒还想保住尼科波尔和克里木，七日只肯放行新到的三个师。其中已有一部分人马到了第一装甲集团军那里，还得重新装车。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>十二日，大本营提醒瓦图京和派在他那里的大本营代表，提防德军朝法斯托夫、基辅方向来一击。<sup><a href="#n34" data-note="34" aria-label="注 34">34</a></sup>当天，德国第四十八装甲军从法斯托夫附近向西北反击，先打第三十八集团军伸向日托米尔的前锋背后。第一次没能走远。十四日，换上打惯东线的第七装甲师，再来一次。苏军夺下铁路分别向西南和正西追击，部队也越走越散。等到从旁掩护他们的人得先回过头打，沿公路走在最前头的那一股就有被截断的危险。十九日，德军第十三军同第四十八装甲军重占日托米尔，二十四日北边的科罗斯坚也得而复失。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>这回德军再从日托米尔折向东，遇上连日下雨。十二月头一个星期，路面终于冻实，装甲军开到日托米尔以北，打算从侧面压倒切尔尼亚霍夫斯基。六日起攻，过了四天，阻力大到霍特要它先把同友军的联系接起来。到二十一日，第四装甲集团军叫它就地转入防御。这几天挡在德军坦克前面的兵力里，已经有准备再打日托米尔的部队。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>二十四日，基辅通日托米尔公路两侧的炮又响了。次日，红军近卫第一集团军和第一坦克集团军折向西南，打向别尔季切夫、卡扎京。曼施泰因想照上个月的办法再做一次，从北边两个军之间抽出第四十八装甲军，打侧翼。这时接替霍特的劳斯却说，等他们集中好，时间来不及了。瓦图京刚把攻势往南扩大到法斯托夫以下，向西北也扩大到科罗斯坚。上回两头走散的苏军，如今在好几个方向各有后续部队来接手。德国人就算已经看清哪里该反击，也很难从一个还没打完的地方抽出部队，在另一处的红军后队到来以前赶到。<sup><a href="#n35" data-note="35" aria-label="注 35">35</a></sup></p>
+<p>从库尔斯克往后，德军仍有好几次能决定下一回合在哪里打。到年底，霍特的继任者不得不重新算过，自己还能用几天。主动权转到红军手中，在日托米尔最清楚的征候，便是德国第四十八装甲军上个月做成过的事情，换了一个月，已经来不及再做一遍。</p>
+</section>
+<section id="s16"><small>16　/　17　　 约 5 分钟</small><h2>从斯特罗科瓦再征来的机枪手</h2><p>若问瓦图京从哪里得到下一批步兵，还得把时间拨回德国人刚刚撤离的左岸。八月二十日至十月五日，奇比索夫指挥的第三十八集团军就地验收，认定适于服役并征入军中的有两万八千零九十六人。与它隔着基辅城作战的几个集团军，十月十二日至二十四日在布克林一带报出的损失合计两万七千九百三十八人，内含伤病员两万一千四百四十人。十一月三日至十三日，整个乌克兰第一方面军在基辅进攻战役中损失三万零五百六十九人，其中六千四百九十一人列入不可恢复损失，余下两万四千零七十八人是伤病员。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup><sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+<p>三个数差不多大，几乎可以给人一种错觉，好像每前进一步，都能从身后征来同样多的人。头一个数是一支集团军在六个多星期里陆续征到的兵，后二者是不同范围的部队在十来天里各自报掉的人员。伤员出院还可能归队，失踪者的下落则可能要靠家属战后追问。基辅州巴雷舍夫卡区兵役机关直到一九四六年还在补报本区居民的遭遇。已经过了三年，又有多少补报回填进本来按作战日期统计的表里，不能从表尾的加总中读出。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+<p>把补充新兵的一部分权力放到集团军，起初有一条同九月瓦图京要借列车相通的理由。早在一九四二年二月，大本营就承认，后方训练好的士兵运不上来，前线又等不了。允许集团军军事委员会在收复区征人。乌克兰研究者雷布琴科梳理出的原定办法，是由集团军补充团选兵、征集、做十五天战斗训练。实际有师、团直接动手。十月十五日，也就是布克林第一轮进攻打到第四天，大本营在第〇四三〇号命令里承认，越权征兵甚至不顾本部究竟需要补多少人，明令禁止师团自行征集，超出计划的人须交补充部队另行分配。<sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup><sup><a href="#n39" data-note="39" aria-label="注 39">39</a></sup></p>
+<p>离开作战部队去补充团，原来还有一次登记、一次考查身体和练习武器的机会。十一月十六日，第六十集团军司令部发出一份专门谈擅自动员居民的指示。日托米尔已经攻下三天，越权征兵仍是司令部要处理的事。这个秋天，乌克兰许多村镇把穿着家里粗呢外衣就上阵的人叫“黑衣步兵”。一个人来不及换军服，可能因为征走他的部队连补充团也没让他去，也可能因为军需部门没有衣服发，老兵同样要在民间找鞋穿。单凭衣着，无法在埋葬的时候把一支部队里擅自拉来的兵数出来。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup><sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup><sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup></p>
+<p>在佩列亚斯拉夫附近的斯特罗科瓦村，彼得罗·莫夫昌的两个儿子记得，父亲总共被征走过三次。头一次去芬兰。第二次是一九四一年，在基洛夫格勒附近给德军俘获，后来获释，回村打铁。第三次是一九四三年十月。哥哥奥列克西那时七岁，替父亲提着装土豆和面包的袋子，临走抱住父亲的腿，要父亲把他也带上。次日，母亲克拉夫季娅还追到皮德辛内村去送了一顿饭。部队过河以后，家里就听到他阵亡的消息，书面通知到次年年底才来。<sup><a href="#n40" data-note="40" aria-label="注 40">40</a></sup><sup><a href="#n41" data-note="41" aria-label="注 41">41</a></sup></p>
+<p>这位穿便服上火线的士兵有枪，还会使机枪。关于最后一仗，儿子转述同壕老乡的话，说父亲向坦克射击时中弹。博物馆另据乡邻讲述，记他向步兵射击，随后被爆炸吞没。参加了后来葬礼的历史学者津琴科写到坦克碾过战壕。三种叙述不能拼成一场有头有尾的战斗。能摸到的东西有机枪残件、弹壳、金属杯，还有一张法院传票。<sup><a href="#n40" data-note="40" aria-label="注 40">40</a></sup><sup><a href="#n41" data-note="41" aria-label="注 41">41</a></sup><sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>二〇〇八年夏天，以瓦图京命名的搜寻队在遗骸旁找到传票。上面有莫夫昌的姓名缩写，博物馆再同阵亡通知比对，找到了仍然住在斯特罗科瓦的两个儿子。按当地报纸的说法，法院当初传他去作证。八月十五日，儿子把父亲葬在母亲身边。七十二岁的奥列克西是木匠，棺材由他亲手做成。<sup><a href="#n40" data-note="40" aria-label="注 40">40</a></sup><sup><a href="#n41" data-note="41" aria-label="注 41">41</a></sup></p>
+</section>
+<section id="s17"><small>17　/　17　　 约 5 分钟</small><h2>法院传票和阵亡通知上同一个人的姓名</h2><p>奥列克西还告诉记者，家里没给他留下什么父亲的衣服穿。几乎都拿到乌克兰西部去换了面包、土豆和粮食。一九四七年，他们吃过橡子和棉籽饼。父亲身上那件没能拿去换粮的外衣，倒保留下了认他所需的东西。<sup><a href="#n40" data-note="40" aria-label="注 40">40</a></sup></p>
+<p>这张旧纸当年交到莫夫昌手里时，跟战争原无关系。六十五年后，正是它把存放在机关里的公文和村里一家人的往事接合起来。传票上有一个曾经可以到庭向人叙述所见所闻的村民。阵亡通知上有一个由军队向家属交代去向的士兵。法院知道他住哪儿，部队后来知道他死了，到两个儿子已经比父亲多活了四十年，地方上的搜寻队和博物馆才靠这两份记录，做成一件双方原来都做不到的事。让家属到一个确切的地方安葬他。</p>
+<p>把生存理解为活下来，谢尔盖一家的故事在九日回到基辅就可以结束了。若从生存论追问人在战争里怎样还能有明天的打算，回程里几件极小的事便值得再看一遍。德国人要把居民赶上车的时候，谢尔盖能用德语辩解，父亲认得一位从前教过的学生，母亲知道身上还有什么肯舍掉。换了岗，起了雾，车底下那一点空隙才变成通向街口的一条路。三天后苏军驾驶员要找的却是一副道岔。堵住那里，从站上出去的路便能对整个列车关闭。一个先得知道身子能不能钻过去，一个得知道坦克可以停在哪里。同一座车站，在行动中便这样显出很不相同的形状。</p>
+<p>海德格尔讨论日用器具，提到东西坏了，缺了，挡住了手，平时不消留意的一连串依赖才会显出来。梅洛－庞蒂写身体怎样占有空间，也把人的行动能力放在丈量距离之前。在克列缅丘格下游，炮兵连长见到一扇棚门架在汽油桶上。在他要渡河的那个早晨，这是身边难得的一件渡河工具。入冬以后，屋里的人倘若找不来木料和工具，最先失去的便是傍晚可以随手做完、把寒气挡在门外的那个动作。战争能在同一天把一群人渡河的本领大大增加，给另一群人留下要花一整个冬天应付的困难。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup><sup><a href="#n43" data-note="43" aria-label="注 43">43</a></sup><sup><a href="#n44" data-note="44" aria-label="注 44">44</a></sup></p>
+<p>这里碰到了黑格尔讨论现代国家时摆出的难题。《法哲学原理》第二百六十节说到具体自由，个人和家庭的特殊利益有自行发展的余地，有得到承认的权利。公共目的也只有经过各个人知道自己在做什么、愿意一道去做，才能实现。接着的第二百六十一节让国家以两副面貌出现。它可以从外面来，作为较高的权威，要求家里把人交给它。它也应该就在每一家赖以生存的事情之中。一个人承担义务的关系，同时该是他得以向国家主张权利的关系。<sup><a href="#n45" data-note="45" aria-label="注 45">45</a></sup></p>
+<p>对苏军而言，夺下渡口，留住渡口，使后队来得及赶上前队，三件事做成，曼施泰因手里的几个师便可能空跑一趟。对渡口这一边的居民而言，红军留得住，家门外才有望不再开来装人的德国汽车。他们有极强的理由要红军获胜。恰在这个共同目的最为迫切的时候，征兵的人可以跳过补充团，凭自己的判断缩短邻村青年的训练。负责恢复供应的人可以催店主赶快复业，转过身又把他的名字从几种食品的分配表上剔去。把每一家的急难汇成一支军队的力量，和让每一家都能凭这份贡献向自己的政府提出要求，两件事在一九四三年秋天走得很不一样快。</p>
+<p>十一月七日，瑙莫夫听到房东为红军祝祷。八日，他到另一个村子朱布科维奇，下令动员居民，在道路上设障。这支队伍已有五十多名伤员，需要在村子里停下来。那一晚，另一支游击队的指挥员和政委们应邀来喝酒，补过了节。<sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup></p>
+<p>要守住一个村子，确实得有人在通往村口的路上干活，得有一支没有受命等在别处的队伍肯在这里过夜。指挥员在日记里留下伤员的数目，留下赴宴者的职务。轮到那些须在路上劳动的人，记下的是他自己下令的那一刻。至于他们当中谁也为红军祝祷，谁还想问一问明天有没有人来换班，日记里听不到他们自己的回答。</p>
+</section>
+<a class="next" href="28.html"><small>下一篇　/　1943—1944 →</small><b>从突破封锁到列宁格勒解围</b></a>
+<section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set6">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-21692">米·伊·舒卡耶夫游击队日记，1943年8月27日至1944年4月23日 ↗</a><p>苏俄历史原始文献库所收俄文，见《乌克兰游击战争，支队与兵团指挥员日记，1941—1944》，莫斯科，2010年。取八月二十七日至九月十五日。借枪争执和欢迎场面都出自同一位指挥员。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/USA/USA-EF-Defeat/USA-EF-Defeat-8.html">厄尔·齐姆克《从斯大林格勒到柏林》第八章 ↗</a><p>美国陆军战史，取德军八至九月的增援争论、九月中旬渡口分配及第171至173页经济机关统计。德方对居民态度的推测不能代替个人陈述。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/USA/USA-EF-Defeat/USA-EF-Defeat-9.html">齐姆克《从斯大林格勒到柏林》第九章 ↗</a><p>德军第聂伯河防御，基辅上下游河谷、南翼桥头阵地及十一月的反击。与苏军各级记述对读。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/german/manstein/15.html">埃里希·冯·曼施泰因《失去的胜利》第十五章 ↗</a><p>引德军南方集团军群司令战后回忆俄译本第551至552页附近。分清本人承认的破坏范围、他对被迫搬离者的界定和对自愿者的估计。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://zn.ua/HISTORY/kiev-osenyu-1943-go-kak-nas-osvobozhdali-_.html">《基辅，一九四三年的秋天》，乌克兰《周镜》俄文版 ↗</a><p>据文中所引德方乌提卡尔报告和占领时期的《新乌克兰言论报》九月二十六日所载布告，核沿河禁区及搬迁时限。另见十七岁的谢尔盖·巴拉什科夫追述一家人被押送、从法斯托夫逃走和十一月九日返城。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://gordonua.com/amp/publications/kievlyanka-horoshunova-v-dnevnike-1943-goda-obyavlen-prikaz-naseleniyu-kieva-ochistit-gorod-na-rasstoyanie-treh-kilometrov-ot-dnepra-208881.html">伊琳娜·霍罗舒诺娃的基辅日记，1943年9月26日 ↗</a><p>据乌克兰《戈登》俄文刊本。这一日的条目提到二十三日收到通知，文内数字日期与同篇末尾的“今天最后一天”有出入，另参德方记载。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://kiev1943.ho.ua/sprint_to_Dnepr.html">《进抵基辅一带的第聂伯河并夺取登陆场》，一九四三年九月 ↗</a><p>基辅会战研究站。取战时水系、第三十八集团军命令及第三〇九步兵师日志节录。河宽分主槽与漫滩，勿以今日库区宽度倒推。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.kiev1943.ho.ua/literature_sources.html">基辅会战研究站所列俄国防部中央档案馆作战日志与命令目录 ↗</a><p>第三〇九师日志，ф. 1617，оп. 1，д. 6，数字件134588742。第三十八集团军九月二十日命令，ф. 445，оп. 9005，д. 64，第1271号。第四十集团军日志，ф. 395，оп. 9136，д. 193。用以核明转录所据卷宗。十一月乌克兰第一方面军日志，ф. 236，оп. 2673，д. 111，数字件10014556。近卫第六坦克军日志，ф. 3405，оп. 1，д. 34，数字件133726753。第三十八集团军征兵表，ф. 236，оп. 2673，д. 36，数字件111635240。第六十集团军指示ОУ/01932，ф. 970，оп. 1，д. 328，数字件153410663。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://history.wikireading.ru/amp200195">希姆莱致普吕茨曼，1943年9月7日 ↗</a><p>达希切夫《德国法西斯战略的破产》第二卷第475页所引信件俄译。信中点明顿涅茨地区与施塔普夫的任务，不能据之假定每处都有同等破坏。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA_%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D1%85_%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2/05/09">最高统帅部大本营第30187号指令，1943年9月9日 ↗</a><p>俄文维基文库据苏军总参谋部《战斗文件汇编》第五集第九件转录。注意提请授勋的对象、河段与巩固登陆场的要求。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://iremember.ru/memoirs/svyazisti/korchemkin-leonid-grigorevich/">列昂尼德·格里戈里耶维奇·科尔切姆金访谈 ↗</a><p>《我记得》通信兵卷，取分配至通信岗位、铺线、杰米多夫的生日、布克林渡河及北调。访谈中两次修正自己的说法。电台密封情况据当事人。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://iremember.ru/memoirs/razvedchiki/popov-vasiliy-nikolaevich-2/">瓦西里·尼古拉耶维奇·波波夫访谈 ↗</a><p>《我记得》侦察兵卷，取在舒钦卡一带桥头阵地和共用壕沟的回忆。正面和纵深均系个人追记。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://iremember.ru/memoirs/mediki/demesheva-skvortsova-nina-petrovna/">尼娜·彼得罗芙娜·杰梅舍娃访谈，战时姓斯克沃尔佐娃 ↗</a><p>《我记得》医务人员卷，取木筏、渔船、夜间照明、运回伤员和战后对进攻日期的回忆。授勋报道的内容据自述。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://history.milportal.ru/osobennosti-organizacii-svyazi-v-dneprovskoj-vozdushno-desantnoj-operacii-1943-goda/?print=print">《军事历史杂志》〈一九四三年第聂伯河空降作战中通信组织的特点〉 ↗</a><p>据作者所引空降司令部通信军官舒耶夫等人的报告，区分起飞机场之间、军与旅之间、各旅内部的通信。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/shtemenko/09.html">谢尔盖·什捷缅科《战争年代的总参谋部》第九章 ↗</a><p>取九月八日方案、二十二日先头营、二十五日争论及十月二十四日命令节文。作者在总参谋部工作，谈及拟案人的责任。空降日期与通信档案有别。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/golovanov_ae/25.html">亚历山大·戈洛瓦诺夫《远程轰炸航空兵》第二十五章 ↗</a><p>当时主持远程航空兵工作。取空中侦察、原定运送量及事后追责的回忆。关于向斯大林告状与答复的经过，按本人叙述。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/moskalenko-2/05.html">基里尔·莫斯卡连科《在西南方向》下册第五章 ↗</a><p>参看布克林河弯的地形、朱可夫对投入坦克时机的意见、第四十集团军十月的战斗经过。十月下旬作者接手第三十八集团军。上年六月率领该军撤过奥斯科尔河之事，见第二十三篇注二十一所引伊万诺夫回忆。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/konev/02.html">伊万·科涅夫《方面军司令员笔记》第二章 ↗</a><p>取给沃罗比约夫的电话、泽雅河试桥、同舒米洛夫和普利亚斯金在新奥尔利克看河岸一段。日期依作者自述留出一天出入。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/novohatsky_im/05.html">伊·米·诺沃哈茨基《炮兵连长回忆录》第五章 ↗</a><p>第70页前后。从炮兵观察所看木筏和夜间使用的浮桥。未将不同部队的渡河归作同一处。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/kuznetsov_pg/07.html">彼·格·库兹涅佐夫《战斗岁月》第七章 ↗</a><p>第三十七集团军第八十二步兵军，九月二十四日至三十日的行军、缺油和渡河决心。问答系回忆录所载。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/199291">大本营第30196号指令，1943年9月24日 ↗</a><p>俄国防部中央档案馆全宗148а、目录3763、卷143、页223，俄历史文献电子图书馆题录。只据以指出南方面军另有作战方案，不与基辅地段计划混同。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/283186">大本营第30232号指令，1943年10月24日23时 ↗</a><p>同馆全宗148а、目录3763、卷143、页267至268。题录核日期，条文对照莫斯卡连科和什捷缅科回忆中所录文本。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://kiev1943.ho.ua/october.html">《第一次进攻基辅，一九四三年十月》 ↗</a><p>基辅会战研究站。取北翼第三十八、第六十集团军十月攻势开始时渡口与桥梁的区别，勿套用于十月底。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/yakubovsky_ii/03.html">伊万·雅库博夫斯基《烈火中的大地》第三章 ↗</a><p>第九十一坦克旅旅长追记杰斯纳河畔的交通、斯瓦罗米耶桥渡、北调总规模和伪装办法。北调人数是他的综合估计，不是该旅实力。法斯托夫夜战见后半部，车站建筑的状况与巴拉什科夫所记有异。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://militera.lib.ru/research/articles/m/t42711/index.html">德·马凯耶夫〈“节日进攻”的传说〉 ↗</a><p>见第44至46页，十一月一日至六日的部署和第三〇二三六号指令。作者意在反驳按节日组织进攻之说，本文把指令摘要同军人对期限的记忆分开考察。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://www.kiev1943.ho.ua/liberation.html">《一九四三年解放基辅》，战斗经过及所引军、旅级文件 ↗</a><p>据乌克兰第一方面军日志核十一月三日晨，近卫第六坦克军日志转录核五日两旅战况。文中附有编者插注，对照注八目录识别原档。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-21681">米哈伊尔·瑙莫夫游击队日记，1943年9月7日至1944年1月16日 ↗</a><p>索尔格文献库所收俄文转录，编号21681。十一月七日前夕及七至八日记录，宿主的话由瑙莫夫记下。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://grachev62.narod.ru/stalin/orders/chapt038.htm">最高统帅第38号命令，1943年11月7日 ↗</a><p>核法斯托夫的铁路位置、近卫第六坦克军及获授荣誉名称的各旅。表彰令不足以确认当晚的全部驻地。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://www.golos.com.ua/article/278515">斯维特兰娜·弗拉先科编选〈一九四三年，基辅像一座死城〉 ↗</a><p>乌克兰社会团体中央国家档案馆所藏俄文报告。赫鲁晓夫十一月八日电，李特文十三日发言，达维多夫不迟于二十八日的报告。《乌克兰之声》2016年11月5日刊。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://vodokanal.kiev.ua/news/ki%D1%97vvodokanal-u-roki-drugo%D1%97-sv%D1%96tovo%D1%97-v%D1%96jni/">基辅市供排水公司《第二次世界大战中的基辅供排水系统》 ↗</a><p>乌克兰文企业史。自流井、水泵和第聂伯河水厂修复进度，区分水源点数量与全市供水能力。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://uamoderna.com/md/ovsiyuk-kyiv-postwar-food-provision/">奥克萨娜·奥夫西尤克〈定额、票证、菜畦与专门供应〉 ↗</a><p>《现代乌克兰》刊，乌克兰文，据见闻、市政机关文件及《基辅真理报》逐月整理。初期免费供给数与后来持票购买的标准性质不同。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://grachev62.narod.ru/stalin/orders/chapt039.htm">最高统帅第39号命令，1943年11月13日 ↗</a><p>据此核苏军第一次攻入日托米尔的日期与受表彰的兵种。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://grachev62.narod.ru/stalin/orders/chapt053.htm">最高统帅第53号命令，1944年1月1日 ↗</a><p>同一城市在新年命令中再次出现。命令指明前一天十二月三十一日攻克，不能按发布日期改作元旦。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/199345">大本营第30245号指令，1943年11月12日 ↗</a><p>俄国防部中央档案馆，全宗148а、目录3763、卷143、第284页。取俄文题录所列发令日期、受令者和防备方向。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/USA/USA-EF-Defeat/USA-EF-Defeat-11.html">齐姆克《从斯大林格勒到柏林》第十一章 ↗</a><p>英语美国陆军战史，见瓦图京发动攻势一节，十二月二十四日起德军收到的前线情报、对交通线的担心、要求缩短战线和拟调第四十八装甲军。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://encyclopedia.ushmm.org/content/en/article/kiev-and-babi-yar">美国大屠杀纪念馆《巴比亚尔的大规模枪杀》 ↗</a><p>德方行动报告中的两日统计、随后受害群体、1943年掩盖屠杀的行动及幸存者作证。不可将两日人数当作整个占领期的遇难总数。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://kiev1943.ho.ua/casualties.html">基辅会战研究站《双方的损失》 ↗</a><p>查十至十一月分期表、第三十八集团军征召人数和战后补报问题。自作主张征兵的比例只是网页作者的推估，未采用。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://tyzhden.ua/vyzvoleni-na-vijnu/">柳德米拉·雷布琴科〈解放后上战场〉 ↗</a><p>《乌克兰周刊》2013年第6期。征募权限、补充团及其绕行，证据涉及乌克兰多个地区。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://militera.lib.ru/docs/da/nko_1943-1945/08.html">大本营第0430号命令，1943年10月15日 ↗</a><p>《国防人民委员部命令，1943—1945》所收第172件，俄国防部中央档案馆，全宗4、目录11、卷76、第201页。注意汇编序号与命令文号的区别。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://gazeta.ua/articles/people-newspaper/_petra-movchana-pohovali-cherez-65-rokiv/247435">娜塔莉亚·帕夫连科〈彼得罗·莫夫昌在六十五年后下葬〉 ↗</a><p>乌克兰文报刊现场报道，2008年8月。两位儿子的记忆可考父亲离家、送饭和战后生活，战斗结局出自转述。报道开头的战役总伤亡数字未采用。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://warmuseum.kyiv.ua/collection/show/sudova-povistka-petra-movcana">乌克兰二战史国家博物馆藏《彼得罗·莫夫昌的法院传票》 ↗</a><p>藏品说明、遗属转交的实物、阵亡通知与同乡口述。博物馆给出征兵月份及再葬经过，最后一战叙述有异文。</p></li><li value="42" id="n42"><a target="_blank" rel="noopener" href="https://www.istpravda.com.ua/columns/2014/10/28/145439/">奥列克桑德尔·津琴科〈在战争中获胜的彼得罗·莫夫昌〉 ↗</a><p>乌克兰《历史真相》2014年10月28日。作者亲历再葬，并未亲见1943年战斗，该部分同博物馆记录和家人口述对读。</p></li><li value="43" id="n43"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/archives/fall2022/entries/heidegger/">《斯坦福哲学百科全书》“马丁·海德格尔”条 ↗</a><p>2022年秋季存档版，论器具损坏、缺失和挡手时显出的实践关系。参照《存在与时间》第一篇第三章第十六节。</p></li><li value="44" id="n44"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/merleau-ponty/">《斯坦福哲学百科全书》“莫里斯·梅洛－庞蒂”条 ↗</a><p>身体的空间性、习惯与行动能力，参照《知觉现象学》第一部第三章。对车站及市场的解释出自本文。</p></li><li value="45" id="n45"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prstate.htm">黑格尔《法哲学原理》第260、261节 ↗</a><p>据英译本读具体自由、特殊利益的权利、个人知情而自愿的协作及权利与义务的关系。文末所谈配给、抚恤和家属追问属于本文的历史判断。</p></li></ol></section>
+<section id="series"><small>第六辑　/　1943—1944</small><h2>从库尔斯克到明斯克</h2><a href="26.html"><i>26</i><span>库尔斯克，红军如何选择战场</span></a><a href="27.html" aria-current="page"><i>27</i><span>从第聂伯河两岸到基辅</span></a><a href="28.html"><i>28</i><span>从突破封锁到列宁格勒解围</span></a><a href="29.html"><i>29</i><span>巴格拉季昂行动，红军怎样越过白俄罗斯</span></a><a href="30.html"><i>30</i><span>解放以后，谁能回家</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a></section><nav class="turn"><a href="26.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="28.html">下一篇 →</a></nav></article></div></main>
+<footer><a href="../../volume-4.html#chapter/35">回到第35章</a><a href="#top">页首 ↑</a></footer>
+<dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
+<script>// Navigation and citations also work without scripts.
+;(function(){
+ const $=q=>document.querySelector(q),root=document.documentElement
+ const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
+ const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
+ const key='turn-reading-'+document.body.dataset.story
+ const menu=$('#contents'),d=$('#panel'),inside=$('#panelBody')
+ const toc=menu.querySelector('details')
+ const mobile=matchMedia('(max-width:940px)')
+ if(mobile.matches)toc.open=false
+ const show=(name,html)=>{
+  $('.panelHead b').textContent=name
+  inside.innerHTML=html
+  d.showModal()
+  inside.scrollTop=0
+ }
+ const type=$('#type')
+ function style(){
+  const sz=Number(safeRead('turn-size'))||19
+  root.style.setProperty('--font',sz+'px')
+  root.dataset.theme=safeRead('turn-theme')||'paper'
+  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String([String(sz),root.dataset.theme].includes(b.value))))
+ }
+ style()
+ if(d.showModal){
+  // Keep adjacent source anchors intact for readers without dialog support.
+  for(const first of document.querySelectorAll('article sup')){
+   if(!first.isConnected)continue
+   const run=[first]
+   while(run.at(-1).nextSibling?.tagName==='SUP')run.push(run.at(-1).nextSibling)
+   if(run.length<3)continue
+   const ids=run.map(s=>s.querySelector('a').dataset.note)
+   const a=first.querySelector('a')
+   a.textContent='注·'+ids.length
+   a.setAttribute('aria-label','查看这 '+ids.length+' 条资料与注释')
+   a.dataset.notes=ids.join(',')
+   run.slice(1).forEach(s=>s.remove())
+  }
+  type.hidden=false
+  type.onclick=()=>{
+   const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
+   show('阅读设置','<h3>正文字号</h3>'+choices('size',[[17,'小'],[19,'标准'],[21,'大'],[24,'特大']])+'<h3>纸色</h3>'+choices('theme',[['paper','纸白'],['dark','夜读']])+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
+   style()
+  }
+  $('#close').onclick=()=>d.close()
+  d.onclick=e=>{
+   if(e.target.dataset.pref){save('turn-'+e.target.dataset.pref,e.target.value);style()}
+   if(e.target===d||e.target.closest('a'))d.close()
+  }
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a')
+   if(!a)return
+   const n=a.dataset.note
+   if(n){
+    e.preventDefault()
+    if(a.dataset.notes){
+     show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
+    }else show('资料与注释　'+n,$('#n'+n).innerHTML)
+   }else if(a.classList.contains('tocLink')){
+    e.preventDefault()
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+   }
+  })
+ }
+ const posts=Array.from(document.querySelectorAll('article section[id^="s"]:not(#series)'))
+ posts.forEach(s=>Array.from(s.querySelectorAll(':scope > p')).forEach((p,j)=>p.id=s.id+'p'+(j+1)))
+ const point=safeRead(key)
+ if(point&&/^s\d+p\d+$/.test(point)&&document.getElementById(point)){
+  const restore=()=>{if(location.hash==='#resume')location.replace('#'+point)}
+  window.addEventListener('hashchange',restore)
+  restore()
+  $('#continue').href='#'+point
+  $('#continue').textContent='续读第 '+point.split('p')[0].slice(1)+' 节 ↓'
+ }
+ let busy=false,prev,active
+ const bar=$('#progress')
+ function refresh(){
+  busy=false
+  const length=$('#bibliography').offsetTop-$('#start').offsetTop
+  bar.style.width=Math.min(100,Math.max(0,(scrollY-$('#start').offsetTop+100)*100/length))+'%'
+  let sec=null
+  for(const s of posts)if(s.getBoundingClientRect().top<135)sec=s
+  if(sec&&sec!==active){
+   if(active)menu.querySelector('[href="#'+active.id+'"]').removeAttribute('aria-current')
+   menu.querySelector('[href="#'+sec.id+'"]').setAttribute('aria-current','location')
+   active=sec
+  }
+  if(!sec||$('#bibliography').getBoundingClientRect().top<120)return
+  const ps=sec.querySelectorAll(':scope > p')
+  let p=ps[0]
+  for(const node of ps)if(node.getBoundingClientRect().top<135)p=node
+  if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
+ }
+ document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
+ window.addEventListener('load',()=>{
+  refresh()
+  if('serviceWorker' in navigator&&location.protocol!=='file:'){
+   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
+    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
+    r.active.postMessage({type:'reader-seed',urls})
+   }).catch(()=>{})
+  }
+ })
+})()</script></body></html>

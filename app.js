@@ -103,7 +103,10 @@ const turnIssues=[
   voices:'平民与军人的战争经历',credit:'volume-4.html#photo/v4-volunteer'},
  {photo:'v4/archive/factory',alt:'1941 年 11 月，莫斯科弹药厂的四位女工',years:'1941 — 1943',
   description:'下塔吉尔的车间里，刚念完六年级的赖莎开始做记录员。列宁格勒的尤拉还想念海军中学。读两个孩子的战时生活，再沿着红军撤退的路线，走到伏尔加河边，看守城的人怎样等来反攻。',
-  voices:'工厂、围城与前线的证言',credit:'volume-4.html#photo/v4-factory'}
+  voices:'工厂、围城与前线的证言',credit:'volume-4.html#photo/v4-factory'},
+ {photo:'v4/archive/kursk',alt:'1943 年，苏军机枪组与远处的烟柱',years:'1943 — 1944',
+  description:'从库尔斯克的工兵到白俄罗斯沼泽里的报务员，红军怎样一步步夺得选择战场的主动权？在列宁格勒，铁路兵冒着炮火抢通的那条路上，有人得躲进车厢长凳底下，才有希望回到自己的家。',
+  voices:'官兵、居民与归乡者的证言',credit:'volume-4.html#photo/v4-kursk'}
 ]
 const turnPart=b=>Math.ceil(b.i/5)
 const turnLabel=b=>'第'+numeral[turnPart(b)]+'辑'

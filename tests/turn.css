@@ -56,12 +56,13 @@ blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .
 .noteItem small{margin-bottom:.4em}
 sup a[data-notes]{font-size:14px;padding:10px 7px}
 .plateDate{display:inline-block;max-width:100%}
-.chart h3{font-size:1.24em}
+.chart h3{font-size:1.24em;text-wrap:balance}
+.bar span:first-child{text-wrap:balance}
 .chart>small{margin:0 0 22px}
-.bar{display:grid;grid-template-columns:6.7em 1fr 4.3em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
-.bar b{text-align:right;font:600 17px Georgia;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:6.7em minmax(0,1fr) 5.4em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
+.bar b{white-space:nowrap;text-align:right;font:600 17px Georgia;font-variant-numeric:tabular-nums}
 .bar small{grid-column:2/4;font-weight:400;color:var(--dim)}
-.scale{background:var(--rule)}
+.scale{background:var(--rule);margin-right:6px}
 .scale i{background:var(--red);height:12px;display:block;min-width:1px;transform-origin:left}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.scale i{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
 @keyframes grow{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
@@ -90,6 +91,11 @@ body:has(dialog[open]){overflow:hidden}
  aside{position:static;max-height:none;margin:10px 0}
  aside summary{padding:6px 0;margin:0}
  .front{padding:38px 0;gap:28px}
+}
+@media(min-width:671px){
+ body:is([data-story="26"],[data-story="29"]) .title .line{display:block}
+ body:is([data-story="26"],[data-story="29"]) .title .line span{display:none}
+ body[data-story="29"] .title h1{font-size:clamp(28px,4.1vw,56px)}
 }
 @media(max-width:670px){
  :root{--font:18px}

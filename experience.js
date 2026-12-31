@@ -398,7 +398,12 @@ const turnKeywords={
  22:'列宁格勒围城 里亚宾金 饥饿 拉多加湖冰路',
  23:'哈尔科夫会战 伊久姆 刻赤 克里米亚 米列罗沃 蓝色方案 伊万诺夫 第二二七号命令',
  24:'斯大林格勒保卫战 沃罗宁娜 伏尔加河 227号命令',
- 25:'斯大林格勒反攻 天王星行动 保卢斯 梅特尔曼 第6集团军'
+ 25:'斯大林格勒反攻 天王星行动 保卢斯 梅特尔曼 第6集团军',
+ 26:'库尔斯克会战 库尔斯克战役 堡垒行动 普罗霍罗夫卡 波内里 布拉托夫 奥廖尔 哈尔科夫',
+ 27:'第聂伯河战役 强渡第聂伯河 布克林 基辅 曼施泰因 瓦图京 乌克兰',
+ 28:'列宁格勒解围 列宁格勒保卫战 解除封锁 火花行动 胜利之路 诺夫哥罗德 格拉祖诺夫 安德里延科',
+ 29:'巴格拉季昂行动 白俄罗斯战役 中央集团军群 明斯克 维捷布斯克 博布鲁伊斯克 卡什普尔',
+ 30:'收复失地 解放区 返乡 重建 归乡 恢复生产 社会生活 奥廖尔 基辅 博格丹奇科夫 卡诺尼克 科斯坚科 住房 白俄罗斯 集体农庄'
 }
 function searchOutside(){
  const terms=searchTerm.trim().toLowerCase().split(/\s+/)
@@ -410,7 +415,7 @@ function searchOutside(){
   return terms.every(t=>text.includes(t))
  })
  const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第五辑”“第23篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第六辑”“第28篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')
