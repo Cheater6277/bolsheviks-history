@@ -13,12 +13,16 @@ const dates=['1927','1925—1928','1928','1928—1929','1929—1930','1931—193
  '1949—1953','1953—1964','1964—1982','1982—1990','1990—1991']
 const links=[14,15,15,16,18,18,20,21,19,19,19,22,23,25,24,27,28,29,29,30,31,32,34,34,34,35,35,32,36,36,36,36,36,36,36,37,38,38,39,39,41,47,52,57,58]
 const parts=require('./turn-parts.cjs')
-const sets=['新经济政策的终局','集体化、饥荒与新工人阶级','工业化、战争威胁与大清洗','从边境到莫斯科','工厂、围城与斯大林格勒','从库尔斯克到明斯克','红军越过国境','胜利以后的生活','胜利者的下一代']
-const periods=['1927—1930','1931—1933','1934—1939','1939—1941','1941—1943','1943—1944','1944—1945','1945—1949','1949—1991']
-const issue=n=>'第'+'一二三四五六七八九'[n]+'辑'
-const voices=['','家书、申诉与回忆','工人、干部与家属证言','平民与军人的战争经历','工人、居民与前线官兵','官兵、居民与归乡者的证言','解放与占领的亲历者','归乡者、建设者与平民的证言','工人、囚犯与选民的证言']
+const sets=['新经济政策的终局','集体化、饥荒与新工人阶级','工业化、战争威胁与大清洗','从边境到莫斯科','工厂、围城与斯大林格勒','从库尔斯克到明斯克','红军越过国境','胜利以后的生活','斯大林的最后几年','赫鲁晓夫改革','勃列日涅夫时期','戈尔巴乔夫改革','苏联解体']
+const periods=['1927—1930','1931—1933','1934—1939','1939—1941','1941—1943','1943—1944','1944—1945','1945—1949','1949—1953','1953—1964','1964—1982','1982—1990','1990—1991']
+const issue=n=>'第'+('一二三四五六七八九'[n]||'十'+('一二三'[n-10]||''))+'辑'
+const voices=['','家书、申诉与回忆','工人、干部与家属证言','平民与军人的战争经历','工人、居民与前线官兵','官兵、居民与归乡者的证言','解放与占领的亲历者','归乡者、建设者与平民的证言','农户、医生、囚犯与工人的证言','申诉人与工人的回忆','石油工人与工程师的记述','工人和代表的发言','选民与亲历者的回忆']
 const witnessLink=part=>voices[part]?'<a href="archive.html#voices'+(part===1?'':part+1)+'">'+voices[part]+'</a>':''
-const group=i=>Math.floor((i-1)/5)
+// 41–45 are permanent addresses of the five original survey articles.
+// Expanded essays have independent route / progress IDs, so old bookmarks and section hashes survive.
+const group=i=>i>=900?Math.floor(i/100)-1:i>40?i-33:Math.floor((i-1)/5)
+const ordinal=i=>i>=900?5*group(i)+i%100:i<=40?i:null
+const partLabel=i=>ordinal(i)?'第 '+pad(ordinal(i))+' 篇':'通读篇'
 const images=[['v2-protest','v2-left'],['v2-market','v2-cooperative'],['v2-rub','v2-grain'],['v2-workers','v2-dam'],['v3-exile','v3-kulak'],['v3-wagon','v3-tractor'],['v3-steppe','v3-turk'],['v3-forced','v3-odessa'],['v3-ore','v3-tent'],['v3-weaver','v3-queue'],['v3-giant','v3-paris'],['v3-miner','v3-weaver'],['v3-kirov','v3-cell'],['v3-radek','v3-sentence'],['v3-order','v3-troika'],
  // Cover, plate and (where the record belongs to one particular event) section number.
  ['v4-pact','v4-map',7],['v4-winter','v4-airport',2],['v4-radio','v4-volunteer',9],['v4-border','v4-captive',13],['v4-march','v4-moscow',8],
@@ -100,9 +104,17 @@ const extra=[
  stats.push(main)
  extra.push([36+offset,second])
 })
+const lateIds=[901,902,903,904,905]
+for(const [j,i] of lateIds.entries()){
+ const [main,second]=require('./stats-9-'+(j+1)+'.cjs')
+ stats[i-1]=main
+ extra.push([i,second])
+ links[i-1]=[40,40,41,42,43][j]
+ images[i-1]=['t'+i+'a','t'+i+'b',[15,12,4,9,3][j]]
+}
 const cite=i=>'<sup><a href="#n'+i+'" data-note="'+i+'" aria-label="注 '+i+'">'+i+'</a></sup>'
 function parse(i){
- const raw=read('notes/turn/'+i+'.md')
+ const raw=read('notes/turn/'+(i>=900?Math.floor(i/100)+'-'+(i%100):i)+'.md')
  const [story,bib,...err]=raw.split(/^## 史料\s*$/m)
  if(!bib||err.length)throw Error('缺少书目 '+i)
  const notes={}
@@ -136,7 +148,7 @@ function parse(i){
  }
  if(!title||!lead||sections.length<8||words<14000)throw Error('检查篇幅 '+i+' '+words)
  for(const k of Object.keys(notes))if(!refs.has(k))throw Error('未引用 '+i+' '+k)
- return {i,title,words,lead,sections,notes,date:dates[i-1],back:links[i-1]}
+ return {i,title,words,lead,sections,notes,date:i>=900?['1949—1953','1949—1953','1948—1953','1953.03—08','1952.10—1953.09'][i-901]:dates[i-1],back:links[i-1]}
 }
 function graph([title,unit,values,why,ref,section,base=0]){
  const max=Math.max(base,...values.map(v=>v[1]))
@@ -150,16 +162,18 @@ function graph([title,unit,values,why,ref,section,base=0]){
  '<figcaption>'+why+[ref].flat().map(cite).join('')+'</figcaption></figure>'
 }
 module.exports=function build(generate){
- const stories=dates.map((_,i)=>parse(i+1))
+ const stories=[...dates.slice(0,40).map((_,i)=>parse(i+1)),...lateIds.map(parse),...dates.slice(40).map((_,j)=>parse(j+41))]
+ const order=stories.filter(b=>b.i!==41).map(b=>b.i)
+ const firstIn=sets.map((_,k)=>stories.find(b=>group(b.i)===k).i)
  const volumes=[2,3,4,5,6,7].map(n=>loadVolume('volume-'+n+'.html'))
  const photos=[...volumes.flatMap(v=>v.PHOTOS),...require('./turn-photos.cjs'),...require('./photos8a.cjs'),...require('./photos8b.cjs'),
   ...require('./photos9.cjs')(volumes.flatMap(v=>v.PHOTOS)),
   ...volumes[3].PHOTOS.slice(0,3).map((p,j)=>({...p,id:['t36a','t38a','t40a'][j],note:p.note+' '+p.credit.replace(/ \/ CC-BY-SA 3\.0$/,'')+' · '+p.rights}))]
- const resume=volumes.at(-1).CHAPTERS.find(c=>c.id===links.at(-1))
+ const resume=volumes.at(-1).CHAPTERS.find(c=>c.id===links[44])
  const css=read('tests/turn.css'),js=read('tests/turn.js')
- require('./turn-archive.cjs')(generate,stories,css,h,{sets,periods,issue,voices})
+ require('./turn-archive.cjs')(generate,stories,css,h,{sets,periods,issue,voices,group,partLabel,firstIn})
  const path=n=>'../../volume-'+(n<17?2:n<27?3:n<37?4:n<44?5:n<51?6:7)+'.html#chapter/'+n
- const storyLinks=current=>stories.filter(b=>group(current)===group(b.i)).map(b=>'<a href="'+b.i+'.html"'+(current===b.i?' aria-current="page"':'')+'><i>'+pad(b.i)+'</i><span>'+h(b.title)+'</span></a>').join('')
+ const storyLinks=current=>stories.filter(b=>group(current)===group(b.i)).map(b=>'<a href="'+b.i+'.html"'+(current===b.i?' aria-current="page"':'')+'><i>'+(ordinal(b.i)?pad(ordinal(b.i)):'通读')+'</i><span>'+h(b.title)+'</span></a>').join('')
  const photo=(id,inline=false)=>{
   const p=photos.find(img=>img.id===id)
   if(!p?.url||!p.src||!fs.existsSync(p.src))throw Error('缺少档案插图或来源 '+id)
@@ -169,12 +183,13 @@ module.exports=function build(generate){
   const caption=inline||/^t\d+[ab]$/.test(p.id)?'<p>'+h(p.note)+credit+'</p>':''
   return '<figure class="'+(inline?'plate':'hero')+'"><a href="../../'+(p.fullSrc||p.src)+'" target="_blank" rel="noopener"><img '+(inline?'loading="lazy" ':'')+'src="../../'+src+'" alt="'+h(p.title)+'"></a><figcaption><a target="_blank" rel="noopener" href="'+h(p.url)+'">'+h(p.title)+'　'+'<span class="plateDate">'+h(p.date)+' ↗</span></a>'+caption+'</figcaption></figure>'
  }
- const index=stories.map(b=>({i:b.i,set:sets[group(b.i)],chapters:Object.keys(parts).filter(ch=>parts[ch].includes(b.i)).map(Number),title:b.title,date:b.date,count:b.words,topics:b.sections.map(s=>s.name)}))
+ const index=stories.map(b=>({i:b.i,part:group(b.i)+1,no:ordinal(b.i),set:sets[group(b.i)],chapters:Object.keys(parts).filter(ch=>parts[ch].includes(b.i)).map(Number),title:b.title,date:b.date,count:b.words,topics:b.sections.map(s=>s.name)}))
  generate('data/turn-index.js','window.TURN_BOOK='+JSON.stringify(index)+'\n')
  const passages=require('./turn-guide.cjs')(generate,stories,css,photo,h)
  for(const b of stories){
   const {title,i,words,sections,notes,lead,date,back}=b
-  const image=images[i-1],next=stories[i],part=group(i),name=sets[part]
+  const pos=order.indexOf(i),prev=i===41?40:order[pos-1],next=stories.find(s=>s.i===(i===41?42:order[pos+1]))
+  const image=images[i-1],part=group(i),name=sets[part],collection=part<8?'本辑五篇':part===8?'五篇长文与通读篇':'本辑通读'
   const graphs=new Map()
   for(const stat of [stats[i-1],...extra.filter(([no])=>no===i).map(([,stat])=>stat)]){
    const graphNo=sections.findIndex(s=>s.name.includes(stat[5]))
@@ -194,9 +209,9 @@ module.exports=function build(generate){
   const prose=sections.map((s,j)=>'<section id="s'+(j+1)+'"><small>'+pad(j+1)+'　/　'+pad(sections.length)+'　　 约 '+Math.ceil(s.size/300)+' 分钟</small><h2>'+h(s.name)+'</h2>'+s.body+(graphs.get(j)||'')+(j+1===plateSection?photo(image[1],true):'')+(passages.get(i+'.html#s'+(j+1))||'')+'</section>').join('\n')
   const forward=next?next.i+'.html':path(resume.id)
   const forwardText=next?h(next.title):h(resume.title)
-  const nav='<nav class="turn"><a href="'+(i===1?path(14):i-1+'.html')+'">← '+(i===1?'第14章':'上一篇')+'</a><a href="#bibliography">资料与注释</a><a href="'+forward+'">'+(next?'下一篇':'第'+resume.id+'章')+' →</a></nav>'
+  const nav='<nav class="turn"><a href="'+(i===1?path(14):prev+'.html')+'">← '+(i===1?'第14章':'上一篇')+'</a><a href="#bibliography">资料与注释</a><a href="'+forward+'">'+(next?'下一篇':'第'+resume.id+'章')+' →</a></nav>'
   const book=storyLinks(i)
-  const summary='<strong>第 '+pad(i)+' 篇</strong><span>'+date+'</span><span>'+words.toLocaleString('en-US')+' 字</span><span>约 '+Math.ceil(words/300)+' 分钟</span>'
+  const summary='<strong>'+partLabel(i)+'</strong><span>'+date+'</span><span>'+words.toLocaleString('en-US')+' 字</span><span>约 '+Math.ceil(words/300)+' 分钟</span>'
   generate('data/turn/'+i+'.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${h(title)} · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
@@ -205,11 +220,11 @@ module.exports=function build(generate){
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small>档案长篇 · ${issue(part)}　/　${name}</small><h1>${heading}</h1><p>${summary}</p>
 <a href="#start" id="continue">开始阅读 ↓</a>${guided?'<a href="guide'+(part+1)+'.html">导读与选篇 ↗</a>':'<a href="#series">浏览五篇</a>'}</div>${photo(image[0])}</div>
-<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary>${guideLink}${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">本辑五篇</a>${witnessLink(part)}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary>${guideLink}${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">${collection}</a>${witnessLink(part)}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
 <article id="start">${nav}<div class="lead">${lead}</div>${prose}
-<a class="next" href="${forward}"><small>${next?(i%5===0?'进入'+issue(part+1):'下一篇')+'　/　'+next.date:'接读　/　第七卷第'+resume.id+'章'} →</small><b>${forwardText}</b></a>
+<a class="next" href="${forward}"><small>${next?(group(next.i)!==part?'进入'+issue(group(next.i)):'下一篇')+'　/　'+next.date:'接读　/　第七卷第'+resume.id+'章'} →</small><b>${forwardText}</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set${part+1}">按人物、机构或文献检索全辑 →</a><ol>${refs}</ol></section>
-<section id="series"><small>${issue(part)}　/　${periods[part]}</small><h2>${name}</h2>${book}${sets.map((s,k)=>k===part?'':'<a href="'+(5*k+1)+'.html#series">'+issue(k)+'　'+h(s)+' →</a>').join('')}</section>${nav}</article></div></main>
+<section id="series"><small>${issue(part)}　/　${periods[part]}</small><h2>${name}</h2>${book}${sets.map((s,k)=>k===part?'':'<a href="'+firstIn[k]+'.html#series">'+issue(k)+'　'+h(s)+' →</a>').join('')}</section>${nav}</article></div></main>
 <footer><a href="${path(back)}">回到第${back}章</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>${js}</script></body></html>\n`)

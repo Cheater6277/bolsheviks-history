@@ -4,17 +4,21 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
-## 档案长篇第九辑《胜利者的下一代》
+## 档案长篇第九辑《斯大林的最后几年》
 
 [从第九辑导读开始](https://cheater6277.github.io/bolsheviks-history/data/turn/guide9.html)　·　[家庭](https://cheater6277.github.io/bolsheviks-history/data/turn/guide9.html#home)　·　[组织者](https://cheater6277.github.io/bolsheviks-history/data/turn/guide9.html#voice)　·　[国家](https://cheater6277.github.io/bolsheviks-history/data/turn/guide9.html#border)　·　[证言](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#voices9)
 
-七卷主线写至 1982 年，档案长篇与终章接续至 1991 年。第五、六、七卷首页的书架可切换九辑和直接选篇。
+从一九四九年写到一九五三年九月赫鲁晓夫当选苏共中央第一书记。五篇从家庭、军工、政治案件、劳改营与权力交接追踪普通人怎样参与公共决定。
 
-41. [给斯大林写信的人](https://cheater6277.github.io/bolsheviks-history/data/turn/41.html)
-42. [平反以后，谁能改变厂里的决定](https://cheater6277.github.io/bolsheviks-history/data/turn/42.html)
-43. [一个班能不能停工](https://cheater6277.github.io/bolsheviks-history/data/turn/43.html)
-44. [矿工的代表走进了会场](https://cheater6277.github.io/bolsheviks-history/data/turn/44.html)
-45. [联盟的最后一年，谁还能代表苏联](https://cheater6277.github.io/bolsheviks-history/data/turn/45.html)
+41. [留在农庄的人，进了城的人](https://cheater6277.github.io/bolsheviks-history/data/turn/901.html)　乡下一个劳动日抵多少粮，城里一本工资簿养几个人？从两处人家看战后农业怎样支撑工业。
+42. [保密工厂和鸭绿江上空](https://cheater6277.github.io/bolsheviks-history/data/turn/902.html)　一批机床、几架未获验收的飞机、鸭绿江边的一座桥。冷战动员如何进入一个个家庭？
+43. [收据上的活人](https://cheater6277.github.io/bolsheviks-history/data/turn/903.html)　监狱在诗人死后照开收据。两名记者进厂写通讯的经历，又怎样变成了法庭上的罪证？
+44. [大赦之后，北极圈内的罢工](https://cheater6277.github.io/bolsheviks-history/data/turn/904.html)　大赦使许多人获释，留下来的人为什么反而停了工？诺里尔斯克和沃尔库塔的囚犯推举了自己的代表。
+45. [斯大林死后的六个月](https://cheater6277.github.io/bolsheviks-history/data/turn/905.html)　从莫斯科的一间教室到东柏林的工棚，从一封写给马林科夫的信到赫鲁晓夫当选第一书记。
+
+[战后五辑通读](https://cheater6277.github.io/bolsheviks-history/data/turn/overview.html)　·　[第十辑　赫鲁晓夫改革](https://cheater6277.github.io/bolsheviks-history/data/turn/guide10.html)　·　[第十一辑　勃列日涅夫时期](https://cheater6277.github.io/bolsheviks-history/data/turn/guide11.html)　·　[第十二辑　戈尔巴乔夫改革](https://cheater6277.github.io/bolsheviks-history/data/turn/guide12.html)　·　[第十三辑　苏联解体](https://cheater6277.github.io/bolsheviks-history/data/turn/guide13.html)
+
+第十至十三辑各有独立导读和一篇通读，后续分别扩写。原有通读稿仍可从旧书签进入。
 
 ## 档案长篇第八辑《胜利以后的生活》
 
@@ -54,7 +58,7 @@
 4. [布哈林的失败与工业化道路的选择](https://cheater6277.github.io/bolsheviks-history/data/turn/4.html)　中央全会的积累争论，在莫斯科一家电站里有了另一种答案。
 5. [村庄里的阶级斗争，1929—1930](https://cheater6277.github.io/bolsheviks-history/data/turn/5.html)　从摊派和没收清册追到北方安置点，再回到退庄者的土地。
 
-[检索九辑史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)可从题名、机构、馆藏编号反查引用章节。外站全文需要联网，部分档案只有文字转录。参见[编写说明和后续研究](notes/turn/README.md)。
+[检索十三辑史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)可从题名、机构、馆藏编号反查引用章节。外站全文需要联网，部分档案只有文字转录。参见[编写说明和后续研究](notes/turn/README.md)。
 
 ## 第七卷《鼎盛与停滞》
 
@@ -268,7 +272,7 @@
 | assets/v3/ | 新增档案图像、人物肖像及授权文本，另有 8 人沿用既有肖像 |
 | volume-4.html、volume4.js、volume4.css | 第四卷入口、合影封面、四组首页摘译与六组章内交互 |
 | data/v4/ | 10 章主线、7 篇专题、18 位人物、42 个事件、30 则俄文摘译、30 件图像、184 条参考资料 |
-| notes/turn/、data/turn/ | 九辑长篇的 Markdown 原稿及生成的独立阅读页和史料索引，详见[编写说明](notes/turn/README.md) |
+| notes/turn/、data/turn/ | 十三辑档案文章的 Markdown 原稿及生成的独立阅读页和史料索引，详见[编写说明](notes/turn/README.md) |
 | assets/v4/ | 历史图像与 13 幅新增人物影像，另有 5 人沿用前三卷肖像 |
 | volume-5.html、volume-6.html、volume-7.html、data/v5/、data/v6/、data/v7/ | 战后三卷、全书终章、逐段引注与交互史料 |
 | experience.js、experience.css | 七卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
@@ -312,7 +316,7 @@ HTTPS 或 localhost 上，支持 Service Worker 和 Cache Storage 的浏览器�
 
 执行 `npm run test:campaigns` 检查战役史料、时间轴、点击区域、手机横竖屏和跨战场返回。执行 `npm run test:map` 复测滑动、双指缩放、地图筛选和章节互跳，`npm run test:accordion` 检查手风琴歌单、音频版本和播放进度。执行 `npm run test:international` 检查五人长传、中外文对读、立场选择及比较史跨册导航。执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
 
-运行 `npm run test:turn` 检验九辑档案长篇的目录、脚注、图版、卷内接读与检索。
+运行 `npm run test:turn` 检验十三辑档案长篇的目录、脚注、图版、卷内接读与检索。
 
 ## 发布到 GitHub Pages
 

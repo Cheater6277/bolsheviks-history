@@ -64,8 +64,8 @@ async function check(browser,base,width,server){
  const longPage=await context.newPage()
  longPage.setDefaultTimeout(10000)
  longPage.on('pageerror',e=>errors.push(e.message))
- const ninth=[41,42,43,44,45]
- for(const part of [...Array.from({length:ninth.at(-1)},(_,i)=>i+1),'archive']){
+ const ninth=[901,902,903,904,905],surveys=[41,42,43,44,45]
+ for(const part of [...Array.from({length:40},(_,i)=>i+1),...ninth,...surveys,'archive']){
   const doc=await longPage.goto(base+'data/turn/'+part+'.html')
   if(server)assert.ok(doc.fromServiceWorker(),'档案长篇离线缓存 '+part)
   await longPage.waitForSelector(part==='archive'?'main li':'article section h2')
@@ -73,7 +73,7 @@ async function check(browser,base,width,server){
    assert.equal(await longPage.getAttribute('body','data-story'),String(part))
    assert.equal(await longPage.locator('.chart').count(),2)
    assert.ok(await longPage.locator('.parallel').count()>=4)
-   assert.ok(await longPage.locator('#bibliography li').count()>=(part>=36&&!ninth.includes(part)?35:30))
+   assert.ok(await longPage.locator('#bibliography li').count()>=(part>=36&&!surveys.includes(part)?35:30))
    const photos=longPage.locator('.hero img,.plate img')
    assert.equal(await photos.count(),2)
    await photos.evaluateAll(images=>Promise.all(images.map(img=>{img.loading='eager';return img.decode()})))
@@ -142,6 +142,15 @@ async function check(browser,base,width,server){
  assert.ok((await longPage.locator('article').textContent()).includes('涅韦任'))
  const v5=await longPage.goto(base+'volume-5.html')
  if(server)assert.ok(v5.fromServiceWorker(),'第五卷未从离线缓存加载')
+ await longPage.waitForSelector('.turnShelf[data-issue="9"]')
+ const selectIssue=async n=>{
+  const picker=longPage.locator('.turnShelf select')
+  if(await picker.isVisible())await picker.selectOption(String(n))
+  else await longPage.tap('.turnShelf [data-turn-issue="'+n+'"]')
+  await longPage.waitForSelector('.turnShelf[data-issue="'+n+'"]')
+ }
+ assert.equal(await longPage.locator('.turnShelf nav a:visible').count(),6)
+ await selectIssue(8)
  await longPage.waitForSelector('.turnShelf a[href="data/turn/guide8.html"]')
  await longPage.locator('.turnShelf .turnCover').scrollIntoViewIfNeeded()
  await longPage.locator('.turnShelf .turnCover img:not([data-book-card])').evaluate(m=>m.decode())
@@ -180,34 +189,51 @@ async function check(browser,base,width,server){
  await longPage.waitForSelector('#results a[href="data/turn/40.html"]')
  assert.equal(await longPage.locator('#results a[href^="data/turn/"]').count(),5)
  await longPage.fill('#panel input','第九辑')
+ await longPage.waitForSelector('#results a[href="data/turn/905.html"]')
+ assert.equal(await longPage.locator('#results a[href^="data/turn/"]').count(),6)
+ await longPage.fill('#panel input','第十三辑')
  await longPage.waitForSelector('#results a[href="data/turn/45.html"]')
- assert.equal(await longPage.locator('#results a[href^="data/turn/"]').count(),5)
  for(const vol of [6,7]){
   const response=await longPage.goto(base+'volume-'+vol+'.html')
   if(server)assert.ok(response.fromServiceWorker(),'第'+vol+'卷未从离线缓存加载')
-  await longPage.waitForSelector('.turnShelf[data-issue="9"]')
+  await longPage.waitForSelector('.turnShelf[data-issue="'+(vol+4)+'"]')
   await longPage.locator('.turnShelf .turnCover').scrollIntoViewIfNeeded()
   await longPage.locator('.turnShelf .turnCover img:not([data-book-card])').evaluate(m=>m.decode())
-  assert.equal(await longPage.locator('.turnShelf nav a:visible').count(),5)
+  assert.equal(await longPage.locator('.turnShelf nav a:visible').count(),1)
  }
+ await selectIssue(9)
  await longPage.tap('.turnShelf a[href="data/turn/guide9.html"]')
- await longPage.waitForSelector('#book li:visible')
- await longPage.locator('.hero img').evaluate(m=>m.decode())
- await longPage.tap('.research a[href="archive.html#voices9"]')
- await longPage.waitForFunction(()=>document.querySelector('select')?.value==='voices9')
- for(const part of ninth)assert.equal(await longPage.locator('[data-part="'+part+'"]:visible strong:visible').count(),4)
- await longPage.selectOption('select','set9')
- for(const part of ninth)assert.ok(await longPage.locator('[data-part="'+part+'"]:visible').count()>=30)
+ for(const n of [9,10,11,12,13,0]){
+  if(n!==9){
+   const doc=await longPage.goto(base+'data/turn/'+(n?'guide'+n:'overview')+'.html')
+   if(server)assert.ok(doc.fromServiceWorker(),'缺离线导读 '+n)
+  }
+  await longPage.waitForSelector('#book li:visible')
+  assert.equal(await longPage.locator('#book li:visible').count(),n===9||n===0?5:1)
+  await longPage.locator('.hero img').evaluate(m=>m.decode())
+  if(!n)continue
+  await longPage.tap('.research a[href="archive.html#voices'+n+'"]')
+  await longPage.waitForFunction(x=>document.querySelector('select')?.value==='voices'+x,n)
+  const books=n===9?[...ninth,41]:[n+32]
+  for(const part of books)assert.equal(await longPage.locator('[data-part="'+part+'"]:visible strong:visible').count(),4)
+  await longPage.selectOption('select','set'+n)
+  for(const part of books)assert.ok(await longPage.locator('[data-part="'+part+'"]:visible').count()>=30)
+ }
  await longPage.goto(base+'data/turn/40.html')
+ for(const id of [...ninth,42]){
+  await longPage.tap('.next')
+  await longPage.waitForSelector('body[data-story="'+id+'"]')
+ }
+ await longPage.goto(base+'data/turn/41.html')
  await longPage.tap('.next')
- await longPage.waitForSelector('body[data-story="41"]')
+ await longPage.waitForSelector('body[data-story="42"]')
  await longPage.goto(base+'data/turn/45.html')
  await longPage.tap('.next')
  await longPage.waitForURL('**/volume-7.html#chapter/58')
  await longPage.waitForSelector('.turnIn a[href="data/turn/45.html"]')
  assert.equal(await longPage.evaluate(()=>navigator.onLine),false)
  await longPage.close()
- console.log('九辑四十五篇档案长篇、第四至第九辑图版、导读、证言、检索和主线回读均可断网使用')
+ console.log('十三辑四十五篇档案长篇与五篇通读、第四至第十三辑图版、导读、证言、检索和主线回读均可断网使用')
  const [volume]=await Promise.all([
   page.waitForResponse(r=>r.request().isNavigationRequest()&&r.url().endsWith('/volume-4.html')),
   tap('#header .switchVolume[href="volume-4.html"]')

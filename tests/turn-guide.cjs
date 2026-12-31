@@ -38,11 +38,19 @@ const seventh={
  ]
 }
 const eighth=require('./turn-guide8.cjs')
-const ninth=require('./turn-guide9.cjs')
+const overview={...require('./turn-guide9.cjs'),overview:true,series:'战后五辑通读'}
+const postwar=[require('./turn-stalin.cjs'),...require('./turn-later.cjs')]
+const surveySeries=i=>postwar[i-41].series+'通读篇'
 const pad=n=>String(n).padStart(2,'0')
 function renderGuide(config,generate,stories,css,photo,h,passages){
- const {number,series,first,volume,volumeName,chapter,title,years,cover,caption,intro,routes}=config
- const page='guide'+number+'.html', articles=stories.slice(first-1,first+4)
+ const {number,series,volume,volumeName,chapter,title,years,cover,caption,intro,routes}=config
+ const page=config.overview?'overview.html':'guide'+number+'.html'
+ const articles=new Map(stories.map(article=>[article.i,article]))
+ const destinations=[['overview.html','战后五辑通读',overview.title],...postwar.map(p=>['guide'+p.number+'.html',p.series,p.title])]
+ const jump=number<9?'':'<div class="postwar" role="navigation" aria-label="战后五辑导读">'+destinations.map(([href,label,desc])=>
+  '<a href="'+href+'" aria-label="'+h(label)+' · '+h(desc)+'" title="'+h(desc)+'"'+(href===page?' aria-current="page"':'')+'>'+h(label)+'</a>').join('')+'</div>'
+ const archive=config.overview?'archive.html':'archive.html#set'+number
+ const research=config.overview?'<a href="archive.html">全书史料索引 ↗</a>':'<a href="archive.html#voices'+number+'">亲历者证言 ↗</a><a href="'+archive+'">本辑史料索引 ↗</a>'
  const mainLinks=(config.volumes||[[volume,volumeName+'首页']]).map(([no,label,title])=>
   '<a href="../../volume-'+no+'.html"'+(title?' aria-label="'+h(label)+' · '+h(title)+'首页"':'')+'>'+h(label)+'</a>').join('')
  const picture=photo(cover)
@@ -50,7 +58,7 @@ function renderGuide(config,generate,stories,css,photo,h,passages){
  const choices=routes.map(({id,label})=>'<a href="#'+id+'">'+label+'</a>').join('')
  const panes=routes.map(({id,heading,lead,rows})=>{
   const stops=rows.map(([part,target,note])=>{
-   const article=articles[part-first]
+   const article=articles.get(part)
    let no=target
    if(typeof target==='string'){
     const matches=article?.sections.filter(s=>s.name.includes(target))
@@ -64,13 +72,16 @@ function renderGuide(config,generate,stories,css,photo,h,passages){
    return {part,no,note,title,url,time:Math.ceil((s?s.size:article.words)/300)}
   })
   const items=stops.map(({part,no,note,title,url,time},j)=>{
-   if(no){
+   if(no&&!config.overview){
     const next=stops[j+1]
     if(passages.has(url))throw Error('选读重复 '+url)
     const forward=next?'<a href="'+next.url+'">接读　'+h(next.title)+' →</a>':''
     passages.set(url,'<details class="pathway"><summary>选读　'+h(heading)+'　·　'+(j+1)+' / '+stops.length+'</summary>'+forward+'<a href="'+page+'#'+id+'">返回'+h(series)+'导读 ↗</a></details>')
    }
-   return '<li><a href="'+url+'"><i>'+pad(no?j+1:part)+'</i><div><small>'+(no?'第 '+part+' 篇　·　第 '+no+' 节':h(articles[j].date))+'　/ <span>约 '+time+' 分钟</span></small><h3>'+h(title)+'</h3><p>'+h(note)+'</p></div><b aria-hidden="true">↗</b></a></li>'
+   const survey=part>=41&&part<=45, displayed=part>=900?5*(Math.floor(part/100)-1)+part%100:part
+   const label=survey?surveySeries(part):'第 '+displayed+' 篇'
+   const source=no?label+'　·　第 '+no+' 节':(survey?label+'　·　':'')+articles.get(part).date
+   return '<li><a href="'+url+'"><i>'+pad(no||survey?j+1:displayed)+'</i><div><small>'+h(source)+'　/ <span>约 '+time+' 分钟</span></small><h3>'+h(title)+'</h3><p>'+h(note)+'</p></div><b aria-hidden="true">↗</b></a></li>'
   }).join('')
   return '<section id="'+id+'"><div class="intro"><h2>'+h(heading)+'</h2><p>'+h(lead)+'</p></div><ol>'+items+'</ol></section>'
  }).join('')
@@ -85,6 +96,14 @@ main{max-width:1040px}.front{padding:40px 0 32px;gap:32px}.front h1{font-size:cl
 nav{display:flex;scroll-margin-top:0;gap:4%;margin-bottom:10px;border-bottom:1px solid var(--rule)}
 nav a{padding:16px 3px 14px;min-width:44px;text-align:center;font-weight:bold;border-bottom:3px solid transparent}
 nav a[aria-current]{border-color:currentColor}
+.postwar{display:flex;align-items:center;gap:1.6em;border-bottom:1px solid var(--rule);font-size:14px}
+.postwar a{display:flex;align-items:center;min-height:44px;justify-content:center}
+.postwar a:first-child{margin-right:auto;font-weight:bold;color:var(--red)}
+.postwar a[aria-current]{box-shadow:inset 0 -2px currentColor;font-weight:bold}
+@media(max-width:640px){
+.postwar{display:grid;grid-template-columns:repeat(5,1fr);font-size:13px;gap:0}
+.postwar a:first-child{grid-column:1/-1;margin-right:0;justify-self:start}
+}
 section{margin:22px auto 50px;display:grid;grid-template-columns:30% 1fr;gap:5%;align-items:start;text-align:left}
 section[hidden]{display:none}.intro{position:sticky;top:94px}.intro h2{font-size:1.42em;margin:0 0 .5em;text-wrap:balance}
 .intro p,li p{margin:.3em 0;font-size:.95em;line-height:1.8}
@@ -105,11 +124,11 @@ li h3{text-wrap:balance}
 }`:''}
 @media print{section[hidden]{display:block}nav{display:none}}
 </style></head><body id="top">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-${volume}.html#chapter/${chapter}">主线 · 第${chapter}章</a><a href="archive.html#set${number}">史料</a></div></header>
-<main><div class="front"><div><small>${h(series)}导读　 /　${h(years)}</small><h1>${h(title)}</h1>
+<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-${volume}.html#chapter/${chapter}">主线 · 第${chapter}章</a><a href="${archive}">史料</a></div></header>
+<main>${jump}<div class="front"><div><small>${h(series)}导读　 /　${h(years)}</small><h1>${h(title)}</h1>
 ${intro.map(p=>'<p>'+h(p)+'</p>').join('\n')}</div>${hero}</div>
 <nav aria-label="选择阅读线索">${choices}</nav>${panes}
-<div class="research"><a href="archive.html#voices${number}">亲历者证言 ↗</a><a href="archive.html#set${number}">本辑史料索引 ↗</a></div></main>
+<div class="research">${research}</div></main>
 <footer>${mainLinks}<a href="#top">页首 ↑</a></footer>
 <script>
 try{
@@ -142,7 +161,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 
 module.exports=function guide(generate,stories,css,photo,h){
  const passages=new Map()
- for(const config of [seventh,eighth,ninth]){
+ for(const config of [seventh,eighth,...postwar,overview]){
   renderGuide(config,generate,stories,css,photo,h,passages)
  }
  return passages

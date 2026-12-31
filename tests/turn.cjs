@@ -2,7 +2,14 @@ const {chromium}=require('playwright-core')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
 const base=process.argv[2]||pathToFileURL(process.cwd()+'/').href
-const ninth=[41,42,43,44,45],lastPart=ninth.at(-1)
+// Route IDs of older surveys are permanent, independent of the displayed essay numbers.
+const ninth=[901,902,903,904,905],surveys=[41,42,43,44,45]
+const readingOrder=[...Array.from({length:40},(_,i)=>i+1),...ninth,...surveys.slice(1)]
+const issueFor=id=>ninth.includes(id)?9:surveys.includes(id)?id-32:Math.ceil(id/5)
+const idsFor=n=>n===9?[...ninth,41]:n>9?[32+n]:Array.from({length:5},(_,i)=>5*n-4+i)
+const titles=['工厂、围城与斯大林格勒','从库尔斯克到明斯克','红军越过国境','胜利以后的生活','斯大林的最后几年','赫鲁晓夫改革','勃列日涅夫时期','戈尔巴乔夫改革','苏联解体']
+const chapterFor=id=>ninth.includes(id)?[40,40,41,42,43][id-901]:surveys.includes(id)?[41,47,52,57,58][id-41]:id>=36?[37,38,38,39,39][id-36]:id>=31?36:[31,32,34,34,34,35,35,32,36,36][id-21]
+const issueLinks=n=>idsFor(n).map(i=>'data/turn/'+i+'.html')
 const volumeFor=chapter=>chapter>=51?7:chapter>=44?6:5
 async function run(browser,width){
  const p=await browser.newPage({viewport:{width,height:820},hasTouch:true,isMobile:width<700,reducedMotion:'reduce'})
@@ -44,8 +51,9 @@ async function run(browser,width){
   await p.tap('[value="paper"]')
   await p.tap('[value="19"]')
   await p.tap('#close')
-  for(let i=1;i<=lastPart;i++){
-   if(i===1)await p.goto(base+'data/turn/1.html')
+  // 41.html is still a working entry point but outside the forward reading order.
+  for(const i of [41,...readingOrder]){
+   if(i===1||i===41)await p.goto(base+'data/turn/'+i+'.html')
    else await p.locator('.turn').first().locator('a').last().tap()
    await p.waitForSelector('body[data-story="'+i+'"]')
    // The HTML header can arrive before the archival passages on a slow connection.
@@ -73,20 +81,21 @@ async function run(browser,width){
     })),p.url()+' chart values overflow')
    }
    if(i>=16){
-    const issue=Math.ceil(i/5)
-    assert.equal(await p.locator('#series a[href$=".html"]').count(),5)
+    const issue=issueFor(i)
+    assert.deepEqual(await p.locator('#series a[href$=".html"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),idsFor(issue).map(id=>id+'.html'))
+    if(i===41)assert.equal(await p.getAttribute('.next','href'),'42.html')
     assert.equal(await p.locator('#contents a[href="archive.html#voices'+issue+'"]').count(),1)
     assert.equal(await p.locator('#contents a[href="archive.html#set'+issue+'"]').count(),1)
     if(issue>=5){
-     const chapter=issue===9?[41,47,52,57,58][i-41]:issue===8?[37,38,38,39,39][i-36]:issue===7?36:[31,32,34,34,34,35,35,32,36,36][i-21]
+     const chapter=chapterFor(i)
      const volume=issue>=8?volumeFor(chapter):4
      assert.equal(await p.locator('header a[href$="volume-'+volume+'.html#chapter/'+chapter+'"]').count(),1)
-     assert.equal(await p.locator('#series h2').textContent(),['工厂、围城与斯大林格勒','从库尔斯克到明斯克','红军越过国境','胜利以后的生活','胜利者的下一代'][issue-5])
+     assert.equal(await p.locator('#series h2').textContent(),titles[issue-5])
     }
     if(issue>=6){
      assert.ok(await p.locator('article section[id^="s"]:not(#series)').count()>=14)
-     assert.ok(await p.locator('#bibliography li').count()>=(issue===9?30:35))
-     const phrase=['布拉托夫','布克林','安德里延科','卡什普尔','科斯坚科','布加勒斯特','奥得河','普鲁什库夫','涅韦任','柏林','利莫娃','布娃娃','索罗卡','聂鲁达街','梅赛德斯','米罗诺夫','赫鲁晓夫','萨莫特洛尔','戈尔巴乔夫','联盟'][i-26]
+     assert.ok(await p.locator('#bibliography li').count()>=(surveys.includes(i)?30:35))
+     const phrase=ninth.includes(i)?['米罗诺夫','季霍米罗娃','马尔基什','沃尔库塔','斯大林'][i-901]:['布拉托夫','布克林','安德里延科','卡什普尔','科斯坚科','布加勒斯特','奥得河','普鲁什库夫','涅韦任','柏林','利莫娃','布娃娃','索罗卡','聂鲁达街','梅赛德斯','米罗诺夫','赫鲁晓夫','萨莫特洛尔','戈尔巴乔夫','联盟'][i-26]
      assert.ok((await p.locator('article').textContent()).includes(phrase),'第'+i+'篇缺正文 '+phrase)
      if(issue===8){
       const expected=['利莫娃','西蒙诺夫','布拉诺娃','布拉迪斯拉发','鲁斯基赫']
@@ -117,7 +126,7 @@ async function run(browser,width){
   assert.ok(await p.locator('.closingGuide a[href="data/turn/45.html"]').count())
   await p.waitForSelector('.reading h1')
   await check()
-  const postwar=[[39,[39,40]],[37,[36,37]],[38,[37,38]],[40,[41]],[41,[40,41]],[42,[41,42]],[43,[42]],
+  const postwar=[[39,[39,40]],[37,[36,37]],[38,[37,38]],[40,[901,902,41]],[41,[40,903,41]],[42,[904,905,41,42]],[43,[901,905,42]],
    ...Array.from({length:7},(_,i)=>[44+i,[42]]),...Array.from({length:5},(_,i)=>[51+i,[43]]),[56,[43,44]],[57,[43,44]],[58,[44,45]]]
   for(const [chapter,parts] of postwar){
    await p.goto(base+'volume-'+volumeFor(chapter)+'.html#chapter/'+chapter)
@@ -196,11 +205,13 @@ async function run(browser,width){
   await p.goto(base+'index.html')
   await p.waitForSelector('.turnHome')
   assert.equal(await p.locator('.turnHome').count(),9)
-  assert.equal(await p.locator('.turnHome h2').first().textContent(),'胜利者的下一代')
+  assert.equal(await p.locator('.turnHome h2').first().textContent(),titles[4])
+  for(const n of [10,11,12,13])assert.ok(await p.locator('.turnLater a[href="data/turn/guide'+n+'.html"]').count())
   const coverGuide=p.locator('.heroText a[href="data/turn/guide9.html"]')
   assert.ok(await coverGuide.isVisible())
   assert.ok(await coverGuide.evaluate(a=>a.getBoundingClientRect().bottom<=innerHeight),'第九辑入口在首屏以下')
   await p.locator('.turnHome summary').first().tap()
+  for(const i of idsFor(9))assert.ok(await p.locator('.turnHome').first().locator('details a[href="data/turn/'+i+'.html"]').isVisible())
   await check()
   if(!process.argv[2])await p.locator('.turnHome').first().screenshot({path:'tmp/feature-'+width+'.png'})
   await p.goto(base+'volume-4.html')
@@ -304,12 +315,13 @@ async function run(browser,width){
    await p.waitForSelector('#results a[href="data/turn/40.html"]')
    assert.equal(await p.locator('#results a[href^="data/turn/"]').count(),5)
   }
-  for(const label of ['第九辑','第9辑','胜利者的下一代']){
+  for(const [label,issue] of [['第九辑',9],['第9辑',9],[titles[4],9],['第十辑',10],['第11辑',11],['第十二辑',12],['第十三辑',13]]){
    await p.fill('#panel input',label)
-   await p.waitForSelector('#results a[href="data/turn/45.html"]')
-   assert.equal(await p.locator('#results a[href^="data/turn/"]').count(),5)
+   await p.waitForSelector('#results a[href="'+issueLinks(issue)[0]+'"]')
+   const hits=await p.locator('#results a[href^="data/turn/"]').evaluateAll(as=>as.map(a=>a.getAttribute('href')))
+   assert.deepEqual(hits.sort(),issueLinks(issue).sort())
   }
-  for(const [part,query] of [[41,'第41篇 米罗诺夫'],[42,'解冻 赫鲁晓夫'],[43,'石油 萨莫特洛尔'],[44,'公开性 戈尔巴乔夫'],[45,'第四十五篇 苏联解体'],[36,'复员 利莫娃'],[37,'第37篇 斯大林格勒'],[38,'饥荒 扎基娅'],[39,'布拉格 莱萨克'],[40,'第四十篇 柏林空运']]){
+  for(const [part,query] of [[901,'第41篇 农庄'],[902,'第四十二篇 鸭绿江'],[41,'米罗诺夫'],[42,'解冻 赫鲁晓夫'],[43,'石油 萨莫特洛尔'],[44,'公开性 戈尔巴乔夫'],[45,'第十三辑 苏联解体'],[905,'第四十五篇'],[36,'复员 利莫娃'],[37,'第37篇 斯大林格勒'],[38,'饥荒 扎基娅'],[39,'布拉格 莱萨克'],[40,'第四十篇 柏林空运']]){
    await p.fill('#panel input',query)
    await p.waitForSelector('#results a[href="data/turn/'+part+'.html"]')
   }
@@ -369,13 +381,21 @@ async function run(browser,width){
   const shelf=p.locator('.turnShelf')
   const eighth=shelf.locator('#turnPreview')
   await eighth.waitFor()
-  assert.equal(await eighth.locator('h3').textContent(),'胜利以后的生活')
-  assert.equal(await shelf.locator('option').count(),9)
+  assert.equal(await eighth.locator('h3').textContent(),titles[4])
+  assert.equal(await shelf.locator('option').count(),13)
+  const selectIssue=async n=>{
+   const select=shelf.locator('select')
+   if(await select.isVisible())await select.selectOption(String(n))
+   else await shelf.locator('[data-turn-issue="'+n+'"]').tap()
+   await p.waitForSelector('.turnShelf[data-issue="'+n+'"]')
+  }
+  await selectIssue(8)
+  assert.equal(await eighth.locator('h3').textContent(),titles[3])
   await shelf.scrollIntoViewIfNeeded()
   await p.waitForSelector('.turnShelf .turnCover img:not([data-book-card])')
   await eighth.locator('.turnCover img').evaluate(m=>m.decode())
   const guide=eighth.locator('a[href="data/turn/guide8.html"]')
-  assert.ok(await guide.isVisible(),'第五卷未直接展示第八辑导读')
+  assert.ok(await guide.isVisible(),'第五卷换辑后未展示第八辑导读')
   for(let i=36;i<=40;i++)assert.ok(await eighth.locator('nav a[href="data/turn/'+i+'.html"]').isVisible())
   await check()
   await guide.tap()
@@ -423,17 +443,16 @@ async function run(browser,width){
   await check()
   for(const vol of [6,7]){
    await p.goto(base+'volume-'+vol+'.html')
-   await p.waitForSelector('.turnShelf[data-issue="9"]')
+   await p.waitForSelector('.turnShelf[data-issue="'+(vol+4)+'"]')
    const menu=shelf.locator('.turnMenu')
    const select=shelf.locator('select')
-   assert.equal(await menu.locator('button').count(),9)
-   assert.equal(await select.locator('option').count(),9)
+   assert.equal(await menu.locator('button').count(),13)
+   assert.equal(await select.locator('option').count(),13)
    assert.equal(await select.isVisible(),width<=1110)
    assert.equal(await menu.isVisible(),width>1110)
    await shelf.scrollIntoViewIfNeeded()
-   for(const n of [8,7,6,5,4,3,2,1,9]){
-    if(await select.isVisible())await select.selectOption(String(n))
-    else await menu.locator('[data-turn-issue="'+n+'"]').tap()
+   for(const n of [13,12,11,10,8,7,6,5,4,3,2,1,9]){
+    await selectIssue(n)
     assert.equal(await shelf.getAttribute('data-issue'),String(n))
     assert.equal(await menu.locator('[aria-pressed=true]').getAttribute('data-turn-issue'),String(n))
     assert.equal(await select.inputValue(),String(n))
@@ -442,33 +461,48 @@ async function run(browser,width){
     await cover.scrollIntoViewIfNeeded()
     await cover.locator('img:not([data-book-card])').evaluate(img=>img.decode())
     assert.deepEqual(await shelf.locator('nav a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),
-     Array.from({length:5},(_,i)=>'data/turn/'+(5*n-4+i)+'.html'))
+     issueLinks(n))
+    if(n>=9){
+     assert.equal(await shelf.locator('h3').textContent(),titles[n-5])
+     assert.ok(await shelf.locator('a[href="data/turn/guide'+n+'.html"]').first().isVisible())
+     assert.equal(await shelf.locator('nav i').count(),vol===6?+(n===10):+(n>=11))
+    }
     assert.ok(await shelf.locator('nav a').evaluateAll(as=>as.every(a=>a.offsetHeight>=44)))
     await check()
    }
-   assert.equal(await shelf.locator('h3').textContent(),'胜利者的下一代')
-   assert.equal(await shelf.locator('nav i').count(),vol===6?1:3)
    assert.ok(await shelf.locator('a[href="data/turn/archive.html#voices9"]').isVisible())
    assert.ok(await shelf.locator('a[href="data/turn/archive.html#set9"]').isVisible())
   }
   await shelf.locator('a[href="data/turn/guide9.html"]').tap()
   await p.waitForSelector('#book li:visible')
-  assert.equal(await p.locator('main h1').textContent(),'胜利者的下一代')
-  assert.deepEqual(await p.locator('#book li a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),ninth.map(i=>i+'.html'))
-  await p.locator('.hero img').evaluate(m=>m.decode())
-  for(const id of ['border','voice','home']){
-   await p.tap('nav [href="#'+id+'"]')
-   await p.waitForSelector('#'+id+':visible')
-   assert.equal(await p.locator('main li:visible').count(),5)
+  for(const n of [9,10,11,12,13,0]){
+   if(n!==9)await p.goto(base+'data/turn/'+(n?'guide'+n:'overview')+'.html')
+   await p.waitForSelector('#book li:visible')
+   const books=n===0?surveys:n===9?ninth:idsFor(n)
+   assert.equal(await p.locator('main h1').textContent(),n?titles[n-5]:'胜利者的下一代')
+   assert.deepEqual(await p.locator('#book li a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),books.map(i=>i+'.html'))
+   assert.equal(await p.getAttribute('.postwar [aria-current=page]','href'),n?'guide'+n+'.html':'overview.html')
+   assert.equal(await p.locator('.postwar a').count(),6)
+   if(n===9)assert.deepEqual(await p.locator('#book li i').allTextContents(),['41','42','43','44','45'])
+   else assert.ok(await p.locator('#book li small').evaluateAll(items=>items.every(item=>item.textContent.includes('辑通读篇'))))
+   await p.locator('.hero img').evaluate(m=>m.decode())
+   for(const id of ['border','voice','home']){
+    await p.tap('nav [href="#'+id+'"]')
+    await p.waitForSelector('#'+id+':visible')
+    const count=await p.locator('main li:visible').count()
+    if(n===0||n===9)assert.equal(count,5)
+    else assert.equal(count,3)
+    await check()
+   }
+   if(n===0)continue
+   await p.tap('.research a[href="archive.html#voices'+n+'"]')
+   await p.waitForFunction(x=>document.querySelector('select')?.value==='voices'+x,n)
+   for(const i of idsFor(n))assert.equal(await p.locator('[data-part="'+i+'"]:visible strong:visible').count(),4)
+   await p.selectOption('select','set'+n)
+   for(const i of idsFor(n))assert.ok(await p.locator('[data-part="'+i+'"]:visible').count()>=30)
    await check()
   }
-  await p.tap('.research a[href="archive.html#voices9"]')
-  await p.waitForFunction(()=>document.querySelector('select')?.value==='voices9')
-  for(const i of ninth)assert.equal(await p.locator('[data-part="'+i+'"]:visible strong:visible').count(),4)
-  await p.selectOption('select','set9')
-  for(const i of ninth)assert.ok(await p.locator('[data-part="'+i+'"]:visible').count()>=30)
-  await check()
-  console.log(width,'九辑四十五篇顺读、跳节、引注、调色、字号、续读、卷首页、换辑、导读、史料、七卷搜索和战后各章接读通过')
+  console.log(width,'十三辑四十五篇与五篇通读的顺读、跳节、引注、调色、字号、续读、卷首页、换辑、导读、史料、七卷搜索和战后各章接读通过')
  }finally{await p.context().close()}
 }
 ;(async()=>{

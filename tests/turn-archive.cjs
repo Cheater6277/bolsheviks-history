@@ -1,7 +1,8 @@
 // Shared finding aid. Keep each note associated with the interpretation that cites it.
-module.exports=(generate,stories,css,h,{sets,periods,issue,voices})=>{
+module.exports=(generate,stories,css,h,{sets,periods,issue,voices,group,partLabel,firstIn})=>{
  // A deliberately selective guide. The label identifies whose words survived and how.
  const witnesses={
+  ...require('./late-witness.cjs'),
   '6.1':'农民投书 · 托普基村三人联名要求另办农庄',
   '6.8':'家书摘抄 · 妻子写给丈夫的信',
   '6.15':'申诉摘要 · 库贝申讲述房屋被毁的经过',
@@ -154,12 +155,14 @@ module.exports=(generate,stories,css,h,{sets,periods,issue,voices})=>{
  if(missing.length)throw Error('证言索引找不到对应注号 '+missing.join('、'))
  const range=periods[0].split('—')[0]+'—'+periods.at(-1).split('—')[1]
  const heading=issue(sets.length-1).slice(1)+'史料索引'
- const links=sets.map((name,i)=>'<a href="'+(5*i+1)+'.html#series" title="'+h(name)+'" data-issue="'+(i+1)+'">'+issue(i)+'</a>').join('')
+ const links=sets.map((name,i)=>'<a href="'+firstIn[i]+'.html#series" title="'+h(name)+'" aria-label="'+issue(i)+' · '+h(name)+'" data-short="'+issue(i).slice(1)+'" data-issue="'+(i+1)+'">'+issue(i)+'</a>').join('')
  const series=sets.map((name,i)=>'<option value="set'+(i+1)+'">'+issue(i)+' · '+h(name)+'</option>').join('')
  const readings=voices.map((name,i)=>name?'<option value="voices'+(i===1?'':i+1)+'">'+issue(i)+'选读 · '+h(name)+'</option>':'').reverse().join('')
- const options=stories.map(b=>'<option value="'+b.i+'">'+b.i+'　'+h(b.title)+'</option>').join('')
+ const refTitle=i=>(i>40?issue(group(i))+' · ':'')+partLabel(i)
+ const bookPart=Object.fromEntries(stories.map(b=>[b.i,group(b.i)+1]))
+ const options=stories.map(b=>'<option value="'+b.i+'">'+refTitle(b.i)+'　'+h(b.title)+'</option>').join('')
  const cards=list.map(r=>'<li data-books="'+r.rows.map(n=>n.book).join(' ')+'" data-site="'+r.source+'"><small>'+r.source+'　'+h(r.url.match(/ISTMAT-\d+/)?.[0]||r.url.match(/istmat\.org\/node\/(\d+)/)?.[1]||'')+'</small><h2><a target="_blank" rel="noopener" href="'+h(r.url)+'">'+h(r.rows[0].label)+' ↗</a></h2>'+
- r.rows.map(n=>'<div data-part="'+n.book+'" data-label="'+h(n.label)+'">'+(n.witness?'<strong>'+h(n.witness)+'</strong>':'')+'<p>'+h(n.why)+'</p>'+n.places.map(([k,t])=>'<a href="'+n.book+'.html#'+(k?'s'+k:'start')+'">第'+n.book+'篇 · '+h(t)+' →</a>').join('')+'</div>').join('')+'</li>').join('\n')
+ r.rows.map(n=>'<div data-part="'+n.book+'" data-label="'+h(n.label)+'">'+(n.witness?'<strong>'+h(n.witness)+'</strong>':'')+'<p>'+h(n.why)+'</p>'+n.places.map(([k,t])=>'<a href="'+n.book+'.html#'+(k?'s'+k:'start')+'">'+refTitle(n.book)+' · '+h(t)+' →</a>').join('')+'</div>').join('')+'</li>').join('\n')
  generate('data/turn/archive.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${heading} · 布尔什维克</title>
@@ -175,15 +178,21 @@ h2{margin:.24em 0;font-size:22px;text-wrap:balance}
 li strong{display:block;color:var(--red);font:600 16px/1.6 var(--sans);margin-top:12px}
 li p{color:var(--dim);margin:4px 0}
 li div a{display:inline-block;font-size:15px;padding:10px 16px 4px 0}
-header div{justify-content:space-between;gap:clamp(5px,1.5vw,25px);height:auto;min-height:60px}
+header div{justify-content:space-between;gap:clamp(6px,.85vw,16px);height:auto;min-height:60px}
 header a{min-width:44px;min-height:44px;display:grid;place-items:center;padding-block:10px;white-space:nowrap}
 header a[aria-current]{box-shadow:inset 0 -2px currentColor;font-weight:700}
 header .logo{display:flex;align-items:center;margin-right:auto;gap:6px}
-@media(max-width:790px){
+@media(max-width:1190px){
  header div{display:grid;grid-template-columns:repeat(${sets.length+1},minmax(0,1fr));min-height:48px;gap:0;padding-inline:2vw}
  header a:not(.logo){font-size:14px;min-width:0;line-height:20px;padding-block:12px}
  .logo span{display:none}
  header .logo{margin:0;font-size:22px;line-height:44px;padding-block:0;justify-content:center}
+}
+@media(max-width:940px){
+ :root{scroll-padding-top:101px}
+ header div{grid-template-columns:repeat(7,minmax(0,1fr));padding-inline:1vw}
+ header a:nth-child(n+8){border-top:1px solid var(--rule)}
+ header a:not(.logo){padding-block:10px}
 }
 @media(max-width:670px){
  main{padding-block:25px}
@@ -195,17 +204,15 @@ header .logo{display:flex;align-items:center;margin-right:auto;gap:6px}
  input[type=checkbox]{width:18px;height:18px}
  li div a{display:block;min-height:44px;padding:10px 0}
 }
-@media(max-width:479px){
- :root{scroll-padding-top:101px}
- header div{grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:3vw}
- header a:nth-child(n+6){border-top:1px solid var(--rule)}
- header a:not(.logo){padding-block:10px}
+@media(max-width:470px){
+ header a:not(.logo){display:flex;align-items:center;justify-content:center;font-size:0}
+ header a[data-short]::after{content:attr(data-short);font-size:clamp(12px,3.8vw,14px)}
 }
 </style></head><body id="top">
 <header><div><a class="logo" href="../../index.html" aria-label="布尔什维克首页"><b>★</b><span> 布尔什维克</span></a>${links}</div></header>
 <main><small id="period">${range}　 /　 档案长篇</small><h1>${heading}</h1>
 <p>按链接合并为 ${list.length} 条，其中 ${local.length} 条来自苏俄历史原始文献库。点击题名查阅外站材料，点击节名回到用过这份材料的正文。书目信息可离线查看。</p>
-<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份或档号" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">九辑四十五篇</option>${series}${readings}${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
+<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份或档号" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">${issue(sets.length-1).slice(1)} · 全部文章</option>${series}${readings}${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
 <p id="voicesNote" hidden>选读收录当时的发言、书信、日记、机关转述与事后回忆。各条注明记录形式，机关转述的措辞可能与当事人的原话有出入。点击节名可读中文叙述，点击题名可核对来源。</p><output aria-live="polite"></output><ol>${cards}</ol></main>
 <script>
 const form=document.querySelector('form')
@@ -226,15 +233,16 @@ const fromHash=()=>{
  scope.value=Array.from(scope.options).some(o=>o.value===value)?value:''
  filter()
 }
+const partsForBook=${JSON.stringify(bookPart)}
 const chosen=(value,no,personal)=>{
- const part=Math.ceil(Number(no)/5)
+ const part=partsForBook[no]
  if(value.startsWith('voices'))return personal&&part===Number(value.slice(6)||2)
  return !value||value==='set'+part||value===no
 }
 function filter(){
  const [q,book,source]=form.elements
  const issue=Number(book.value.replace(/^voices$/, 'voices2').replace(/^(?:set|voices)/,''))
- const part=book.value===String(issue)?Math.ceil(issue/5):issue
+ const part=book.value===String(issue)?partsForBook[issue]:issue
  const label=scope.querySelector('option[value="set'+part+'"]')
  const dates=${JSON.stringify(periods)}
  for(const link of document.querySelectorAll('header [data-issue]')){
@@ -275,7 +283,7 @@ form.addEventListener('change',event=>{
  if(event.target.type==='search')return
  filter()
  if(event.target!==scope)return
- if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+(scope.value?'#'+scope.value:''))
+ if(/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+(scope.value?'#'+scope.value:''))
 })
 window.addEventListener('hashchange',fromHash)
 fromHash()

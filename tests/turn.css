@@ -28,6 +28,7 @@ h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20
 figure img{display:block;width:100%}
 body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
 .hero img{height:clamp(245px,26vw,360px);object-fit:cover;filter:grayscale(100%);border-radius:1px}
+body:is([data-story="902"],[data-story="903"],[data-story="42"],[data-story="43"],[data-story="44"]) .hero img{height:auto;max-height:clamp(300px,65vw,420px);object-fit:contain;background:var(--panel)}
 figcaption{margin-top:10px;font-size:13px}
 .layout{display:grid;grid-template-columns:240px minmax(0,695px);gap:clamp(30px,5vw,85px);padding:36px 0 84px;align-items:start}
 aside{position:sticky;top:83px;max-height:calc(100vh - 108px);overflow:auto;font-size:14px}

@@ -23,7 +23,7 @@ function closingGuide(c){
  <details><summary>从哪一节读起</summary>
  <div>${join(paths,([i,name])=>`<button data-hop="[data-endpart='${i}']"><span>${pad(i)}</span>${name}${icon('down',15)}</button>`)}</div>
  </details>
- <p>本章回读九辑中的档案与口述。要先了解联盟解体的经过，可从<a class="inlineLink" href="data/turn/45.html">第 45 篇《联盟的最后一年》 ${icon('next',14)}</a>读起。</p></aside>
+ <p>本章回读十三辑中的档案与口述。要先了解联盟解体的经过，可从<a class="inlineLink" href="data/turn/45.html">第十三辑通读篇《联盟的最后一年》 ${icon('next',14)}</a>读起。</p></aside>
  <details class="closingShelf"><summary>${icon('book',19)} 读原著 <span>版本与章节定位</span>${icon('down',16)}</summary>
  <p>节末的摘译与导读可以离线阅读。以下链接打开原著，部分站点可能要求验证或登录。若电子本未自动跳页，可按所列纸本页码查找。</p>
  ${join(books,([name,desc,links])=>`<section><strong>${name}</strong><p>${desc}</p>${closingLinks(links)}</section>`)}

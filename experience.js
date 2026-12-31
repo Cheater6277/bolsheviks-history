@@ -394,6 +394,11 @@ function portraitHits(q){
 }
 // 只在主站载入少量人名和别称，正文与史料仍在各篇内。
 const turnKeywords={
+ 901:'战后农村 农业 集体农庄 庄员 农业税 劳动日 护照制度 合庄 合并农庄 斯大林 赫鲁晓夫 米罗诺夫 挽具 维克托罗娃 维里亚季诺 切尔诺科夫 卡拉什尼科娃 织工 纺织工人 集体合同 工会 苏维埃选举',
+ 902:'苏联原子弹 原子能 核武器 核工业 核污染 辐射 放射性 车里雅宾斯克 库尔恰托夫 季霍米罗娃 尼加马季扬诺夫 佩佩利亚耶夫 扎伊采夫 朝鲜战争 抗美援朝 志愿军 空军 朝鲜半岛 鸭绿江 米格',
+ 903:'斯大林晚年 犹太人 反犹主义 反犹太主义 马尔基什 米霍埃尔斯 犹太反法西斯委员会 列宁格勒案件 列宁格勒案 巴尔金 拉波波尔特 白大褂案件 医生案件 医生案 被捕 平反',
+ 904:'古拉格 劳改营 劳动改造 政治犯 特别营 苦役 母婴营 大赦令 诺里尔斯克起义 沃尔库塔起义 河流营 矿工 罢工 囚犯 米利恰科夫 连格尼克 马尔科娃 格里恰克 道格 贝利亚 黑格尔',
+ 905:'斯大林之死 斯大林逝世 斯大林去世 斯大林死讯 继承 赫鲁晓夫上台 第一书记 马林科夫 贝利亚 米尔斯基 斯塔罗斯京娜 米德采夫 阿基莫夫',
  21:'工业东迁 军工厂 乌拉尔 赖莎 奥格涅托娃 工人 后方',
  22:'列宁格勒围城 里亚宾金 饥饿 拉多加湖冰路',
  23:'哈尔科夫会战 伊久姆 刻赤 克里米亚 米列罗沃 蓝色方案 伊万诺夫 第二二七号命令',
@@ -433,11 +438,11 @@ function searchOutside(){
  const social=streetBook.results(searchTerm)
  const long=(Array.isArray(window.TURN_BOOK)?window.TURN_BOOK:[]).filter(b=>{
   if(!b||!Number.isInteger(b.i))return false
-  if(!crossVolumeText.has(b))crossVolumeText.set(b,[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+turnPart(b)+'辑','第'+b.i+'篇','第'+numeral[b.i]+'篇',turnKeywords[b.i],...(b.topics||[])].join(' ').toLowerCase())
+  if(!crossVolumeText.has(b))crossVolumeText.set(b,[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+turnPart(b)+'辑',turnNo(b)==null?'通读篇 胜利者的下一代':'第'+turnNo(b)+'篇 第'+numeral[turnNo(b)]+'篇',turnKeywords[b.i],...(b.topics||[])].join(' ').toLowerCase())
   const text=crossVolumeText.get(b)
   return terms.every(t=>text.includes(t))
- })
- const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
+ }).sort(turnCompare)
+ const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+' · '+turnNumber(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
  $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第九辑”“第43篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){

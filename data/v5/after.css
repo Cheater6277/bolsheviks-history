@@ -5,14 +5,14 @@
 .turnShelf header span{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
 .turnLayout,#turnPreview{display:grid;align-items:start;gap:clamp(24px,3vw,58px);grid-template-columns:minmax(232px,22%) minmax(0,1fr)}
 #turnPreview{grid-template-columns:1fr 1.05fr;min-width:0}
-.turnMenu button{display:flex;align-items:baseline;gap:12px;text-align:left;width:100%;padding:12px 9px;border-block-start:1px solid var(--stroke);color:var(--text);font-size:15px;line-height:1.55}
+.turnMenu button{display:flex;align-items:baseline;gap:12px;text-align:left;width:100%;padding:9px;min-height:44px;border-block-start:1px solid var(--stroke);color:var(--text);font-size:15px;line-height:1.55}
 .turnMenu button:last-child,.turnContents nav{border-block-end:1px solid var(--stroke)}
 .turnMenu button[aria-pressed=true]{background:#c8402d26;box-shadow:inset 3px 0 var(--red);font-weight:700;color:var(--paper)}
 .turnMenu small,.turnContents nav small{font:italic 20px/1.2 var(--roman);color:var(--turn-accent);flex:none}
 .turnIntro{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
 .turnIntro .turnCover{display:block}
 .turnIntro .turnCover img{aspect-ratio:2.25}
-.turnShelf[data-issue="9"] .turnCover img{object-position:center 79%}
+.turnShelf[data-issue="12"] .turnCover img{object-position:center 79%}
 .turnIntro h3{font-size:clamp(23px,2vw,34px);text-wrap:balance;line-height:1.45}
 .turnIntro small{color:var(--turn-accent);font-weight:600}
 .turnIntro p{font:16px/1.85 var(--song);color:var(--text);text-wrap:pretty}
