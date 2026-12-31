@@ -1,4 +1,4 @@
-// Reproduced without retouching. Each file page records its public-domain claim or Creative Commons licence.
+// Reproduced without retouching. See source pages for attribution and reuse terms.
 module.exports=[
   {
     "id": "t23a",
@@ -121,5 +121,95 @@ module.exports=[
     "note": "白俄罗斯第二方面军所在地区，村名未详。Б. 雅罗斯拉夫采夫摄，莫斯科市档案总局藏 / CC BY 4.0",
     "creditUrl": "https://www.mos.ru/news/item/147182073/",
     "creditLabel": "Mos.ru"
+  },
+  {
+    "id": "t31a",
+    "title": "布加勒斯特卡罗尔大道，进城的红军车队",
+    "date": "1944.08",
+    "src": "assets/turn/t31a.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:IICCR_C057_Red_Army_Bucharest.jpg",
+    "note": "Fototeca online a comunismului românesc (31.12.2026), #C057, ANIC 57/1944。馆方将照片系于八月三十日。",
+    "creditUrl": "https://fototeca.iiccmer.ro/picdetails.php?picid=31960X313X1512",
+    "creditLabel": "罗马尼亚图档"
+  },
+  {
+    "id": "t31b",
+    "title": "从布达城堡望向炸断的链桥和佩斯河岸",
+    "date": "1945",
+    "src": "assets/turn/t31b.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lánchíd_fortepan_30895.jpg",
+    "note": "布达佩斯。Fortepan 30895 / Military Museum of Southern New England，按原比例缩放。",
+    "creditUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "creditLabel": "CC BY-SA 3.0"
+  },
+  {
+    "id": "t32a",
+    "title": "华沙火车总站的废墟",
+    "date": "1945.01.17",
+    "src": "assets/turn/t32a.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Dworzec_Główny_-_ruiny_w_styczniu_1945.jpg",
+    "note": "波兰军事摄影社摄，刊于华沙《首都》周刊一九七三年第七期。维基共享资源标注为公有领域。"
+  },
+  {
+    "id": "t32b",
+    "title": "奥斯维辛，穿着成人囚衣的幸存儿童",
+    "date": "1945",
+    "src": "assets/turn/t32b.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Child_survivors_of_Auschwitz.jpeg",
+    "note": "乌克兰第一方面军沃龙佐夫等摄，白俄罗斯国家影像档案馆供图。影片分数月拍摄，画面未必摄于解放当日。",
+    "creditUrl": "https://collections.ushmm.org/search/catalog/pa14532",
+    "creditLabel": "USHMM 66935A"
+  },
+  {
+    "id": "t33a",
+    "title": "雅尔塔会议上的英美苏代表",
+    "date": "1945.02",
+    "src": "assets/turn/t33a.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:LC-USZ62-113222_(24400730620).jpg",
+    "note": "美国战时新闻局照片，编号 LC-USZ62-113222，美国海军国家博物馆发布，公有领域。"
+  },
+  {
+    "id": "t33b",
+    "title": "莫斯科十六人案开庭期间，奥库利茨基和亚休凯维奇交谈",
+    "date": "1945.06.21",
+    "src": "assets/turn/t33b.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:THE_TRIAL_OF_THE_SIXTEEN,_JUNE_1945.jpg",
+    "note": "苏联摄影记者格·彼得鲁索夫摄。英国帝国战争博物馆藏，HU 106380。"
+  },
+  {
+    "id": "t34a",
+    "title": "柏林城外的苏军炮兵阵地",
+    "date": "1945.04",
+    "src": "assets/turn/t34a.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-E0406-0022-012,_Sowjetische_Artillerie_vor_Berlin.jpg",
+    "note": "档案原注未注明阵地坐标和部队番号。Bundesarchiv, Bild 183-E0406-0022-012 / CC-BY-SA 3.0",
+    "creditUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "creditLabel": "德国版许可"
+  },
+  {
+    "id": "t34b",
+    "title": "柏林战役结束一个月后的国会大厦",
+    "date": "1945.06.03",
+    "src": "assets/turn/t34b.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Ruins_of_the_Reichstag_in_Berlin,_3_June_1945._BU8573.jpg",
+    "note": "英军第五电影摄影队休伊特中士摄。英国帝国战争博物馆藏，BU 8573。"
+  },
+  {
+    "id": "t35a",
+    "title": "柏林米特区，居民在街头消火栓旁洗衣",
+    "date": "1945.07.03",
+    "src": "assets/turn/t35a.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:German_women_doing_their_washing_at_a_water_hydrant_in_the_Französische_Straße,_near_the_wreck_of_a_German_Leichter_Panzerspähwagen,_Berlin-Mitte,_July_3,_1945.jpg",
+    "note": "法兰西街，身后是德军装甲侦察车残骸。英军第五电影摄影队威尔克斯中士摄。英国帝国战争博物馆藏，BU 8609。"
+  },
+  {
+    "id": "t35b",
+    "title": "波茨坦会议期间，艾德礼、杜鲁门与斯大林在采茨林霍夫宫花园合影",
+    "date": "1945.08.01",
+    "src": "assets/turn/t35b.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Potsdam_Conference_group_portrait,_July_1945.jpg",
+    "note": "后排从左至右为莱希、贝文、伯恩斯、莫洛托夫。杜鲁门总统文献收藏，日期据馆方目录。",
+    "creditUrl": "https://www.trumanlibrary.gov/photograph-records/63-1453-25",
+    "creditLabel": "杜鲁门图书馆"
   }
 ]

@@ -4,9 +4,23 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
-## 档案长篇《新经济政策的终局》
+## 档案长篇第七辑《红军越过国境》
 
-五篇共 58 节，接续第二卷第 14 章，读完可进第三卷第 19 章。主线第 14—18 章同时保留简读入口。
+从[第四卷第 36 章](volume-4.html#chapter/36)可进入以下五篇。正文约 10.60 万汉字，附 77 组俄汉对读。
+
+31. [多瑙河上的盟军与占领军](https://cheater6277.github.io/bolsheviks-history/data/turn/31.html)
+32. [从维斯瓦河到奥得河，红军为什么停下](https://cheater6277.github.io/bolsheviks-history/data/turn/32.html)
+33. [雅尔塔，谁能代表波兰](https://cheater6277.github.io/bolsheviks-history/data/turn/33.html)
+34. [柏林战役，谁能让战斗停下来](https://cheater6277.github.io/bolsheviks-history/data/turn/34.html)
+35. [柏林的居民，谁来保护](https://cheater6277.github.io/bolsheviks-history/data/turn/35.html)
+
+[十五份证言选读](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#voices7)　[本辑史料索引](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#set7)
+
+[第一辑 · 新经济政策的终局](https://cheater6277.github.io/bolsheviks-history/data/turn/1.html)　[第二辑 · 集体化、饥荒与新工人阶级](https://cheater6277.github.io/bolsheviks-history/data/turn/6.html)　[第三辑 · 工业化、战争威胁与大清洗](https://cheater6277.github.io/bolsheviks-history/data/turn/11.html)　[第四辑 · 从边境到莫斯科](https://cheater6277.github.io/bolsheviks-history/data/turn/16.html)　[第五辑 · 工厂、围城与斯大林格勒](https://cheater6277.github.io/bolsheviks-history/data/turn/21.html)　[第六辑 · 从库尔斯克到明斯克](https://cheater6277.github.io/bolsheviks-history/data/turn/26.html)
+
+### 第一辑《新经济政策的终局》
+
+五篇共 58 节，接续第二卷第 14 章，读完可进第二辑。主线第 14—18 章同时保留简读入口。
 
 1. [1927 年的战争恐慌与社会主义建设的时间压力](https://cheater6277.github.io/bolsheviks-history/data/turn/1.html)　中央讨论反对派纲领时为什么要给发言限时？工人何以请缨赴华？
 2. [粮食危机与新经济政策的政治边界](https://cheater6277.github.io/bolsheviks-history/data/turn/2.html)　农村合作社陈列的一双低价靴子，为什么上了政治局的议程？
@@ -14,7 +28,7 @@
 4. [布哈林的失败与工业化道路的选择](https://cheater6277.github.io/bolsheviks-history/data/turn/4.html)　中央全会的积累争论，在莫斯科一家电站里有了另一种答案。
 5. [村庄里的阶级斗争，1929—1930](https://cheater6277.github.io/bolsheviks-history/data/turn/5.html)　从摊派和没收清册追到北方安置点，再回到退庄者的土地。
 
-[检索全辑史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)可从题名、机构、馆藏编号反查引用章节。外站全文需要联网，部分档案只有文字转录。参见[编写说明和后续研究](notes/turn/README.md)。
+[检索七辑史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)可从题名、机构、馆藏编号反查引用章节。外站全文需要联网，部分档案只有文字转录。参见[编写说明和后续研究](notes/turn/README.md)。
 
 ## 第七卷《鼎盛与停滞》
 
@@ -168,14 +182,14 @@
 
 在 Chrome 或 Edge 中直接打开 `index.html`、`volume-2.html`、`volume-3.html`、`volume-4.html`、`volume-5.html`、`volume-6.html` 或 `volume-7.html`。无需启动服务器、安装软件或注册。若拿到的是压缩包，请先完整解压，保留各级目录。正文、俄文节选、自译、照片和字体均为本地资源。查看原始档案网页需要联网。
 
-第一卷从一战开始，加入理解列宁战前组织实践所需的序曲。军事叙事以 1922 年秋远东战事收束，尾声至 12 月成立苏联。第二卷由 1922 年 12 月 30 日接续，止于 1928 年 10 月 1 日第一个五年计划起算。正式批准日期是次年 5 月 28 日。第三卷从计划起算写到 1939 年 9 月 1 日德国入侵波兰。第四卷从这一天回看八月的谈判，写到莫斯科的 1945 年 5 月 9 日胜利日。这里以欧洲战场为界。中国抗战在本卷开篇前已经开始，收卷时亚洲战事还在继续。第五卷以 1945—1954 年为主，第六卷写到 1964 年 10 月，第七卷止于 1982 年 11 月，终章追到后苏联与当代劳动。
+第一卷从一战开始，加入理解列宁战前组织实践所需的序曲。军事叙事以 1922 年秋远东战事收束，尾声至 12 月成立苏联。第二卷由 1922 年 12 月 30 日接续，止于 1928 年 10 月 1 日第一个五年计划起算。正式批准日期是次年 5 月 28 日。第三卷从计划起算写到 1939 年 9 月 1 日德国入侵波兰。第四卷主线短章从这一天回看八月的谈判，写到莫斯科的 1945 年 5 月 9 日胜利日。这里以欧洲战场为界。中国抗战在本卷开篇前已经开始，收卷时亚洲战事还在继续。第五卷以 1945—1954 年为主，第六卷写到 1964 年 10 月，第七卷止于 1982 年 11 月，终章追到后苏联与当代劳动。
 
 ## 第四卷的读法
 
 1. 从[苏德互不侵犯条约](volume-4.html#chapter/27)进入英法苏谈判，对读[两次划分势力范围的文本](volume-4.html#archive/compare/v3-protocol/v4-frontier)。再到[苏联西部边界的重划](volume-4.html#chapter/28)，换到被划线这一边。
 2. 在[巴巴罗萨行动](volume-4.html#chapter/29)依次读 1941 年 6 月的预警、戒备与反击指令，再看[莫斯科保卫战](volume-4.html#chapter/30)和[斯大林格勒与库尔斯克](volume-4.html#chapter/34)。哪些坏消息能改变命令？
 3. [战时工业东迁](volume-4.html#chapter/31)可以切换全国钢产量、后方占比、工业用工和女性比例。[列宁格勒围城](volume-4.html#chapter/32)把列宁格勒的面包卡同日记放在一起。再读[基辅的布告与幸存者证词](volume-4.html#archive/compare/v4-babyn/v4-witness)。外部原件涉及反犹迫害和屠杀，阅读前请留意提示。
-4. 从[战争中的民众动员与自主行动](volume-4.html#essay/v4-agency)接续第三卷的工厂大会。再从[俄国爱国主义与苏联各民族](volume-4.html#essay/v4-national)回到[第三十五章](volume-4.html#chapter/35)，读俄罗斯民族叙事、各民族的抵抗与被强迁者的经历。[从明斯克到柏林](volume-4.html#chapter/36)同时保留一封家书与一张人口估算表。
+4. 从[战争中的民众动员与自主行动](volume-4.html#essay/v4-agency)接续第三卷的工厂大会。再从[俄国爱国主义与苏联各民族](volume-4.html#essay/v4-national)回到[第三十五章](volume-4.html#chapter/35)，读俄罗斯民族叙事、各民族的抵抗与被强迁者的经历。[从明斯克到柏林](volume-4.html#chapter/36)同时保留一封家书与一张人口估算表，另接第 29—35 篇档案长篇。
 5. 在第四卷[文献库](volume-4.html#archive)可从四卷 102 则摘译中任选两则。本站提供十组卷内、五组跨卷导读，包括[从工会到战时离职](volume-4.html#archive/compare/unions/v4-labour)和[从建盟时的平等到战时的强迁](volume-4.html#archive/compare/v2-equality/v4-exile)。
 
 [取材与统计说明](notes/第四卷取材说明.md)给出三组数据的分母、时点与换算方法。[文献校勘](notes/第四卷文献校勘.md)逐则列出版本和译词。[图像索引](notes/第四卷图像索引.md)记录每件影像的出处、使用条件与存疑处。
@@ -228,6 +242,7 @@
 | assets/v3/ | 新增档案图像、人物肖像及授权文本，另有 8 人沿用既有肖像 |
 | volume-4.html、volume4.js、volume4.css | 第四卷入口、合影封面、四组首页摘译与六组章内交互 |
 | data/v4/ | 10 章主线、7 篇专题、18 位人物、42 个事件、30 则俄文摘译、30 件图像、184 条参考资料 |
+| notes/turn/、data/turn/ | 七辑长篇的 Markdown 原稿及生成的独立阅读页和史料索引，详见[编写说明](notes/turn/README.md) |
 | assets/v4/ | 历史图像与 13 幅新增人物影像，另有 5 人沿用前三卷肖像 |
 | volume-5.html、volume-6.html、volume-7.html、data/v5/、data/v6/、data/v7/ | 战后三卷、全书终章、逐段引注与交互史料 |
 | experience.js、experience.css | 七卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
@@ -270,6 +285,8 @@ HTTPS 或 localhost 上，支持 Service Worker 和 Cache Storage 的浏览器�
 网页可直接打开。修改卷内题名、人物简介、日期或影像后请先执行 `npm run index` 更新索引。开发时执行 `npm test` 校验条目、图片、引用、图解与章节关系。执行 `npm ci` 后，使用 `npm run test:ui` 做本地浏览器回归测试，默认使用已安装的 Chrome，设置环境变量 `TEST_BROWSER=msedge` 可改为 Edge。浏览器测试覆盖桌面及手机宽度的常用路径、全部条目渲染、图片解码、书签、检索、返回定位和横向溢出。
 
 执行 `npm run test:campaigns` 检查战役史料、时间轴、点击区域、手机横竖屏和跨战场返回。执行 `npm run test:map` 复测滑动、双指缩放、地图筛选和章节互跳，`npm run test:accordion` 检查手风琴歌单、音频版本和播放进度。执行 `npm run test:international` 检查五人长传、中外文对读、立场选择及比较史跨册导航。执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
+
+运行 `npm run test:turn` 检验七辑档案长篇的目录、脚注、图版、卷内接读与检索。
 
 ## 发布到 GitHub Pages
 

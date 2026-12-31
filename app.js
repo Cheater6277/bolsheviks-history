@@ -106,7 +106,10 @@ const turnIssues=[
   voices:'工厂、围城与前线的证言',credit:'volume-4.html#photo/v4-factory'},
  {photo:'v4/archive/kursk',alt:'1943 年，苏军机枪组与远处的烟柱',years:'1943 — 1944',
   description:'从库尔斯克的工兵到白俄罗斯沼泽里的报务员，红军怎样一步步夺得选择战场的主动权？在列宁格勒，铁路兵冒着炮火抢通的那条路上，有人得躲进车厢长凳底下，才有希望回到自己的家。',
-  voices:'官兵、居民与归乡者的证言',credit:'volume-4.html#photo/v4-kursk'}
+  voices:'官兵、居民与归乡者的证言',credit:'volume-4.html#photo/v4-kursk'},
+ {photo:'v4/archive/berlin',alt:'1945 年 5 月，红军在柏林勃兰登堡门前集会',years:'1944 — 1945',
+  description:'坦克上的步兵记得，波兰人把鲜花投向车队。华沙人从废墟中掘出家当，过河却要先让苏联内务部队查验证件。从多瑙河到柏林，苏联怎样把击败德国的力量用在了决定邻国的未来上？',
+  voices:'解放与占领的亲历者',credit:'volume-4.html#photo/v4-berlin'}
 ]
 const turnPart=b=>Math.ceil(b.i/5)
 const turnLabel=b=>'第'+numeral[turnPart(b)]+'辑'

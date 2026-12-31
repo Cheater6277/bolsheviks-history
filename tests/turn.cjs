@@ -42,7 +42,7 @@ async function run(browser,width){
   await p.tap('[value="paper"]')
   await p.tap('[value="19"]')
   await p.tap('#close')
-  for(let i=1;i<=30;i++){
+  for(let i=1;i<=35;i++){
    if(i===1)await p.goto(base+'data/turn/1.html')
    else await p.locator('.turn').first().locator('a').last().tap()
    await p.waitForSelector('body[data-story="'+i+'"]')
@@ -70,14 +70,14 @@ async function run(browser,width){
     assert.equal(await p.locator('#contents a[href="archive.html#voices'+issue+'"]').count(),1)
     assert.equal(await p.locator('#contents a[href="archive.html#set'+issue+'"]').count(),1)
     if(issue>=5){
-     const chapter=[31,32,34,34,34,35,35,32,36,36][i-21]
+     const chapter=issue===7?36:[31,32,34,34,34,35,35,32,36,36][i-21]
      assert.equal(await p.locator('header a[href$="volume-4.html#chapter/'+chapter+'"]').count(),1)
-     assert.equal(await p.locator('#series h2').textContent(),issue===5?'工厂、围城与斯大林格勒':'从库尔斯克到明斯克')
+     assert.equal(await p.locator('#series h2').textContent(),['工厂、围城与斯大林格勒','从库尔斯克到明斯克','红军越过国境'][issue-5])
     }
-    if(issue===6){
+    if(issue>=6){
      assert.ok(await p.locator('article section[id^="s"]:not(#series)').count()>=14)
      assert.ok(await p.locator('#bibliography li').count()>=35)
-     const phrase=['布拉托夫','布克林','安德里延科','卡什普尔','科斯坚科'][i-26]
+     const phrase=['布拉托夫','布克林','安德里延科','卡什普尔','科斯坚科','布加勒斯特','奥得河','普鲁什库夫','涅韦任','柏林'][i-26]
      assert.ok((await p.locator('article').textContent()).includes(phrase),'第'+i+'篇缺正文 '+phrase)
      if(i===30)assert.equal(await p.locator('.plate figcaption a[href="https://www.mos.ru/news/item/147182073/"]').count(),1)
     }
@@ -93,7 +93,7 @@ async function run(browser,width){
   await p.waitForURL('**/volume-4.html#chapter/36')
   await p.waitForSelector('.reading h1')
   await check()
-  for(const [chapter,parts] of [[36,[29,30]],[35,[26,27]],[34,[23,24,25]],[32,[22,28]],[31,[18,20,21]]]){
+  for(const [chapter,parts] of [[36,[29,30,31,32,33,34,35]],[35,[26,27]],[34,[23,24,25]],[32,[22,28]],[31,[18,20,21]]]){
    await p.goto(base+'volume-4.html#chapter/'+chapter)
    for(const part of parts)await p.waitForSelector('.turnIn a[href="data/turn/'+part+'.html"]')
    await check()
@@ -162,7 +162,8 @@ async function run(browser,width){
   await p.waitForURL(/3\.html#s\d+p\d+/)
   await p.goto(base+'index.html')
   await p.waitForSelector('.turnHome')
-  assert.equal(await p.locator('.turnHome').count(),6)
+  assert.equal(await p.locator('.turnHome').count(),7)
+  assert.equal(await p.locator('.turnHome h2').first().textContent(),'红军越过国境')
   await p.locator('.turnHome summary').first().tap()
   await check()
   if(!process.argv[2])await p.locator('.turnHome').first().screenshot({path:'tmp/feature-'+width+'.png'})
@@ -221,7 +222,7 @@ async function run(browser,width){
   await p.waitForURL('**/22.html#s1')
   await check()
   await p.goto(base+'volume-4.html')
-  const sixth=p.locator('.turnHome').first()
+  const sixth=p.locator('.turnHome').filter({has:p.locator('a[href="data/turn/archive.html#set6"]')})
   assert.equal(await sixth.locator('h2').textContent(),'从库尔斯克到明斯克')
   await sixth.locator('summary').tap()
   for(let i=26;i<=30;i++)assert.ok(await sixth.locator('details a[href="data/turn/'+i+'.html"]').isVisible())
@@ -253,7 +254,46 @@ async function run(browser,width){
   await p.fill('#panel input','火花行动 格拉祖诺夫')
   await p.waitForSelector('#results a[href="data/turn/28.html"]')
   await check()
-  console.log(width,'六辑三十篇顺读、跳节、引注、调色、字号、续读、卷首页、史料、七卷搜索和主线第31、32、34至36章接读通过')
+  await p.fill('#panel input','第七辑')
+  await p.waitForSelector('#results a[href="data/turn/35.html"]')
+  assert.equal(await p.locator('#results a[href^="data/turn/"]').count(),5)
+  await p.fill('#panel input','雅尔塔 普鲁什库夫')
+  await p.waitForSelector('#results a[href="data/turn/33.html"]')
+  await check()
+  await p.goto(base+'volume-4.html')
+  const latest=p.locator('.turnHome').first()
+  assert.equal(await latest.locator('h2').textContent(),'红军越过国境')
+  await latest.locator('summary').tap()
+  for(let part=31;part<=35;part++)assert.ok(await latest.locator('details a[href="data/turn/'+part+'.html"]').isVisible())
+  await latest.locator('.turnCover img').evaluate(m=>m.decode())
+  await check()
+  await latest.locator('details a[href="data/turn/archive.html#voices7"]').tap()
+  await p.waitForURL('**/archive.html#voices7')
+  await p.waitForFunction(()=>document.querySelector('select')?.value==='voices7')
+  for(let part=31;part<=35;part++)assert.equal(await p.locator('[data-part="'+part+'"]:visible strong:visible').count(),3)
+  await check()
+  const testimony=p.locator('[data-part="34"]:visible a[href^="34.html#"]').first()
+  const destination=await testimony.getAttribute('href')
+  await testimony.tap()
+  await p.waitForURL('**/'+destination)
+  await p.waitForSelector('body[data-story="34"]')
+  await p.waitForFunction(()=>document.getElementById(location.hash.slice(1))?.getBoundingClientRect().top<120)
+  await p.tap('.tocLink')
+  await p.tap('#panelBody a[href="archive.html#set7"]')
+  await p.waitForURL('**/archive.html#set7')
+  await p.waitForFunction(()=>document.querySelector('select')?.value==='set7')
+  for(let part=31;part<=35;part++)assert.ok(await p.locator('[data-part="'+part+'"]:visible').count()>=35)
+  await p.check('input[type=checkbox]')
+  await p.fill('input[type=search]','69028')
+  const source=p.locator('[data-part="35"]:visible a[href^="35.html#"]').first()
+  const citedSection=await source.getAttribute('href')
+  await source.tap()
+  await p.waitForURL('**/'+citedSection)
+  await p.waitForSelector('body[data-story="35"]')
+  await p.tap('header a[href$="volume-4.html#chapter/36"]')
+  await p.waitForSelector('.turnIn a[href="data/turn/35.html"]')
+  await check()
+  console.log(width,'七辑三十五篇顺读、跳节、引注、调色、字号、续读、卷首页、史料、七卷搜索和主线第31、32、34至36章接读通过')
  }finally{await p.context().close()}
 }
 ;(async()=>{
