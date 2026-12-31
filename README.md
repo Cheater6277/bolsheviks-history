@@ -4,6 +4,18 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
+## 档案长篇第八辑《胜利以后的生活》
+
+**[从第八辑导读开始](https://cheater6277.github.io/bolsheviks-history/data/turn/guide8.html)**　·　[亲历者证言](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#voices8)　·　[第八辑史料索引](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html#set8)
+
+一位通信兵在门后等着给母亲一个惊喜，一群建筑工人住不上自己盖的楼。战争结束了，谁能决定明天的日子怎样过？本辑从复员写到柏林封锁，约 9.3 万汉字，含 80 组俄汉对读。也可以从[家计](https://cheater6277.github.io/bolsheviks-history/data/turn/guide8.html#home)、[发言](https://cheater6277.github.io/bolsheviks-history/data/turn/guide8.html#voice)和[国境](https://cheater6277.github.io/bolsheviks-history/data/turn/guide8.html#border)三条线索各选读五节。
+
+36. [复员军人回到故乡](https://cheater6277.github.io/bolsheviks-history/data/turn/36.html)
+37. [斯大林格勒的第二次建设](https://cheater6277.github.io/bolsheviks-history/data/turn/37.html)
+38. [面包和种粮，1946—1947年的饥荒](https://cheater6277.github.io/bolsheviks-history/data/turn/38.html)
+39. [谁能撤换一个部长，东欧人民民主的几条道路](https://cheater6277.github.io/bolsheviks-history/data/turn/39.html)
+40. [柏林封锁，盟国怎样成了敌手](https://cheater6277.github.io/bolsheviks-history/data/turn/40.html)
+
 ## 档案长篇第七辑《红军越过国境》
 
 从[第四卷第 36 章](volume-4.html#chapter/36)可进入以下五篇。正文约 11.74 万汉字，附 86 组俄汉对读。
@@ -30,7 +42,7 @@
 4. [布哈林的失败与工业化道路的选择](https://cheater6277.github.io/bolsheviks-history/data/turn/4.html)　中央全会的积累争论，在莫斯科一家电站里有了另一种答案。
 5. [村庄里的阶级斗争，1929—1930](https://cheater6277.github.io/bolsheviks-history/data/turn/5.html)　从摊派和没收清册追到北方安置点，再回到退庄者的土地。
 
-[检索七辑史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)可从题名、机构、馆藏编号反查引用章节。外站全文需要联网，部分档案只有文字转录。参见[编写说明和后续研究](notes/turn/README.md)。
+[检索八辑史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)可从题名、机构、馆藏编号反查引用章节。外站全文需要联网，部分档案只有文字转录。参见[编写说明和后续研究](notes/turn/README.md)。
 
 ## 第七卷《鼎盛与停滞》
 
@@ -244,7 +256,7 @@
 | assets/v3/ | 新增档案图像、人物肖像及授权文本，另有 8 人沿用既有肖像 |
 | volume-4.html、volume4.js、volume4.css | 第四卷入口、合影封面、四组首页摘译与六组章内交互 |
 | data/v4/ | 10 章主线、7 篇专题、18 位人物、42 个事件、30 则俄文摘译、30 件图像、184 条参考资料 |
-| notes/turn/、data/turn/ | 七辑长篇的 Markdown 原稿及生成的独立阅读页和史料索引，详见[编写说明](notes/turn/README.md) |
+| notes/turn/、data/turn/ | 八辑长篇的 Markdown 原稿及生成的独立阅读页和史料索引，详见[编写说明](notes/turn/README.md) |
 | assets/v4/ | 历史图像与 13 幅新增人物影像，另有 5 人沿用前三卷肖像 |
 | volume-5.html、volume-6.html、volume-7.html、data/v5/、data/v6/、data/v7/ | 战后三卷、全书终章、逐段引注与交互史料 |
 | experience.js、experience.css | 七卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
@@ -288,7 +300,7 @@ HTTPS 或 localhost 上，支持 Service Worker 和 Cache Storage 的浏览器�
 
 执行 `npm run test:campaigns` 检查战役史料、时间轴、点击区域、手机横竖屏和跨战场返回。执行 `npm run test:map` 复测滑动、双指缩放、地图筛选和章节互跳，`npm run test:accordion` 检查手风琴歌单、音频版本和播放进度。执行 `npm run test:international` 检查五人长传、中外文对读、立场选择及比较史跨册导航。执行 `npm run test:encounters` 验证插页互读、位置还原、统计口径和三段广播播放。执行 `npm run test:mobile` 在触控模拟视口复测跨卷返回、续读、排版、支线、图片观察点、人物、地图和自动播放。`npm run test:listening` 断网复测随章选曲、原声与音乐切换和图解定位。`npm run test:offline` 使用子目录下的本地服务，模拟手机保存全书，断网刷新、切卷、逐首播放和拖动进度。安装 FFmpeg 后可用 `npm run test:audio` 测量 97 份音频的响度、真峰值和静音段，核对合奏与钢琴版时长。增删站内资源后用 `npm run index` 更新离线文件清单。
 
-运行 `npm run test:turn` 检验七辑档案长篇的目录、脚注、图版、卷内接读与检索。
+运行 `npm run test:turn` 检验八辑档案长篇的目录、脚注、图版、卷内接读与检索。
 
 ## 发布到 GitHub Pages
 

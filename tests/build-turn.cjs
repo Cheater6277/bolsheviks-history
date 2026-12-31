@@ -8,13 +8,14 @@ const count=s=>(s.match(/\p{Script=Han}/gu)||[]).length
 const dates=['1927','1925—1928','1928','1928—1929','1929—1930','1931—1933','1928—1933','1932—1933','1931—1933','1931—1933','1933—1937','1935—1939','1934—1936','1935—1938','1937—1939','1939—1941','1939—1941','1940—1941','1941.06—09','1941.10—12',
  '1941—1942','1941—1942','1941.12—1942.07','1942','1942—1943',
  '1943','1943','1943—1944','1944.06—08','1943—1944',
- '1944—1945','1945.01—02','1945.02—06','1945.04—05','1945—1946']
-const links=[14,15,15,16,18,18,20,21,19,19,19,22,23,25,24,27,28,29,29,30,31,32,34,34,34,35,35,32,36,36,36,36,36,36,36]
+ '1944—1945','1945.01—02','1945.02—06','1945.04—05','1945—1946',
+ '1945—1949','1945—1949','1946—1947','1944—1949','1945—1949']
+const links=[14,15,15,16,18,18,20,21,19,19,19,22,23,25,24,27,28,29,29,30,31,32,34,34,34,35,35,32,36,36,36,36,36,36,36,37,38,38,39,39]
 const parts=require('./turn-parts.cjs')
-const sets=['新经济政策的终局','集体化、饥荒与新工人阶级','工业化、战争威胁与大清洗','从边境到莫斯科','工厂、围城与斯大林格勒','从库尔斯克到明斯克','红军越过国境']
-const periods=['1927—1930','1931—1933','1934—1939','1939—1941','1941—1943','1943—1944','1944—1945']
-const issue=n=>'第'+'一二三四五六七'[n]+'辑'
-const voices=['','家书、申诉与回忆','工人、干部与家属证言','平民与军人的战争经历','工人、居民与前线官兵','官兵、居民与归乡者的证言','解放与占领的亲历者']
+const sets=['新经济政策的终局','集体化、饥荒与新工人阶级','工业化、战争威胁与大清洗','从边境到莫斯科','工厂、围城与斯大林格勒','从库尔斯克到明斯克','红军越过国境','胜利以后的生活']
+const periods=['1927—1930','1931—1933','1934—1939','1939—1941','1941—1943','1943—1944','1944—1945','1945—1949']
+const issue=n=>'第'+'一二三四五六七八'[n]+'辑'
+const voices=['','家书、申诉与回忆','工人、干部与家属证言','平民与军人的战争经历','工人、居民与前线官兵','官兵、居民与归乡者的证言','解放与占领的亲历者','归乡者、建设者与平民的证言']
 const witnessLink=part=>voices[part]?'<a href="archive.html#voices'+(part===1?'':part+1)+'">'+voices[part]+'</a>':''
 const group=i=>Math.floor((i-1)/5)
 const images=[['v2-protest','v2-left'],['v2-market','v2-cooperative'],['v2-rub','v2-grain'],['v2-workers','v2-dam'],['v3-exile','v3-kulak'],['v3-wagon','v3-tractor'],['v3-steppe','v3-turk'],['v3-forced','v3-odessa'],['v3-ore','v3-tent'],['v3-weaver','v3-queue'],['v3-giant','v3-paris'],['v3-miner','v3-weaver'],['v3-kirov','v3-cell'],['v3-radek','v3-sentence'],['v3-order','v3-troika'],
@@ -22,7 +23,8 @@ const images=[['v2-protest','v2-left'],['v2-market','v2-cooperative'],['v2-rub',
  ['v4-pact','v4-map',7],['v4-winter','v4-airport',2],['v4-radio','v4-volunteer',9],['v4-border','v4-captive',13],['v4-march','v4-moscow',8],
  ['v4-factory','v4-denisov',6],['v4-water','v4-bread',4],['t23a','t23b','last'],['t24a','v4-nurse',8],['t25a','t25b','last'],
  ['t26a','t26b',10],['t27a','t27b',14],['t28a','t28b',14],['t29a','t29b',12],['t30a','t30b',8],
- ['t31a','t31b',15],['t32a','t32b',13],['t33a','t33b',19],['t34a','t34b',14],['t35a','t35b',14]]
+ ['t31a','t31b',15],['t32a','t32b',13],['t33a','t33b',19],['t34a','t34b',14],['t35a','t35b',14],
+ ['t36a','t36b',16],['t37a','t37b',14],['t38a','t38b',10],['t39a','t39b',7],['t40a','t40b',16]]
 const stats=[
  ['米高扬向费希尔谈美国设备','从美国进口设备 · 万卢布',[['1924/25',268.5,'全年'],['1925/26',435.6,'全年'],['1926/27',1902.6,'仅头九个月']],'前两个数字是全年，第三项只到第九个月。谈话中的全年预估未列入。',20,'米高扬向美国'],
  ['冬季到货以前','7月至11月集中收购谷物 · 百万普特',[['1926 年',340.1,'其中黑麦、小麦 274.3'],['1927 年',265.8,'其中黑麦、小麦 220.5'],['1928 年',296.5,'初步统计']],'这里只计算进入集中采购体系的粮食。同期收购量少了多少，不能直接用来衡量全国减产多少。',7,'十二月一日'],
@@ -92,6 +94,10 @@ const extra=[
  [34,['第五突击集团军的探照灯','两个军约五公里的进攻正面 · 盏',[['部署总数',26],['遭机枪击坏',5],['灯具故障',1],['军官督导不力',6,'集团军作战处对其余六盏的解释']],'后三项共 12 盏，都计在部署总数内。即使通了电、亮了灯，烟尘也可能挡住光束。',18,'泽洛高地下的二十分钟']],
  [35,['大柏林市议会选举','1946 年 10 月 20 日 · 各党得票率，%',[['社民党',48.7],['基民盟',22.2],['统一社会党',19.8],['自民党',9.3]],'英国、美国、法国和苏联四个占领区合计。全市各党得票率无法说明某个选民投票的动机。',35,'投票站里的柏林人',100]]
 ]
+require('./turn-stats8.cjs').forEach(([main,second],offset)=>{
+ stats.push(main)
+ extra.push([36+offset,second])
+})
 const cite=i=>'<sup><a href="#n'+i+'" data-note="'+i+'" aria-label="注 '+i+'">'+i+'</a></sup>'
 function parse(i){
  const raw=read('notes/turn/'+i+'.md')
@@ -141,12 +147,13 @@ function graph([title,unit,values,why,ref,section,base=0]){
 }
 module.exports=function build(generate){
  const stories=dates.map((_,i)=>parse(i+1))
- const volumes=[2,3,4].map(n=>loadVolume('volume-'+n+'.html'))
- const photos=[...volumes.flatMap(v=>v.PHOTOS),...require('./turn-photos.cjs')]
- const resume=volumes[2].CHAPTERS.find(c=>c.id===links.at(-1))
+ const volumes=[2,3,4,5].map(n=>loadVolume('volume-'+n+'.html'))
+ const photos=[...volumes.flatMap(v=>v.PHOTOS),...require('./turn-photos.cjs'),...require('./photos8a.cjs'),...require('./photos8b.cjs'),
+  ...volumes[3].PHOTOS.slice(0,3).map((p,j)=>({...p,id:['t36a','t38a','t40a'][j],note:p.note+' '+p.credit.replace(/ \/ CC-BY-SA 3\.0$/,'')+' · '+p.rights}))]
+ const resume=volumes[3].CHAPTERS.find(c=>c.id===links.at(-1))
  const css=read('tests/turn.css'),js=read('tests/turn.js')
  require('./turn-archive.cjs')(generate,stories,css,h)
- const path=n=>'../../volume-'+(n<17?2:n<27?3:4)+'.html#chapter/'+n
+ const path=n=>'../../volume-'+(n<17?2:n<27?3:n<37?4:5)+'.html#chapter/'+n
  const storyLinks=current=>stories.filter(b=>group(current)===group(b.i)).map(b=>'<a href="'+b.i+'.html"'+(current===b.i?' aria-current="page"':'')+'><i>'+pad(b.i)+'</i><span>'+h(b.title)+'</span></a>').join('')
  const photo=(id,inline=false)=>{
   const p=photos.find(img=>img.id===id)
@@ -177,8 +184,8 @@ module.exports=function build(generate){
   const refs=Object.entries(notes).map(([num,n])=>'<li value="'+num+'" id="n'+num+'"><a target="_blank" rel="noopener" href="'+h(n.url)+'">'+h(n.label)+' ↗</a><p>'+h(n.why)+'</p></li>').join('')
   const plateSection=image[2]==='last'?sections.length:image[2]||(graphs.has(3)?6:4)
   if(plateSection>sections.length)throw Error('图版指定的小节不存在 '+i+' '+plateSection)
-  const guided=part===6
-  const guideLink=guided?'<a href="guide7.html">第七辑导读 ↗</a>':''
+  const guided=part>=6
+  const guideLink=guided?'<a href="guide'+(part+1)+'.html">'+issue(part)+'导读 ↗</a>':''
   const prose=sections.map((s,j)=>'<section id="s'+(j+1)+'"><small>'+pad(j+1)+'　/　'+pad(sections.length)+'　　 约 '+Math.ceil(s.size/300)+' 分钟</small><h2>'+h(s.name)+'</h2>'+s.body+(graphs.get(j)||'')+(j+1===plateSection?photo(image[1],true):'')+(passages.get(i+'.html#s'+(j+1))||'')+'</section>').join('\n')
   const forward=next?next.i+'.html':path(resume.id)
   const forwardText=next?h(next.title):h(resume.title)
@@ -192,10 +199,10 @@ module.exports=function build(generate){
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="${path(back)}">主线 · 第${back}章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small>档案长篇 · ${issue(part)}　/　${name}</small><h1>${heading}</h1><p>${summary}</p>
-<a href="#start" id="continue">开始阅读 ↓</a>${guided?'<a href="guide7.html">导读与选篇 ↗</a>':'<a href="#series">浏览五篇</a>'}</div>${photo(image[0])}</div>
+<a href="#start" id="continue">开始阅读 ↓</a>${guided?'<a href="guide'+(part+1)+'.html">导读与选篇 ↗</a>':'<a href="#series">浏览五篇</a>'}</div>${photo(image[0])}</div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary>${guideLink}${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">本辑五篇</a>${witnessLink(part)}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
 <article id="start">${nav}<div class="lead">${lead}</div>${prose}
-<a class="next" href="${forward}"><small>${next?(i%5===0?'进入'+issue(part+1):'下一篇')+'　/　'+next.date:'接读　/　第四卷第'+resume.id+'章'} →</small><b>${forwardText}</b></a>
+<a class="next" href="${forward}"><small>${next?(i%5===0?'进入'+issue(part+1):'下一篇')+'　/　'+next.date:'接读　/　第五卷第'+resume.id+'章'} →</small><b>${forwardText}</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set${part+1}">按人物、机构或文献检索全辑 →</a><ol>${refs}</ol></section>
 <section id="series"><small>${issue(part)}　/　${periods[part]}</small><h2>${name}</h2>${book}${sets.map((s,k)=>k===part?'':'<a href="'+(5*k+1)+'.html#series">'+issue(k)+'　'+h(s)+' →</a>').join('')}</section>${nav}</article></div></main>
 <footer><a href="${path(back)}">回到第${back}章</a><a href="#top">页首 ↑</a></footer>
