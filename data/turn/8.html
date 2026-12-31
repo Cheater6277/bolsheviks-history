@@ -26,7 +26,7 @@ small,.title strong{color:var(--red);font-weight:650}
 .title p span{white-space:nowrap}
 .title p span+span:before{content:"·";margin-right:.85em}
 h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20px 0}
-.title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
+.title>a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
 #continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
 figure img{display:block;width:100%}
 body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
@@ -43,6 +43,12 @@ i{font:italic 17px/1.45 Georgia;color:var(--red)}
 section,.lead{font:var(--font)/1.94 var(--serif);text-align:justify}
 section{margin-top:3.3em}
 section small{display:block}
+section>.sectionNumber{display:flex;align-items:center;justify-content:space-between}
+.sectionMark{display:flex;align-items:center;gap:5px;font:14px var(--sans);min-height:44px;color:var(--dim);padding:6px 0 6px 8px}
+.sectionMark[aria-pressed=true]{color:var(--red)}
+.sectionMark[aria-pressed=true] svg{fill:currentColor}
+.title small a:hover{text-decoration:underline;text-underline-offset:4px}
+@media print{.sectionMark{display:none}}
 section h2{font-size:1.53em;line-height:1.45;margin:.3em 0 .9em;text-align:left}
 section p,.lead p{margin:1.08em 0}
 .lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
@@ -118,7 +124,7 @@ body:has(dialog[open]){overflow:hidden}
  .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
  .title .line span{display:none}
  h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
- .title a{margin-top:18px}
+ .title>a{margin-top:18px}
  .hero img{height:auto;max-height:56vw}
  .title p{font-size:13px}
  .bar{font-size:13px}
@@ -142,9 +148,9 @@ h1{line-break:strict}
 @media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}</style></head><body id="top" data-story="8">
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-3.html#chapter/21">主线 · 第21章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
-<main><div class="front"><div class="title"><small>档案长篇 · 第二辑　/　集体化、饥荒与新工人阶级</small><h1>乌克兰与北高加索的饥荒，1932—1933</h1><p><strong>第 08 篇</strong><span>1932—1933</span><span>17,033 字</span><span>约 57 分钟</span></p>
+<main><div class="front"><div class="title"><small><a href="index.html#issue2">档案长篇 · 第二辑 ↖</a>　/　集体化、饥荒与新工人阶级</small><h1>乌克兰与北高加索的饥荒，1932—1933</h1><p><strong>第 08 篇</strong><span>1932—1933</span><span>17,033 字</span><span>约 57 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v3/archive/forced.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v3/archive/forced.webp" alt="库班季马绍夫斯克区的征粮现场"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Forced_collectivization_USSR.jpg">库班季马绍夫斯克区的征粮现场　<span class="plateDate">1933.02 刊出 ↗</span></a></figcaption></figure></div>
-<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="#s1"><i>01</i>一九三二年春，中央黑土州路上的车队</a><a href="#s2"><i>02</i>乌克兰政府主席的十五天调查</a><a href="#s3"><i>03</i>八月的库班，生产队停工与粮食外运受阻</a><a href="#s4"><i>04</i>从保护收成到追究看守人的责任</a><a href="#s5"><i>05</i>乌克兰的黑名单与第聂伯罗彼得罗夫斯克州的干部审查</a><a href="#s6"><i>06</i>在下伏尔加，十五座榨油厂只开了两座</a><a href="#s7"><i>07</i>波尔塔夫斯卡亚村的冬播作物留给谁</a><a href="#s8"><i>08</i>一月二十二日，外出买粮成了警察要制止的活动</a><a href="#s9"><i>09</i>边疆区书记讲的地窖和家信里的一百克油饼</a><a href="#s10"><i>10</i>二月的种子贷款与三月的基辅饥民表</a><a href="#s11"><i>11</i>离家的孩子怎样进入边疆区预算</a><a href="#s12"><i>12</i>肖洛霍夫的申诉与中央允许的纠错</a><a href="#s13"><i>13</i>超额死亡的地域分布与饥荒责任</a><a href="#bibliography">资料与注释　38</a><a href="#series">本辑五篇</a><a href="archive.html#voices">家书、申诉与回忆</a><a href="archive.html#set2">史料索引 ↗</a></details></aside>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue2">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>一九三二年春，中央黑土州路上的车队</a><a href="#s2"><i>02</i>乌克兰政府主席的十五天调查</a><a href="#s3"><i>03</i>八月的库班，生产队停工与粮食外运受阻</a><a href="#s4"><i>04</i>从保护收成到追究看守人的责任</a><a href="#s5"><i>05</i>乌克兰的黑名单与第聂伯罗彼得罗夫斯克州的干部审查</a><a href="#s6"><i>06</i>在下伏尔加，十五座榨油厂只开了两座</a><a href="#s7"><i>07</i>波尔塔夫斯卡亚村的冬播作物留给谁</a><a href="#s8"><i>08</i>一月二十二日，外出买粮成了警察要制止的活动</a><a href="#s9"><i>09</i>边疆区书记讲的地窖和家信里的一百克油饼</a><a href="#s10"><i>10</i>二月的种子贷款与三月的基辅饥民表</a><a href="#s11"><i>11</i>离家的孩子怎样进入边疆区预算</a><a href="#s12"><i>12</i>肖洛霍夫的申诉与中央允许的纠错</a><a href="#s13"><i>13</i>超额死亡的地域分布与饥荒责任</a><a href="#bibliography">资料与注释　38</a><a href="#series">本辑五篇</a><a href="archive.html#voices">家书、申诉与回忆</a><a href="archive.html#set2">史料索引 ↗</a></details></aside>
 <article id="start"><nav class="turn"><a href="7.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="9.html">下一篇 →</a></nav><div class="lead"><p>涅扎马耶夫斯卡亚村的一名女学生不得不停学。家里已经有两个月吃不上面包，土豆也吃完了。靠白菜和水，她发现自己没法动脑筋。母亲尚能下地，干一天活就要在床上躺一个星期。她带着证明几次去找村苏维埃，又照指点找到集体农庄。农庄的热列边科说自己也不知该怎么办，拿不准是要把她们抓起来，还是自己去坐牢。最后他叫她们去找会计。会计给了明确的答复。没有这道指示，也没有这么一笔基金。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><p>写信人把这一趟交涉告诉了正在军中学习的兄弟巴拉杜林。她的名字没有留在摘录上。一九三三年三月一日，负责检查通信的政治保卫机关把这封信和其他五十九段消息编在了一起。寄信人跑过的几处机关各有理由不接手她的生活。另一个机关却有能力在半个月内把她的困境逐项记载下来。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Мама день работает, а неделю в постели лежит.</blockquote>妈妈干一天活，接着就得卧床一个星期。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>一九三二年夏天，莫斯科已经接到过关于饥饿的详细报告。此后中央减少过部分征购任务，准许过粮食交易，拨出过救济。入冬以后，搜粮、惩罚全村和堵截外出找粮的农民又接踵而来。一个能够在铁路上调运数百万普特粮食的政权，为什么会把最后的处置权留给一个手里没有粮食的会计？答案要从一九三二年初那些还能走出去的人说起。</p></div><section id="s1"><small>01　/　13　　 约 4 分钟</small><h2>一九三二年春，中央黑土州路上的车队</h2><p>伊万·利特维诺夫住在俄罗斯共和国中央黑土州新奥斯科尔区的洛博夫基村。他向《消息报》介绍自己时特意交代了两件事，做工人，早在一九二八年就入了共青团。一九三二年初，成队的乌克兰农民赶车经过，拿鞋子和衣服换面包。他听来人讲，庄稼收得好，征购任务却一道接着一道，终于家里一磅粮也没有剩下。来人当中有入了庄的，也有单干的。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>利特维诺夫颇感惊讶。本地也办了集体农庄，吃粮还过得去。两地制度相近，隔着一道行政边界，为什么一边要拿过冬的衣物来换另一边的粮食？他担心这些话沿途传开，会引起恐慌，损害苏维埃政权的声望。他把听来的怨言细细记下，恰好因为相信中央报纸有责任维护这个政权。后来用政治态度替证言划分可信程度的办法，遇到这封信就有些为难。一个真心害怕反苏言论的团员竟成了它的传递者。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>能见到这封信，要归功于《消息报》读报机构一份注明不得公开的内部综述。报纸属于苏维埃中央执行机关，寄到编辑部的来信有两条不同的去路。少数内容可以成为公开报道，另一些摘出来供领导了解情况。现存的二三月综述把利特维诺夫的叙述排在种子基金和庄员供应问题之下。编辑保留了他的姓名、党团身份和村名，被他询问的那些人来自哪些村、交了几次粮，却没有留下来。用这封信重建一条换粮的路是可行的，用它估计乌克兰当年单产就会出错。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
@@ -261,7 +267,7 @@ h1{line-break:strict}
 <a class="next" href="9.html"><small>下一篇　/　1931—1933 →</small><b>从农家到高炉，谁建造了马格尼托哥尔斯克</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set2">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-56213">北高加索寄往红军部队的通信摘录汇编，1933年3月1日 ↗</a><p>《契卡、国家政治保卫总局和内务人民委员部眼中的苏维埃农村》卷三下册，293—301页。核俄文第1、3、5、22、23号等。检查机关分类摘录，省略处、送达与回信不详。第22号仅署姐妹来信，无法确定长幼。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-37608">《消息报》二三月未刊来信综述，不早于1932年3月31日 ↗</a><p>《苏维埃农村的悲剧》卷三，第116件。利特维诺夫转述路人所说的收成，古谢夫所述日粮只及身边人。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-37718">《消息报》编辑部来信政治综述摘录，1932年7月6日 ↗</a><p>同集第149件。饥荒栏目首封信未署名。来信人的推测不能用作播种统计。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://istmat.org/files/uploads/52580/0_11cc0a_9c949de6_orig.pdf">苏联人民委员会和联共（布）中央关于征购计划及农庄粮食贸易的决定，1932年5月6日 ↗</a><p>文库 ISTMAT-52580 所收文本另见此俄文版。分区数字采用第一张计划表，国营农场另列。前言实绩含磨粉征收，不能同计划直接相减。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://istmat.org/node/25533">丘巴尔致莫洛托夫和斯大林论乌克兰播种形势，1932年6月10日 ↗</a><p>俄文转录。按正文所述共和国职权处理网页标题的职衔误植。调查的天数、进村数、五月初与写信时估计均取自来信。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-37820">国家政治保卫总局秘密政治处关于北高加索征购的特别汇报，1932年9月22日 ↗</a><p>《苏维埃农村的悲剧》卷三第175件，材料截至9月16日。行动次数按报告内征购一项，另表所列全部行动口径较宽。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://istmat.org/node/57232">苏联中央执行委员会、人民委员会关于保护公有财产的决议，1932年8月7日 ↗</a><p>政治局第111号记录附件。区分正式刑罚、适用指示和个案判处。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-38913">维辛斯基关于司法机关执行八月七日法令的报告，1933年3月23日 ↗</a><p>《苏维埃农村的悲剧》卷三第322件。俄罗斯联邦共和国检察机关对本系统的总结，注意检察抗议与撤职段落。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://istmat.org/node/38247">乌克兰政府与乌共（布）中央关于将六村列入黑名单的决定，1932年12月6日 ↗</a><p>第聂伯罗彼得罗夫斯克、哈尔科夫、敖德萨三州各两村。五项措施包括禁止农庄贸易、提前追索贷款及组织清查。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://istmat.org/node/38249">乌克兰领导机关致三州领导人的电报，1932年12月6日 ↗</a><p>同日内部执行指示。说明负责干部的委派与政治任务，不构成完成报告。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58481">关于乌克兰粮食征购的决定，1932年12月19日 ↗</a><p>政治局第127号记录附件14，俄文。两次削减为中央文件自述。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://istmat.org/node/29326">第聂伯罗彼得罗夫斯克州委局关于四区粮食征购的决定，1932年12月23日 ↗</a><p>注意对三人小组复审领导干部的逐条要求，列为待查事项并不等于定罪。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58452">联共（布）中央听取下伏尔加报告后的决定，1932年12月17日 ↗</a><p>政治局第127号记录附件7。葵花籽另有期限。收成比较和能否按期完成是中央当时的判断。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58395">乌克兰、北高加索和西部州粮食征购决议，1932年12月14日 ↗</a><p>政治局第126号记录附件9，核俄文末段各项。将学校语言、迁村与末项恢复运货一并读，不能据命令推算实迁人数。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://istmat.org/node/34041">斯大林致卡冈诺维奇，1932年8月 ↗</a><p>《斯大林与卡冈诺维奇通信》此编题作8月11日。另一编本题作10日，正文仅取月。不能用信中判断证明波兰实际操纵了地方拒征活动。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://istmat.org/node/38629">中央和人民委员会阻止农民大批离开的指令，1933年1月22日 ↗</a><p>注意对启程地、邻区和北方接收地的不同要求。短译取末段遣回指示。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://istmat.org/node/29627">国家政治保卫总局报斯大林制止外出的首批结果，1933年1月26日 ↗</a><p>《苏联的饥荒》卷二。北高加索设卡数据与运输部门数据没有相加。工地团体的性质为机关定性。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://istmat.org/node/29633">向下伏尔加扩展堵截指令的政治局记录，1933年3月1日 ↗</a><p>编者注记传阅通过日为2月16日。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-38639">卡冈诺维奇北高加索行记摘录，1933年1月底 ↗</a><p>《苏维埃农村的悲剧》卷三第262件。舍博尔达耶夫谈话简记，非卡冈诺维奇现场清查实录。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-29823">同一行记的另一编本，1933年1月31日 ↗</a><p>《苏联的饥荒》卷二，441—442页。与前一条为同一见闻，供核对文字异同。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58651">关于乌克兰农庄和国营农场种子与口粮援助的决定，1933年2月18日 ↗</a><p>政治局第131号记录特别附件3。俄文第二条庄用种子分州合计比首条扣除国营农场后的数多三千普特，图采用第五条口粮贷款。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-38686">基辅州政治保卫机关致卡尔松的直通通信便笺，不早于1933年3月1日 ↗</a><p>《苏维埃农村的悲剧》卷三第269件。按第1、3行读俄文。重名、横线、缺数及排版错位使逐区重算需要核对原表。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://istmat.org/node/31187">科西奥尔给斯大林的粮情报告摘录，1933年3月15日 ↗</a><p>《苏联的饥荒》卷二。引用挣得许多劳动日而实分很少的庄员一段。作者对饥饿责任的判断另须验证。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://istmat.org/node/31188">乌共（布）中央政治局第106号记录摘录，1933年3月 ↗</a><p>《苏联的饥荒》卷二，672页。文件题署和会议日期分别处理，储备分配不等于居民实收。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://istmat.org/node/31234">乌共（布）中央政治局第108号记录摘录，1933年4月2日 ↗</a><p>同集686页。第11项列出共和国预算和州预算援款，单位为卢布。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://education.holodomor.ca/teaching-materials/memoir/">塔季扬娜·帕夫利奇卡回忆基辅地区的童年 ↗</a><p>HREC 教材 Memoir 第二例，按英文选段转述。儿童记忆的时序不据以校正命令日期。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-30179">拉林致加里宁关于北高加索流浪儿童的报告，1933年5月23日 ↗</a><p>《苏联的饥荒》卷二，481—482页。儿童之家在住、流浪及临时需要食物者按原口径分别列出。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://imwerden.de/pdf/pisatel_i_vozhd_perepiska_sholokhova_so_stalinym_1997__ocr.pdf#page=69">斯大林致肖洛霍夫，1933年5月6日 ↗</a><p>俄文通信集《作家与领袖》，1997年，按日期检索回信。对农民意图的推断属于斯大林。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://istmat.org/node/38904">政治局关于维申斯克区征购情况的决定，1933年7月4日 ↗</a><p>核对证人身份、禁止邻人收留、问责和维持施压方针各段。处分命令不能证明所有家庭已获补偿。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://link.springer.com/book/10.1057/9780230273979">R. W. Davies、S. G. Wheatcroft《饥饿年代》 ↗</a><p>研究时段为1931—1933年，出版页核对书目信息。解释取向参见第37注哈里森的书评性讨论。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://www.gis.huri.harvard.edu/demographic-research">哈佛大学乌克兰研究所 MAPA 人口重建说明 ↗</a><p>采用乌克兰人口学研究所团队对1932—1934年超额死亡的估数。区分城乡和出生损失。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://shevchenko.org/wp-content/uploads/2017/09/Regional-variations-of-1932-1934-famile-losses-in-Ukraine.pdf#page=11">Wolowyna 等，乌克兰1932—1934年饥荒损失的地区差异 ↗</a><p>Canadian Studies in Population 43，2016年，175—202页。表3将三年直接损失同1933年年中人口比较。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w29089">Markevich、Naumenko、Qian，乌克兰饥荒死亡的原因 ↗</a><p>NBER 工作论文29089。按公开摘要介绍作者的地区比较与结论，不据此直接证明某个人的主观意图。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CP%5CI%5CPiK5sudskiJI9zef.htm">《乌克兰百科全书》毕苏斯基条 ↗</a><p>限于1920年军事同盟及基辅战事背景。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5C%5CU%5C%5CK%5C%5CUkrainization.htm">《乌克兰百科全书》乌克兰化条 ↗</a><p>党政干部语言和教育政策的背景，具体转向据第14注。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://holodomor.ca/resource/was-the-holodomor-a-genocide/">乌克兰饥荒研究与教育中心，关于种族灭绝定性的论证 ↗</a><p>介绍主张该定性的一种论证及其对莱姆金1953年论述的概括。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://wrap.warwick.ac.uk/id/eprint/164/1/WRAP_Harrison_jel05.pdf#page=15">Mark Harrison，《独裁体制下的分配》 ↗</a><p>作者讨论征购、天气和计划错误的关系，评述戴维斯与惠特克罗夫特对意图的解释。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/merleau-ponty/">《斯坦福哲学百科全书》梅洛－庞蒂条 ↗</a><p>身体知觉和行动可能性的解释背景。由家书联系到这一概念是本文的分析。</p></li></ol></section>
 <section id="series"><small>第二辑　/　1931—1933</small><h2>集体化、饥荒与新工人阶级</h2><a href="6.html"><i>06</i><span>农户入庄以后，1931—1933</span></a><a href="7.html"><i>07</i><span>哈萨克草原的饥荒，1928—1933</span></a><a href="8.html" aria-current="page"><i>08</i><span>乌克兰与北高加索的饥荒，1932—1933</span></a><a href="9.html"><i>09</i><span>从农家到高炉，谁建造了马格尼托哥尔斯克</span></a><a href="10.html"><i>10</i><span>从纺织厂的罢工到工会改组，谁代表工人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="7.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="9.html">下一篇 →</a></nav></article></div></main>
-<footer><a href="../../volume-3.html#chapter/21">回到第21章</a><a href="#top">页首 ↑</a></footer>
+<footer><a href="../../volume-3.html#chapter/21">回到第21章</a><a href="index.html#issue2">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
@@ -323,12 +329,38 @@ h1{line-break:strict}
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.classList.contains('tocLink')){
     e.preventDefault()
-    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
   })
  }
  const posts=Array.from(document.querySelectorAll('article section[id^="s"]:not(#series)'))
  posts.forEach(s=>Array.from(s.querySelectorAll(':scope > p')).forEach((p,j)=>p.id=s.id+'p'+(j+1)))
+ // Use stable article IDs, not the essay number printed in the table of contents.
+ for(const s of posts){
+  const tag=s.querySelector(':scope > small')
+  if(!tag)continue
+  const id='turn-mark-'+document.body.dataset.story+'-'+s.id
+  const button=document.createElement('button')
+  tag.className='sectionNumber'
+  button.className='sectionMark'
+  button.title='在档案卷目录的「书签」中查看'
+  function update(){
+   const on=!!safeRead(id)
+   button.setAttribute('aria-pressed',String(on))
+   button.setAttribute('aria-label',(on?'移除书签　':'添加书签　')+s.querySelector('h2').textContent)
+   button.innerHTML='<svg aria-hidden="true" width="15" height="18" fill="none" viewBox="0 0 16 18"><path d="M2 1h12v15l-6-4-6 4z" stroke="currentColor" stroke-width="1.5"/></svg>'+(on?'已收藏':'书签')
+  }
+  button.addEventListener('click',()=>{
+   try{
+    if(safeRead(id))localStorage.removeItem(id)
+    else localStorage.setItem(id,'1')
+    update()
+   }catch{button.textContent='无法保存'}
+  })
+  tag.append(button)
+  update()
+  window.addEventListener('pageshow',update)
+ }
  const point=safeRead(key)
  if(point&&/^s\d+p\d+$/.test(point)&&document.getElementById(point)){
   const restore=()=>{if(location.hash==='#resume')location.replace('#'+point)}

@@ -254,7 +254,22 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
 }
 
 /* 档案长篇 · 只把索引放在主线，正文在独立的 HTML 内 */
-.heroText .turnFront{min-height:44px;width:fit-content;margin-top:4px}
+.heroText .turnFront{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px;color:var(--text);font-size:clamp(12px,1.24vw,15px)}
+.turnFront a,.volumeLink a,#turnHeading a{display:inline-flex;min-height:44px;gap:6px;align-items:center}
+.turnFront a+a:before{content:"";height:1em;width:1px;background:var(--stroke);margin-right:6px}
+.turnFront a:first-child,.volumeLink a:last-child,.top nav .archiveVolume{color:var(--light)}
+.turnFront a:hover,.volumeLink a:hover,#turnHeading a:hover{text-decoration:underline;text-underline-offset:5px}
+.volumeLink{display:flex;align-items:center;justify-content:space-between;margin-top:44px}
+.volumeLink a:first-child{font:750 clamp(24px,2.55vw,38px) var(--song)}
+.volumeLink+.turnHome{margin:14px auto 0}
+.olderIssues{margin-bottom:28px}
+.olderIssues>summary{padding:18px 0;cursor:pointer;color:var(--soft);font-size:15px}
+.olderIssues>summary:hover{color:var(--paper)}
+@media(min-width:861px) and (max-width:1010px){.top nav{gap:10px}}
+@media(min-width:1661px){.top nav{gap:clamp(18px,1.2vw,24px)}}
+@media(min-width:1011px) and (max-width:1270px){.top nav{gap:14px}}
+@media(max-width:400px){.heroText .turnFront{gap:7px}.turnFront a{gap:3px}}
+
 .turnHome{border-block:1px solid var(--stroke);padding-block:30px;display:grid;grid-template-columns:36% 1fr;gap:4%;align-items:start;margin-block:32px}
 .turnCover{position:relative}
 .turnCover img{aspect-ratio:1.66;filter:grayscale(1)}

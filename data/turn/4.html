@@ -26,7 +26,7 @@ small,.title strong{color:var(--red);font-weight:650}
 .title p span{white-space:nowrap}
 .title p span+span:before{content:"·";margin-right:.85em}
 h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20px 0}
-.title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
+.title>a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
 #continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
 figure img{display:block;width:100%}
 body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
@@ -43,6 +43,12 @@ i{font:italic 17px/1.45 Georgia;color:var(--red)}
 section,.lead{font:var(--font)/1.94 var(--serif);text-align:justify}
 section{margin-top:3.3em}
 section small{display:block}
+section>.sectionNumber{display:flex;align-items:center;justify-content:space-between}
+.sectionMark{display:flex;align-items:center;gap:5px;font:14px var(--sans);min-height:44px;color:var(--dim);padding:6px 0 6px 8px}
+.sectionMark[aria-pressed=true]{color:var(--red)}
+.sectionMark[aria-pressed=true] svg{fill:currentColor}
+.title small a:hover{text-decoration:underline;text-underline-offset:4px}
+@media print{.sectionMark{display:none}}
 section h2{font-size:1.53em;line-height:1.45;margin:.3em 0 .9em;text-align:left}
 section p,.lead p{margin:1.08em 0}
 .lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
@@ -118,7 +124,7 @@ body:has(dialog[open]){overflow:hidden}
  .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
  .title .line span{display:none}
  h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
- .title a{margin-top:18px}
+ .title>a{margin-top:18px}
  .hero img{height:auto;max-height:56vw}
  .title p{font-size:13px}
  .bar{font-size:13px}
@@ -142,9 +148,9 @@ h1{line-break:strict}
 @media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}</style></head><body id="top" data-story="4">
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-2.html#chapter/16">主线 · 第16章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
-<main><div class="front"><div class="title"><small>档案长篇 · 第一辑　/　新经济政策的终局</small><h1>布哈林的失败与工业化道路的选择</h1><p><strong>第 04 篇</strong><span>1928—1929</span><span>16,938 字</span><span>约 57 分钟</span></p>
+<main><div class="front"><div class="title"><small><a href="index.html#issue1">档案长篇 · 第一辑 ↖</a>　/　新经济政策的终局</small><h1>布哈林的失败与工业化道路的选择</h1><p><strong>第 04 篇</strong><span>1928—1929</span><span>16,938 字</span><span>约 57 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v2/archive/workers.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v2/archive/workers.webp" alt="莫斯科中央电报大楼的建筑工人"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Строители_Центрального_телеграфа_в_Москве._4.09.1926.jpg">莫斯科中央电报大楼的建筑工人　<span class="plateDate">1926.09.04 ↗</span></a></figcaption></figure></div>
-<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="#s1"><i>01</i>谁来买第一批机器</a><a href="#s2"><i>02</i>一名左派共产主义者的转变</a><a href="#s3"><i>03</i>七月全会的两本账</a><a href="#s4"><i>04</i>《真理报》收到的来信和一张播种面积表</a><a href="#s5"><i>05</i>九月的《经济学家札记》</a><a href="#s6"><i>06</i>莫斯科第一电站的大口径水管</a><a href="#s7"><i>07</i>工长的建议与工会的权力</a><a href="#s8"><i>08</i>加米涅夫留下的谈话笔记</a><a href="#s9"><i>09</i>从莫斯科市委到中央联席全会</a><a href="#s10"><i>10</i>七月二十二日，布哈林写了两封信</a><a href="#s11"><i>11</i>十一月的表决与来年的收购</a><a href="#bibliography">资料与注释　28</a><a href="#series">本辑五篇</a><a href="archive.html#set1">史料索引 ↗</a></details></aside>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue1">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>谁来买第一批机器</a><a href="#s2"><i>02</i>一名左派共产主义者的转变</a><a href="#s3"><i>03</i>七月全会的两本账</a><a href="#s4"><i>04</i>《真理报》收到的来信和一张播种面积表</a><a href="#s5"><i>05</i>九月的《经济学家札记》</a><a href="#s6"><i>06</i>莫斯科第一电站的大口径水管</a><a href="#s7"><i>07</i>工长的建议与工会的权力</a><a href="#s8"><i>08</i>加米涅夫留下的谈话笔记</a><a href="#s9"><i>09</i>从莫斯科市委到中央联席全会</a><a href="#s10"><i>10</i>七月二十二日，布哈林写了两封信</a><a href="#s11"><i>11</i>十一月的表决与来年的收购</a><a href="#bibliography">资料与注释　28</a><a href="#series">本辑五篇</a><a href="archive.html#set1">史料索引 ↗</a></details></aside>
 <article id="start"><nav class="turn"><a href="3.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="5.html">下一篇 →</a></nav><div class="lead"><p>一九二八年七月，莫洛托夫在联共（布）中央全会上打断了布哈林的发言。布哈林说可以向富农征重税，尽量别碰中农。莫洛托夫提醒他，照自己的估计，中农缴的税至少占四分之三，怎么可能碰不到他们？布哈林随即改换了说法。他请在座的人想一想，苏联打算建造那么多农业机器，等机器造好了，谁买得起？<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p></div><section id="s1"><small>01　/　11　　 约 5 分钟</small><h2>谁来买第一批机器</h2><p>莫洛托夫的插话很短，叫人想到上一章那些写往莫斯科的申诉书。厅里的人能把中农和富农分列在表格的两栏。村里人把同一户的粮仓打开，关于一家人该归入哪一栏的争执，往往才刚刚开始。要是把大量收入寄托在少数富农身上，地方干部就有切身的理由把那一栏写得长些。要是决定保护大多数农家，又得向正在等钱的工厂解释，少收的这一笔到哪里去找。</p>
 <p>布哈林在会上直呼对方的名和父称，承认中农也得出钱。他接着引了斯大林前一天的说法，两人都盼望将来把工人和农民结合起来的东西能从印花布、平布换成金属制品和肥料。布哈林沿着这句话算了下去。农民收获以后，扣除全家的口粮、种子、饲料和维持原有农具所需的费用，还得留下能够多买东西的一份收入。一个庄稼人从来没有用过化肥，今年试用上一批，或在原来靠手工的地方添一台小机器，这笔支出就是农业里的积累。国家在收购站支付的价款和税务人员从家里征走的钱，两头相加，得让这种积累有发生的余地。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>这里的中农是当时乡村政治里一个伸缩很大的称呼，大致指主要依靠自家劳力、能够维持独立生产的农户。一家人可能有马、有犁，丰年还有一笔货币收入，赶上歉收却要借种子。孩子长大能下地，老人生病得有人照料，兄弟分家要分牲畜，这几件事里任何一件都足以改变一户人家的收支。布哈林讲的那个添了机器的中农，在另一个同志为本区写的阶级分析里，很可能已经进入了富裕户之列。</p>
@@ -261,7 +267,7 @@ h1{line-break:strict}
 <a class="next" href="5.html"><small>下一篇　/　1929—1930 →</small><b>村庄里的阶级斗争，1929—1930</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set1">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-29302">斯大林、布哈林与莫洛托夫在联共（布）中央七月全会上的发言节录，1928年7月9—10日 ↗</a><p>馆藏第117号文件中文转录。布哈林发言末尾有征税和机器的插话，编注104—108涉及《真理报》争论。本站所见条目俄文正文字段为空，数词按中文计数习惯整理，未将馆藏译文充作俄文引语。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-61764">费·阿·里亚扎诺夫《动力工程师回忆录》节录，1966—1968年 ↗</a><p>核对俄文“国外出差以后在电站的工作”及交游回忆。收入克拉西利尼科夫主编《1930年工业党审判》文献集，莫斯科，2016年。属事后回忆，装机数字并非年度发电量。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.britannica.com/biography/Nikolay-Ivanovich-Bukharin">《大英百科全书》尼古拉·伊万诺维奇·布哈林传 ↗</a><p>用于核对早年入党、莫斯科组织、流亡和布列斯特争论等生平节点。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://books.google.com/books/about/Bukharin_and_the_Bolshevik_Revolution.html?id=F-VoAAAAMAAJ">斯蒂芬·科恩《布哈林和布尔什维克革命，1888—1938年政治传记》，1973年 ↗</a><p>生平与政治路线的延伸阅读，链接为书目。布哈林方案的可行性仍须用当年财政、生产和粮食材料检验。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.marxists.org/archive/bukharin/works/1917/imperial/">布哈林《世界经济和帝国主义》，1915—1917年 ↗</a><p>英译本第三编论竞争如何在更大的范围内再现，参看第二编关于国民经济结构的讨论。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://ru.djvu.online/file/vY8ywxhMgQsKt">布哈林《过渡时期经济学》，1920年 ↗</a><p>俄文版有关生产瓦解、劳动重新组织和经济外强制的论述。数字化识别有误字，正文仅述观点。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://search.rsl.ru/ru/record/01009142902">布哈林《通向社会主义的道路和工农联盟》，1925年 ↗</a><p>俄罗斯国家图书馆第二版记录，封面纪年1926。合作社与个体农户问题可同文末所列《经济学家札记》对读。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/stalin/works/1928/07/04.htm">斯大林《联共（布）中央七月全会》所收关于工业化和粮食问题的讲话，1928年7月 ↗</a><p>《全集》整理稿英译，参看工业化资金的两个来源、额外负担与粮价。整理稿与会议节录存在删改，插话采用第1条。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://bannedthought.net/USSR/Magazines-SocialistEra/SovietUnionReview/SovietUnionReview-V04-1926-Complete-OCR-sm.pdf#page=215">《苏联评论》1926年12月，苏德贸易信用报道 ↗</a><p>印本第207页。苏方对外报道，区分附有指定采购用途的商业信用与长期自由融资。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.marxists.org/archive/preobrazhensky/1926/newecon/the_new_economics.pdf#page=105">普列奥布拉任斯基《新经济学》，1926年 ↗</a><p>英译本关于社会主义原始积累与国营经济内部积累的区分，不能用后来政策替代原著。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://libbabr.com/?book=2289">布哈林《经济学家札记》，1928年9月30日 ↗</a><p>俄文转录，涉及商品荒、再生产比例、农业积累与工业发展速度。靴子与材料调拨的示例为据此所作的解释。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://elib.shpl.ru/ru/nodes/52960-buharin-n-i-zametki-ekonomista-k-nachalu-novogo-hozyaystvennogo-goda-m-l-1928">布哈林《经济学家札记》1928年单行本 ↗</a><p>俄罗斯国家公共历史图书馆版本，副题为新经济年度开始而作。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.marxists.org/history/ussr/government/1928/sufds/ch17.htm">《苏联概况、描述和统计》劳动与工会章，1928年 ↗</a><p>同时代官方介绍。取一月工业工资与劳动争议处理办法，不能证明所有行业的执行情形。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://etheses.bham.ac.uk/id/eprint/1290/1/Russell87PhD1.pdf#page=48">拉塞尔《社会主义竞赛在苏联工人阶级劳动纪律形成中的作用，1928—1934》，1987年 ↗</a><p>伯明翰大学学位论文第一册，涉及托姆斯基在工会七大对党的领导的说明及工会的双重职能。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/philosophy-of-right.pdf">黑格尔《法哲学原理》市民社会章 ↗</a><p>第250—256节，职业团体与国家的关系。仅作为考察代表权的比较视角。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://publications.hse.ru/pubs/share/direct/961320819.pdf#page=112">俄文专著第三章《集体领导的瓦解》 ↗</a><p>俄罗斯高等经济大学所收版本，参看印本第111、119、128、134、149页。分别涉及三人分工、全会草案、莫斯科组织、谈话记录流传和乌里扬诺娃来信。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/stalin/works/1929/04/22.htm">斯大林《论联共（布）党内的右倾》，1929年4月 ↗</a><p>中央和中央监察委员会联席全会讲话，尤其是关于分歧和调解条件的开头部分。作为冲突一方的陈述使用。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://www.marxists.org/history/ussr/government/party-congress/10th/16.htm">俄共（布）十大《关于党的统一》决议，1921年3月 ↗</a><p>英译全文。决议对有独立纲领和纪律的派别所作的界定，同后来个别案件的认定应分别考察。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/stalin/works/1928/10/19.htm">斯大林《论联共（布）党内的右倾危险》，1928年10月19日 ↗</a><p>莫斯科党组织联席全会讲话，考察如何在公开场合界定政治危险。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://xn----7sbxcach3agmieaceq1th.xn--p1ai/sites/default/files/journals/1989-2.pdf#page=93">托姆斯基与工会领导层，1989年苏联党史刊物第2期 ↗</a><p>关于卡冈诺维奇进入工会领导层的反应、1929年初的联合声明。事后材料。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/136534">苏联第五次苏维埃代表大会关于五年计划的决议节录，1929年5月28日 ↗</a><p>俄罗斯历史文献电子图书馆。注意批准日期和首个经济年度起点的差别。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-60006">布哈林致中央的两封信，1929年7月22日 ↗</a><p>核对俄文。政治局第93号会议记录第41项附件二。第一封谈发表限制，第二封为作者对普拉托诺夫来信的答辩，附言和编注涉及分发范围。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-60238">联共（布）中央致北高加索等地党委的指示，1929年9月5日 ↗</a><p>核对俄文。政治局第96号会议记录第40项附件四。涉及八月计划失约地区。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-60237">联共（布）中央致乌克兰共产党中央的指示，1929年9月5日 ↗</a><p>同次会议附件三，涉及完成总量以后的小麦、黑麦比例及各专区进度。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/445881">联共（布）中央十一月全会《关于布哈林同志的集团》，1929年11月 ↗</a><p>俄文决议著录。结合下一条的决议译文区分撤出政治局和对其他人的警告。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://www.marxists.org/chinese/pdf/archives_of_russia/huibian4.pdf#page=119">《苏联共产党代表大会、代表会议和中央全会决议汇编》中文本 ↗</a><p>查看《关于布哈林同志的集团》所引十一月十二日文件和组织处分条文，结论属于中央全会。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://www.marxists.org/history/usa/pubs/revolutionary-age/v1n04-dec-15-1929.pdf#page=2">美国《革命时代》第一卷第四期，1929年12月15日 ↗</a><p>同期海外报刊转录十一月下旬三人声明，用以核对公开消息的流传。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/stalin/works/1929/12/27.htm">斯大林《论苏联土地政策的几个问题》，1929年12月27日 ↗</a><p>对马克思主义农业问题研究者的讲话。用以辨认政策转向，不据此推断入社农户的意愿。</p></li></ol></section>
 <section id="series"><small>第一辑　/　1927—1930</small><h2>新经济政策的终局</h2><a href="1.html"><i>01</i><span>1927年的战争恐慌与社会主义建设的时间压力</span></a><a href="2.html"><i>02</i><span>粮食危机与新经济政策的政治边界</span></a><a href="3.html"><i>03</i><span>斯大林的西伯利亚之行与刑法第107条</span></a><a href="4.html" aria-current="page"><i>04</i><span>布哈林的失败与工业化道路的选择</span></a><a href="5.html"><i>05</i><span>村庄里的阶级斗争，1929—1930</span></a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="3.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="5.html">下一篇 →</a></nav></article></div></main>
-<footer><a href="../../volume-2.html#chapter/16">回到第16章</a><a href="#top">页首 ↑</a></footer>
+<footer><a href="../../volume-2.html#chapter/16">回到第16章</a><a href="index.html#issue1">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
@@ -323,12 +329,38 @@ h1{line-break:strict}
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.classList.contains('tocLink')){
     e.preventDefault()
-    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
   })
  }
  const posts=Array.from(document.querySelectorAll('article section[id^="s"]:not(#series)'))
  posts.forEach(s=>Array.from(s.querySelectorAll(':scope > p')).forEach((p,j)=>p.id=s.id+'p'+(j+1)))
+ // Use stable article IDs, not the essay number printed in the table of contents.
+ for(const s of posts){
+  const tag=s.querySelector(':scope > small')
+  if(!tag)continue
+  const id='turn-mark-'+document.body.dataset.story+'-'+s.id
+  const button=document.createElement('button')
+  tag.className='sectionNumber'
+  button.className='sectionMark'
+  button.title='在档案卷目录的「书签」中查看'
+  function update(){
+   const on=!!safeRead(id)
+   button.setAttribute('aria-pressed',String(on))
+   button.setAttribute('aria-label',(on?'移除书签　':'添加书签　')+s.querySelector('h2').textContent)
+   button.innerHTML='<svg aria-hidden="true" width="15" height="18" fill="none" viewBox="0 0 16 18"><path d="M2 1h12v15l-6-4-6 4z" stroke="currentColor" stroke-width="1.5"/></svg>'+(on?'已收藏':'书签')
+  }
+  button.addEventListener('click',()=>{
+   try{
+    if(safeRead(id))localStorage.removeItem(id)
+    else localStorage.setItem(id,'1')
+    update()
+   }catch{button.textContent='无法保存'}
+  })
+  tag.append(button)
+  update()
+  window.addEventListener('pageshow',update)
+ }
  const point=safeRead(key)
  if(point&&/^s\d+p\d+$/.test(point)&&document.getElementById(point)){
   const restore=()=>{if(location.hash==='#resume')location.replace('#'+point)}

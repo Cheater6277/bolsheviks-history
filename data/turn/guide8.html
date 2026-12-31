@@ -26,7 +26,7 @@ small,.title strong{color:var(--red);font-weight:650}
 .title p span{white-space:nowrap}
 .title p span+span:before{content:"·";margin-right:.85em}
 h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20px 0}
-.title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
+.title>a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
 #continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
 figure img{display:block;width:100%}
 body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
@@ -43,6 +43,12 @@ i{font:italic 17px/1.45 Georgia;color:var(--red)}
 section,.lead{font:var(--font)/1.94 var(--serif);text-align:justify}
 section{margin-top:3.3em}
 section small{display:block}
+section>.sectionNumber{display:flex;align-items:center;justify-content:space-between}
+.sectionMark{display:flex;align-items:center;gap:5px;font:14px var(--sans);min-height:44px;color:var(--dim);padding:6px 0 6px 8px}
+.sectionMark[aria-pressed=true]{color:var(--red)}
+.sectionMark[aria-pressed=true] svg{fill:currentColor}
+.title small a:hover{text-decoration:underline;text-underline-offset:4px}
+@media print{.sectionMark{display:none}}
 section h2{font-size:1.53em;line-height:1.45;margin:.3em 0 .9em;text-align:left}
 section p,.lead p{margin:1.08em 0}
 .lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
@@ -118,7 +124,7 @@ body:has(dialog[open]){overflow:hidden}
  .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
  .title .line span{display:none}
  h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
- .title a{margin-top:18px}
+ .title>a{margin-top:18px}
  .hero img{height:auto;max-height:56vw}
  .title p{font-size:13px}
  .bar{font-size:13px}
@@ -176,7 +182,7 @@ li h3{text-wrap:balance}
 }
 @media print{section[hidden]{display:block}nav{display:none}}
 </style></head><body id="top">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-5.html#chapter/37">主线 · 第37章</a><a href="archive.html#set8">史料</a></div></header>
+<header><div><a class="logo" href="index.html"><b>★</b> 档案长篇</a><a href="../../volume-5.html#chapter/37">主线 · 第37章</a><a href="archive.html#set8">史料</a></div></header>
 <main><div class="front"><div><small>第八辑导读　 /　1945 — 1949</small><h1>胜利以后的生活</h1>
 <p>一九四九年四月，柏林仍在封锁中。东区一处发煤和土豆票的窗口，招呼的却是西柏林人。</p>
 <p>从一张复员军人的粮卡读到这扇窗口。战后，谁能让一家人吃上饭，又能决定他们去哪里？</p></div><figure class="hero"><a href="../../assets/turn8/t40b.jpg" target="_blank" rel="noopener"><img src="../../assets/turn8/t40b.jpg" alt="东柏林发放土豆和煤炭票券的窗口"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-S84622,_Westberliner_kaufen_in_Ostberlin_Kartoffeln.jpg">东柏林发放土豆和煤炭票券的窗口　<span class="plateDate">1949.04.21 ↗</span></a><p>埃娃·克姆莱因摄。Bundesarchiv, Bild 183-S84622 / CC BY-SA 3.0 DE。 <a href="https://creativecommons.org/licenses/by-sa/3.0/de/" target="_blank" rel="noopener">许可条款 ↗</a></p></figcaption></figure></div>

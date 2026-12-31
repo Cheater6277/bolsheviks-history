@@ -95,5 +95,7 @@ wangShanghai:['中共中央党史和文献研究院','上海总工会委员长�
 partyPress:['共产国际英文通讯 · 1927 年 11 月 17 日','关于开除反对派领导人的报道','https://www.marxists.org/history/international/comintern/inprecor/1927/v07n64-nov-17-1927-inprecor-op.pdf#page=13','以多数派的立场描述周年纪念中的反对派活动，对读托洛茨基回忆录。'],
 juneChina:['托尼·克利夫 · 托洛茨基传第三卷第九章','中国革命与联合反对派','https://www.marxists.org/archive/cliff/works/1991/trotsky3/09-chirev.html','引录 1927 年 6 月 23 日托洛茨基内部通函，区分他个人的判断和联合反对派何时公开主张中共退出国民党。'],
  loan:['联合反对派 · 1927 年 9 月','联合反对派纲领 · 粮食借款一项','https://vtoraya-literatura.com/pdf/kommunisticheskaya_oppozitsiya_v_sssr_tom4_1988__ocr.pdf#page=138','《苏联的共产主义反对派》第四卷扫描。分清前项对超额利润征税的卢布数和本项以普特计的粮食借款。'],
- turn:['托洛茨基 · 1928 年','列宁以后的第三国际 · 关于收购危机和政策转向','https://www.marxists.org/archive/trotsky/1928/3rd/ti13.htm','托洛茨基称为强制借款并回述为一亿五千万至两亿普特。正文据纲领本身，保留其“不少于”的说法。']
+ turn:['托洛茨基 · 1928 年','列宁以后的第三国际 · 关于收购危机和政策转向','https://www.marxists.org/archive/trotsky/1928/3rd/ti13.htm','托洛茨基称为强制借款并回述为一亿五千万至两亿普特。正文据纲领本身，保留其“不少于”的说法。'],
+zindel:["捷尔任斯基致俄共（布）中央 · 1923 年 9 月 2 日","工人罢工运动及反对派政治团体的活动 · 截至九月一日","https://www.sorgesu.com/library.html?id=ISTMAT-64711","苏俄历史原始文献库第 64711 件。查找 Циндель，厂方的关厂威胁、四人委员会及跨厂联系均据报告，未见工人大会记录。"],
+ruralPrices:["国家政治保卫总局 · 1923 年 11—12 月","苏联政治经济状况综述 · 农村的价格剪刀差","https://istmat.org/node/24550","查找 В Алтайской губ.。以当地购买力为例，未交代布的具体产地。不能据此认定出自莫斯科津德尔厂，也不能把两地的比价推及全国。"]
 })

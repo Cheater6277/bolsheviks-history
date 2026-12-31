@@ -203,7 +203,12 @@ unionRu:['俄罗斯总统图书馆','联盟成立宣言与条约 · 俄文导读
 socialistPolitics:['列宁 · 1902','《怎么办？》英文版 · 第三章','https://www.marxists.org/ebooks/lenin/what-is-to-be-done.pdf#page=53','关于经济斗争范围之外的政治知识，可同《从何着手？》和一九〇五年提出的扩大党员队伍对读。'],
 sokolnikov:['俄罗斯总统图书馆','布列斯特和约专题 · 各阶段代表与相关文献','https://www.prlib.ru/node/710627','关注三月的签字代表团和此前主持谈判的托洛茨基之间的区别。'],
 kazan:['鞑靼斯坦共和国科学院 · 鞑靼百科全书','1918 年喀山战役','https://tatarica.org/ru/razdely/istoriya/novejshee-vremya/znachimye-sobytiya/kazanskaya-operaciya-1918-g','九月五日至十日各支部队的进攻方向，伏尔加河舰队与陆军的配合。'],
-warsaw:['柏林自由大学 · 1914-1918-online','革命 · 波苏战争与欧洲革命','https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959234/pdf/1914-1918-Online-revolutions-2014-10-08.pdf','追踪跨国革命的军事边界。']
+warsaw:['柏林自由大学 · 1914-1918-online','革命 · 波苏战争与欧洲革命','https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/959234/pdf/1914-1918-Online-revolutions-2014-10-08.pdf','追踪跨国革命的军事边界。'],
+strikeScale:["国家政治保卫局 · 1922 年 11 月 17 日","第 219/493 号国家情况简报 · 斯科罗霍德厂","https://istmat.org/node/23112","查找 Скороход。十二日为报告所记停工日，二百三十人要求提高工资等级标准。"],
+strikePay:["国家政治保卫局 · 1922 年 11 月 28 日","第 229/503 号国家情况简报 · 彼得格勒省第 1 项","https://istmat.org/node/23226","简报称厂方与托拉斯谈判平息争执。没有列出停工日期、工会是否在场或实发工资数。"],
+redStarRation:["工农国防委员会 · 1919 年 8 月 20 日","关于保障红军家属供应的决定 · 法令汇编第 403 项","https://istmat.org/node/38417","第 1—5 款分列食品、红星卡、享受资格和地区。莫斯科及彼得格勒从九月一日起实行，列名各省的期限另定。"],
+kinRation:["全俄肃反委员会秘密处 · 1920 年 6 月 16—30 日","情况简报节录 · 彼得格勒省","https://istmat.org/node/52494","转引省契卡六月十日至十六日简报。只说军属缺少应得配给，未列各户住址、所用票卡。沃罗涅日省卡缅卡乡欠发军属补贴是另一则报告。"],
+novgorodLetter:["省执委会主席梅谢里亚科夫致斯米尔诺夫 · 1920 年 3 月 7 日","诺夫哥罗德省征粮队的监督权 · 俄文著作第二章所引信件","https://istmat.org/node/28603","信中第 6—7 项，俄国国家经济档案馆全宗 1943，目录 1，卷 693，第 73—74 叶及背面，打字副本。据著作节录，信中对征粮队的指控及对农民态度的判断均出自写信人。"]
 })
 
 ;
