@@ -1,5 +1,5 @@
 // Shared finding aid. Keep each note associated with the interpretation that cites it.
-module.exports=(generate,stories,css,h)=>{
+module.exports=(generate,stories,css,h,{sets,periods,issue,voices})=>{
  // A deliberately selective guide. The label identifies whose words survived and how.
  const witnesses={
   '6.1':'农民投书 · 托普基村三人联名要求另办农庄',
@@ -116,7 +116,27 @@ module.exports=(generate,stories,css,h)=>{
   '40.1':'儿童来信 · 梅赛德斯·维尔德请飞行员认准花园里的白鸡',
   '40.6':'申诉信 · 米利恰科夫从诺里尔斯克请求重审',
   '40.20':'致斯大林信 · 勒尔纳少校质疑人事任免中的民族歧视',
-  '40.21':'致斯大林信 · 梅利尼科夫中校检举分房舞弊时流露的反犹偏见'
+  '40.21':'致斯大林信 · 梅利尼科夫中校检举分房舞弊时流露的反犹偏见',
+  '41.1':'致斯大林信 · 米罗诺夫说一个农庄约有八十匹马，挽具只够五匹用',
+  '41.21':'飞行员访谈 · 克拉马连科在空中听到朝鲜语的回答',
+  '41.28':'医生回忆录 · 拉波波尔特夫妇准备入狱用的换洗衣物',
+  '41.33':'服刑者口述 · 亚历山大·朱可夫指认哈巴罗夫斯克的营中合影',
+  '42.1':'囚犯回忆 · 科斯京斯基记营里的罢工',
+  '42.5':'机关转述 · 钳工阿基莫夫谈贝利亚倒台',
+  '42.6':'内务部转报 · 基辅的布尔甘斯基担心重演大清洗',
+  '42.8':'复查报告转述 · 波涅杰林娜为丈夫提出申诉',
+  '43.2':'领班回忆 · 伊斯兰古洛夫封住井口后仍被免职',
+  '43.15':'致报社信 · 戈尔巴涅夫斯卡娅记红场上被折坏的旗帜',
+  '43.28':'地下刊物转述 · 库科巴卡去信向勃列日涅夫反映违反安全规程的事',
+  '43.33':'军官访谈 · 津法在喀布尔汽车营接手几本账簿',
+  '44.1':'居民口述 · 加琳娜和母亲乘疏散车离开普里皮亚季',
+  '44.2':'值长访谈 · 特列古布回忆切尔诺贝利四号机组交班',
+  '44.27':'人民代表大会发言 · 萨哈罗夫提议苏联法律须经共和国批准',
+  '44.30':'工段长回忆 · 基斯利岑遇见邻矿来劝停工的人',
+  '45.5':'作家回忆 · 伊利切夫斯基采蘑菇归来遇见坦克',
+  '45.6':'展览采访摘录 · 母亲接到儿子的电话后赶往白宫',
+  '45.8':'致党中央的建议书 · 克留奇科夫提议撤销国家安全委员会第五局',
+  '45.20':'政府决议转述 · 拉斯帕茨卡亚矿等企业劳动集体要求改隶'
  }
  const records=new Map()
  for(const book of stories)for(const [id,n] of Object.entries(book.notes)){
@@ -129,13 +149,20 @@ module.exports=(generate,stories,css,h)=>{
   records.set(n.url,entry)
  }
  const list=[...records.values()],local=list.filter(r=>r.source==='sorgesu.com')
- if(list.flatMap(r=>r.rows).filter(row=>row.witness).length!==Object.keys(witnesses).length)throw Error('核对家书与回忆索引')
+ const linked=new Set(list.flatMap(r=>r.rows.filter(n=>n.witness).map(n=>n.book+'.'+n.id)))
+ const missing=Object.keys(witnesses).filter(k=>!linked.has(k))
+ if(missing.length)throw Error('证言索引找不到对应注号 '+missing.join('、'))
+ const range=periods[0].split('—')[0]+'—'+periods.at(-1).split('—')[1]
+ const heading=issue(sets.length-1).slice(1)+'史料索引'
+ const links=sets.map((name,i)=>'<a href="'+(5*i+1)+'.html#series" title="'+h(name)+'" data-issue="'+(i+1)+'">'+issue(i)+'</a>').join('')
+ const series=sets.map((name,i)=>'<option value="set'+(i+1)+'">'+issue(i)+' · '+h(name)+'</option>').join('')
+ const readings=voices.map((name,i)=>name?'<option value="voices'+(i===1?'':i+1)+'">'+issue(i)+'选读 · '+h(name)+'</option>':'').reverse().join('')
  const options=stories.map(b=>'<option value="'+b.i+'">'+b.i+'　'+h(b.title)+'</option>').join('')
  const cards=list.map(r=>'<li data-books="'+r.rows.map(n=>n.book).join(' ')+'" data-site="'+r.source+'"><small>'+r.source+'　'+h(r.url.match(/ISTMAT-\d+/)?.[0]||r.url.match(/istmat\.org\/node\/(\d+)/)?.[1]||'')+'</small><h2><a target="_blank" rel="noopener" href="'+h(r.url)+'">'+h(r.rows[0].label)+' ↗</a></h2>'+
  r.rows.map(n=>'<div data-part="'+n.book+'" data-label="'+h(n.label)+'">'+(n.witness?'<strong>'+h(n.witness)+'</strong>':'')+'<p>'+h(n.why)+'</p>'+n.places.map(([k,t])=>'<a href="'+n.book+'.html#'+(k?'s'+k:'start')+'">第'+n.book+'篇 · '+h(t)+' →</a>').join('')+'</div>').join('')+'</li>').join('\n')
  generate('data/turn/archive.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>八辑史料索引 · 布尔什维克</title>
+<title>${heading} · 布尔什维克</title>
 <style>${css}
 main{max-width:880px;padding:44px 0}h1{margin:8px 0 20px}
 form{display:grid;gap:12px;grid-template-columns:minmax(0,1.5fr) 1fr;align-items:center;margin-block:30px 8px}
@@ -148,14 +175,17 @@ h2{margin:.24em 0;font-size:22px;text-wrap:balance}
 li strong{display:block;color:var(--red);font:600 16px/1.6 var(--sans);margin-top:12px}
 li p{color:var(--dim);margin:4px 0}
 li div a{display:inline-block;font-size:15px;padding:10px 16px 4px 0}
-header a{white-space:nowrap;min-height:44px}
-@media(min-width:671px) and (max-width:810px){
- header div{gap:clamp(10px,calc(10vw - 54px),24px);padding-inline:3vw}
+header div{justify-content:space-between;gap:clamp(5px,1.5vw,25px);height:auto;min-height:60px}
+header a{min-width:44px;min-height:44px;display:grid;place-items:center;padding-block:10px;white-space:nowrap}
+header a[aria-current]{box-shadow:inset 0 -2px currentColor;font-weight:700}
+header .logo{display:flex;align-items:center;margin-right:auto;gap:6px}
+@media(max-width:790px){
+ header div{display:grid;grid-template-columns:repeat(${sets.length+1},minmax(0,1fr));min-height:48px;gap:0;padding-inline:2vw}
+ header a:not(.logo){font-size:14px;min-width:0;line-height:20px;padding-block:12px}
+ .logo span{display:none}
+ header .logo{margin:0;font-size:22px;line-height:44px;padding-block:0;justify-content:center}
 }
 @media(max-width:670px){
- header div{gap:clamp(3px,calc(9vw - 43px),14px);justify-content:space-between}
- header a:not(.logo){font-size:14px;min-width:44px;text-align:center;padding-block:12px}
- .logo{font-size:16px}
  main{padding-block:25px}
  #period span{display:block}
  #period i{display:none}
@@ -165,24 +195,18 @@ header a{white-space:nowrap;min-height:44px}
  input[type=checkbox]{width:18px;height:18px}
  li div a{display:block;min-height:44px;padding:10px 0}
 }
-@media(max-width:560px){
- header div{display:grid;grid-template-columns:44px repeat(8,minmax(0,1fr));gap:0;padding-inline:2vw}
- header a:not(.logo){font-size:14px;min-width:0;line-height:20px}
- .logo span{display:none}
- .logo{margin:0;font-size:22px;line-height:44px;text-align:center;padding-block:0}
-}
-@media(max-width:420px){
- :root{scroll-padding-top:100px}
- header div{height:auto;grid-template-columns:44px repeat(4,minmax(0,1fr))}
- .logo{grid-row:span 2}
- header a:nth-child(n+6){box-shadow:inset 0 1px var(--rule)}
+@media(max-width:479px){
+ :root{scroll-padding-top:101px}
+ header div{grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:3vw}
+ header a:nth-child(n+6){border-top:1px solid var(--rule)}
+ header a:not(.logo){padding-block:10px}
 }
 </style></head><body id="top">
-<header><div><a class="logo" href="../../index.html" aria-label="布尔什维克首页"><b>★</b><span> 布尔什维克</span></a><a href="1.html#series">第一辑</a><a href="6.html#series">第二辑</a><a href="11.html#series">第三辑</a><a href="16.html#series" title="从边境到莫斯科">第四辑</a><a href="21.html#series" title="工厂、围城与斯大林格勒">第五辑</a><a href="26.html#series" title="从库尔斯克到明斯克">第六辑</a><a href="31.html#series" title="红军越过国境">第七辑</a><a href="36.html#series" title="胜利以后的生活">第八辑</a></div></header>
-<main><small id="period">1927—1949　 /　 档案长篇</small><h1>八辑史料索引</h1>
+<header><div><a class="logo" href="../../index.html" aria-label="布尔什维克首页"><b>★</b><span> 布尔什维克</span></a>${links}</div></header>
+<main><small id="period">${range}　 /　 档案长篇</small><h1>${heading}</h1>
 <p>按链接合并为 ${list.length} 条，其中 ${local.length} 条来自苏俄历史原始文献库。点击题名查阅外站材料，点击节名回到用过这份材料的正文。书目信息可离线查看。</p>
-<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份或档号" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">八辑四十篇</option><option value="set1">第一辑 · 新经济政策的终局</option><option value="set2">第二辑 · 集体化、饥荒与新工人阶级</option><option value="set3">第三辑 · 工业化、战争威胁与大清洗</option><option value="set4">第四辑 · 从边境到莫斯科</option><option value="set5">第五辑 · 工厂、围城与斯大林格勒</option><option value="set6">第六辑 · 从库尔斯克到明斯克</option><option value="set7">第七辑 · 红军越过国境</option><option value="set8">第八辑 · 胜利以后的生活</option><option value="voices8">第八辑选读 · 复员、重建与战后生活</option><option value="voices7">第七辑选读 · 解放与占领的亲历者</option><option value="voices6">第六辑选读 · 前线与收复区的生活</option><option value="voices5">第五辑选读 · 工人、居民与前线官兵</option><option value="voices4">第四辑选读 · 平民与军人</option><option value="voices3">第三辑选读 · 工人、干部与家属证言</option><option value="voices">第二辑选读 · 家书、申诉与回忆</option>${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
-<p id="voicesNote" hidden>选读收录当时的发言、书信、日记、机关转述与事后回忆。点击节名可读中文叙述，点击题名可核对来源。</p><output aria-live="polite"></output><ol>${cards}</ol></main>
+<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份或档号" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">九辑四十五篇</option>${series}${readings}${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
+<p id="voicesNote" hidden>选读收录当时的发言、书信、日记、机关转述与事后回忆。各条注明记录形式，机关转述的措辞可能与当事人的原话有出入。点击节名可读中文叙述，点击题名可核对来源。</p><output aria-live="polite"></output><ol>${cards}</ol></main>
 <script>
 const form=document.querySelector('form')
 const rows=Array.from(document.querySelectorAll('li'),item=>{
@@ -212,20 +236,25 @@ function filter(){
  const issue=Number(book.value.replace(/^voices$/, 'voices2').replace(/^(?:set|voices)/,''))
  const part=book.value===String(issue)?Math.ceil(issue/5):issue
  const label=scope.querySelector('option[value="set'+part+'"]')
- const dates=['1927—1930','1931—1933','1934—1939','1939—1941','1941—1943','1943—1944','1944—1945','1945—1949']
+ const dates=${JSON.stringify(periods)}
+ for(const link of document.querySelectorAll('header [data-issue]')){
+  if(Number(link.dataset.issue)===part)link.setAttribute('aria-current','true')
+  else link.removeAttribute('aria-current')
+ }
  const period=document.getElementById('period')
  if(label){
   const [issue,title]=label.textContent.split(' · ')
   const name=document.createElement('span'),dot=document.createElement('i')
   name.textContent=title
   dot.textContent=' · '
-  period.replaceChildren(dates[part-1]+'　 /　 '+issue,dot,name)
- }else period.textContent='1927—1949　 /　 档案长篇'
+  period.textContent=dates[part-1]+'　 /　 '+issue
+  period.append(dot,name)
+ }else period.textContent='${range}　 /　 档案长篇'
  document.getElementById('voicesNote').hidden=!book.value.startsWith('voices')
- const words=q.value.trim().toLowerCase().split(/\\s+/)
+ const words=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean)
  let found=0
  for(const {item,parts,heading} of rows){
-  if(source.checked&&item.dataset.site!=='sorgesu.com'){item.hidden=true;continue}
+  if(source.checked&&item.dataset.site!=='sorgesu.com'){if(!item.hidden)item.hidden=true;continue}
   let label=''
   for(const {part,personal,text} of parts){
    const hidden=!chosen(book.value,part.dataset.part,personal)||!words.every(word=>text.includes(word))
@@ -241,8 +270,11 @@ function filter(){
  }
  document.querySelector('output').textContent=found?'找到 '+found+' 条材料':'未找到匹配的材料，请更换关键词或取消筛选。'
 }
-form.oninput=filter
-scope.addEventListener('change',()=>{
+form.querySelector('input[type=search]').addEventListener('input',filter)
+form.addEventListener('change',event=>{
+ if(event.target.type==='search')return
+ filter()
+ if(event.target!==scope)return
  if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+(scope.value?'#'+scope.value:''))
 })
 window.addEventListener('hashchange',fromHash)

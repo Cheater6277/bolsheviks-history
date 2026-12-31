@@ -38,10 +38,13 @@ const seventh={
  ]
 }
 const eighth=require('./turn-guide8.cjs')
+const ninth=require('./turn-guide9.cjs')
 const pad=n=>String(n).padStart(2,'0')
 function renderGuide(config,generate,stories,css,photo,h,passages){
  const {number,series,first,volume,volumeName,chapter,title,years,cover,caption,intro,routes}=config
  const page='guide'+number+'.html', articles=stories.slice(first-1,first+4)
+ const mainLinks=(config.volumes||[[volume,volumeName+'首页']]).map(([no,label,title])=>
+  '<a href="../../volume-'+no+'.html"'+(title?' aria-label="'+h(label)+' · '+h(title)+'首页"':'')+'>'+h(label)+'</a>').join('')
  const picture=photo(cover)
  const hero=caption?picture.replace('</figcaption>','<p>'+h(caption)+'</p></figcaption>'):picture
  const choices=routes.map(({id,label})=>'<a href="#'+id+'">'+label+'</a>').join('')
@@ -80,7 +83,7 @@ main{max-width:1040px}.front{padding:40px 0 32px;gap:32px}.front h1{font-size:cl
 .front>div>p+p{margin-top:.6em}.hero figcaption p{line-height:1.58}.hero figcaption{font-size:12px}${config.portrait?'\n.front .hero img{object-fit:contain;height:auto;max-height:348px}.front .hero{max-width:340px;justify-self:center}':''}
 @media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:reveal .16s ease-out}@keyframes reveal{from{opacity:.64;transform:translateY(4px)}to{opacity:1;transform:none}}}
 nav{display:flex;scroll-margin-top:0;gap:4%;margin-bottom:10px;border-bottom:1px solid var(--rule)}
-nav a{padding:16px 3px 14px;font-weight:bold;border-bottom:3px solid transparent}
+nav a{padding:16px 3px 14px;min-width:44px;text-align:center;font-weight:bold;border-bottom:3px solid transparent}
 nav a[aria-current]{border-color:currentColor}
 section{margin:22px auto 50px;display:grid;grid-template-columns:30% 1fr;gap:5%;align-items:start;text-align:left}
 section[hidden]{display:none}.intro{position:sticky;top:94px}.intro h2{font-size:1.42em;margin:0 0 .5em;text-wrap:balance}
@@ -89,7 +92,7 @@ section[hidden]{display:none}.intro{position:sticky;top:94px}.intro h2{font-size
 li{padding:0;border-bottom:1px solid var(--rule)}li a{text-decoration:none;display:grid;grid-template-columns:auto 1fr auto;gap:16px;padding:16px 0 18px}
 li:first-child a{padding-top:0}li h3{line-height:1.45;font-size:1.24em;margin:.2em 0}li p{color:var(--dim)}
 li small span,.hero figcaption p a{white-space:nowrap}li i{font-size:24px}li b{font:22px var(--sans)}.research{border-block:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.research a{padding:14px 0}
+.research a{padding:14px 0}footer a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 @media(max-width:760px){section{display:block;margin:18px 0 28px}.intro{position:static;margin:0 0 22px}.intro h2{font-size:1.25em}
 .front{grid-template-columns:1fr;gap:16px;padding:23px 0 16px}.front .hero img{max-height:41vw}
 :root{scroll-padding-top:54px}nav{font-size:14px;justify-content:space-between;gap:0}li a{gap:10px}li i{font-size:20px}li h3{font-size:1.13em}
@@ -107,7 +110,7 @@ li h3{text-wrap:balance}
 ${intro.map(p=>'<p>'+h(p)+'</p>').join('\n')}</div>${hero}</div>
 <nav aria-label="选择阅读线索">${choices}</nav>${panes}
 <div class="research"><a href="archive.html#voices${number}">亲历者证言 ↗</a><a href="archive.html#set${number}">本辑史料索引 ↗</a></div></main>
-<footer><a href="../../volume-${volume}.html">${h(volumeName)}首页</a><a href="#top">页首 ↑</a></footer>
+<footer>${mainLinks}<a href="#top">页首 ↑</a></footer>
 <script>
 try{
  if(localStorage.getItem('turn-theme')==='dark')document.documentElement.dataset.theme='dark'
@@ -139,7 +142,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 
 module.exports=function guide(generate,stories,css,photo,h){
  const passages=new Map()
- for(const config of [seventh,eighth]){
+ for(const config of [seventh,eighth,ninth]){
   renderGuide(config,generate,stories,css,photo,h,passages)
  }
  return passages

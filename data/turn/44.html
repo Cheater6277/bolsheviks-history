@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>矿工的代表走进了会场 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
+<style>*{box-sizing:border-box}
+:root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
+:root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:none;padding:8px}
+summary{cursor:pointer}
+a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
+header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
+header div,footer{margin:auto;max-width:1280px;padding:0 5vw;display:flex;align-items:center;gap:26px;height:65px;font-size:15px}
+.logo{font:bold 21px var(--serif);margin-right:auto}
+.logo b{color:var(--red)}
+#type{font:bold 19px Georgia,serif}
+#type span{font:14px var(--sans)}
+#progress{display:block;height:3px;background:var(--red);width:0;position:absolute;bottom:-1px}
+main{width:min(1170px,90vw);margin:auto}
+.front{padding:64px 0 44px;display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;border-bottom:2px solid}
+small,.title p,figcaption,#bibliography p{font:14px/1.7 var(--sans);color:var(--dim)}
+h1,h2,h3,p,figure,blockquote{margin:0}
+small,.title strong{color:var(--red);font-weight:650}
+.title small{letter-spacing:.12em}
+.title p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.85em}
+.title p span{white-space:nowrap}
+.title p span+span:before{content:"·";margin-right:.85em}
+h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20px 0}
+.title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
+#continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
+figure img{display:block;width:100%}
+body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
+.hero img{height:clamp(245px,26vw,360px);object-fit:cover;filter:grayscale(100%);border-radius:1px}
+figcaption{margin-top:10px;font-size:13px}
+.layout{display:grid;grid-template-columns:240px minmax(0,695px);gap:clamp(30px,5vw,85px);padding:36px 0 84px;align-items:start}
+aside{position:sticky;top:83px;max-height:calc(100vh - 108px);overflow:auto;font-size:14px}
+aside summary{font-weight:700;margin:8px auto 14px}
+aside a,#series a,#panelBody a{border-top:1px solid var(--rule);display:flex;padding:10px 0;gap:12px}
+i{font:italic 17px/1.45 Georgia;color:var(--red)}
+.turn,footer{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px}
+.turn a,header a{padding-block:10px}
+section,.lead{font:var(--font)/1.94 var(--serif);text-align:justify}
+section{margin-top:3.3em}
+section small{display:block}
+section h2{font-size:1.53em;line-height:1.45;margin:.3em 0 .9em;text-align:left}
+section p,.lead p{margin:1.08em 0}
+.lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
+.lead::first-letter{color:var(--red);font-weight:700}
+sup{font:600 13px/0 var(--sans);color:var(--red);white-space:nowrap}
+sup a{display:inline;padding:10px 5px;text-decoration:underline;text-underline-offset:2px}
+.parallel{border-left:3px solid var(--red);background:var(--panel);padding:.6em 1em;font-size:.93em}
+.parallel summary{font:600 15px/1.8 var(--sans);color:var(--red)}
+blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .6em}
+.plate,.chart{margin:2.2em 0;text-align:left}
+.plate img{max-height:550px;object-fit:contain;background:var(--panel)}
+.plate figcaption p{margin:.25em 0}
+.chart{padding:24px 0;border-block:1px solid var(--rule)}
+.noteItem+.noteItem{margin-top:1.6rem}
+.noteItem small{margin-bottom:.4em}
+sup a[data-notes]{font-size:14px;padding:10px 7px}
+.plateDate{display:inline-block;max-width:100%}
+.chart h3{font-size:1.24em;text-wrap:balance}
+.bar span:first-child{text-wrap:balance}
+.chart>small{margin:0 0 22px}
+.bar{display:grid;grid-template-columns:6.7em minmax(0,1fr) 5.4em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
+.bar b{white-space:nowrap;text-align:right;font:600 17px Georgia;font-variant-numeric:tabular-nums}
+.bar small{grid-column:2/4;font-weight:400;color:var(--dim)}
+.scale{background:var(--rule);margin-right:6px}
+.chart[data-wide] .bar{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+.chart[data-wide] .bar span:first-child{grid-area:1/1}
+.chart[data-wide] .bar b{grid-area:1/2}
+.chart[data-wide] .bar .scale{grid-area:2/1/3/-1;margin:0}
+.chart[data-wide] .bar small{grid-area:3/1/4/-1}
+.scale i{background:var(--red);height:12px;display:block;min-width:1px;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.scale i{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
+@keyframes grow{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+.next{display:block;padding:24px 0;border-block:2px solid;margin-top:60px}
+.next b{font:700 25px/1.4 var(--serif);display:block;margin-top:8px}
+ol{padding-left:1.7em}
+#bibliography,#series{font:16px/1.6 var(--sans);text-align:left}
+#bibliography h2,#series h2{font-family:var(--serif)}
+li{padding-block:10px}
+li::marker{color:var(--red)}
+li a,#panelBody a[target]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+li:target{background:var(--panel)}
+#bibliography p{margin:4px 0}
+#series{margin-bottom:36px}
+footer{border-top:1px solid var(--rule)}
+dialog{background:var(--page);color:var(--ink);width:min(510px,94vw);border:1px solid var(--rule);padding:0;max-height:85vh}
+dialog::backdrop{background:#100d09a8}
+body:has(dialog[open]){overflow:hidden}
+.panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
+#panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
+#panelBody p{color:var(--dim);margin:12px 0}
+#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
+#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+@media(max-width:940px){
+ .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
+ aside{position:static;max-height:none;margin:10px 0}
+ aside summary{padding:6px 0;margin:0}
+ .front{padding:38px 0;gap:28px}
+}
+@media(min-width:671px){
+ body:is([data-story="26"],[data-story="29"]) .title .line{display:block}
+ body:is([data-story="26"],[data-story="29"]) .title .line span{display:none}
+ body[data-story="29"] .title h1{font-size:clamp(28px,4.1vw,56px)}
+}
+@media(max-width:670px){
+ :root{--font:18px}
+ header div,footer{font-size:13px;gap:15px;padding:0 4vw;height:54px}
+ .logo{font-size:17px}
+ #type{padding:7px 0}
+ #type span{display:none}
+ .front{grid-template-columns:1fr;padding:32px 0 20px;gap:24px}
+ .title small{font-size:12px}
+ .title .line{display:block}
+ .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
+ .title .line span{display:none}
+ h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
+ .title a{margin-top:18px}
+ .hero img{height:auto;max-height:56vw}
+ .title p{font-size:13px}
+ .bar{font-size:13px}
+ section{margin-top:2.6em;line-height:1.88}
+ section h2{font-size:1.38em}
+ .turn{font-size:13px}
+ dialog{width:100vw;max-width:100vw;margin:auto 0 0;max-height:82vh;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ #panelBody{max-height:calc(82dvh - 80px - env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+ .title p{column-gap:.5em}
+ .title p span+span:before{margin-right:.5em}
+}
+@media(max-width:350px){header div{gap:10px}.logo{font-size:15px}.title p{font-size:12px}}
+@media print{header,.turn,aside,.title a,footer{display:none}.layout,.front{display:block}body{background:white;color:black}.bar{break-inside:avoid}h2{break-after:avoid}}
+
+aside i, #series i, #panelBody i{white-space:nowrap;flex:none;min-width:1.45em}
+h1{line-break:strict}
+#bibliography>a{color:var(--red)}
+@media(min-width:941px){aside a{padding:7px 0}}
+@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
+.pathway summary{padding:14px 0;color:var(--red);font-weight:600}
+.pathway a{display:block;padding:11px 0;border-top:1px solid var(--rule)}
+@media print{.pathway{display:none}}</style></head><body id="top" data-story="44">
+<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-7.html#chapter/57">主线 · 第57章</a>
+<a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
+<main><div class="front"><div class="title"><small>档案长篇 · 第九辑　/　胜利者的下一代</small><h1>矿工的代表走进了会场</h1><p><strong>第 44 篇</strong><span>1982—1990</span><span>16,365 字</span><span>约 55 分钟</span></p>
+<a href="#start" id="continue">开始阅读 ↓</a><a href="guide9.html">导读与选篇 ↗</a></div><figure class="hero"><a href="../../assets/v5/44.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v5/44.webp" alt="莫斯科普希金广场的“民主联盟”集会"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_476913_Rally_of_%22Democratic_Union%22_in_Pushkin_Square.jpg">莫斯科普希金广场的“民主联盟”集会　<span class="plateDate">1989.10.20 ↗</span></a><p>示威者举着一幅指斥共青团干部靠青年供养的标语，背后是带有领袖肖像的墙面。档案把场合标为“民主联盟”未经批准的集会。这里呈现一种政治语言，不宜据此断言全体青年都这样想。 RIA Novosti archive, image #476913 / Alexei Boitsov / CC-BY-SA 3.0 · CC BY-SA 3.0 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">授权说明 · CC BY-SA 3.0 ↗</a></p></figcaption></figure></div>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="guide9.html">第九辑导读 ↗</a><a href="#s1"><i>01</i>一九八三年，工人离开车间的三个钟头</a><a href="#s2"><i>02</i>从加速生产到容许人说出耽误生产的事</a><a href="#s3"><i>03</i>四号机组交班</a><a href="#s4"><i>04</i>在本厂发现的险情怎样才算到了值长手里</a><a href="#s5"><i>05</i>普里皮亚季的车票</a><a href="#s6"><i>06</i>两个钟头以内把家当带出来</a><a href="#s7"><i>07</i>四月二十九日的判断，七月三日的争执</a><a href="#s8"><i>08</i>工厂里谁能让一次选举作数</a><a href="#s9"><i>09</i>分掉企业收入以前要先付的几笔钱</a><a href="#s10"><i>10</i>撤军以前的九个月</a><a href="#s11"><i>11</i>一九八八年十二月，一个允诺怎样取信于人</a><a href="#s12"><i>12</i>三种代表坐在同一个大厅里</a><a href="#s13"><i>13</i>一份没有通过的权力法令</a><a href="#s14"><i>14</i>寄给电视台的信为什么要查党费</a><a href="#s15"><i>15</i>第七项表决以后，工人离开了会场</a><a href="#s16"><i>16</i>煤矿停工以后谁管全城</a><a href="#s17"><i>17</i>部长原来只打算耽搁半个钟头</a><a href="#s18"><i>18</i>工资从井筒还是从工作面算起</a><a href="#s19"><i>19</i>保护宪法的机关先来请求改组</a><a href="#s20"><i>20</i>党刊第一篇文章的题目</a><a href="#s21"><i>21</i>在场的人能把意见带回去吗</a><a href="#bibliography">资料与注释　40</a><a href="#series">本辑五篇</a><a href="archive.html#voices9">工人、囚犯与选民的证言</a><a href="archive.html#set9">史料索引 ↗</a></details></aside>
+<article id="start"><nav class="turn"><a href="43.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="45.html">下一篇 →</a></nav><div class="lead"><p>那天是星期六。十八岁的加琳娜·扎多罗日娜娅和女友商量好上集市。切尔诺贝利核电站旁的普里皮亚季离白俄罗斯很近，一到周末，常有白俄罗斯人带东西来卖。她的朋友们平日也爱来城里买东西。走到街上，两个姑娘先看出一样不对的地方。人行道旁有一层厚厚的泡沫，高过了路沿石。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Приходим, а базара нет.</blockquote>到了一看，集市没了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>一九八六年四月二十六日上午，苏联几座城市里已经有人在动员车辆、设备和最熟悉辐射病的医生。离出事地点很近的一位姑娘，却只能由集市没有摆出来猜测这个周末发生了什么。一个能把那么多人手调来给她帮忙的政府，为什么竟很难让她及早知道一件关系她自己安危的事？三年以后，另一个工业区的工人也从每天上班时就能遇见的反常事情出发，得出了一个远比换掉本单位领导人厉害的结论。他们得有自己的代表，坐在部长开会的屋子里。</p></div><section id="s1"><small>01　/　21　　 约 3 分钟</small><h2>一九八三年，工人离开车间的三个钟头</h2><p>勃列日涅夫死后，新领导层最想先弄明白的是，已经有了机器、厂房和一张发足了工资的出勤表，一天之内究竟还能多做多少事。上一代人把大批农民带进工厂，取得了添一个班就能多开一批机器的好处。等到城里的生产也要靠下一代人接替，许多家庭的孩子已在工业区出生，受过中等教育，有的正在设法离开父母值了几十年夜班的地方。从谁那里再招一支庞大的新工人队伍？在安德罗波夫主持党务的短时间里，先从已经在车间里的人身上找时间，成了一条诱人的近路。</p>
+<p>一九八三年七月二十八日，部长会议和全苏工会中央理事会《关于加强劳动纪律的补充措施》第七四五号决定，把工人、职员在工作日中没有正当理由离开岗位过久，同整日旷工放在一类追究。那道界线极容易记错。文件里有个多字。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">более трех часов в течение рабочего дня</blockquote>在一个工作日里超过三个钟头。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></details><p>第一件得弄清楚的事便是理由。无故旷工和出门给单位办急事当然不同。可一个采购员找不到货，生产班组派人往相熟的邻厂借，出去的人回来以前还不能肯定能借到什么，该由谁开一张证明？上篇汽车营里靠一瓶酒找零件的人，有时能在最要紧的一天把一部车修好。要是这种差使在厂里也有，派他出去的一方只须把它记成因公外出，就能使同一段时间变个性质。纪律首先增强了那个有权在考勤簿上认定理由的人的判断力在别人生活中的分量。</p>
+<p>早四十来天，六月十七日，最高苏维埃通过《关于劳动集体及提高它们在管理企业、机关和组织中的作用》的法律。第三十七篇写到一九四七年谢罗夫厂要求给车间添生活用房，没有谈成。几十年后的法律把那个来回交涉的次序写得很清楚。劳动集体参加起草集体合同，作出决定，授权厂工会委员会签字，还要听取行政和工会两方面执行合同的报告。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">уполномочивают профсоюзные комитеты</blockquote>授权各工会委员会。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></details><p>在企业一级，工会的权力可以说来自授权它签约的人。在全国一级，确定一个工人离开三个钟头以后可能受到怎样处置的，却是政府和全苏工会领导机关。这两种代表关系本可以相互支持。把共同议定的劳动纪律交给每个班组维护，正是工人自己当家可以有的一种办法。倘若一个班组想让自己的代表争取改变那份全国通行的规定，原先授权签字的人，靠什么程序能把这个意见一直送到同政府签字的人手里？把纪律和集体管理写在同一年夏天的日历上，就会发现两项看似一严一宽的措施，其实都急于使工人参与执行一批已经决定了的事。</p>
+</section>
+<section id="s2"><small>02　/　21　　 约 4 分钟</small><h2>从加速生产到容许人说出耽误生产的事</h2><p>一九八四年二月安德罗波夫去世，接任的契尔年科到次年三月也去世了。三月十一日，出面向中央全会说明政治局意见、推荐米哈伊尔·谢尔盖耶维奇·戈尔巴乔夫担任总书记的，是主持苏联外交近三十年的葛罗米柯。后人熟悉的那场新旧之间的冲突，开始时还容得下这样的安排。经历几次病床上的权力交接以后，使一位能在全国各地走动、能仔细问过厂里情形以后回来主持会议的人上台，是领导集团中相当不同的人可以同意的事。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>戈尔巴乔夫后来把四月二十三日那次全会定为改革的开端。他自己也分辨过，三月选出领导，四月才正式提出新政策的构想。随后去列宁格勒等地，同大量普通人当面谈国家的难处，在他的回忆里格外重要。若把一九八九年竞选时才能公开听到的许多主张都算进这个起点，最早支持他的一批厂长何以会在两三年间变成改革的阻力，便只能用他们先前不曾说真话来解释。<sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></p>
+<p>加速发展可以有几种相当具体的内容。停用一批老机器，给制造设备的企业更多投资，使国家从每吨金属、每个工时里能得到较多产品。找到科研所里已经试成、小批生产也过了关、却没有厂家肯在本年度接下改装任务的工艺。叫厂里说出原先为了稳妥完成明年任务而不肯报出的富余能力。这些事都需要厂长同总工程师说真话。在上篇谢基诺的试验里，能使经理主动交底的一项条件，是让他保有几年工资上的节余。到了八十年代，需要他交出来的还有经验、坏账和可能牵连到主管部的错误决定。</p>
+<p>一九八五年五月限制酗酒的运动，很快让人看清这条路的长处和困难。五月七日中央有了决定，十六日最高苏维埃主席团又发法令。压低烈酒等生产数量，缩短售酒时间，加重在公共场所酗酒的处罚。工厂里厌倦了替一个喝醉的同伴顶班的人，在家里拿不到照数带回的工资的人，都有理由赞成。若用机关可以按月收上来的数字查成效，少卖出多少瓶最容易办。饮酒造成的伤害确有减轻的时期，地方上又出现排长队、私酿、国营商业和预算少收入的问题。几种后果落到的家庭并不相同。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>主管部门要想知道运动哪里走过了头，得有人能公开反驳报上登出的好消息。要使这种反驳有用，最好在接到一项任务的时候就让有异议的人开口讨论。可若全厂都听到总工程师说，改装设备以前不能再照原数交货，工人拿这句话去问厂长，此后半年工资怎么发，原先只打算听取意见的人就得在会场上作一项承诺。公开性一开头可以用来帮助上级穿过中间机关查出实情，随后便会使听见同一件事的许多人，能互相查问领导者打算怎么办。</p>
+</section>
+<section id="s3"><small>03　/　21　　 约 3 分钟</small><h2>四号机组交班</h2><p>切尔诺贝利四号机组值长尤里·尤里耶维奇·特列古布接受尤里·谢尔巴克采访时，讲到一件很容易从事故大事记里滑过去的事。核电厂里有些阀门要用手转。轮子像帆船舵轮，小些，横着安。关一个阀门两个人费劲，最好来三个。四月二十五日白班值长伊戈尔·卡扎奇科夫为退出事故冷却系统忙了几乎一班。下午四点，轮到特列古布接手。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>原来要趁机组停堆检修以前做一次试验。电源出了故障，汽轮发电机靠惯性还可以转一阵子。这一段时间所发的电，对于保证供电的接续有什么用处？问题本身是从一桩实际的安全需要里出来的。按特列古布的记忆，白班没做成，他接手时听见的交代是等电网调度许可，大约傍晚六点钟。后来到九点过，才知道夜里十点能继续降负荷。核电站受电网调度节制，他自己平日颇有怨言。说着说着又替调度员想了一层，百万千瓦的机组要停，对整个供电系统的影响可不小。</p>
+<p>白班已经退出的那一套冷却系统，在等候期间要不要重新投入，随后为试验再退出一次？在操作日志里，叫人做一个刚才做过的动作，反过来做一回，似乎就能回到先前的情形。到他手里，恢复也要好几个人从这一头转到那一头，耗掉他这一个班的大块时间。这里记下的是值长对于事情怎样难办的回忆。把这项操作直接写成酿成爆炸的原因，又会离开后来技术调查所能支持的范围。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<p>临近午夜，亚历山大·阿基莫夫来接班。特列古布已经知道试验轮不上自己主持，很想亲眼看汽轮机断汽以后怎样转下去，放弃了本可回去休息的时间。他还想留下一位本班的工程师谢尔盖·加津。在事后的讲述里，他异常清楚地分开了自己在交班前后可以使用的两种口气。</p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Я не мог приказать Сергею Газину, инженеру со своей смены, остаться. Я его просил.</blockquote>我不能命令自己班上的工程师谢尔盖·加津留下。我是请他留下。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></details><p>一个工长能给同事下命令的时段已经过去，两个人对于同一台机器的兴趣却还在。把苏联的技术人员想成事事等命令才肯动手的一群人，很难理解这个晚上。像特列古布这样肯多留一班、急于知道试验结果的人，能不能也在接班时知道，这座反应堆在特殊情形下会有出乎他意料的反应？这个问题把调查从现场的几个小时带回了好几年以前。</p>
+</section>
+<section id="s4"><small>04　/　21　　 约 3 分钟</small><h2>在本厂发现的险情怎样才算到了值长手里</h2><p>四月二十六日凌晨一点二十三分前后，试验末段，反应堆功率急剧增加，爆炸摧毁了四号机组反应堆。事故之初，苏联向外界提出的说明把当班人员的违规操作放在极重的位置。国际原子能机构国际核安全咨询组一九九二年发布的第七号报告，拿到较完整的材料以后，专门重查了早先归在操作员头上的几项过失。改判一个历史问题有时同改变一张图纸有关。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<p>当时使用的这种石墨慢化沸水反应堆，在事发时的状态下，水里蒸汽空泡增加会使链式反应加强，放出更多热量，促使更多的水汽化。还有一个格外违背操作人员日常信赖的现象。在某些堆内状态和控制棒原来所在的位置下，投入本来用来压低反应的棒，在动作最初一刻反而可能使堆芯下部局部反应性上升。这种效应的大小和后果随堆内状态而异。技术调查既须问那天夜里的人怎样使机组走入危险的工作状态，也须问最后一道保护为什么在这样的状态下可能把事情弄得更坏。</p>
+<p>报告转述苏方委员会的调查，相关效应一九八三年已在立陶宛的伊格纳利纳核电站被辨认出来。报告附件一还把切尔诺贝利四号机组本身也列在一九八三年发现类似效应的地点中。总设计方面向同型机组所在的其他核电站传递过这个消息，表示要作设计修改。相应改动没有及时实现，建议写进电站操作规程的措施也未被采纳。曾有人认为，要使这种效应变得重要，实际运转中不会同时碰齐那些条件。后来几乎一一碰上。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<p>说消息被封锁，容易使人想到有个人把一份报告压在抽屉里。这里至少有一份消息已经离开抽屉，走过了一段相当长的路。要使特列古布这样的值长能够在班上使用它，还得有人确认这个危险值得修改设计、接受停机形成的损失、改写教材和规程、让接班者知道，当调度催促送电时，他以什么理由可以中断一项照通常手续本可进行的工作。这些决定都没有包含在送出一封信的动作里。</p>
+<p>在最初归责以后再问这些事，绝不使运行人员对自己能够了解的危险所负的责任消失。倒是问到这一步，才可能把两类责任分开。当夜当班的人须对他知道或按职务应当知道的事负责。有权决定什么应当成为全体当班人员常识的人，还要为那部规定职务的规程为什么一直没改变负责。调度、研究所、设计机关、电站和主管部都能出示自己发过的一份文书，最后的值长还可能独自面对一个制度上无人肯承认他本有权预防的危险。</p>
+</section>
+<section id="s5"><small>05　/　21　　 约 3 分钟</small><h2>普里皮亚季的车票</h2><p>加琳娜那时刚读完中学。普里皮亚季有医科学校和职业学校，要上大学就得去外地。她很喜欢这座城，还不想迁到基辅。当地另有一家名叫木星的无线电厂，据她说很难进去。听她三十年后谈到事故以前的几天，美好的前途还没有一个准数，倒是几条本来以为随时可走的路，说起来像已经属于自己。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>星期六碰见那一层泡沫，她和朋友折回家。先从邻居那里听到电站出事。她记得有护士挨家来发药片，电话打不通，平常的汽车不再开行。到了晚间，她们还出去散步，望见电站上方一片红光，听见响声。不要把她过了三十年回忆的通讯和交通情况扩成全市从哪一分钟起一切往来都断绝的结论。有件意思再明白不过的事，她后来向人讲了不止一遍。一个十八岁姑娘从学校物理课所得的印象，不够她看见几辆洗街的车就知道该为家里人做什么。</p>
+<p>二十七日星期日，又是邻居先来说，外面停好了公共汽车，要疏散。后来收音机里有了通知。出城上哪一班车，原先还能自己买一张票。等到有车来接全城的人，走到家门前就有车坐，终点却得沿路再问。她和母亲带上证件、钱、换洗衣服、吃的喝的。出城检查放射性污染，检查人员说她脚下这双鞋有问题，只好脱下来扔掉。</p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Туфли были новые.</blockquote>那双鞋还是新的。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>她记得一路开到波列西耶区，每到一个村子，当地干部出来说明能收多少人。她不知道是统一调度，还是碰上这位司机的缘故，自己的车后来往基辅去了。带孩子的一些人家留在基辅附近的村里。母女俩凌晨一点到了首都，在波列西耶汽车站下车，没人再领她们往一处住家去。两个人在警察的一间小屋里坐到天亮，另往白俄罗斯去投亲。把她们从危险地方接出来的那一趟车已经履行了任务。要把一个家庭接到下一天去，无人安排的那一段路，却得由一条原本同核电站毫无关系的亲属关系接过去。</p>
+<p>采访者问是不是强迫离开的。她说想走的都走，没人强迫，大家很信政府，说暂时出去，就都准备好了。她也记得大家知道电话不通、进出不得，事有异常。能够同时留下这两种记忆的一件小事，是她以为人会把全城洗干净，过些时候就可以回去。临时离开和最后离开，带上车的绝不会是同一个包。一个人同意先走，不能把这份同意延长到她那时还无从想象的全部后果上去。</p>
+<details class="pathway"><summary>选读　一家人怎样安排明天　·　4 / 5</summary><a href="45.html#s10">接读　儿子先到白宫，母亲随后赶到 →</a><a href="guide9.html#home">返回第九辑导读 ↗</a></details></section>
+<section id="s6"><small>06　/　21　　 约 2 分钟</small><h2>两个钟头以内把家当带出来</h2><p>到了夏天，母女俩几次回基辅，在州一级的机关里四处打听，究竟该算安置在哪里。她记得工作人员当场打电话问别的州，例如波尔塔瓦，肯不肯接收切尔诺贝利来的人。有人接收，有人不接收。秋天，她们分到基辅哈尔科夫住宅区的一套房子。屋里什么也没有，只有随身带来的包。加琳娜记得收到四千卢布援助，按当时说来，是一笔很不错的钱。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>这一年还准许领证回普里皮亚季一次。她跟母亲又进了旧屋，大约给了两个钟头。东西都还在原处，电已经没有了。两次出门的先后次序，在这里才显出分量。第一次尚不知道要永远离开，没机会按今后许多年的需要清点。第二次已有了这种知识，走到哪儿、能留多久、什么带得出来，早由另外的人规定。</p>
+<p>把疏散只写成国家夺走了她的选择，会漏掉那些车和新住房给她的生路。只写成调动几万辆车、安置了多少人，也会漏掉一件同样切身的事。她原来可以一边住着一边决定将来往哪里去，究竟进厂还是离家求学。核事故过后，她曾经有整整一个夏天，得先让接收她的机关承认她属于某一个地方。四千卢布能买回许多损坏的东西，买不到这几个月自行安排前程的余地。</p>
+<p>莫斯科方面也在决定什么人可以回到哪些地方。美国国家安全档案馆公布的苏方材料中，六月二十三日政治局行动小组第二十九号记录，已经在按居民点分别估算儿童和孕妇的返回条件。这里涉及受影响地区的许多聚落，不能把一项允许某些居民返回的安排，当作准许普里皮亚季全城人回去居住。加琳娜和母亲领到的那张限时进房的通行证，同恢复一个城市的生活秩序之间，还有很长的距离。<sup><a href="#n9" data-note="9" aria-label="注 9">9</a></sup></p>
+</section>
+<section id="s7"><small>07　/　21　　 约 3 分钟</small><h2>四月二十九日的判断，七月三日的争执</h2><p>戈尔巴乔夫的助手留下的会议笔记里，四月二十九日的一次商议只有短短七项结论。要求监测空气、疏散、成立由雷日科夫、利加乔夫领头的行动小组。轮到老百姓怎样得到消息，写的是一句有两个条件的话。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">В работе с населением должны быть честность и взвешенность.</blockquote>对居民办事，既要诚实，也要审慎。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></details><p>紧接着的要求是更广泛地使用地方电台。回想加琳娜先从邻居那里得知要撤走，后来才听到广播，这一条晚了两天。有人得了可信的坏消息，怕贸然发出去引起恐慌，主张先核实，完全可能是出于关切。可对星期六已经出门去赶集的两个姑娘，核实消息的那段时间也会花掉。消息一经证实，机关尚能补发一份说明，两个姑娘却不能带着后来知道的事情再过一次星期六。决定稳妥所需时间的人和承担等待的后果的人分开了。两种美德放在同一句话里，仍没有说明后者能否要求先听到一份尚有疑问的警告。</p>
+<p>同一页记录的末项要求查明原因，已经有了一个初步倾向，问题多半在人的方面，设备居次。五月一日《真理报》刊出部长会议消息，说放射性物质的释放已减少，电站附近和居民点辐射水平在下降。五月十四日，总书记亲自作电视讲话。在这两次报道之间，居民已经能从别的来源知道许多事情。不能把总书记露面那一天写成苏联第一次公开承认发生事故的日子。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup><sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></p>
+<p>七月三日的政治局会上，戈尔巴乔夫听到中型机器制造部副部长梅什科夫还在说，严格执行规程就可以保证安全，十分吃惊。这个名称像是管普通机械的部，掌握着苏联核工业的重要设计和生产力量。他指责副部长在维护本部门的脸面。梅什科夫马上回答。<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Нет, я защищаю атомную энергетику.</blockquote>不，我保卫的是核能事业。<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></details><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">А какие интересы выше?</blockquote>那么哪一种利益更高呢？<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></details><p>院士列加索夫在会上谈到反应堆在重要方面达不到安全要求。中央书记多尔吉赫说起中型机器制造部极端的封闭。把四月和七月的笔记对读，最高领导人自己也经历了从追问谁没有尽职到怀疑一类设备还能不能使用的变化。这是一个机构仍有能力学习的证据。可是让前一种解释失去把握的那些材料，究竟在什么时候、以什么形式才能交给别处同型机组的值长，当地居民又能凭什么知道争论没有结束？倘若只有在政治局里才能无所顾忌地说设计有问题，诚实仍然不能改变下一个星期六居民先从邻居那里听到消息的处境。</p>
+</section>
+<section id="s8"><small>08　/　21　　 约 4 分钟</small><h2>工厂里谁能让一次选举作数</h2><p>在《共产党人》杂志一九八八年第一期的目录里，加速和改革还并排写在一个栏头上。下面有格兰贝格谈西伯利亚经济的结构调整，盖达尔作经济述评。把这份年目同一九六五年柯西金那次改革的文字放在一起看，会发现隔了二十多年，苏联还在想办法使一个工厂里最有资格知道什么事可以办、什么事一时办不到的人，能照自己的判断去安排生产。已经用过一次的办法里面，哪些是可以继续用的？<sup><a href="#n13" data-note="13" aria-label="注 13">13</a></sup></p>
+<p>一九八七年六月三十日的《国营企业法》给出的回答里，有一句话能使六十年代的厂长很高兴。企业自己制定、批准自己的计划，订合同。可要把企业自己四个字坐实，还得往前读一行。同一份法律要企业以控制数字、国家订货、长期经济定额和限额以及用户订货为依据。正式批准计划这道手续可以移到企业里面。倘若设备和材料按国家订货先行分配，余下真正可以让用户和厂里直接商量的究竟有多少，答复要到每一个行业去找。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup><sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">предприятие самостоятельно разрабатывает и утверждает свои планы</blockquote>企业独立拟订并批准自己的计划。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup></details><p>即使这样，改变也不小。国家要的东西从此可以称为一份订货，给了厂长一个理由反过来问，谁来保证按期送来必需的原料、燃料和运输工具？以往厂长四处催办，也能给上面告状说某一家兄弟厂误了自己的计划。现在订货人和承制人各自有一本要算得平的账，一家可以依照合同向另一家追索损失。把事情交给银行、仲裁机关，和去求主管部把本季计划往下改一点，是两条会把当事人带往不同地方的路。</p>
+<p>厂里也有一项很大的改变。职工大会或代表会议可以选举企业负责人，选劳动集体委员会，听取他们的报告。一九八八年二月颁布的选举办法说得更细。到车间里，工长、班组长和下属单位负责人，也有由有关集体推选、再交行政方面确认的办法。行政方面若不同意选上的人选，得给集体说明拒绝的理由，再按有关程序重选。对选举若有异议，企业负责人的选举由上级经济和工会机关过问，下属岗位则有劳动集体委员会会同行政和工会委员会处理。不能把下属岗位的细则一字不差移到上级部委任用大厂厂长的手续上去。各层共同遇到的要紧事是，承认选举的一方，有没有权使自己不喜欢的选举结果迟迟不能发生效力？<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">объяснить этому коллективу причину отказа</blockquote>向这个集体说明拒绝的缘由。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></details><p>强迫有权拒绝的人当面说明，比准许他长久不予答复多出了一件东西。假使他提出某个工人没有管理经验，全班都可以举出这个人以往代管班组所做的事，同另一名候选人的资历相比。在一次毫无结果的选举里，集体也可能学到下一回怎样把自己的意见说得更有力。反过来，若每次选完，上面总有最后一关，最愿意争这个位置的人也会先去打听什么样的候选人到那里能过得去。愿意出来同上级交涉的工人，何必冒着得罪一直要同自己共事的人的风险，去参加一场预先就得征得对方谅解的竞争？</p>
+</section>
+<section id="s9"><small>09　/　21　　 约 4 分钟</small><h2>分掉企业收入以前要先付的几笔钱</h2><p>谢基诺试验曾让厂里保留三年工资总额。国营企业法把另一个较大的问题提到每一个集体跟前，亏了谁负担，挣了先给谁。一种核算办法从利润里先同国家预算和上级机关结账，付银行贷款利息，然后才有余下的一笔。厂里要用它发展生产和技术，办集体的社会事业，发给个人奖励。法条把所有人都盼望听清楚的一点写在这几次扣除以后。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">остаточная прибыль поступает в распоряжение трудового коллектива</blockquote>余下的利润交劳动集体支配。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup></details><p>倘若劳动集体真有权把结余拿去调高本厂职工的收入，一位新选上的厂长大概也很难劝职工让他把头几年的钱都花在订新机器上。在原有的体制下，计划内的投资有机会从部里要来。职工今日少分一笔奖金，换来一次数年后才能收效的改造，先得知道到时有权留在厂里分得收益的人还是不是自己，产品批发价会不会重新核定，主管机关见利润增多，会不会又改变上缴的比例。先拿到手，同样是对一个长期靠上级调整的体制很熟悉以后才有的判断。</p>
+<p>还有一群人想把本领从本单位带出去试试。一九八七年二月，餐饮、生活服务和消费品生产方面开始有了准许合作社活动的具体办法。到一九八八年五月二十六日，《合作社法》在全国范围里扩大了这种经营的余地。按法律的说法，参加出于自愿，可以自由退出，可以参与管理全部事务。几个人约好在下班时间干点修理活，从前还得费心证明没有在利用公家设备牟利。此后能把收支记在一本可以公开交给国家查验的账上，请顾客照商定的条件把钱交给合作社。<sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup><sup><a href="#n23" data-note="23" aria-label="注 23">23</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">свободного выхода из него</blockquote>自由退出这个合作社。<sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup></details><p>在三十年代，一个被编进集体农庄的人多么盼望能有这种选择。现在有一门手艺的人能带着它另找同伴，要靠国家所分配的厂房、车床和紧俏材料才能开工的人，就很需要找一家国营企业合作。国营工厂有一批按原来价格取得的材料，里边几个人另有办合作社的资格。多做出一件已在商店里短缺许久的东西，是实在的好处。如果从前顾客排队还有机会按低价买到的东西，现在要到另一扇门口多出一笔钱才有，这笔新增收入又在多大程度上是创造出来的？两种价钱之间多出一道门，也使看门人成了最有本钱参与买卖的人。</p>
+<p>不能拿这种可能发生的事去断定每一家新开的小饭馆后面都有一个在偷运原料的干部。问题是在两种办法并行期间，连正当的一次增收也会带来一项公共后果。各厂从结余多发出一笔钱，当季饭店的座位、商店的鞋和运货的车未必跟着增加。排队的人把买不到东西归罪于新开张的邻居，可能正好错过一桩更难办的事。政府一边允许一批人多发钱，一边还得替所有拿钱进店的人，守住凭工资就能照老价钱过日子的诺言。谁有资格要求哪一边先让一让？</p>
+</section>
+<section id="s10"><small>10　/　21　　 约 4 分钟</small><h2>撤军以前的九个月</h2><p>在国内，给一个集体让出自己安排收入的权力，同时得过问它作了决定以后别的集体还能不能履行义务。在外交上，有一群人几乎同时把原来的问题倒了过来。一个政府要使另一个政府肯承担自己的责任，是否得先让对方知道，从哪一天起，再没有人能替它维持下去？</p>
+<p>一九八五年十月十七日，距离那次许多人后来称为改革起点的四月全会不过半年，切尔尼亚耶夫记下戈尔巴乔夫在政治局提议对阿富汗作出最后决定。他援引过对苏军行动不满的公民来信，还讲了怎样同阿富汗领导人卡尔迈勒谈话。照笔记里的意思，将来给武器，不能再给军队。一九七九年莫斯科把这位领导人送上台的时候，给他争取时间恰是出兵的一项用意。若驻军有一天要撤，对方最盼望再争取的也正是时间。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>再过一年，一九八六年十一月十三日，听取总参谋长阿赫罗梅耶夫等人陈述军情的政治局会议，已有了战场上为何迟迟不能得到政治结果的丰富经验。今天占下一个地方，明天撤出去，把政权交给当地机关，后者能不能留得住？驻兵能够使一条道路在车队通过的那一天通畅，很难使路边村子从那里得到一项值得以后几代人维护的生活保障。每逢撤军便显得先前的整治还不够深入，接着又得回去驻兵。若要等到撤走以后也能维持同样的局面再撤，出兵的理由就有了不断延长自己的力量。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>到一九八八年四月十四日，围绕阿富汗和巴基斯坦签订的日内瓦协议，终于把这件事写成有外人可以核验的日期。五月十五日开始撤出，次年二月十五日完成。联合国的斡旋特派团既要监督苏联撤军，也要了解不干涉的约定义务和难民自愿返回的情形。从第一个日期到第二个日期，九个月。对一支车队，驶过哪座桥、什么番号已过境、还有多少人没走，都有观察员可作记录。外援从哪里来、一个家庭回去能不能免遭仇杀、哪一方有资格代表人民商量政权的归属，远没有这样容易核实。<sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup><sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<p>美国方面也曾提到外来力量一齐撤手。到苏军撤退条件谈得很细的时候，美方仍坚持保留经巴基斯坦支持反政府武装的余地。苏联照样援助纳吉布拉政府。阿富汗境内实际作战的各派没有因为邻国和两个大国在日内瓦签了字，就彼此订好如何交还武器、如何共同执政。到一九八九年二月，苏联人能把家中等候亲人回来的一件事办到了。另有许多离开家乡的阿富汗人还得继续等下去。谁的战争在这一天结束，得先看那个家庭在哪一边。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<p>一九七九年开头设想的是，替一个政府免去眼前最难对付的几天，让它能用后来较长的时间去争取人心。十年后，莫斯科人终于明白，替别人保管的这段时间，恰恰使当地当权者能够推迟那些会触动自己地位的妥协。这不是一种只要把十万军队送回国就从此消失的困难。到了东欧，莫斯科还担保着另一批执政党的安全。它们都要从撤军的日子里估量，苏联还有多大决心让自己的士兵替别人维持党内决定。</p>
+<details class="pathway"><summary>选读　谁还承认这个政府　·　4 / 5</summary><a href="45.html#s15">接读　十二月一日，乌克兰人第二次投票 →</a><a href="guide9.html#border">返回第九辑导读 ↗</a></details></section>
+<section id="s11"><small>11　/　21　　 约 3 分钟</small><h2>一九八八年十二月，一个允诺怎样取信于人</h2><p>十月三十一日，戈尔巴乔夫召集谢瓦尔德纳泽、雅科夫列夫、多勃雷宁等人讨论去联合国说些什么。记录开头的一项难题，是新思维到了普通人、政治家和军人心目中究竟成了怎样的东西。苏联愿意避免核战争，这句话西方国家早就听过。对面参谋部若仍得按原有的坦克数量和到达边界的时间编制动员计划，听见新的演说以后能作哪些不同的决定？<sup><a href="#n20" data-note="20" aria-label="注 20">20</a></sup></p>
+<p>十二月七日的联合国大会讲话给了两种可以分别验证的回答。苏联宣布单方面削减武装力量五十万人，还包括从东欧撤回大批坦克和驻军的安排。这是说一个国家先改变对方动员时要依据的若干数字，给对方少准备一场战争的机会，自己也就有了可以从军备中抽出来另作他用的人力。另一项回答说，各国人民作出选择的自由应当普遍适用。一个站在莫斯科红场上要求本国军队离开捷克斯洛伐克的工人，在二十年前会因自己的行动获刑。现在，一批同样要求自己决定国家前途的人，至少可以从苏联领导人正式发表的讲话里找到一句支持的话。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup><sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup></p>
+<p>十二月二十七、二十八日的政治局会议记录里，戈尔巴乔夫很得意地提起原来那种批评，漂亮话很多，连一辆坦克、一门炮也没撤。单方面裁减给听众的印象极深，下面怎样实行，就不能仍由一批熟悉老办法的机关照常办下去。把这份内部谈话留下来，恰能避免把裁军计划的公布提前写成五十万人已复员。即使两年以后能把数目减足，接收军官家属的地方还得分给他们工作和房子，原来为军队生产的车间得另找订单。第四十一篇以来一直出现的复员问题，隔了四十多年又以另一种规模回到国内。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup></p>
+<p>两个允诺有一处相像。要使东欧一个原先不敢站出来反对执政党的人相信真能改变政府，也得有某种像撤走坦克一样看得见的经验。只把自己的意见说给外国记者听，没有人来抓，还可以理解为一时宽容。把另一党的人选进议会，等到他有可能组织政府时，军队仍不来改变表决的结果，选择自由才在这件具体事情中成为可靠的条件。到第二年，许多苏联人也在自己的选区里开始作这样的试探。</p>
+<figure class="plate"><a href="../../assets/turn9/t44b.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/thumbs/480/turn9/t44b.webp" alt="顿涅茨克州党委附近的矿工与鲁赫运动集会"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Шахтарсько-Рухівський_мітинг_біля_Донецького_обкому_КПУ._1990.JPG">顿涅茨克州党委附近的矿工与鲁赫运动集会　<span class="plateDate">约 1990 ↗</span></a><p>资料页题名把这次集会系于 1990 年，日期栏另载 2010 年 11 月 8 日。不能据此确认某一天的停工人数。М. Яковенко、В. Білецький，维基共享资源标为公有领域。</p></figcaption></figure></section>
+<section id="s12"><small>12　/　21　　 约 3 分钟</small><h2>三种代表坐在同一个大厅里</h2><p>一九八九年三月二十六日，苏联举行人民代表大会的选区选举。两千二百五十个名额按三条途径产生。七百五十人从地域选区来，七百五十人从民族地域选区来，另七百五十席交给各社会组织。前者要在大国中代表人数，第二种办法要使人口相差很大的加盟共和国和各级民族自治单位都有规定的席位，第三种则给共产党、工会和各界组织在普通选区以外另留了一条路。大会再从本身选出经常工作的最高苏维埃。一个人能进大会，同能长久坐在审议法律的会场里也有了区别。<sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup><sup><a href="#n26" data-note="26" aria-label="注 26">26</a></sup></p>
+<p>候选人从哪里来，差别已经很明显。劳动集体、社会组织、居民选民会议和部队军人会议都有提出选区候选人的办法。分到社会组织的那一部分，正式提出人选的是全联盟一级机关，须考虑各地和基层的意见。一个教师在本校的会议上说服同事提名一个人，到全国性团体里仍可能只算许多项供上面考虑的提议之一。候选人能否走到选民面前，还有选前会议等处的筛选。把三月以后的大会说成从此由一人一票直接组成，会使一些相当尖锐的政治争论变得无法理解。</p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Право выдвижения кандидатов</blockquote>提出候选人的权利。<sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup></details><p>戈尔巴乔夫基金会所收选举回顾里，有一张很能说明这几个字的照片。二月，苏联科学院工作人员为提名一事举行集会。一个单位在社会主义生活里原来就有许多开会的理由。若职工可能送出一个日后有机会进全国会场直接发问的人，今天谁来主持，几时截止报名，能不能增列另一位候选人，便成为会改变选举结果的事。原有的会场、扩音器和彼此熟悉的同事，为一场未必合乎本单位领导心意的动员提供了现成的条件。<sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup></p>
+<p>戈尔巴乔夫自己用过一个很耐人寻味的数目。在说起莫斯科和列宁格勒一些党机关领导人落选以后，他又说当选代表中约百分之八十四仍在苏共党内。他把这理解为选民愿意信任有个人声望的党员。这项解释有利于当时仍想依靠党推进改革的总书记。数字本身还能说明另一件事，同是共产党员，一个刚在选举中击败党委候选人的人和一个受组织委托送进大会的人，在下一次举手时各自要向谁解释自己的选择，已经不一定相同。</p>
+</section>
+<section id="s13"><small>13　/　21　　 约 3 分钟</small><h2>一份没有通过的权力法令</h2><p>六月九日，物理学家安德烈·德米特里耶维奇·萨哈罗夫在第一届人民代表大会上提出一份短得出奇的《关于权力的法令》。早年他参与苏联核武器研制，后来因公开批评国家政策、反对出兵阿富汗等受到惩罚，长期被强制留在高尔基市。到一九八六年十二月获准回来时，打电话告诉他这个决定的正是戈尔巴乔夫。如今他们要在全国可以收听收看的会场里争论，谁可以决定最高权力的归属。<sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup><sup><a href="#n40" data-note="40" aria-label="注 40">40</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Статья 6 Конституции СССР отменяется.</blockquote>苏联宪法第六条废止。<sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup></details><p>这是他的草案第一项。在一九七七年宪法里，这一条规定由苏共确定内外政策路线。若大会真是国家权力最高机关，政府所依据的政策究竟应先由谁表决？取消这项特权，会使以党员为绝大多数的大会有机会决定党提出的政策到底要不要变成国家的决定。这个问题在一个无党派人数更多的大会上当然也会发生，在当时这个大会上却把分歧直接送进了共产党内部。</p>
+<p>更难的是第二项。他建议制定苏联法律是大会的专有权，同时规定苏联的法律到了一个加盟共和国，要经该共和国最高立法机关批准才发生效力。发言记录在这里留下掌声。不能由掌声推出同意者有几票。只消把前后两句连着读，便会看出第一项提议所能解开的，恰是一个还套着另一层政治关系的结。</p>
+<p>若一部企业法经过苏联一级的多数通过，煤炭由全联盟按新条件采购，一个矿区所在的共和国却不肯批准，矿长应该按哪一部法律签来年的供货合同？过去也有地方同中央讨价还价，最后还有一套贯穿共和国边界的党的组织系统，能把一级决定传到下一级，要求党委的少数服从多数。把国家的立法权还给各自经过选举的机关以后，哪一个多数有权要求哪一个少数服从，恰好得重新约定。萨哈罗夫的文字没有在那一天成为法律。煤矿里要求厂长按新办法办事的人也没有等到这些争论结束，才开始自己的行动。</p>
+</section>
+<section id="s14"><small>14　/　21　　 约 3 分钟</small><h2>寄给电视台的信为什么要查党费</h2><p>库兹巴斯煤田的梅日杜列琴斯克，俄文地名就有两河之间的意思。在一座专为采煤发展起来的城市里，当地工人想知道别的行业是不是也有他们遇到的麻烦，有一个新去处。中央电视台开了《改革探照灯》节目，能把地方官员不大愿意公开的难题放到全苏联观众眼前。一九八八年十二月，舍维亚科夫矿的工人给节目写了封信。当地历史教材摘录了其中几段，保留着原信特意用大写字母排出的两个词。开头是请求，结尾是希望。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>信里有一笔钱算得很特别。工人说劳动定额部门负责人和总经济师有八百到一千卢布，他们这些直接下井的人拿二百五十到四百八十。前一栏从哪儿查来的？矿工在信里加了一个限定。</p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">если смотреть по партвзносам</blockquote>从交的党费来看。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></details><p>党的支部生活意外地给一群想弄明白工资差额的人提供了一份旁证。按收入交纳的党费，使平日给别人算工资的人自己的收入也能露出一个大概。不能把工人据此估出的数当作财务科复核过的实发工资。特别值得注意的是，给矿里订出据说根本完不成的定额的人，本人要不要随未完成的那部分产量少拿钱，已经成了井下工人觉得有权向全国观众提出的问题。</p>
+<p>同一封信还给一九八三年严肃劳动纪律的决定补了一段考勤簿以前的经历。该来三辆车，只来一辆。工人只好自寻办法上班，有时迟到三四十分钟。下班以后，一身煤灰要洗掉。</p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">полотенец нет, мыла нет, парной нет</blockquote>没毛巾，没肥皂，也没有蒸汽浴室。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></details><p>后来有许多解释，都从一块肥皂讲起，惊讶这么小一件东西能让几个大煤田接连停工。要是把它放回原来的信里看，会发现一个矿工家庭早晚两头都在自己出钱、出时间补贴矿上的生产。早晨少来两辆车，几名工人多走一段路。晚上洗不干净，把煤灰带回家，另有人还得多洗一遍。把这一天里的开销都算进去，上面已经批准的那一档工资才有可以比较的意义。</p>
+<p>到次年六月十七、十八日，矿工写了另一份文字。二十八日送给矿行政、党委和市委，另寄煤矿工会中央委员会。五百零八名工人签字，列二十一项要求，答复不再等到电视台腾出时间，限七月十日，办不到就罢工。一个把问题公开给千百万人的节目，原先使地方干部多了一层顾忌。要使限期届满发生后果，矿工得另有能力保证，在那个早晨轮到上班的人会一起留在地面。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+</section>
+<section id="s15"><small>15　/　21　　 约 3 分钟</small><h2>第七项表决以后，工人离开了会场</h2><p>七月四日，矿方召集工人会议。按库兹巴斯地方教材所记，工程技术人员都在邀请之列，还有大批地面和办公室人员，到会的工人却只有五十名。八工段的斯特列利佐夫当场发问，既然是工人会议，工程技术人员就该出去。没有人离席。逐项表决开始，提出的要求接连被否决。对第七项投过票，到会的工人全走了。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>这份叙述没有给出完整签到簿。五十名到会者同五百零八名签字人究竟有多少重合，不能直接除出来。也不能因工程师领的薪金高，就断定他不配参加关系全矿生产的决定。问题出在先由矿方发出请柬，决定哪些人可以到会，然后用会上取得的多数证明原来那一群请愿人并不代表群众。谁算多数，已经有人在投票以前作了一次十分有效的决定。</p>
+<p>两天后又有一次较小的会议。矿行政、工会、劳动集体委员会派来代表，另请了四名罢工委员会成员。二十一项剩下八项，矿工会主席带着这八项去新库兹涅茨克找刚到那里的行业工会中央委员会主席。一个厂里的要求可以逐级上传，每交过一道手续，还要有人能认出送到上面的是原来哪几项。劳动集体法叫工会受集体授权签字，在这里，另有四个人已经以罢工委员会的名义进了会场。矿上不能只靠头一场会议留下来继续表决的人解决问题了。</p>
+<p>关于罢工从哪一天开始，行业回顾和地方讲述还有一天之差。行业材料把三百名职工拒绝下井记在十日早晨，当天就有委员会活动。地方教材在写到十日最后期限后又说次日开始，而在六日的记事里已用上罢工委员会的名称。把最早有人准备停工、某一班下不了井、邻矿加入、全市另选代表分作几件事，至少能免去把四名谈判者写成几天后才选出的全市委员会。十日早晨的人数据行业回顾。十一日，邻矿有个工段长亲眼看见了来人。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup><sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup></p>
+</section>
+<section id="s16"><small>16　/　21　　 约 3 分钟</small><h2>煤矿停工以后谁管全城</h2><p>谢尔盖·基斯利岑在列宁矿当工段长。他记得七月十一日热得很，气温有三十多度。行政生活楼门口聚集着一群穿矿工衣服的人。走近才看出是邻居，舍维亚科夫矿的人来劝他们一道罢工。澡堂里的肥皂、包脚布、井下的条件，来人所说的事情，列宁矿的人也正发愁。他后来提到那种消息传开的速度，有一句话说得很平常。<sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">город-то шахтерский, все соседи</blockquote>这是矿工的城，大家都是邻居。<sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></details><p>妻子那天去幼儿园接儿子，碰上大批穿黑工装的矿工走过去。按丈夫转述，她看到几千个人默默地走，头一念竟是怀疑打起仗来了。不能根据这句话猜她怎样看待丈夫单位停工。矿工本来就有同一时候出门、换衣、结队进井的习惯。把这套习惯从厂门内带到城市的街道上，连最亲近的人都认出了一种从前没有见过的力量。</p>
+<p>十一日上午，市委大楼前选出每矿三名代表，领头的是舍维亚科夫矿矿山工长瓦列里·科科林，一名共产党员。露天煤矿、汽车运输单位、建筑企业的人也来了。维持全城生活不能停的单位另派代表来。工会后来给广场送来热食和水，洒水车也到了。说工会一律站在政府一边，解释不了几千人在广场上怎样过了炎热的几天。反过来，送饭来的人再周到，也不能凭这一层关系替吃饭的人决定明天复工。<sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<p>工人提出的要求加到四十二项。委员会又接管了一部分维持秩序的事情，要求停卖酒，矿工自己阻止有人在罢工人群里劝酒。四年前国家要限制喝酒，不少人为了究竟能在哪一个钟头买到酒排很长的队。如今连要求下班后有更多自由的人也有了急于禁酒的理由。广场上出了醉酒闹事的情形，整个行动都可能被说成一场须由警察出面平息的骚乱。一个新取得代表资格的组织要留住它，第一批措施里居然就有一项是限制自己伙伴的自由。</p>
+<p>沃尔库塔的矿工在七月二十日至二十六日作过一个很值得记下的例外。按后来独立矿工工会的回顾，只有一座矿没参加当地的全面停工。正是市罢工委员会让这座矿继续给城市供煤。几处已经停产的矿上，抽水、维护巷道等活也不能停。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">На шахтах шла профилактическая работа</blockquote>各矿仍在进行预防性的维护工作。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup></details><p>一批组织者若只有阻止别人下井的力量，过些时候自己也得为巷道积水付出代价。有能力使岗位上的人按另外一个共同认可的次序继续下井，他们才可能选择把罢工坚持多久。这恰好是劳动者在大工业中积累的最不容易从产量表上看出来的本事。它有时要到日产量落到接近零的那一天，才第一次成为谁都必须承认的政治事实。</p>
+<details class="pathway"><summary>选读　复工以后，谁来催办承诺　·　4 / 5</summary><a href="45.html#s7">接读　一座煤矿把两份请求送给了俄罗斯政府 →</a><a href="guide9.html#voice">返回第九辑导读 ↗</a></details></section>
+<section id="s17"><small>17　/　21　　 约 3 分钟</small><h2>部长原来只打算耽搁半个钟头</h2><p>二十年以后，米哈伊尔·奈多夫在一次圆桌会上，记起自己当煤炭联合企业总经理时接过的一个电话。七月十一日，煤炭工业部长米哈伊尔·沙多夫从莫斯科来电话，说要去梅日杜列琴斯克，舍维亚科夫矿闹起来了。在那里耽搁半个钟头，过一个半钟头就能到普罗科皮耶夫斯克见他。地方记事把部长走到罢工者面前的时间写成当晚九点四十五分。那半个钟头一去就是好几个小时。<sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<p>四十二项里有些本来就不由煤炭工业部管。部长得一次次去同莫斯科联系。到十二日，部长又走上讲台，提出几种答法，工人委员会和罢工群众批评、商议，再等他去联系。一个派来解决问题的人，因为不能当场解决，反倒让几千个只知道自己向部长提要求的人，看到了部长头上和身旁还有多少有权否决、拖延和拨款的机关。后来同政府代表团一起坐下来的人，会懂得要求把答复机关、日期和适用的矿写进去。</p>
+<p>十三日，工人委员会向市民宣读的文告，把矿山取得国营企业地位列在解决了的头一项，宣布决定停止罢工。行业回顾把复工写成从十四日起。煤矿早就是国家的，为什么还要停产几天来争一次国营企业资格？一座矿可以是联合企业下的生产单位，也可以有条件按国营企业法单独核算、同用户结算、支配一部分收益。一个名字的差别，会改变本矿劳动集体开会以后究竟有多少钱可以决定用途。委员会相信已经取得的这项地位，实际给各矿多大自行处置的余地，还得逐矿去读后来订的计划和合同。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup><sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<p>到十六日，库兹巴斯已有一百六十七家企业罢工。最先走上街头的城市已经号召复工，别的城市却还没有答应。十七、十八日，区域委员会同中央和政府、工会方面的代表谈判，达成协议。顿涅茨克州在七月十九至三十日的一段时间里，一百二十一矿中有一百一十矿参加，邻近的伏罗希洛夫格勒州九十三矿里有五十二矿。两州都是顿巴斯的一部分。用两州的数目代表整个煤田，或把十二天里先后参加的矿数都画在同一天，都会使这场运动显得比当时更有一个统一发号施令的中心。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup></p>
+<figure class="chart"><h3>顿巴斯的两个州</h3><small>1989 年 7 月 19—30 日先后参与罢工的煤矿 · 处</small><div class="bar"><span>顿涅茨克州</span><span class="scale"><i style="width:100%"></i></span><b>110</b><small>当地共 121 矿</small></div><div class="bar"><span>伏罗希洛夫格勒州</span><span class="scale"><i style="width:47.27272727272727%"></i></span><b>52</b><small>当地共 93 矿</small></div><figcaption>据矿工工会回顾。各矿停工、复工日期有别。两个州以外另有西顿巴斯的记录，不能把两项相加当作全煤田在某天停工的矿数。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup></figcaption></figure></section>
+<section id="s18"><small>18　/　21　　 约 3 分钟</small><h2>工资从井筒还是从工作面算起</h2><p>八月三日，苏联部长会议通过第六〇八号决定，规定怎样落实先前和矿工谈定的事情。第十九条把多班工作制下晚班和夜班的加给分别定在相应小时工资标准的两成和四成，从七月一日算起。第十八条另办一件再平常不过的事。工人已经下井，还得从井筒走到真正出煤的地方，做完了再走回来。八月一日起，对经常从事规定井下工作的人，照工资标准另付这段往返时间的钱。<sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">за нормативное время их передвижения</blockquote>按规定标准核计他们往来的时间。<sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></details><p>政府承认这段路属于雇用一个人的开销，工人每天用脚走出来的时间却还不能原封不动地变成工资。法条要付的是核定的时间。由矿行政同劳动集体委员会和工会委员会一起规定怎样确定、怎样登记。一个熟手空着手走到新工作面用了多久，跟一群人带着东西、途中还得等候时用了多久，完全可以是两个数。几个月前一位矿工给电视台写过的那一笔交通账，到这里终于有了一项国家承认的算法，也有一道很容易认错的界限。早晨本该来三辆车却只来一辆，在井口以前耽误的那一段，仍不在本条以内。</p>
+<p>再往上读第十条。一长串疾病，包括慢性神经根炎、静脉曲张等，交给卫生部、劳动工资方面的国家机关、煤炭工业部会同全苏工会中央理事会，在十月一日前研究决定能否按所列工作条件认作职业病。这里写的是必须研究和答复的日期。跟工资从哪一天算起的规定相差很远。对一个快到退休年龄的矿工，三个月后有可能接到一份不同意的正式答复，仍值得争取，可他现在还不能拿着这张决定去领一份按职业病计算的待遇。</p>
+<p>那场停工最直接的成就也把它的弱处留在了纸上。谁迫使政府讨论下井以后那段路，地方上许多人知道。今后每逢工作面推远，谁有资格要求重测，决定里列了三个机关，没有专门给罢工委员会一个位置。它的一些成员可能本来就在劳动集体委员会或工会里。个人能留下来，不等于广场上每矿三人的委托办法已得到长期保证。要使七月的本领不因一次成功的复工而消散，下次重新选举代表时，矿工还得在这三个机关当中争得一处站脚的地方，或者另建组织。</p>
+<figure class="chart"><h3>哪一班能领多少加给</h3><small>对应班次每小时另付的工资占小时工资标准的比率 · %</small><div class="bar"><span>晚班</span><span class="scale"><i style="width:20%"></i></span><b>20</b></div><div class="bar"><span>夜班</span><span class="scale"><i style="width:40%"></i></span><b>40</b></div><figcaption>第608号决定第19条所列煤炭工业与矿井建设多班制职工，自1989年7月1日计。往返工作面的计时补偿另见第18条，两项起算日期相差一个月。<sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></figcaption></figure></section>
+<section id="s19"><small>19　/　21　　 约 3 分钟</small><h2>保护宪法的机关先来请求改组</h2><p>八月四日，工资决定的第二天，国家安全委员会主席弗拉基米尔·克留奇科夫给苏共中央写了一件公文，请求撤销第五局，另设保卫苏维埃宪法制度的局。两份文件时间相近，不说明后一件是由矿工罢工引起。克留奇科夫自己从一九六七年七月追起，第五局和各地相应机构当时依据党和政府决定设置，任务是用反间谍手段对付敌人的意识形态破坏。<sup><a href="#n34" data-note="34" aria-label="注 34">34</a></sup></p>
+<p>社会团体活动增多，国际联系扩大，他的论证也跟着换了重心。来文仍把国外特工和国内反社会主义力量利用自发组织的危险提得很重，同时要给新机构找出一项能够在公开生活中说得通的职责。它将依据现行法律和有关规定，仍可以使用秘密人员、受信赖的人以及业务技术手段。改组有一项在呈请上级批准时通常很有利的条件。</p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">дополнительных ассигнований и штатной численности не потребуется</blockquote>不必追加拨款和人员编制。<sup><a href="#n34" data-note="34" aria-label="注 34">34</a></sup></details><p>最高苏维埃国防和国家安全问题委员会已经讨论过主席的说明。据发文人说，提议得到充分赞同。原来在党中央和政府决定之下设立的机关，如今也得把议会机构的意见列作有利条件。这还只是一份请示，不能凭不增编制就断定每个旧处室、每个办案人都照原样保留。尤其不能由公文中泛称的自发组织去指定某个罢工者已经成为侦查对象。可是正因为工作对象要重新界定，区分保卫宪法和保卫某一届政府的地位，已经关系到哪些人能到下一次大会以前继续自由活动。</p>
+<p>十月九日，苏联有了全国性的集体劳动争议处理程序法。到了承认停工也是一种须由法律规定怎样行使、由法院按一定条件判定是否合法的行动，安德罗波夫年月那个离岗超过三小时的人，已经可能因另一种身份出现在案件里。他是一个参与共同争议的当事人。法律可以保护他，也可以把原先由矿工自己决定何时开始停工、什么时候答应复工的权力重新收小。七月的组织者做了哪些事，不能倒用十月的法来断他们当时是否履行了程序。<sup><a href="#n35" data-note="35" aria-label="注 35">35</a></sup></p>
+</section>
+<section id="s20"><small>20　/　21　　 约 2 分钟</small><h2>党刊第一篇文章的题目</h2><p>一九九〇年一月，《共产党人》第一期开头的篇目叫《劳动与权力》。同一期列了悼念萨哈罗夫的栏目，还登出列宁格勒州委书记同苏联人民代表索布恰克的对话。单凭目录，读不出作者会给矿工的委员会多少权力。可一个在去年六月提出废止执政党宪法特权、十二月去世的议员，现在已经在这个党的理论刊物里有了自己的纪念位置。什么人有资格为公开讨论规定题目，确实同上一年年初不同了。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></p>
+<p>三月十四日，第一三六〇号法律改写了宪法第六条。原来那条赋予苏共确定国家内外政策路线的地位，新条文把苏共同其他政党、工会、青年组织、其他社会组织和群众运动列在一起，经由选出的苏维埃代表等途径参与制定政策和管理国家。原来不容别人争夺的一项权力，改用一个须同别人共用的动词来表述。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">участвуют в выработке политики Советского государства</blockquote>参加制定苏维埃国家的政策。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></details><p>同一部法律又设立苏联总统职位。以后原则上由公民以普遍、平等、直接和秘密投票的办法选举，第三部分却先给这一回定了一个例外。</p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">первый Президент СССР избирается Съездом народных депутатов СССР</blockquote>第一任苏联总统由苏联人民代表大会选举。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></details><p>三月十五日，戈尔巴乔夫成为苏联第一任总统。一个身兼总书记和总统的人，可以希望过去由书记处和各级党组织保证的行政协调，往后由取得宪法授权的国家首脑继续进行。问题在于，这一届总统得到权力的地方，同萨哈罗夫要求把国家权力交还的地方，是同一个有三种不同来历的代表坐在里面的会场。倘若某个共和国也由本地选民投票选出了代表，提出另一项要求，总统没有一份单独由全联盟选民投给他的选票，可以拿来证明他代表的同意比地方机关更直接。<sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup></p>
+</section>
+<section id="s21"><small>21　/　21　　 约 3 分钟</small><h2>在场的人能把意见带回去吗</h2><p>黑格尔在《法哲学原理》讨论等级会议时，给审议公开一项颇有些出人意外的好处。平常的人听见争论，才有机会认识国家事务的难处，懂得怎样估量部长和官员的本领，对其中真有才干的人也能生出尊重。十九世纪的黑格尔不可能替电视时代的苏联开出议事规则。可在煤炭部长沙多夫一次次走回讲台的那两天，第三百一十四、三百一十五节讲的这层关系，在一个远比议会简陋的场所里实实在在地发生了。<sup><a href="#n39" data-note="39" aria-label="注 39">39</a></sup></p>
+<p>原来以为部长只消点头的事，矿工发现要劳动、财政、卫生好几个部门答应。原来以为半个钟头可以安抚的一群人，部长发现他们能把他的答复逐条驳回来。双方都从公开交涉里学到了东西。有一件事超出黑格尔在那几段着重讲的公众教育。使部长十二日又回来作答的力量，在十一日晚散会以后仍在。工人能回到各矿讨论他头一天说的话，还能决定第二天是否让煤车开动。到井下路程重新核算时，这份力量有没有地方可以重新集合，倒是很难由一次全国转播保证。</p>
+<p>离开普里皮亚季的加琳娜没有这样的办法。她能和母亲一起回州里要求安置，领证回去取东西，向记者留下自己记得的那双鞋。她在一九八六年四月二十七日有过的一个实际问题，谁有资格替她决定准备离家多久，到了三年以后几乎同时摆到了千百万苏联人面前。工资的条件变了，一份昨天还由国家保证的订货明年是否有效，调出本共和国去的煤还要不要照过去的价钱卖，原来代他们回答的一群人，已经承认自己没有独占答案的权力。</p>
+<p>这就是第六条改写以后留给苏联的难题。一个班组可以在七月里相约，选三个人，叫他们把条件带回广场，谈不满意，再派他们回去。靠几代人的劳动接在一起的城市和共和国，彼此间早就有了远比这座广场更深的依赖，一旦对于来年该怎样生活有了不同主张，却还没有一套各方都认为自己曾经授权、在意见不合时还愿意回去继续开会的办法。这个国家能不能保存下来，很快便要在这一层关系上见分晓。</p>
+</section>
+<a class="next" href="45.html"><small>下一篇　/　1990—1991 →</small><b>联盟的最后一年，谁还能代表苏联</b></a>
+<section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set9">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://vlada.io/articles/kak-30-let-nazad-evakuirovali-pripyat-rasskaz-zhitelya-goroda/">加琳娜·扎多罗日娜娅，回忆普里皮亚季的撤离 ↗</a><p>《第四权力》2016年4月27日俄文访谈。出城检查、投亲、分房、援助据本人回忆，未用导语推全城撤离精确时刻。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://museum.kraschern.ru/razdely-muzeya/khronika-tragedii/">尤里·谢尔巴克采访卡扎奇科夫、特列古布 ↗</a><p>克拉斯诺亚尔斯克切尔诺贝利博物馆《悲剧纪事》所辑《切尔诺贝利》片段。值班员意见同技术鉴定分开。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://base.garant.ru/58048350/">苏联部长会议、全苏工会中央理事会第745号决定 ↗</a><p>1983年7月28日《关于加强劳动纪律的补充措施》，无正当理由缺勤以超过三小时为界。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://base.garant.ru/183587/">苏联劳动集体法，第9500-X号 ↗</a><p>1983年6月17日，集体合同的议定、签署授权和听取报告。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.gorby.ru/presscenter/1985/03/post_3502">葛罗米柯在苏共中央全会的发言 ↗</a><p>戈尔巴乔夫基金会，1985年3月11日。推荐程序与此后的路线分歧须分别考察。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.gorby.ru/presscenter/2025/04/post_8144">戈尔巴乔夫基金会，四月全会四十周年 ↗</a><p>1985年4月23日全会。引戈尔巴乔夫《独处时》2012年版第409—416页。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://www.kommersant.ru/doc/7736481">《生意人报》，苏联反酗酒运动的效果与代价 ↗</a><p>回顾1985年5月文件，区别国营销售、消费与死亡率的不同记录。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www-pub.iaea.org/MTCD/publications/PDF/Pub913e_web.pdf#page=53">国际核安全咨询组，切尔诺贝利事故再评价 ↗</a><p>INSAG-7，1992年，正文第2、4、5节与附件一印刷第43页。区分设计、运行及事后对1986年报告的修订。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://nsarchive.gwu.edu/briefing-book/nunn-lugar-russia-programs/2019-08-15/top-secret-chernobyl-nuclear-disaster-through-eyes-soviet-politburo-kgb-us-intelligence">美国国家安全档案馆，政治局眼中的切尔诺贝利 ↗</a><p>苏方文书汇集，据编者转引第29号记录。部分居民点的返回规定不作全市许可。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.gorby.ru/userfiles/file/chernobyl_pril_2.pdf#page=1">戈尔巴乔夫召集的切尔诺贝利会议 ↗</a><p>1986年4月29日，切尔尼亚耶夫等所记《在苏共中央政治局》莫斯科2008年版第37—38页。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.gorby.ru/gorbachev/chronicle/maj-1986">戈尔巴乔夫基金会，1986年五月活动纪事 ↗</a><p>对照5月1日、2日《真理报》所载政府消息与14日电视讲话。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://www.gorby.ru/userfiles/file/chernobyl_pril_5.pdf">苏共中央政治局讨论切尔诺贝利 ↗</a><p>1986年7月3日，戈尔巴乔夫基金会会议记录，核梅什科夫、列加索夫、多尔吉赫各自发言。会议笔记有节略。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69080">《共产党人》1988年目录 ↗</a><p>俄文年目，核栏目与题名，不把目录当作作者的论证。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/usr_14592.php">国家劳动委员会和全苏工会书记处关于企业选举的办法 ↗</a><p>1988年2月8日第68а/4-18а号第20、21、24款，拒绝、重选及争议解决。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://crystalbook.ru/wp-content/uploads/2021/05/%D0%97%D0%B0%D0%BA%D0%BE%D0%BD-%D0%A1%D0%A1%D0%A1%D0%A0-%D0%BE%D1%82-30.06.1987-N-7284-XI-%D1%80%D0%B5%D0%B4.-%D0%BE%D1%82-03.08.1989.pdf#page=2">国营企业法，1989年8月3日修订汇编 ↗</a><p>对照第1—5条的经营、收入和工资基金。后续修订不提前到立法当天。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://www.kontur-extern.ru/info/normativ/document/1/1098-zakon-sssr-ot-26-05-88-n-8998-xi">苏联合作社法，第8998-XI号 ↗</a><p>1988年5月26日，参看汇编文本开篇关于参加、退出与计划的原则。此网页为后来修订本。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://nsarchive.gwu.edu/briefing-book/afghanistan-russia-programs/2001-10-09/volume-ii-afghanistan-lessons-last-war-part-1">苏共中央政治局关于阿富汗的记录汇编 ↗</a><p>1985年10月17日切尔尼亚耶夫笔记，1986年11月13日、1987年2月的讨论。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://main.un.org/securitycouncil/en/content/repertoire/peacekeeping-missions">联合国阿富汗与巴基斯坦斡旋特派团的任务 ↗</a><p>日内瓦协议和监督任务，据联合国档案说明，检索UNGOMAP。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://nsarchive.gwu.edu/briefing-book/afghanistan-russia-programs/2019-02-27/soviet-withdrawal-afghanistan-1989">美国国家安全档案馆，苏联1989年撤出阿富汗 ↗</a><p>苏美双方有关军援、同步克制及国内政治安排的记录，区分撤军与国内战争结束。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://nsarchive.gwu.edu/media/17534/ocr">戈尔巴乔夫同顾问讨论联大讲话稿 ↗</a><p>1988年10月31日，英文译录，留意讲话前对新思维如何取得信任的讨论。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://www.gorby.ru/gorbachev/books/book_1793">戈尔巴乔夫基金会，1988年12月7日联合国讲话 ↗</a><p>俄文单行本书目，莫斯科，政治书籍出版社，32页。另对读讲话后会议摘要。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://nsarchive.gwu.edu/media/17541/ocr">联大讲话后政治局商议落实办法 ↗</a><p>美国国家安全档案馆，会议英文转录，含军事裁减如何取信于人的讨论。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://institutiones.com/politika/4519-ekonomicheskie-reformy-v-ussr.html">弗·毛，《苏联经济改革的最后一幕》 ↗</a><p>1985—1991年经济史回顾。个人劳动与合作社的先后措施。本文对企业选择的例子为推演。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://nsarchive.gwu.edu/briefing-book/russia-programs/2018-12-07/reagan-gorbachev-bush-governors-island">美国国家安全档案馆，里根、戈尔巴乔夫和布什在总督岛 ↗</a><p>演讲背景、裁减规模与选择自由原则。宣布削减与随后实施分开。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://www.gorby.ru/presscenter/2019/03/post_3184">戈尔巴乔夫基金会，1989年3月26日选举 ↗</a><p>选区与社会组织的提名规则、戈尔巴乔夫后来对党员当选结果的回忆。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://snd.sssr.su/">苏联人民代表大会记录索引 ↗</a><p>法定代表分配及由大会选出最高苏维埃的制度。三项均是应有名额。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://doc20vek.ru/node/4231">萨哈罗夫在第一届苏联人民代表大会上的发言节选 ↗</a><p>1989年6月9日《关于权力的法令》草案。按所载前两项，未获通过。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://secondtextbook.kuz-edu.ru/oebps/contents/page032.html">库兹巴斯地方教材，第36节，煤炭工业 ↗</a><p>舍维亚科夫矿两信摘引及七月四日会议。转引信中工资、党费、运输，不作核实后的薪率。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://www.cdu.ru/tek_russia/issue/2019/7/632/">俄罗斯燃料动力行业文献，矿工罢工三十周年 ↗</a><p>七月十日参加人数及各地扩展的日期。文章追记时将戈尔巴乔夫的头衔提前，本文不取。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://love80s.ru/history/91/03/01/miners_riots/reviews/miners_riots_ussr_1991/">梅日杜列琴斯克矿区，基斯利岑等人的采访 ↗</a><p>采访转载，检索Сергей Кислицын。本人所见和转述妻子的话分开。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://secondtextbook.kuz-edu.ru/oebps/contents/page032.html">库兹巴斯地方教材，广场与部长的答复 ↗</a><p>第36节，科科林、工会送水和奈多夫在二十周年圆桌会议上的回忆。地方记述与全区协议分开。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://ngr-ru.ru/About/history/miners-strike-1989">俄罗斯独立矿工工会，1989年矿工罢工 ↗</a><p>按工会回顾中的库兹巴斯、顿巴斯、沃尔库塔、卡拉干达分项及日期。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://ngr-ru.ru/media/02da70a9-f12d-46f4-a10b-e15665128988/5MpDKQ/%D0%9E%20%D0%BD%D0%B0%D1%81/%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F/%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D0%9D%D0%9F%D0%93/%D0%9F%D0%9E%D0%A1%D0%A2%D0%90%D0%9D%D0%9E%D0%92%D0%9B%D0%95%D0%9D%D0%98%D0%95%20%D0%A1%D0%9C%20%D0%A1%D0%A1%D0%A1%D0%A0%20%E2%84%96608%20%D0%BE%D1%82%203%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%201989%20%D0%B3..pdf#page=1">苏联部长会议第608号决定，1989年8月3日 ↗</a><p>对照第10、18、19条，井下通行、晚夜班加给及职业病认定研究。按原印页码第3、5页。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-67135">国家安全委员会主席克留奇科夫致苏共中央 ↗</a><p>1989年8月4日，俄国当代史档案馆全宗89、目录18、卷127、页1—4。为机构变更提案。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://base.garant.ru/5139304/">苏联集体劳动争议处理程序法，第580-I号 ↗</a><p>1989年10月9日通过。裁决、停工与复工程序，不以其后修订条款追评七月罢工。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69090">《共产党人》1990年第1期目录 ↗</a><p>苏俄历史原始文献库，核篇题、追悼栏和讨论栏目，不据题名断定文章结论。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/Закон_СССР_от_14.03.1990_№_1360-I">苏联关于设置总统职位和修宪的法律 ↗</a><p>1990年3月14日第1360-I号。新第6、7条，第127条系列与第三部分首次选举特别程序。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://www.gorby.ru/presscenter/2020/03/post_3293">戈尔巴乔夫基金会，苏联第一位总统的选举 ↗</a><p>所列第三次非常人民代表大会计票委员会第3号记录与3月15日纪事。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/philosophy-of-right.pdf#page=168">黑格尔《法哲学原理》议会审议的公开性 ↗</a><p>第314—315节及补充，英译。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://www.gorby.ru/gorbachev/chronicle/dekabr-1986">戈尔巴乔夫基金会，1986年十二月活动纪事 ↗</a><p>同萨哈罗夫通电话及允许返回莫斯科的经过。</p></li></ol></section>
+<section id="series"><small>第九辑　/　1949—1991</small><h2>胜利者的下一代</h2><a href="41.html"><i>41</i><span>给斯大林写信的人</span></a><a href="42.html"><i>42</i><span>平反以后，谁能改变厂里的决定</span></a><a href="43.html"><i>43</i><span>一个班能不能停工</span></a><a href="44.html" aria-current="page"><i>44</i><span>矿工的代表走进了会场</span></a><a href="45.html"><i>45</i><span>联盟的最后一年，谁还能代表苏联</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a></section><nav class="turn"><a href="43.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="45.html">下一篇 →</a></nav></article></div></main>
+<footer><a href="../../volume-7.html#chapter/57">回到第57章</a><a href="#top">页首 ↑</a></footer>
+<dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
+<script>// Navigation and citations also work without scripts.
+;(function(){
+ const $=q=>document.querySelector(q),root=document.documentElement
+ const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
+ const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
+ const key='turn-reading-'+document.body.dataset.story
+ const menu=$('#contents'),d=$('#panel'),inside=$('#panelBody')
+ const toc=menu.querySelector('details')
+ const mobile=matchMedia('(max-width:940px)')
+ if(mobile.matches)toc.open=false
+ const show=(name,html)=>{
+  $('.panelHead b').textContent=name
+  inside.innerHTML=html
+  d.showModal()
+  inside.scrollTop=0
+ }
+ const type=$('#type')
+ function style(){
+  const sz=Number(safeRead('turn-size'))||19
+  root.style.setProperty('--font',sz+'px')
+  root.dataset.theme=safeRead('turn-theme')||'paper'
+  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String([String(sz),root.dataset.theme].includes(b.value))))
+ }
+ style()
+ if(d.showModal){
+  // Keep adjacent source anchors intact for readers without dialog support.
+  for(const first of document.querySelectorAll('article sup')){
+   if(!first.isConnected)continue
+   const run=[first]
+   while(run.at(-1).nextSibling?.tagName==='SUP')run.push(run.at(-1).nextSibling)
+   if(run.length<3)continue
+   const ids=run.map(s=>s.querySelector('a').dataset.note)
+   const a=first.querySelector('a')
+   a.textContent='注·'+ids.length
+   a.setAttribute('aria-label','查看这 '+ids.length+' 条资料与注释')
+   a.dataset.notes=ids.join(',')
+   run.slice(1).forEach(s=>s.remove())
+  }
+  type.hidden=false
+  type.onclick=()=>{
+   const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
+   show('阅读设置','<h3>正文字号</h3>'+choices('size',[[17,'小'],[19,'标准'],[21,'大'],[24,'特大']])+'<h3>纸色</h3>'+choices('theme',[['paper','纸白'],['dark','夜读']])+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
+   style()
+  }
+  $('#close').onclick=()=>d.close()
+  d.onclick=e=>{
+   if(e.target.dataset.pref){save('turn-'+e.target.dataset.pref,e.target.value);style()}
+   if(e.target===d||e.target.closest('a'))d.close()
+  }
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a')
+   if(!a)return
+   const n=a.dataset.note
+   if(n){
+    e.preventDefault()
+    if(a.dataset.notes){
+     show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
+    }else show('资料与注释　'+n,$('#n'+n).innerHTML)
+   }else if(a.classList.contains('tocLink')){
+    e.preventDefault()
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+   }
+  })
+ }
+ const posts=Array.from(document.querySelectorAll('article section[id^="s"]:not(#series)'))
+ posts.forEach(s=>Array.from(s.querySelectorAll(':scope > p')).forEach((p,j)=>p.id=s.id+'p'+(j+1)))
+ const point=safeRead(key)
+ if(point&&/^s\d+p\d+$/.test(point)&&document.getElementById(point)){
+  const restore=()=>{if(location.hash==='#resume')location.replace('#'+point)}
+  window.addEventListener('hashchange',restore)
+  restore()
+  $('#continue').href='#'+point
+  $('#continue').textContent='续读第 '+point.split('p')[0].slice(1)+' 节 ↓'
+ }
+ let busy=false,prev,active
+ const bar=$('#progress')
+ function refresh(){
+  busy=false
+  const length=$('#bibliography').offsetTop-$('#start').offsetTop
+  bar.style.width=Math.min(100,Math.max(0,(scrollY-$('#start').offsetTop+100)*100/length))+'%'
+  let sec=null
+  for(const s of posts)if(s.getBoundingClientRect().top<135)sec=s
+  if(sec&&sec!==active){
+   if(active)menu.querySelector('[href="#'+active.id+'"]').removeAttribute('aria-current')
+   menu.querySelector('[href="#'+sec.id+'"]').setAttribute('aria-current','location')
+   active=sec
+  }
+  if(!sec||$('#bibliography').getBoundingClientRect().top<120)return
+  const ps=sec.querySelectorAll(':scope > p')
+  let p=ps[0]
+  for(const node of ps)if(node.getBoundingClientRect().top<135)p=node
+  if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
+ }
+ document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
+ window.addEventListener('load',()=>{
+  refresh()
+  if('serviceWorker' in navigator&&location.protocol!=='file:'){
+   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
+    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
+    r.active.postMessage({type:'reader-seed',urls})
+   }).catch(()=>{})
+  }
+ })
+})()</script></body></html>

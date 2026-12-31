@@ -53,8 +53,8 @@ function hoursBalance(el){
 }
 function postCalc(){
  return `<aside class="postCalc" style="--postgain:50%">
- <small>思想实验　/　续写车轴厂的决议</small><h2>省下的两个钟头</h2>
- <p>车轴厂原定傍晚六点收工。改进工艺以后，下午四点就能交完货。工资和岗位不变，这班工人愿意把多少时间放进新定额？</p>
+ <small>工时演算　/　两班人的共同决定</small><h2>省下的两个钟头</h2>
+ <p>假设一家工厂原定傍晚六点收工。改进工艺以后，下午四点就能交完货。工资和岗位不变，这班工人愿意把多少时间放进新定额？</p>
  <label for="addBack">交给新定额 <output for="addBack">1 小时</output></label>
  <input id="addBack" data-hours type="range" min="0" max="120" step="15" value="60" aria-valuetext="1 小时" aria-label="交给新定额的分钟数">
  <div class="postScale"><span>0 分钟</span><span>120 分钟</span></div>

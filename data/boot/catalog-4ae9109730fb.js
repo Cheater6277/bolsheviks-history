@@ -583,7 +583,7 @@ window.HISTORY_DIRECTORY=[
 {"vol":7,"type":"chapter","id":55,"title":"美苏缓和与没有停下的军备竞赛","date":"1972.05","src":"assets/v7/55.jpg","question":"莫斯科同意让美国核查苏联遵守条约的情况。轮到本国公民拿着另一份协议来核查，为什么有人会因此入狱？"},
 {"vol":7,"type":"chapter","id":56,"title":"从赫拉特起义到苏军占领喀布尔","date":"1979.12","src":"assets/v7/56.jpg","question":"1979 年春，安德罗波夫认为靠苏联的刺刀保住一场革命是不可接受的。到冬天，他为什么亲自提议出兵？"},
 {"vol":7,"type":"chapter","id":57,"title":"干部的任期与工人的代表","date":"1982.11","src":"assets/v7/57.jpg","question":"当一个职位能替下一代打开大学和机关的大门，谁还有权决定坐在这个位置上的人该不该走？"},
-{"vol":7,"type":"chapter","id":58,"title":"谁有权代表劳动者","date":"终章","src":"assets/v5/44.jpg","question":"工人第一次有力量反对自己的国家，究竟是革命失去了它的阶级，还是这个阶级终于出现了？"},
+{"vol":7,"type":"chapter","id":58,"title":"谁有权代表劳动者","date":"终章","src":"assets/v5/44.jpg","question":"从战时疏散到煤矿罢工，一群人能在危急关头救下一座工厂。等到秩序恢复，他们还能共同决定什么？"},
 {"vol":7,"type":"event","id":"v7-event-51","title":"化工厂试行保留工资基金的办法","date":"1967.08.16","place":"图拉州谢基诺","chapter":51},
 {"vol":7,"type":"event","id":"v7-event-53","title":"电台播发华约部队入境的消息","date":"1968.08.21","place":"布拉格","chapter":53},
 {"vol":7,"type":"event","id":"v7-event-54","title":"中苏边防部队在珍宝岛交火","date":"1969.03.02","place":"乌苏里江","chapter":54},

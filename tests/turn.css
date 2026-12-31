@@ -63,6 +63,11 @@ sup a[data-notes]{font-size:14px;padding:10px 7px}
 .bar b{white-space:nowrap;text-align:right;font:600 17px Georgia;font-variant-numeric:tabular-nums}
 .bar small{grid-column:2/4;font-weight:400;color:var(--dim)}
 .scale{background:var(--rule);margin-right:6px}
+.chart[data-wide] .bar{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+.chart[data-wide] .bar span:first-child{grid-area:1/1}
+.chart[data-wide] .bar b{grid-area:1/2}
+.chart[data-wide] .bar .scale{grid-area:2/1/3/-1;margin:0}
+.chart[data-wide] .bar small{grid-area:3/1/4/-1}
 .scale i{background:var(--red);height:12px;display:block;min-width:1px;transform-origin:left}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.scale i{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
 @keyframes grow{from{transform:scaleX(.1)}to{transform:scaleX(1)}}

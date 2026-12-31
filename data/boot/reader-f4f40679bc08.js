@@ -286,7 +286,7 @@ function pathCard(t){
 }
 function tripHome(){
 
- return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img ${bookImage(chapterEntry(n).src)} alt="">`).join("")}</div><div><small>七卷导读　 /　1914 — 1982</small><strong>七次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1982</small><strong>七卷导读</strong><p>七次转折，读懂历史主线</p></div>${icon('next',19)}</a>
+ return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img ${bookImage(chapterEntry(n).src)} alt="">`).join("")}</div><div><small>七卷导读　 /　1914 — 1991</small><strong>七次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1991</small><strong>七卷导读</strong><p>七次转折，读懂历史主线</p></div>${icon('next',19)}</a>
  <a href="#explore"><span class="atlasIcon">${icon('fork',24)}</span><div><small>从兴趣出发</small><strong>探索支线</strong><p>从人物、外交到日常生活</p></div>${icon('next',19)}</a>
  <button data-action="music"><span class="vinylMark"></span><div><small>听见俄罗斯</small><strong>民歌唱片</strong><p>边读边听，了解曲中故事</p></div>${icon('play',19)}</button></section>`
 }
@@ -295,11 +295,11 @@ function tripPreview(){
  return `<section class="wrap more">${headLine('另一条路',`<a class="moreLink" href="#explore">探索全部 ${icon('next',18)}</a>`)}<div class="trailGrid">${join(items.slice(0,3),storyCard)}</div></section>`
 }
 function introTop(word){
- return `<div class="kicker"><b>${word}</b><i></i><span>1914 — 1982</span></div>`
+ return `<div class="kicker"><b>${word}</b><i></i><span>1914 — 1991</span></div>`
 }
 function guide(){
  return `<article class="wrap atlasPage">${introTop('七卷导读')}<h1>革命以后，谁做了主人？</h1>
- <p class="atlasSub">从工厂、村庄和战场看七次转折。点选一个时期，或从头读到 1982 年。</p>
+ <p class="atlasSub">从工厂、村庄和战场看七次转折。七卷主线写到 1982 年，接读档案长篇与终章，读到 1991 年。</p>
  <div class="stages" role="group" aria-label="选择时期">${join(volumes,(v,i)=>`<button data-era="${i}" aria-pressed="${!i}"><span>${v.period.slice(0,4)}</span><i></i>${v.title}</button>`)}</div>
  <div id="panorama">${eraBody(0)}</div>
  <section class="more">${headLine('换一条线读')}<div class="pathGrid">${join(trips,pathCard)}</div></section></article>`
@@ -588,19 +588,32 @@ const turnKeywords={
  37:'斯大林格勒重建 战后重建 恢复生产 住房 住宅 公寓 公共住宅 巴甫洛夫楼 拖拉机厂 西蒙诺夫 第四个五年计划 工业 工会 集体合同 货币改革 储蓄 配给制',
  38:'战后饥荒 大饥荒 1946年 1947年 干旱 征粮 粮食征集 粮食出口 粮票 粮卡 种子 救济 营养不良 儿童院 配给制 货币改革 索罗卡 乌克兰 基辅 摩尔达维亚 摩尔多瓦 沃罗涅日 科瓦利 扎基娅 伊沙里娜 布拉诺娃 马列耶夫 齐马 黑格尔',
  39:'东欧 人民民主 波兰 农民党 匈牙利 小农党 布达佩斯 捷克斯洛伐克 布拉格 二月事件 二月政变 莱萨克 贝奈斯 南斯拉夫 铁托 苏南冲突 共产党情报局 拉伊克',
- 40:'柏林封锁 柏林危机 柏林空运 空中走廊 糖果轰炸机 梅赛德斯 维尔德 西柏林 分区占领 铁幕 富尔顿 凯南 长电报 诺维科夫 冷战 马歇尔计划 德国货币改革 美苏关系 萨拉托夫 荣誉法庭 反犹 犹太反法西斯委员会 北约 黑格尔 齐泽克 政治主体性'
+ 40:'柏林封锁 柏林危机 柏林空运 空中走廊 糖果轰炸机 梅赛德斯 维尔德 西柏林 分区占领 铁幕 富尔顿 凯南 长电报 诺维科夫 冷战 马歇尔计划 德国货币改革 美苏关系 萨拉托夫 荣誉法庭 反犹 犹太反法西斯委员会 北约 黑格尔 齐泽克 政治主体性',
+ 41:'斯大林的最后几年 斯大林晚年 领袖 政治犯 囚犯 劳改营 监狱 给斯大林写信 申诉 米罗诺夫 罗斯托夫 挽具 集体农庄',
+ 42:'解冻与工厂 赫鲁晓夫 工人 罢工 停工 工资 劳动定额 新切尔卡斯克',
+ 43:'工厂与石油 勃列日涅夫 经济改革 工人 石油工业 油田 停滞 萨莫特洛尔 波夫赫 谢尔比纳 停工',
+ 44:'改革年代 戈尔巴乔夫 改革与公开性 民主化 苏联改革 工人 选举',
+ 45:'联盟的最后一年 1991年 苏联解体 全联盟公投 全民公决 叶利钦 戈尔巴乔夫'
 }
+let crossVolumeRows
+const crossVolumeText=new WeakMap()
 function searchOutside(){
  const terms=searchTerm.trim().toLowerCase().split(/\s+/)
- const rows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
- const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
+ if(!crossVolumeRows)crossVolumeRows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
+ const items=terms[0]?crossVolumeRows.filter(t=>{
+  if(!crossVolumeText.has(t))crossVolumeText.set(t,[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase())
+  const text=crossVolumeText.get(t)
+  return terms.every(w=>text.includes(w))
+ }):crossVolumeRows
  const social=streetBook.results(searchTerm)
- const long=(window.TURN_BOOK||[]).filter(b=>{
-  const text=[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+turnPart(b)+'辑','第'+b.i+'篇','第'+numeral[b.i]+'篇',turnKeywords[b.i],...b.topics].join(' ').toLowerCase()
+ const long=(Array.isArray(window.TURN_BOOK)?window.TURN_BOOK:[]).filter(b=>{
+  if(!b||!Number.isInteger(b.i))return false
+  if(!crossVolumeText.has(b))crossVolumeText.set(b,[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+turnPart(b)+'辑','第'+b.i+'篇','第'+numeral[b.i]+'篇',turnKeywords[b.i],...(b.topics||[])].join(' ').toLowerCase())
+  const text=crossVolumeText.get(b)
   return terms.every(t=>text.includes(t))
  })
  const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第八辑”“第38篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第九辑”“第43篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')
@@ -641,7 +654,7 @@ function rememberScreen(){
  const count=$('[data-count][aria-pressed=true]')?.dataset.count
  const details=$$('main details').map(d=>d.open)
  const extra=extended?currentChoices():null
- const state={y:scrollY,filter,rail,lens,count,details,extra,custom:customState()}
+ const state={y:scrollY,filter,rail,lens,count,details,extra,custom:customState(),turnSelection:Number($('.turnShelf')?.dataset.issue)||undefined}
  positions.set(activeKey,state)
  return state
 }
@@ -841,7 +854,7 @@ function poster(id,role='card'){
   return `<img ${bookImage(src,role)} alt="${esc(p.title)}">`
 }
 const ext=(url,text)=>`<a href="${esc(url)}" class="ext" rel="noopener noreferrer" target="_blank">${esc(text)} ${icon('open',15)}</a>`
-const brand='<a href="#home" class="brand" aria-label="布尔什维克，返回首页"><img alt="" src="assets/star.svg"><strong>布尔什维克</strong><span>1914 — 1982</span></a>'
+const brand='<a href="#home" class="brand" aria-label="布尔什维克，返回首页"><img alt="" src="assets/star.svg"><strong>布尔什维克</strong><span>1914 — 1991</span></a>'
 const main=$('#main'),panel=$('#panel')
 const db={
   data:{}, ephemeral:false,
@@ -885,43 +898,110 @@ const turnIssues=[
   voices:'解放与占领的亲历者',credit:'volume-4.html#photo/v4-berlin'},
  {photo:'v5/37',alt:'1945 年 8 月 25 日，莫斯科勒热夫车站迎接复员军人',years:'1945 — 1949',
   description:'通信兵利莫娃下了复员列车，想躲在门后给母亲一个惊喜。巴什基尔乡下的扎基娅瞒着母亲申请进儿童院，想给家里省下一份口粮。从回家的路走到布拉格的街头和封锁中的柏林，战时许下的承诺，到了和平年代由谁兑现？',
-  voices:'归乡者、建设者与平民的证言',credit:'volume-5.html#photo/v5-plate-37'}
+  voices:'归乡者、建设者与平民的证言',credit:'volume-5.html#photo/v5-plate-37'},
+ {photo:'v5/44',alt:'1989 年 10 月 20 日，莫斯科普希金广场的“民主联盟”集会',years:'1949 — 1991',
+  description:'一个农庄约有八十匹马，挽具只够五匹用。米罗诺夫为此写信给斯大林。十七年后，西伯利亚的两班工人面对同一场严寒，却对是否停工作出了相反的判断。从申诉信到投票站，普通人能够决定什么？',
+  voices:'工人、囚犯与选民的证言',credit:'volume-7.html#photo/v7-plate-58'}
 ]
 const turnPart=b=>Math.ceil(b.i/5)
+const turnRoot='data/turn/'
 const turnLabel=b=>'第'+numeral[turnPart(b)]+'辑'
-function longRead(ch){
- const books=window.TURN_BOOK||[]
- if(!books.length)return ''
- const series='data/turn/'
- if(ch){
-  const matches=books.filter(b=>b.chapters?.includes(ch))
-  if(!matches.length)return ''
-  return '<nav class="turnIn" aria-label="档案长篇">'+matches.map(b=>'<a href="'+series+b.i+'.html"><small>档案长篇　'+pad(b.i)+'</small><span><small>'+turnLabel(b)+' · '+esc(b.set)+'</small><br>'+esc(b.title)+'</span>'+icon('next',16)+'</a>').join('')+'</nav>'
+let turnIndex
+function turnCatalogue(){
+ const books=window.TURN_BOOK
+ if(!Array.isArray(books))return []
+ if(turnIndex?.books===books&&turnIndex.length===books.length)return turnIndex.groups
+ const map=new Map()
+ for(const b of books){
+  if(!b||!Number.isInteger(b.i)||b.i<1)continue
+  const part=turnPart(b)
+  if(!map.has(part))map.set(part,{part,set:b.set,entries:[]})
+  map.get(part).entries.push(b)
  }
+ const groups=Array.from(map.values()).sort((a,b)=>b.part-a.part)
+ for(const group of groups)group.entries.sort((a,b)=>a.i-b.i)
+ turnIndex={books,length:books.length,groups}
+ return groups
+}
+function turnGuide(part){
+ return part>=7&&part<=turnIssues.length?turnRoot+'guide'+part+'.html':''
+}
+function turnFront(){
+ const item=turnCatalogue().find(b=>turnGuide(b.part))
+ return item?'<a class="moreLink turnFront" href="'+turnGuide(item.part)+'">档案长篇 · '+turnLabel(item.entries[0])+'　'+esc(item.set)+' '+icon('open',15)+'</a>':''
+}
+function turnCoverInfo(group){
+ const {entries,part}=group
+ const start=entries[0],issue=turnIssues[part-1]
  let last
- try{last=books.find(b=>b.i===Number(localStorage.getItem('turn-last')))}catch{}
- const issues=[...new Set(books.map(b=>b.set))].reverse()
- // The postwar volume features the issue that continues its chapters.
- const featured=issues.filter(set=>current.no<=4||(current.no===5&&turnPart(books.find(b=>b.set===set))===8))
- const compact=issues.filter(set=>!featured.includes(set))
- const shelf=compact.length?'<nav class="wrap turnSlim" aria-label="档案长篇">'+compact.map(set=>'<a href="'+series+books.find(b=>b.set===set).i+'.html#series">档案长篇　/　'+esc(set)+'　→</a>').join('')+'</nav>':''
- return featured.map(set=>{
-  const entries=books.filter(b=>b.set===set),start=entries[0],part=turnPart(start)
-  const intro=last?.set===set?last:start
-  const resume=last===intro
-  const link=series+intro.i+'.html'+(resume?'#resume':'')
-  const action=(resume?'续读第 '+pad(intro.i)+' 篇':'从第 '+pad(start.i)+' 篇读起')+'　→'
-  const issue=turnIssues[part-1]
-  if(!issue)return '<nav class="wrap turnSlim"><a href="'+series+start.i+'.html#series">档案长篇　/　'+esc(set)+'　→</a></nav>'
-  const {photo,alt,years,description,voices,credit}=issue
-  const testimony=voices?'<a href="'+series+'archive.html#voices'+(part===2?'':part)+'">'+voices+' ↗</a>':''
-  const source=credit?'<a href="'+credit+'">封面照片与署名 ↗</a>':''
-  return `<section class="wrap turnHome"><a class="turnCover" href="${link}"><img loading="lazy" src="assets/thumbs/480/${photo}.webp" alt="${alt}"><span>${years}</span></a>
-   <div><small>档案长篇　/　${turnLabel(start)}</small><h2><a href="${link}">${esc(set)}</a></h2><p>${description}</p>
-   <div><a href="${link}">${action}</a>${part===8?'<a class="turnGuide" href="'+series+'guide8.html">第八辑导读 '+icon('open',15)+'</a>':''}<details><summary aria-label="${turnLabel(start)} · ${esc(set)} · 本辑五篇">本辑五篇</summary>
-   ${join(entries,b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>')}
-   ${part===7?'<a href="'+series+'guide7.html">第七辑导读 · 三条选读线索 ↗</a>':''}${testimony}<a href="${series}archive.html#set${part}">本辑史料索引 ↗</a>${source}</details></div></div></section>`
- }).join('')+shelf
+ try{last=Number(localStorage.getItem('turn-last'))}catch{}
+ const resume=entries.find(b=>b.i===last)
+ const link=turnRoot+(resume||start).i+'.html'+(resume?'#resume':'')
+ const action=resume?'续读第 '+pad(resume.i)+' 篇':'从第 '+pad(start.i)+' 篇读起'
+ const guide=turnGuide(part)?'<a class="turnGuide" href="'+turnGuide(part)+'">'+turnLabel(start)+'导读 '+icon('open',15)+'</a>':''
+ const testimony=issue?.voices?'<a href="'+turnRoot+'archive.html#voices'+(part===2?'':part)+'">'+issue.voices+' ↗</a>':''
+ const sources='<a href="'+turnRoot+'archive.html#set'+part+'">本辑史料索引 ↗</a>'
+ const credit=issue?.credit?'<a href="'+issue.credit+'">封面照片与署名 ↗</a>':''
+ const cover=issue?'<a class="turnCover" href="'+link+'"><img '+bookImage('assets/'+issue.photo+'.jpg')+' alt="'+issue.alt+'"><span>'+issue.years+'</span></a>':''
+ return {link,action,guide,testimony,sources,credit,cover,description:issue?.description||''}
+}
+function turnPreview(group){
+ const {entries,set}=group
+ const {link,action,guide,testimony,sources,credit,cover,description}=turnCoverInfo(group)
+ const intro='<div class="turnIntro">'+cover+'<div><small>'+turnLabel(entries[0])+'</small><h3><a href="'+link+'">'+esc(set)+'</a></h3></div><p>'+description+'</p><div class="turnPrimary"><a href="'+link+'">'+action+' '+icon('next',18)+'</a>'+guide+'</div></div>'
+ const articles=join(entries,b=>{
+  const related=b.chapters?.some(c=>c>=current.first&&(!followingVol||c<followingVol.first))
+  return '<a href="'+turnRoot+b.i+'.html"><small>'+pad(b.i)+'</small><span>'+esc(b.title)+'</span>'+(related?'<i>本卷</i>':'')+icon('next',16)+'</a>'
+ })
+ return intro+'<div class="turnContents"><nav aria-label="'+esc(set)+' · 全文">'+articles+'</nav><div class="turnRefs">'+testimony+sources+credit+'</div></div>'
+}
+let turnSelection
+function turnShelf(groups){
+ const active=groups.find(g=>g.part===turnSelection)||groups.find(g=>g.part===(current.no===5?8:9))||groups[0]
+ const menu=join(groups,g=>'<button type="button" data-turn-issue="'+g.part+'" aria-label="'+turnLabel(g.entries[0])+' · '+esc(g.set)+'" aria-pressed="'+(g===active)+'" aria-controls="turnPreview"><small>'+pad(g.part)+'</small><span>'+esc(g.set)+'</span></button>')
+ const options=join(groups,g=>'<option value="'+g.part+'"'+(g===active?' selected':'')+'>'+turnLabel(g.entries[0])+'　'+esc(g.set)+'</option>')
+ const years=turnIssues[groups[0].part-1]?.years.split(' — ').pop()
+ return '<section class="wrap turnShelf" data-issue="'+active.part+'" aria-labelledby="turnHeading"><header><h2 id="turnHeading">档案长篇</h2><span>'+(years?'1927 — '+years+'　':'')+numeral[groups.length]+'辑 · '+groups.reduce((s,g)=>s+g.entries.length,0)+' 篇</span></header>'+
+ '<div class="turnLayout"><div class="turnMenu" role="group" aria-label="切换辑次">'+menu+'</div><label class="turnSelect"><span>换辑</span><select aria-controls="turnPreview">'+options+'</select>'+icon('down',17)+'</label>'+
+ '<div id="turnPreview" aria-live="polite" aria-atomic="true">'+turnPreview(active)+'</div></div></section>'
+}
+function selectTurnIssue(part){
+ const shelf=$('.turnShelf'),group=turnCatalogue().find(g=>g.part===part)
+ if(!group||!shelf||part===+shelf.dataset.issue)return
+ shelf.dataset.issue=part
+ for(const b of $$('[data-turn-issue]',shelf))b.setAttribute('aria-pressed',+b.dataset.turnIssue===part)
+ $('.turnSelect select',shelf).value=part
+ $('#turnPreview',shelf).innerHTML=turnPreview(group)
+}
+main.addEventListener('change',e=>{
+ if(e.target.matches('.turnSelect select'))selectTurnIssue(+e.target.value)
+})
+function longRead(ch){
+ const groups=turnCatalogue()
+ if(!groups.length)return ch?'':'<nav class="wrap turnIn"><a href="'+turnRoot+'archive.html">档案长篇 · 史料与目录 '+icon('open',16)+'</a></nav>'
+ if(ch){
+  const matches=[]
+  for(const {entries} of groups)for(const b of entries)if(b.chapters?.includes(ch))matches.push(b)
+  if(!matches.length)return ''
+  matches.sort((a,b)=>a.i-b.i)
+  let lastPart=0
+  return '<nav class="turnIn" aria-label="档案长篇">'+join(matches,b=>{
+   const part=turnPart(b)
+   const heading=part!==lastPart?'<small>档案长篇　/　'+turnLabel(b)+' · '+esc(b.set)+'</small>':''
+   lastPart=part
+   return heading+'<a href="'+turnRoot+b.i+'.html"><small>'+pad(b.i)+'</small><span>'+esc(b.title)+'</span>'+icon('next',16)+'</a>'
+  })+'</nav>'
+ }
+ if(current.no>=5)return turnShelf(groups)
+ return join(groups,group=>{
+  const {entries,set,part}=group
+  const {link,action,guide,testimony,sources,credit,cover,description}=turnCoverInfo(group)
+  const label=turnLabel(entries[0])
+  return '<section class="wrap turnHome">'+cover+'<div><small>档案长篇　/　'+label+'</small><h2><a href="'+link+'">'+esc(set)+'</a></h2><p>'+description+'</p>'+
+   '<div><a href="'+link+'">'+action+'　→</a>'+(part>=8?guide:'')+'<details><summary aria-label="'+label+' · '+esc(set)+' · 本辑五篇">本辑五篇</summary>'+
+   join(entries,b=>'<a href="'+turnRoot+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>')+
+   (part===7?guide:'')+testimony+sources+credit+'</details></div></div></section>'
+ })
 }
 function home(){
   return (extended?volumeHero(last):`<section class="hero">
@@ -937,7 +1017,7 @@ function home(){
         <h2>从第一次世界大战到俄国内战</h2>
         <p>世界革命迟迟未至，布尔什维克如何熬过战争与饥荒？当工人纷纷离厂，以工人名义建立的政权又将依靠谁？</p>
         <div class="heroActions"><a class="primary" href="#chapter/${last||1}">${last?'继续阅读':'开始阅读'}${icon('next',21)}</a><button class="outline" data-action="intro">${icon('book',19)}卷首导言</button></div>
-        ${window.TURN_BOOK?.some(b=>turnPart(b)===8)?'<a class="moreLink" style="min-height:44px;width:fit-content;margin-top:4px" href="data/turn/guide8.html">档案长篇 · 第八辑　胜利以后的生活 '+icon('open',15)+'</a>':''}
+        ${turnFront()}
       </div>
       <a class="credit" href="#photo/speech" aria-label="查看封面拼贴的原始照片及说明" title="查看封面拼贴的原始照片及说明">${icon('photo',16)}封面原图 · 莫斯科，1920 年 5 月${icon('open',13)}</a>
     </div></section>`) + `
@@ -1110,7 +1190,7 @@ function intro(){
 }
 function about(){
  if(extended)return volumeNotes()
- showPanel('编写说明',`<div class="prose"><h2>时间和边界</h2><p>总题覆盖 1914—1982 年。第一卷的战前部分只作序曲。1920 年南部主要白军撤退，1921 年反抗与镇压持续，1922 年远东战事收束。各地终点有别，本卷以 1922 年 12 月成立苏联作尾声。</p>
+ showPanel('编写说明',`<div class="prose"><h2>时间和边界</h2><p>总题覆盖 1914—1991 年。第一卷的战前部分只作序曲。1920 年南部主要白军撤退，1921 年反抗与镇压持续，1922 年远东战事收束。各地终点有别，本卷以 1922 年 12 月成立苏联作尾声。</p>
  <p>二月、十月革命沿用俄历旧称，事件索引采用公历。本时段两历相差十三天。主线按问题分章，部分时段重叠。</p>
  <h2>怎样核对判断</h2><p>法令显示权力要求什么，证词记录具体遭遇，统计表依赖口径。不要把一个政党的自述当作所有工人的声音，也不要用政权后来存活替伤害辩护。</p><p>俄文摘录由本项目翻译，省略处以省略号标示。文献、人物和图片各附来源，章节附有研究链接。配图保留单独的日期和图注，同一时期的环境照片不等同于某一事件的现场记录。封面为现代拼贴。</p>
  <p>资料和字体保存在本地。外部原件需联网访问。阅读章节和收藏保存在当前浏览器，本页不上传记录。</p></div><a class="outline" href="#archive/refs">浏览参考资料 ${icon('next')}</a>`)
@@ -1121,10 +1201,16 @@ function results(mode){
   if(panel.open&&$('#results')&&$('input',panel))results('search')
  })
 }
+const localSearchText=new WeakMap()
 function renderResults(mode){
  if(mode==='search'&&$('[data-scope=all][aria-pressed=true]',panel))return searchOutside()
  const saved=mode==='saved',q=searchTerm.toLocaleLowerCase().trim()
- const records=saved?favorites.map(k=>available.find(r=>r.key===k)).filter(Boolean):available.filter(({item})=>q.split(/\s+/).every(w=>Object.values(item).flat(3).join(' ').toLocaleLowerCase().includes(w)))
+ const terms=q.split(/\s+/)
+ const records=saved?favorites.map(k=>available.find(r=>r.key===k)).filter(Boolean):!q?available:available.filter(({item})=>{
+  if(!localSearchText.has(item))localSearchText.set(item,Object.values(item).flat(3).join(' ').toLocaleLowerCase())
+  const text=localSearchText.get(item)
+  return terms.every(w=>text.includes(w))
+ })
  const social=saved?[]:streetBook.results(q)
  const relatedPeople=saved?[]:window.historyCases.matches(q)
  $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length+relatedPeople.length+social.length}</small>`+streetBook.hits(social)+(relatedPeople.length?portraitHits(q):'')+join(records,({type,item:t,key})=>`<div class="result"><a href="${type==='world'?'world.html#'+t.id:'#'+key}"><span>${labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!social.length&&!relatedPeople.length&&!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
@@ -1216,12 +1302,13 @@ function renderRoute(){
  }
  activePage=(paths[page]||page).split('/')[0]
  refreshHeader(activePage)
- document.title=(t?.title||t?.name||(page==='home'?volumeTitle:pageNames[page]||'生活与支线'))+' · 布尔什维克 1914—1982'
+ document.title=(t?.title||t?.name||(page==='home'?volumeTitle:pageNames[page]||'生活与支线'))+' · 布尔什维克 1914—1991'
  if(page==='archive'&&detail==='compare')document.title='文献对读 · '+document.title
  if(page==='chapter'){
    last=t.id
    db.save('last',last)
  }
+ turnSelection=restore?.turnSelection
  main.innerHTML=originBody(page,t,detail,a,b)
  if(page==='society'&&$('.streetArticle'))document.title=$('.streetArticle h1').textContent+' · 人间苏联'
  if(page==='sound')renderTracks()
@@ -1276,6 +1363,7 @@ document.addEventListener('click',e=>{
  if(e.target===panel){panel.close();return}
  const b=e.target.closest('button');if(!b)return
  const {action,key,lens,count,filter:value}=b.dataset
+ if(b.dataset.turnIssue)selectTurnIssue(+b.dataset.turnIssue)
  if(action)show(action)
  if(key)toggleFav(b)
  if(lens||count){
