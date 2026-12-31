@@ -151,7 +151,13 @@ main{min-height:80vh;outline:none}
 .lead{font:550 23px/2 var(--song);letter-spacing:.015em;margin-bottom:42px;text-align:justify}
 .prose h2,.analysis h2,.lens h2,.chart h2{font-size:27px;margin:1.4em 0 .7em}
 .prose p,.analysis>p,.lens p{font-size:18px;font-family:var(--song);font-weight:450;color:#dedad2;letter-spacing:.03em;line-height:2.1;text-align:justify}
-.prose p+p{margin-top:1em}
+.prose p+p,.analysis>p+p{margin-top:1em}
+.archiveParallel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.45em 1em;padding:1.25em 0;border-bottom:1px solid var(--stroke);margin-bottom:1.5em}
+.archiveParallel small{color:var(--light);font-size:14px;text-wrap:balance}
+.archiveParallel strong{font:700 1.18em/1.6 var(--song);color:var(--paper)}
+.archiveParallel span{line-height:1.8;color:var(--text)}
+.archiveParallel svg{grid-area:1/2/4;transition:transform .2s}
+.archiveParallel:is(:hover,:focus-visible) svg{transform:translateX(4px);color:var(--light)}
 .prose a{color:#f4bca8;text-decoration:underline}
 .sources{margin:22px 0;font-size:15px}
 .sources summary{color:var(--soft);font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:5px}

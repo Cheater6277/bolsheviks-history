@@ -4,6 +4,12 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
+## 第一卷第二轮重编　1914—1922
+
+[从黑海造船厂读起](https://cheater6277.github.io/bolsheviks-history/index.html#chapter/1)　·　[喀山战线和铁路工人](https://cheater6277.github.io/bolsheviks-history/index.html#chapter/5)　·　[内战后的工人与工会](https://cheater6277.github.io/bolsheviks-history/index.html#chapter/7)　·　[八章校记](notes/volume-one.md)
+
+一份征集令可以把造船工人送进军营。要重新把军舰修好，却得让一群人长年在一起工作，有时间教出下一批技工。谁来替工人争取这段时间？第一卷八章共 116 节。每章都有 IstMat 和 Sorgesu 的分节引注，以及一处《档案长篇》对读。重编后的交互版和[简明排版的完整文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-1.html)共用正文。
+
 ## 档案长篇独立卷
 
 [翻开档案卷](https://cheater6277.github.io/bolsheviks-history/data/turn/index.html)　·　[沿五条线索选读](https://cheater6277.github.io/bolsheviks-history/data/turn/index.html#paths)　·　[检索史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)　·　[七卷主线引注与补订记录](notes/main-sources.md)

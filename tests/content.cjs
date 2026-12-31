@@ -13,6 +13,26 @@ const page=volume===1?'index.html':'volume-'+volume+'.html'
 const html=fs.readFileSync(page,'utf8')
 for(const [,file] of html.matchAll(/<script\s+src=["'](data\/(?:v\d+\/)?[a-z]+\.js)["']/g))require('../'+file)
 assert.equal(CHAPTERS[0].id,first,page+' 卷次不符')
+if(volume===1){
+ const text=fs.readFileSync('data/text/book-1.html','utf8')
+ for(const c of CHAPTERS){
+  const {i,n,title}=c.parallel
+  const turn=fs.readFileSync('data/turn/'+i+'.html','utf8')
+  const section=turn.split('<section id="s'+n+'">')[1]?.split('</section>')[0]
+  assert(section?.includes('<h2>'+title+'</h2>'),'第 '+c.id+' 章对读小节失配')
+  const article=text.split('<article id="chapter-'+c.id+'">')[1]?.split('</article>')[0]
+  assert(article?.includes('../turn/'+i+'.html#s'+n+'"'),'文字版缺少对读链接')
+  const hosts=new Set()
+  for(const s of c.sections){
+   for(const key of s[3].split(' '))hosts.add(new URL(REFS[key][2]).hostname.replace(/^www\./,''))
+  }
+  for(const host of ['istmat.org','sorgesu.com'])assert(hosts.has(host),'第 '+c.id+' 章缺少 '+host+' 引注')
+  for(const p of [c.lead,...c.sections.flatMap(s=>s.slice(1,3)),c.reading[2]].join('\n').split('\n')){
+   const escaped=p.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+   assert(article.includes('<p>'+escaped+'</p>'),'请重建文字版，第 '+c.id+' 章 '+p.slice(0,15))
+  }
+ }
+}
 if(volume>1){
  const earlier=Array.from({length:volume-1},(_,i)=>window['VOL'+(i+1)+'_DOCS'])
  const previous=earlier.flat()

@@ -4,7 +4,7 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const link=(href,label)=>'<a href="'+esc(href)+'">'+esc(label)+'</a>'
 const sheet=n=>'book-'+n+'.html'
 const anchor=id=>'#chapter-'+id
-const para=s=>'<p>'+esc(s)+'</p>'
+const para=s=>s.split('\n').map(p=>'<p>'+esc(p)+'</p>').join('')
 const row=([label,url,note])=>'<li>'+link(url,label)+(note?'<p>'+esc(note)+'</p>':'')+'</li>'
 function article(c,refs){
  const old=new Map()
@@ -21,8 +21,9 @@ function article(c,refs){
   return '<h3>'+esc(s[0])+'</h3>'+para(s[1])+para(s[2])+'<small>'+citations(s[3])+'</small>'
  }).join('\n')
  const lens=c.reading?'<h3>'+esc(c.reading[1])+'</h3>'+para(c.reading[2])+'<small>'+citations(c.reading[3])+'</small>':''
+ const parallel=c.parallel?link('../turn/'+c.parallel.i+'.html#s'+c.parallel.n,'档案长篇对读 · '+c.parallel.title+' →'):''
  const sources=(c.sources||[...old.values()]).map((r,i)=>row(r).replace('<li>','<li id="note-'+c.id+'-'+(i+1)+'">')).join('')
- return '<p class="question">'+esc(c.question)+'</p>'+para(c.lead)+sections+lens+
+ return '<p class="question">'+esc(c.question)+'</p>'+para(c.lead)+sections+lens+parallel+
   '<details open><summary>本章资料与注释</summary><ol>'+sources+'</ol></details>'
 }
 module.exports=function generateText(titles,generate){

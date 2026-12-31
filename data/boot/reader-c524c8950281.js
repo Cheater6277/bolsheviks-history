@@ -151,7 +151,7 @@
    </div></article><div id="progress"></div>`
  }
  // 每个主线段落最多接一份展开的材料，其他材料可按需展开。
- const after=[0,1,1,4,4,2,2,4,3,2,1,1,2,1,2,2,2,2,2,2,3,3,2,2,1,3,3,4,1,3,3,3,3,3,3,5]
+ const after=[0,9,11,13,7,6,3,7,4,2,1,1,2,1,2,2,2,2,2,2,3,3,2,2,1,3,3,4,1,3,3,3,3,3,3,5]
  function insert(c,i){
   const items=forChapter(c.id)
   if(!items.length||i!==Math.min(c.sections.length,after[c.id])-1)return ''
@@ -1133,7 +1133,13 @@ function topActions(type,t){
 }
 const fig=(id,label='')=>`<figure><a href="#photo/${id}">${poster(id,'figure')}${icon('expand')}</a><figcaption>${label}${pic(id).title}　·　${pic(id).date}</figcaption>${id==='kalganov'?'<p class="imageProof">馆藏的俄文题名特意注明，右边两位是老卡尔加诺夫的儿子和孙女，都在工厂的车间工作。大战爆发前，乌拉尔的兵工厂已经可以见到几代人接续做工。<a href="#photo/kalganov">查阅原图与题记 ↗</a></p>':''}</figure>`
 const sources=refs=>`<details class="sources"><summary>资料与注释　${refs.split(' ').length} ${icon('down',16)}</summary>${join(refs.split(' '),refLine)}</details>`
-const textSections=([title,a,b,refs],i)=>`<section class="prose"><h2 data-serial="${pad(i+1)}">${title}</h2><p>${a}</p><p>${b}</p>${sources(refs)}</section>`
+const proseParagraphs=text=>join(text.split('\n'),p=>'<p>'+p+'</p>')
+const figureAfter={1:2,2:6,3:8,4:7,5:13,6:5,8:9}
+function archiveParallel({parallel:t}){
+ if(!t)return ''
+ return `<a class="archiveParallel" href="${turnRoot}${t.i}.html#s${t.n}"><small>档案对读　/　第${t.i}篇 · 第${t.n}节</small><strong>${esc(t.title)}</strong><span>${esc(t.question)}</span>${icon('next',21)}</a>`
+}
+const textSections=([title,a,b,refs],i)=>`<section class="prose"><h2 data-serial="${pad(i+1)}">${title}</h2>${proseParagraphs(a)}${proseParagraphs(b)}${sources(refs)}</section>`
 function lens(c){
  return `<section class="lens" aria-label="切换视角"><small>不同立场</small><h2>${c.lens[0]}</h2><div class="filters">${join(c.lens.slice(1),([label],i)=>`<button aria-pressed="${!i}" data-lens="${i+1}">${label}</button>`)}</div><p aria-live="polite" id="lensText">${c.lens[1][1]}</p></section>`
 }
@@ -1168,11 +1174,11 @@ function reading(c,isCh){
  ${isCh?longRead(c.id):''}
  <p class="lead">${c.lead}</p>
  ${isCh?window.battleLinks?.launch(c.id)||'':''}
- ${join(sections,(part,i)=>textSections(part,i)+(isCh?window.battleLinks?.passage(c.id,i+1)||'':'')+(i===(c.id===1?0:1)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
+ ${join(sections,(part,i)=>textSections(part,i)+(isCh?window.battleLinks?.passage(c.id,i+1)||'':'')+(i+1===(figureAfter[c.id]||2)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
  ${isCh?window.historyScenes.render('chapter',c.id):''}
- ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2><p>${words}</p>${sources(refs)}</section>`:''}
+ ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2>${proseParagraphs(words)}${sources(refs)}</section>`:''}
  ${turn}
- ${isCh?`<div class="afterword"><b>延伸阅读</b><span>第 ${pad(c.id)} 章</span></div>`+lens(c)+(extended?join(sections,(_,i)=>chapterTool(c.id,i)):''):c.id==='class'?docExcerpt(c.docs[0]):''}
+ ${isCh?`<div class="afterword"><b>延伸阅读</b><span>第 ${pad(c.id)} 章</span></div>`+archiveParallel(c)+lens(c)+(extended?join(sections,(_,i)=>chapterTool(c.id,i)):''):c.id==='class'?docExcerpt(c.docs[0]):''}
  ${isCh?window.historyVoices.render('chapter',c.id,window.historyCases.audioIds(c.id)):''}
  <section class="related">${headLine('文献对读', '<a class="moreLink" href="#archive/compare/'+(isCh?PAIRS[c.id-1-offset]:c.docs).slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}${join(c.docs.map(id=>get('doc',id)),docRow)}${join(bridges.filter(b=>b[4]===c.id),([a,b,q])=>`<a class="inlineLink across" href="#archive/compare/${a}/${b}"><span>跨卷对读</span>${q}${icon('next',17)}</a>`)}</section>
  ${isCh?`<section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(id=>get('person',id)),p=>`<a href="#person/${p.id}"><img ${bookImage(p.src)} alt="">${p.name}</a>`)}</div></section>
@@ -1227,7 +1233,7 @@ function intro(){
  if(extended)return volumeIntro()
  showPanel('卷首导言',`<div class="prose"><small>第一卷　1914 — 1922</small><h2>谁的生存，谁的革命？</h2>
  <p>一名工人回乡找粮，可能救活了一家人。对停工的工厂，他却又是一个失去的熟练工。一个以工人阶级的名义执政的党，要让他回来，需要什么？他回来以后，还有没有权力反对这个党？</p>
- <p>这两个问题贯穿全卷。我们从战前列宁怎样组织政治行动写起，跟随粮食、士兵和消息穿过帝国的边界。每一次妥协都要问，争取到的时间属于谁，谁又为此失去了选择。</p>
+ <p>黑海船厂的加薪公告、斯维亚日斯克站的夜班、坦波夫人质营里一份加不拢的清册，记下了同一段历史的不同代价。读到彼得格勒的学徒学校，问题又推进一步。让下一代工人学会造船，和让他们学会为自己选代表，靠的是什么样的组织？</p>
  <p>阅读时可以在每章中切换不同立场，逐段展开资料，或直接进入档案对读原文和译文。最后一节的理论阐释来自编者，欢迎带着反例返回史料。</p>
  </div><a href="#chapter/1" class="primary">进入第一章${icon('next')}</a>`)
 }
