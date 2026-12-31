@@ -46,7 +46,22 @@ module.exports=(generate,stories,css,h)=>{
   '19.27':'干部日记 · 波普德连科在切尔尼戈夫的空袭之夜',
   '20.1':'市民日记 · 米勒在莫斯科等电车',
   '20.17':'职工联署 · 没赶上列车的两名司机',
-  '20.18':'工人团回忆 · 连长图尔金和地下室里的战士'
+  '20.18':'工人团回忆 · 连长图尔金和地下室里的战士',
+  '21.1':'女工手稿 · 赖莎和同伴的面包卡',
+  '21.11':'车工手稿 · 克拉拉的换班日程',
+  '21.38':'工人回忆 · 尼娜·佩尔纳奇在严寒中卸机床',
+  '22.1':'学生日记 · 尤拉坚持给以后的人留几句话',
+  '22.14':'馆员日记 · 奥尔加·胡泽记母亲去世的那天',
+  '22.40':'司令员回忆 · 梅列茨科夫在指挥所等候突围消息',
+  '23.15':'报务员回忆 · 柳德米拉过刻赤海峡',
+  '23.23':'通信班长回忆 · 迈达尼克和突围路上的伤员',
+  '23.36':'水兵回忆 · 姐姐玛丽亚最后一次发薪',
+  '25.1':'德军坦克兵追忆 · 梅特尔曼和身后的呼喊',
+  '25.10':'旅长回忆 · 菲利彭科在卡拉奇过河',
+  '25.27':'德军日记 · 第七十九师运输队的食物和马匹',
+  '24.1':'居民日记 · 安尼娅与谢拉菲玛的避弹壕',
+  '24.14':'德军口述 · 明希和地下室里的红军',
+  '24.19':'机枪手回忆 · 别洛夫记渡船上分信的人'
  }
  const records=new Map()
  for(const book of stories)for(const [id,n] of Object.entries(book.notes)){
@@ -65,7 +80,7 @@ module.exports=(generate,stories,css,h)=>{
  r.rows.map(n=>'<div data-part="'+n.book+'" data-label="'+h(n.label)+'">'+(n.witness?'<strong>'+h(n.witness)+'</strong>':'')+'<p>'+h(n.why)+'</p>'+n.places.map(([k,t])=>'<a href="'+n.book+'.html#'+(k?'s'+k:'start')+'">第'+n.book+'篇 · '+h(t)+' →</a>').join('')+'</div>').join('')+'</li>').join('\n')
  generate('data/turn/archive.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>四辑史料索引 · 布尔什维克</title>
+<title>五辑史料索引 · 布尔什维克</title>
 <style>${css}
 main{max-width:880px;padding:44px 0}h1{margin:8px 0 20px}
 form{display:grid;gap:12px;grid-template-columns:minmax(0,1.5fr) 1fr;align-items:center;margin-block:30px 8px}
@@ -84,18 +99,19 @@ header a{white-space:nowrap}
  header a:not(.logo){font-size:14px;min-width:44px;text-align:center;padding-block:12px}
  .logo{font-size:16px}
  main{padding-block:25px}
+ #period{display:block;text-wrap:balance}
  form{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:18px 0 8px}
  select,input[type=search]{width:100%;min-height:46px;font-size:16px;text-overflow:ellipsis}
  label{display:flex;align-items:center;gap:6px;padding:8px 0;min-height:44px}
  input[type=checkbox]{width:18px;height:18px}
  li div a{display:block;min-height:44px;padding:10px 0}
 }
-@media(max-width:360px){.logo{font-size:14px}header a:not(.logo){font-size:13px}}
+@media(max-width:440px){.logo span{display:none}.logo{margin:0;font-size:22px;line-height:44px;min-width:44px;text-align:center}header div{padding-inline:3vw;gap:2px}}
 </style></head><body id="top">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="1.html#series">第一辑</a><a href="6.html#series">第二辑</a><a href="11.html#series">第三辑</a><a href="16.html#series" title="从边境到莫斯科">第四辑</a></div></header>
-<main><small id="period">1927—1941　 /　 档案长篇</small><h1>四辑史料索引</h1>
+<header><div><a class="logo" href="../../index.html" aria-label="布尔什维克首页"><b>★</b><span> 布尔什维克</span></a><a href="1.html#series">第一辑</a><a href="6.html#series">第二辑</a><a href="11.html#series">第三辑</a><a href="16.html#series" title="从边境到莫斯科">第四辑</a><a href="21.html#series" title="工厂、围城与斯大林格勒">第五辑</a></div></header>
+<main><small id="period">1927—1943　 /　 档案长篇</small><h1>五辑史料索引</h1>
 <p>按链接合并为 ${list.length} 条，其中 ${local.length} 条来自苏俄历史原始文献库。点击题名查阅外站材料，点击节名回到用过这份材料的正文。书目信息可离线查看。</p>
-<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份或档号" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">四辑二十篇</option><option value="set1">第一辑 · 新经济政策的终局</option><option value="set2">第二辑 · 集体化、饥荒与新工人阶级</option><option value="set3">第三辑 · 工业化、战争威胁与大清洗</option><option value="set4">第四辑 · 从边境到莫斯科</option><option value="voices4">第四辑选读 · 平民与军人</option><option value="voices3">第三辑选读 · 工人、干部与家属证言</option><option value="voices">第二辑选读 · 家书、申诉与回忆</option>${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
+<form hidden style="display:none"><input type="search" placeholder="查题名、机构、年份或档号" aria-label="查找史料"><select aria-label="按篇筛选"><option value="">五辑二十五篇</option><option value="set1">第一辑 · 新经济政策的终局</option><option value="set2">第二辑 · 集体化、饥荒与新工人阶级</option><option value="set3">第三辑 · 工业化、战争威胁与大清洗</option><option value="set4">第四辑 · 从边境到莫斯科</option><option value="set5">第五辑 · 工厂、围城与斯大林格勒</option><option value="voices5">第五辑选读 · 工人、居民与前线官兵</option><option value="voices4">第四辑选读 · 平民与军人</option><option value="voices3">第三辑选读 · 工人、干部与家属证言</option><option value="voices">第二辑选读 · 家书、申诉与回忆</option>${options}</select><label><input type="checkbox"> 仅苏俄历史原始文献库</label></form>
 <p id="voicesNote" hidden>选读收录当时的发言、书信、日记、机关转述与事后回忆。点击节名可读中文叙述，点击题名可核对来源。</p><output aria-live="polite"></output><ol>${cards}</ol></main>
 <script>
 const form=document.querySelector('form')
@@ -123,8 +139,11 @@ const chosen=(value,no,personal)=>{
 }
 function filter(){
  const [q,book,source]=form.elements
- const fourth=book.value==='set4'||book.value==='voices4'||Number(book.value)>=16
- document.getElementById('period').textContent=fourth?'1939—1941　 /　 第四辑 · 从边境到莫斯科':'1927—1941　 /　 档案长篇'
+ const issue=Number(book.value.replace(/^voices$/, 'voices2').replace(/^(?:set|voices)/,''))
+ const part=book.value===String(issue)?Math.ceil(issue/5):issue
+ const label=scope.querySelector('option[value="set'+part+'"]')
+ const dates=['1927—1930','1931—1933','1934—1939','1939—1941','1941—1943']
+ document.getElementById('period').textContent=label?dates[part-1]+'　 /　 '+label.textContent:'1927—1943　 /　 档案长篇'
  document.getElementById('voicesNote').hidden=!book.value.startsWith('voices')
  const words=q.value.trim().toLowerCase().split(/\\s+/)
  let found=0

@@ -100,7 +100,10 @@ const turnIssues=[
   voices:'工人、干部与家属证言'},
  {photo:'v4/archive/volunteer',alt:'1941 年 6 月 23 日，莫斯科十月区兵役机关登记志愿者',years:'1939 — 1941',
   description:'十年备战，为什么没能挡住边境上的溃败？从布列斯特没有拉出要塞的炮，到图拉卸车就参战的坦克，再到莫斯科没赶上疏散列车的两名司机，追踪一支军队和一座城市怎样重新组织抵抗。',
-  voices:'平民与军人的战争经历',credit:'volume-4.html#photo/v4-volunteer'}
+  voices:'平民与军人的战争经历',credit:'volume-4.html#photo/v4-volunteer'},
+ {photo:'v4/archive/factory',alt:'1941 年 11 月，莫斯科弹药厂的四位女工',years:'1941 — 1943',
+  description:'下塔吉尔的车间里，刚念完六年级的赖莎开始做记录员。列宁格勒的尤拉还想念海军中学。读两个孩子的战时生活，再沿着红军撤退的路线，走到伏尔加河边，看守城的人怎样等来反攻。',
+  voices:'工厂、围城与前线的证言',credit:'volume-4.html#photo/v4-factory'}
 ]
 const turnPart=b=>Math.ceil(b.i/5)
 const turnLabel=b=>'第'+numeral[turnPart(b)]+'辑'
@@ -123,12 +126,14 @@ function longRead(ch){
   const resume=last===intro
   const link=series+intro.i+'.html'+(resume?'#resume':'')
   const action=(resume?'续读第 '+pad(intro.i)+' 篇':'从第 '+pad(start.i)+' 篇读起')+'　→'
-  const {photo,alt,years,description,voices,credit}=turnIssues[part-1]
+  const issue=turnIssues[part-1]
+  if(!issue)return '<nav class="wrap turnSlim"><a href="'+series+start.i+'.html#series">档案长篇　/　'+esc(set)+'　→</a></nav>'
+  const {photo,alt,years,description,voices,credit}=issue
   const testimony=voices?'<a href="'+series+'archive.html#voices'+(part===2?'':part)+'">'+voices+' ↗</a>':''
   const source=credit?'<a href="'+credit+'">封面照片与署名 ↗</a>':''
   return `<section class="wrap turnHome"><a class="turnCover" href="${link}"><img loading="lazy" src="assets/thumbs/480/${photo}.webp" alt="${alt}"><span>${years}</span></a>
    <div><small>档案长篇　/　${turnLabel(start)}</small><h2><a href="${link}">${esc(set)}</a></h2><p>${description}</p>
-   <div><a href="${link}">${action}</a><details><summary>本辑五篇</summary>
+   <div><a href="${link}">${action}</a><details><summary aria-label="${turnLabel(start)} · ${esc(set)} · 本辑五篇">本辑五篇</summary>
    ${join(entries,b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>')}
    ${testimony}<a href="${series}archive.html#set${part}">本辑史料索引 ↗</a>${source}</details></div></div></section>`
  }).join('')

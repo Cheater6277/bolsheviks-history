@@ -69,8 +69,19 @@ async function run(browser,base){
    return [r.status,await r.text()]
  },[url,range])
  const cached=(name,file)=>p.evaluate(async([cacheName,url])=>(await caches.match(url,{cacheName}))?.text(),[name,base+file])
- const saved=(name,file,value)=>p.waitForFunction(async([cacheName,url,value])=>
-    await (await caches.match(url,{cacheName}))?.text()===value,[name,base+file,value])
+ // 缓存查询返回 Promise，须等查询的值匹配后再进入下一次断网或导航。
+ const waitForCache=async (readValue,expected,description)=>{
+   const deadline=Date.now()+10000
+   let value
+   do{
+     value=await readValue()
+     if(value===expected)return
+     await new Promise(resolve=>setTimeout(resolve,40))
+   }while(Date.now()<deadline)
+   assert.equal(value,expected,description)
+ }
+ const saved=(name,file,value)=>waitForCache(()=>cached(name,file),value,'缓存写入超时 '+file)
+ const cleared=name=>waitForCache(()=>p.evaluate(key=>caches.has(key),name),false,'缓存清理超时 '+name)
  const open=async()=>{
    await p.evaluate(()=>historyMusic.open())
    await p.locator('.gramOffline summary').tap()
@@ -168,7 +179,7 @@ async function run(browser,base){
  await saved(browse,'data/read.txt','third')
  assert.deepEqual(log.filter(p=>p!=='data/edition.json'&&p!=='sw.js'),['data/read.txt'])
  await button('browse')
- await p.waitForFunction(key=>caches.has(key).then(x=>!x),browse)
+ await cleared(browse)
  assert.equal(await cached(archive,'data/read.txt'),'third')
  console.log('暂停与续存、整包增量更新、独立清理浏览缓存')
  // 旧版离线包的响应没有版本标记。联网读取新版，断网仍保留原副本。
@@ -186,7 +197,7 @@ async function run(browser,base){
    assert.deepEqual(result,[200,'old script'],'弱网下应及时回退到已保存的脚本')
  }finally{hold=false}
  await button('clear')
- await p.waitForFunction(key=>caches.has(key).then(x=>!x),archive)
+ await cleared(archive)
  assert.equal(await cached(browse,'data/read.txt'),'third')
  assert.deepEqual(errors,[])
  console.log('旧整包断网回退、联网升级、删除整包后保留已读文件')

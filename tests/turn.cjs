@@ -42,7 +42,7 @@ async function run(browser,width){
   await p.tap('[value="paper"]')
   await p.tap('[value="19"]')
   await p.tap('#close')
-  for(let i=1;i<=20;i++){
+  for(let i=1;i<=25;i++){
    if(i===1)await p.goto(base+'data/turn/1.html')
    else await p.locator('.turn').first().locator('a').last().tap()
    await p.waitForSelector('body[data-story="'+i+'"]')
@@ -50,6 +50,12 @@ async function run(browser,width){
    await p.waitForLoadState('domcontentloaded')
    await check()
    assert.ok(await p.locator('.parallel').count()>0)
+   // A freshly published index must not hide stale individual essays.
+   if(i===20||i===25){
+    const body=await p.locator('body').textContent()
+    const revised=i===20?['余款答应次日补发','格里申娜','坦波夫','自己从第五连到了第四连']:['担负执行任务的指挥员的灵活战术','红军历次胜利的鼓舞者和组织者']
+    for(const phrase of revised)assert.ok(body.includes(phrase),'第'+i+'篇缺少修订段落 '+phrase)
+   }
    if(i>10){
     await p.evaluate(async()=>Promise.all([...document.images].map(m=>{m.loading='eager';return m.decode()})))
     assert.equal(await p.locator('.plate img,.hero img').count(),2)
@@ -59,9 +65,15 @@ async function run(browser,width){
    }
    if(i>5)assert.equal(await p.locator('.chart').count(),2)
    if(i>=16){
+    const issue=i<21?4:5
     assert.equal(await p.locator('#series a[href$=".html"]').count(),5)
-    assert.equal(await p.locator('#contents a[href="archive.html#voices4"]').count(),1)
-    assert.equal(await p.locator('#contents a[href="archive.html#set4"]').count(),1)
+    assert.equal(await p.locator('#contents a[href="archive.html#voices'+issue+'"]').count(),1)
+    assert.equal(await p.locator('#contents a[href="archive.html#set'+issue+'"]').count(),1)
+    if(issue===5){
+     const chapter=[31,32,34,34,34][i-21]
+     assert.equal(await p.locator('header a[href$="volume-4.html#chapter/'+chapter+'"]').count(),1)
+     assert.equal(await p.locator('#series h2').textContent(),'工厂、围城与斯大林格勒')
+    }
    }
    assert.equal(await p.locator('#series [aria-current=page]').count(),1)
    assert.ok(await p.locator('section h2').count()>=10)
@@ -69,8 +81,19 @@ async function run(browser,width){
    await p.tap('.parallel summary')
    await check()
   }
-  assert.match(await p.getAttribute('.next','href'),/volume-4\.html#chapter\/31$/)
+  assert.match(await p.getAttribute('.next','href'),/volume-4\.html#chapter\/34$/)
   await p.locator('.turn').first().locator('a').last().tap()
+  await p.waitForURL('**/volume-4.html#chapter/34')
+  await p.waitForSelector('.reading h1')
+  await check()
+  for(const [chapter,parts] of [[34,[23,24,25]],[32,[22]],[31,[18,20,21]]]){
+   await p.goto(base+'volume-4.html#chapter/'+chapter)
+   for(const part of parts)await p.waitForSelector('.turnIn a[href="data/turn/'+part+'.html"]')
+   await check()
+  }
+  await p.tap('.turnIn a[href="data/turn/21.html"]')
+  await p.waitForSelector('body[data-story="21"]')
+  await p.tap('header a[href$="volume-4.html#chapter/31"]')
   await p.waitForURL('**/volume-4.html#chapter/31')
   await p.waitForSelector('.reading h1')
   await check()
@@ -132,7 +155,7 @@ async function run(browser,width){
   await p.waitForURL(/3\.html#s\d+p\d+/)
   await p.goto(base+'index.html')
   await p.waitForSelector('.turnHome')
-  assert.equal(await p.locator('.turnHome').count(),4)
+  assert.equal(await p.locator('.turnHome').count(),5)
   await p.locator('.turnHome summary').first().tap()
   await check()
   if(!process.argv[2])await p.locator('.turnHome').first().screenshot({path:'tmp/feature-'+width+'.png'})
@@ -163,7 +186,34 @@ async function run(browser,width){
   await p.tap('[data-part="17"]:visible a[href="17.html#start"]')
   await p.waitForURL('**/17.html#start')
   await check()
-  console.log(width,'四辑二十篇顺读、跳节、引注、调色、字号、段落续读、卷首页和第四卷第31章接读通过')
+  await p.goto(base+'volume-4.html')
+  const fifth=p.locator('.turnHome').filter({has:p.locator('a[href="data/turn/archive.html#set5"]')})
+  await fifth.locator('summary').tap()
+  for(let i=21;i<=25;i++)assert.ok(await fifth.locator('details a[href="data/turn/'+i+'.html"]').isVisible())
+  await check()
+  await fifth.locator('details a[href="data/turn/22.html"]').tap()
+  await p.waitForSelector('body[data-story="22"]')
+  await p.tap('.tocLink')
+  await p.tap('#panelBody a[href="archive.html#voices5"]')
+  await p.waitForURL('**/archive.html#voices5')
+  await p.waitForFunction(()=>document.querySelector('select')?.value==='voices5')
+  assert.equal(await p.locator('li:visible strong:visible').count(),15)
+  for(let i=21;i<=25;i++)assert.equal(await p.locator('[data-part="'+i+'"]:visible strong:visible').count(),3)
+  await p.fill('input[type=search]','里亚宾金')
+  await p.tap('[data-part="22"]:visible a[href="22.html#s8"]')
+  await p.waitForURL('**/22.html#s8')
+  await p.waitForFunction(()=>document.getElementById('s8')?.getBoundingClientRect().top<120)
+  await p.tap('.tocLink')
+  await p.tap('#panelBody a[href="archive.html#set5"]')
+  await p.waitForURL('**/archive.html#set5')
+  await p.waitForFunction(()=>document.querySelector('select')?.value==='set5')
+  for(let i=21;i<=25;i++)assert.ok(await p.locator('[data-part="'+i+'"]:visible').count()>=30)
+  await p.check('input[type=checkbox]')
+  await p.fill('input[type=search]','18768')
+  await p.tap('[data-part="22"]:visible a[href="22.html#s1"]')
+  await p.waitForURL('**/22.html#s1')
+  await check()
+  console.log(width,'五辑二十五篇顺读、跳节、引注、调色、字号、续读、卷首页、史料和主线第31、32、34章接读通过')
  }finally{await p.context().close()}
 }
 ;(async()=>{

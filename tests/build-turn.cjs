@@ -5,16 +5,18 @@ const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r','').trim()
 const h=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const pad=n=>('0'+n).slice(-2)
 const count=s=>(s.match(/\p{Script=Han}/gu)||[]).length
-const dates=['1927','1925—1928','1928','1928—1929','1929—1930','1931—1933','1928—1933','1932—1933','1931—1933','1931—1933','1933—1937','1935—1939','1934—1936','1935—1938','1937—1939','1939—1941','1939—1941','1940—1941','1941.06—09','1941.10—12']
-const links=[14,15,15,16,18,18,20,21,19,19,19,22,23,25,24,27,28,29,29,30]
+const dates=['1927','1925—1928','1928','1928—1929','1929—1930','1931—1933','1928—1933','1932—1933','1931—1933','1931—1933','1933—1937','1935—1939','1934—1936','1935—1938','1937—1939','1939—1941','1939—1941','1940—1941','1941.06—09','1941.10—12',
+ '1941—1942','1941—1942','1941.12—1942.07','1942','1942—1943']
+const links=[14,15,15,16,18,18,20,21,19,19,19,22,23,25,24,27,28,29,29,30,31,32,34,34,34]
 const parts=require('./turn-parts.cjs')
-const sets=['新经济政策的终局','集体化、饥荒与新工人阶级','工业化、战争威胁与大清洗','从边境到莫斯科']
-const periods=['1927—1930','1931—1933','1934—1939','1939—1941']
-const issue=n=>'第'+'一二三四'[n]+'辑'
+const sets=['新经济政策的终局','集体化、饥荒与新工人阶级','工业化、战争威胁与大清洗','从边境到莫斯科','工厂、围城与斯大林格勒']
+const periods=['1927—1930','1931—1933','1934—1939','1939—1941','1941—1943']
+const issue=n=>'第'+'一二三四五'[n]+'辑'
 const group=i=>Math.floor((i-1)/5)
 const images=[['v2-protest','v2-left'],['v2-market','v2-cooperative'],['v2-rub','v2-grain'],['v2-workers','v2-dam'],['v3-exile','v3-kulak'],['v3-wagon','v3-tractor'],['v3-steppe','v3-turk'],['v3-forced','v3-odessa'],['v3-ore','v3-tent'],['v3-weaver','v3-queue'],['v3-giant','v3-paris'],['v3-miner','v3-weaver'],['v3-kirov','v3-cell'],['v3-radek','v3-sentence'],['v3-order','v3-troika'],
  // Cover, plate and (where the record belongs to one particular event) section number.
- ['v4-pact','v4-map',7],['v4-winter','v4-airport',2],['v4-radio','v4-volunteer',9],['v4-border','v4-captive',13],['v4-march','v4-moscow',8]]
+ ['v4-pact','v4-map',7],['v4-winter','v4-airport',2],['v4-radio','v4-volunteer',9],['v4-border','v4-captive',13],['v4-march','v4-moscow',8],
+ ['v4-factory','v4-denisov',6],['v4-water','v4-bread',4],['t23a','t23b','last'],['t24a','v4-nurse',8],['t25a','t25b','last']]
 const stats=[
  ['米高扬向费希尔谈美国设备','从美国进口设备 · 万卢布',[['1924/25',268.5,'全年'],['1925/26',435.6,'全年'],['1926/27',1902.6,'仅头九个月']],'前两个数字是全年，第三项只到第九个月。谈话中的全年预估未列入。',20,'米高扬向美国'],
  ['冬季到货以前','7月至11月集中收购谷物 · 百万普特',[['1926 年',340.1,'其中黑麦、小麦 274.3'],['1927 年',265.8,'其中黑麦、小麦 220.5'],['1928 年',296.5,'初步统计']],'这里只计算进入集中采购体系的粮食。同期收购量少了多少，不能直接用来衡量全国减产多少。',7,'十二月一日'],
@@ -35,7 +37,12 @@ const stats=[
  ['第九集团军中路的预定日进度','1939 年 11 月 25 日作战计划 · 公里／昼夜',[['第一程',14,'70 公里，预留 5 个行动日'],['第二程',25,'65 公里，预留 3 个行动日'],['第三程',30,'90 公里，预留 3 个行动日']],'日进度照录第 0010 号报告。第二程所列速度与按路程、天数算出的均值有出入。另有休整、抵海和机动时间。图中未列实际进度。',10,'第九集团军的二十天行程'],
  ['两种战斗机的订货与交付','1941 年全行业向军方交付 · 架',[['首季米格三',485,'计划'],['首季米格三',481,'实交'],['首季拉格三',280,'计划'],['首季拉格三',42,'实交'],['四月米格三',230,'计划'],['四月米格三',249,'实交'],['四月拉格三',182,'计划'],['四月拉格三',69,'实交']],'据 5 月 27 日报告。首季为三个月合计，四月只计一个月。交货涉及多家工厂，不能据此推算第三十一号厂的月产量。',20,'第三十一号工厂'],
  ['五个军区第一梯队的火炮','1941 年 6 月 22 日配属数 · 件，含迫击炮',[['列宁格勒',7750],['波罗的海',5573],['西部',13045],['基辅',13634],['敖德萨',5554]],'五区第一梯队合计 45,556 件。编入第一梯队的部队未必都已进入阵地，配属数不能说明开战时有多少火炮能够射击。',10,'比亚韦斯托克突出部'],
- ['红丘联合厂的波士顿呢发给了谁','1941 年 10 月莫斯科内务局报告 · 人',[['厂长批准',15,'每人三至四米'],['实际领取',50]],'报告没有说明另外 35 人按什么名单领取，也没有交代每个人领到了几米。不能按批准的定额推算实际发出的布料总量。',8,'发薪日']
+ ['红丘联合厂的波士顿呢发给了谁','1941 年 10 月莫斯科内务局报告 · 人',[['厂长批准',15,'每人三至四米'],['实际领取',50]],'报告没有说明另外 35 人按什么名单领取，也没有交代每个人领到了几米。不能按批准的定额推算实际发出的布料总量。',8,'发薪日'],
+ ['第183厂随迁人员来自哪些岗位','1941 年秋从哈尔科夫迁到下塔吉尔 · 人',[['工人',2859],['工程技术人员',1456],['职员',119],['附属厂校学生',800]],'合计 5,234 人。未计其他厂派来的人和随迁家属。1940 年的在册人数不能直接当作撤运前夕的在岗人数。',5,'十月七日以后'],
+ ['列宁格勒的面包供应标准','1941 年普通工人卡 · 克／人日，另列其他三类定量',[['9 月 2 日',600,'职员 400，家属 300，儿童 300'],['9 月 11 日',500,'职员 300，家属 250，儿童 300'],['10 月 1 日',400,'职员 200，家属 200，儿童 200'],['11 月 13 日',300,'职员 150，家属 150，儿童 150'],['11 月 20 日',250,'职员 125，家属 125，儿童 125']],'家属指受扶养者。普通卡规定的供应量与实际到手的面包重量有别，不含军人及特殊补助。',3,'一张工人卡'],
+ ['刻赤与哈尔科夫的苏军损失','1942 年 5 月 · 人，红色为不可恢复损失，灰色为卫生减员',[['刻赤防御',176566,'8—19 日，不可恢复 162,282 人，卫生减员 14,284 人',162282],['哈尔科夫',277190,'12—29 日，不可恢复 170,958 人，卫生减员 106,232 人',170958]],'刻赤计克里米亚方面军及参战海军，哈尔科夫计西南方面军及南方面军第九、第五十七集团军。不可恢复损失含失踪和被俘，不能据此认定死亡人数。',[20,30],'迈达尼克的马'],
+ ['近卫第十三师还能直接参加步兵战斗的人数','1942 年 9 月 23 日十时 · 人',[['第三十四团',48],['第三十九团',135],['第四十二团',298]],'战报中的“活跃刺刀”与各团实有总员额有别。三团合计 481 人，不能拿来倒算全师伤亡。',17,'第二条滨河街'],
+ ['罗马尼亚第四集团军部分师的人员充实率','各师实有人数占应有员额的比例 · %',[['第十八步兵师',73],['第八骑兵师',64],['第五骑兵师',57],['第一步兵师',25]],'罗马尼亚战史按各自应有员额折算。这里只比较城南各师的员额情况，不能推算当天战损率，也不代表北面的第三集团军。',5,'罗马尼亚',100]
 ]
 const extra=[
  [8,['北高加索儿童之家','1933 年 5 月报告 · 人',[['定员',15000],['实收超过',17500,'超额至少 2,500 人']],'只计已开办的儿童之家。实收人数取下限，临时需要食品援助者和新增计划不在内。',27,'离家的孩子']],
@@ -52,7 +59,12 @@ const extra=[
  [17,['尤扎营的 5,468 名归国人员','1940 年 7 月 29 日贝里亚报告 · 人',[['已经逮捕',414],['拟另送审',250],['拟送劳改营',4354],['拟释交军方',450]],'后三项为处置建议。已经逮捕的 414 人中有 232 人被判死刑，其中 158 人已遭枪决，均包括在第一栏内。',38,'战俘交换以后']],
  [18,['基辅特别军区的六个机械化军','1941 年 6 月开战时实有坦克 · 辆，另列实有人数',[['第四军',979,'28,097 人'],['第八军',932,'31,927 人'],['第九军',316,'28,762 人'],['第十五军',749,'33,935 人'],['第十六军',608,'26,380 人'],['第十九军',454,'22,654 人']],'按统计汇编附表 5.2.3 列示，第八军也采用表内数字。这里只列六个军。登记有车，仍须查明车辆能否出动。',27,'骑兵第四军']],
  [19,['白俄罗斯战略防御作战的苏军损失','1941 年 6 月 22 日至 7 月 9 日 · 人次',[['不可恢复损失',341073,'含阵亡、失踪和被俘'],['卫生减员',76717,'含伤病']],'全役合计 417,790 人次，范围比西方面军单列的数字略宽。被俘人员已计入，德军公布的俘虏数不能再加一次。',15,'从旧国境']],
- [20,['图拉城南的三个来袭方向','1941 年 10 月 30 日中午以前 · 苏军估计的德军坦克数，辆',[['奥廖尔公路',40,'40 至 50，柱长取下限'],['戈斯捷耶夫卡',30],['斯大林诺戈尔斯克公路',18]],'第 41 号战报按方向记下苏军观察到的坦克数。各方向的估计不能相加当成德军总兵力，也不能当成被击毁的坦克数。',13,'图拉城南']]
+ [20,['图拉城南的三个来袭方向','1941 年 10 月 30 日中午以前 · 苏军估计的德军坦克数，辆',[['奥廖尔公路',40,'40 至 50，柱长取下限'],['戈斯捷耶夫卡',30],['斯大林诺戈尔斯克公路',18]],'第 41 号战报按方向记下苏军观察到的坦克数。各方向的估计不能相加当成德军总兵力，也不能当成被击毁的坦克数。',13,'图拉城南']],
+ [21,['有多少人擅自离厂','1942 年坦克工业人民委员部各厂登记 · 人',[['5 月',849],['6 月',973],['7 月',1826],['8 月',1668],['9 月',1706]],'各厂合计，不能当作第183厂的人数或法院定罪数。各月在岗人数和查报情况不同，无法直接换算擅离比例。',22,'一次提前回家']],
+ [22,['冰路运到拉多加湖西岸的面粉','1941 年 11 月 · 吨／日',[['25 日',70],['26 日',124.8],['27 日',126],['28 日',164.7],['29 日',128.3]],'五天合计 613.8 吨，只计这条路在湖西岸的到货。尚未扣除后续运输损耗，不能直接折作送到居民手中的面包重量。',18,'第一趟运粮车']],
+ [23,['哈尔科夫的死亡登记','1942 年各月下半月 · 人，红色为其中登记死于饥饿的部分',[['一月下半月',1012,'其中饥饿死亡 334 人',334],['三月下半月',1439,'其中饥饿死亡 1,039 人',1039],['五月下半月',1450,'其中饥饿死亡 1,035 人',1035]],'各取半个月，所列为登记总数，已包含饥饿死亡。登记表没有涵盖全部死者。',26,'城里的死亡登记']],
+ [24,['十月下半月的双向渡运','1942 年 10 月 14 至 31 日 · 人',[['入城官兵',15868],['出城伤员和居民',12068]],'伏尔加河区舰队所报。这两路客流占用同一批船，都没有涵盖全部渡江人员。',15,'浮冰']],
+ [25,['俘虏的口粮标准与当时估计的需要量','千卡／人日',[['规定口粮',1945],['室内静养',2000],['轻劳动',2400],['重劳动',3000]],'贝利亚 1942 年 11 月 17 日呈文所引营养研究机构估计。规定供应量与实际领到的口粮有别。',30,'战俘营']]
 ]
 const cite=i=>'<sup><a href="#n'+i+'" data-note="'+i+'" aria-label="注 '+i+'">'+i+'</a></sup>'
 function parse(i){
@@ -94,14 +106,18 @@ function parse(i){
 function graph([title,unit,values,why,ref,section,base=0]){
  const max=Math.max(base,...values.map(v=>v[1]))
  return '<figure class="chart"><h3>'+title+'</h3><small>'+unit+'</small>'+
- values.map(([label,v,n])=>'<div class="bar"><span>'+label+'</span><span class="scale"><i style="width:'+v/max*100+'%"></i></span><b>'+v.toLocaleString('en-US')+'</b>'+(n?'<small>'+n+'</small>':'')+'</div>').join('')+
+ values.map(([label,v,n,subset])=>{
+  // A subset (e.g. reported deaths from hunger) is already included in the total.
+  const split=subset==null?'':';background:linear-gradient(to right,var(--red) '+subset/v*100+'%,var(--dim) 0)'
+  return '<div class="bar"><span>'+label+'</span><span class="scale"><i style="width:'+v/max*100+'%'+split+'"></i></span><b>'+v.toLocaleString('en-US')+'</b>'+(n?'<small>'+n+'</small>':'')+'</div>'
+ }).join('')+
  '<figcaption>'+why+[ref].flat().map(cite).join('')+'</figcaption></figure>'
 }
 module.exports=function build(generate){
  const stories=dates.map((_,i)=>parse(i+1))
  const volumes=[2,3,4].map(n=>loadVolume('volume-'+n+'.html'))
- const photos=volumes.flatMap(v=>v.PHOTOS)
- const resume=volumes[2].CHAPTERS.find(c=>c.id===31)
+ const photos=[...volumes.flatMap(v=>v.PHOTOS),...require('./turn-photos.cjs')]
+ const resume=volumes[2].CHAPTERS.find(c=>c.id===34)
  const css=read('tests/turn.css'),js=read('tests/turn.js')
  require('./turn-archive.cjs')(generate,stories,css,h)
  const path=n=>'../../volume-'+(n<17?2:n<27?3:4)+'.html#chapter/'+n
@@ -111,7 +127,7 @@ module.exports=function build(generate){
   if(!p?.url||!p.src||!fs.existsSync(p.src))throw Error('缺少档案插图或来源 '+id)
   const thumb=p.src.replace('assets/','assets/thumbs/480/').replace(/\.(jpg|png)$/i,'.webp')
   const src=fs.existsSync(thumb)?thumb:p.src
-  return '<figure class="'+(inline?'plate':'hero')+'"><a href="../../'+(p.fullSrc||p.src)+'" target="_blank"><img '+(inline?'loading="lazy" ':'')+'src="../../'+src+'" alt="'+h(p.title)+'"></a><figcaption><a target="_blank" href="'+h(p.url)+'">'+h(p.title)+'　'+'<span class="plateDate">'+h(p.date)+' ↗</span></a>'+(inline?'<p>'+h(p.note)+'</p>':'')+'</figcaption></figure>'
+  return '<figure class="'+(inline?'plate':'hero')+'"><a href="../../'+(p.fullSrc||p.src)+'" target="_blank"><img '+(inline?'loading="lazy" ':'')+'src="../../'+src+'" alt="'+h(p.title)+'"></a><figcaption><a target="_blank" href="'+h(p.url)+'">'+h(p.title)+'　'+'<span class="plateDate">'+h(p.date)+' ↗</span></a>'+(inline||p.id.startsWith('t2')?'<p>'+h(p.note)+'</p>':'')+'</figcaption></figure>'
  }
  const index=stories.map(b=>({i:b.i,set:sets[group(b.i)],chapters:Object.keys(parts).filter(ch=>parts[ch].includes(b.i)).map(Number),title:b.title,date:b.date,count:b.words,topics:b.sections.map(s=>s.name)}))
  generate('data/turn-index.js','window.TURN_BOOK='+JSON.stringify(index)+'\n')
@@ -130,7 +146,7 @@ module.exports=function build(generate){
   const heading=split<0?h(title):'<span class="line">'+h(title.slice(0,split))+(title[split]==='，'?'<span>，</span>':'')+'</span>'+subtitle
   const menu=sections.map((s,j)=>'<a href="#s'+(j+1)+'"><i>'+pad(j+1)+'</i>'+h(s.name)+'</a>').join('')
   const refs=Object.entries(notes).map(([num,n])=>'<li value="'+num+'" id="n'+num+'"><a target="_blank" rel="noopener" href="'+h(n.url)+'">'+h(n.label)+' ↗</a><p>'+h(n.why)+'</p></li>').join('')
-  const plateSection=image[2]||(graphs.has(3)?6:4)
+  const plateSection=image[2]==='last'?sections.length:image[2]||(graphs.has(3)?6:4)
   const prose=sections.map((s,j)=>'<section id="s'+(j+1)+'"><small>'+pad(j+1)+'　/　'+pad(sections.length)+'　　 约 '+Math.ceil(s.size/300)+' 分钟</small><h2>'+h(s.name)+'</h2>'+s.body+(graphs.get(j)||'')+(j+1===plateSection?photo(image[1],true):'')+'</section>').join('\n')
   const forward=next?next.i+'.html':path(resume.id)
   const forwardText=next?h(next.title):h(resume.title)
@@ -145,7 +161,7 @@ module.exports=function build(generate){
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small>档案长篇 · ${issue(part)}　/　${name}</small><h1>${heading}</h1><p>${summary}</p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div>${photo(image[0])}</div>
-<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary>${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">本辑五篇</a>${part===3?'<a href="archive.html#voices4">平民与军人的战争经历</a>':part===2?'<a href="archive.html#voices3">工人、干部与家属证言</a>':part===1?'<a href="archive.html#voices">家书、申诉与回忆</a>':''}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary>${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">本辑五篇</a>${part===4?'<a href="archive.html#voices5">工人、居民与前线官兵</a>':part===3?'<a href="archive.html#voices4">平民与军人的战争经历</a>':part===2?'<a href="archive.html#voices3">工人、干部与家属证言</a>':part===1?'<a href="archive.html#voices">家书、申诉与回忆</a>':''}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
 <article id="start">${nav}<div class="lead">${lead}</div>${prose}
 <a class="next" href="${forward}"><small>${next?(i%5===0?'进入'+issue(part+1):'下一篇')+'　/　'+next.date:'接读　/　第四卷第'+resume.id+'章'} →</small><b>${forwardText}</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set${part+1}">按人物、机构或文献检索全辑 →</a><ol>${refs}</ol></section>
