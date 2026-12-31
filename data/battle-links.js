@@ -24,8 +24,8 @@ window.battleLinks=(()=>{
  }
  // Reading links follow the actual section order of each chapter.
  const related={
-  1:{7:['retreat']},4:{4:['brest']},5:{1:['east'],3:['east','south','petrograd'],5:['warsaw','crimea']},
-  8:{1:['warsaw'],3:['primorye']},28:{4:['winter-war']},
+  1:{9:['retreat']},4:{5:['brest']},5:{2:['east'],13:['east','south','petrograd'],18:['warsaw','crimea']},
+  8:{2:['warsaw'],4:['primorye']},28:{4:['winter-war']},
   29:{4:['barbarossa'],5:['barbarossa']},30:{4:['moscow'],5:['moscow']},31:{1:['barbarossa','moscow']},
   32:{1:['leningrad'],4:['leningrad'],5:['leningrad']},33:{1:['barbarossa']},34:{2:['stalingrad'],4:['stalingrad'],5:['kursk'],6:['kursk']},36:{1:['bagration'],2:['bagration'],3:['berlin'],4:['berlin'],5:['berlin']}
  }
