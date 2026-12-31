@@ -392,17 +392,25 @@ function portraitHits(q){
  const hits=window.historyCases.matches(q)
  return join(hits,p=>`<div class="result"><a href="people.html#${p.id}"><span>人物册</span><div><b>${esc(p.name)}</b><p>${esc(p.years+'　'+p.role)}</p></div>${icon('open',16)}</a></div>`)
 }
+// 只在主站载入少量人名和别称，正文与史料仍在各篇内。
+const turnKeywords={
+ 21:'工业东迁 军工厂 乌拉尔 赖莎 奥格涅托娃 工人 后方',
+ 22:'列宁格勒围城 里亚宾金 饥饿 拉多加湖冰路',
+ 23:'哈尔科夫会战 伊久姆 刻赤 克里米亚 米列罗沃 蓝色方案 伊万诺夫 第二二七号命令',
+ 24:'斯大林格勒保卫战 沃罗宁娜 伏尔加河 227号命令',
+ 25:'斯大林格勒反攻 天王星行动 保卢斯 梅特尔曼 第6集团军'
+}
 function searchOutside(){
  const terms=searchTerm.trim().toLowerCase().split(/\s+/)
  const rows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
  const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
  const social=streetBook.results(searchTerm)
  const long=(window.TURN_BOOK||[]).filter(b=>{
-  const text=[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+b.i+'篇','第'+numeral[b.i]+'篇',...b.topics].join(' ').toLowerCase()
+  const text=[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+turnPart(b)+'辑','第'+b.i+'篇','第'+numeral[b.i]+'篇',turnKeywords[b.i],...b.topics].join(' ').toLowerCase()
   return terms.every(t=>text.includes(t))
  })
  const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>七卷索引与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">七卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第五辑”“第23篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')

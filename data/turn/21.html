@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>东迁的坦克厂与下塔吉尔的孩子 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
+<style>*{box-sizing:border-box}
+:root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
+:root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:none;padding:8px}
+summary{cursor:pointer}
+a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
+header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
+header div,footer{margin:auto;max-width:1280px;padding:0 5vw;display:flex;align-items:center;gap:26px;height:65px;font-size:15px}
+.logo{font:bold 21px var(--serif);margin-right:auto}
+.logo b{color:var(--red)}
+#type{font:bold 19px Georgia,serif}
+#type span{font:14px var(--sans)}
+#progress{display:block;height:3px;background:var(--red);width:0;position:absolute;bottom:-1px}
+main{width:min(1170px,90vw);margin:auto}
+.front{padding:64px 0 44px;display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;border-bottom:2px solid}
+small,.title p,figcaption,#bibliography p{font:14px/1.7 var(--sans);color:var(--dim)}
+h1,h2,h3,p,figure,blockquote{margin:0}
+small,.title strong{color:var(--red);font-weight:650}
+.title small{letter-spacing:.12em}
+.title p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.85em}
+.title p span{white-space:nowrap}
+.title p span+span:before{content:"·";margin-right:.85em}
+h1{font:800 clamp(36px,4.1vw,60px)/1.31 var(--serif);text-wrap:balance;margin:20px 0}
+.title a{display:inline-block;font-weight:600;font-size:15px;padding:12px 15px;margin-top:30px}
+#continue{background:var(--red);color:var(--page);margin-right:8px;padding:12px 22px}
+figure img{display:block;width:100%}
+body:is([data-story="14"],[data-story="15"]) .hero img{object-position:center top}
+.hero img{height:clamp(245px,26vw,360px);object-fit:cover;filter:grayscale(100%);border-radius:1px}
+figcaption{margin-top:10px;font-size:13px}
+.layout{display:grid;grid-template-columns:240px minmax(0,695px);gap:clamp(30px,5vw,85px);padding:36px 0 84px;align-items:start}
+aside{position:sticky;top:83px;max-height:calc(100vh - 108px);overflow:auto;font-size:14px}
+aside summary{font-weight:700;margin:8px auto 14px}
+aside a,#series a,#panelBody a{border-top:1px solid var(--rule);display:flex;padding:10px 0;gap:12px}
+i{font:italic 17px/1.45 Georgia;color:var(--red)}
+.turn,footer{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px}
+.turn a,header a{padding-block:10px}
+section,.lead{font:var(--font)/1.94 var(--serif);text-align:justify}
+section{margin-top:3.3em}
+section small{display:block}
+section h2{font-size:1.53em;line-height:1.45;margin:.3em 0 .9em;text-align:left}
+section p,.lead p{margin:1.08em 0}
+.lead{font-size:calc(var(--font) + 2px);color:var(--ink)}
+.lead::first-letter{color:var(--red);font-weight:700}
+sup{font:600 13px/0 var(--sans);color:var(--red);white-space:nowrap}
+sup a{display:inline;padding:10px 5px;text-decoration:underline;text-underline-offset:2px}
+.parallel{border-left:3px solid var(--red);background:var(--panel);padding:.6em 1em;font-size:.93em}
+.parallel summary{font:600 15px/1.8 var(--sans);color:var(--red)}
+blockquote{font:italic 1.1em/1.5 Georgia,serif;text-align:left;margin:1em auto .6em}
+.plate,.chart{margin:2.2em 0;text-align:left}
+.plate img{max-height:550px;object-fit:contain;background:var(--panel)}
+.plate figcaption p{margin:.25em 0}
+.chart{padding:24px 0;border-block:1px solid var(--rule)}
+.noteItem+.noteItem{margin-top:1.6rem}
+.noteItem small{margin-bottom:.4em}
+sup a[data-notes]{font-size:14px;padding:10px 7px}
+.plateDate{display:inline-block;max-width:100%}
+.chart h3{font-size:1.24em}
+.chart>small{margin:0 0 22px}
+.bar{display:grid;grid-template-columns:6.7em 1fr 4.3em;align-items:center;font:15px/1.6 var(--sans);margin:15px 0}
+.bar b{text-align:right;font:600 17px Georgia;font-variant-numeric:tabular-nums}
+.bar small{grid-column:2/4;font-weight:400;color:var(--dim)}
+.scale{background:var(--rule)}
+.scale i{background:var(--red);height:12px;display:block;min-width:1px;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.scale i{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
+@keyframes grow{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+.next{display:block;padding:24px 0;border-block:2px solid;margin-top:60px}
+.next b{font:700 25px/1.4 var(--serif);display:block;margin-top:8px}
+ol{padding-left:1.7em}
+#bibliography,#series{font:16px/1.6 var(--sans);text-align:left}
+#bibliography h2,#series h2{font-family:var(--serif)}
+li{padding-block:10px}
+li::marker{color:var(--red)}
+li a,#panelBody a[target]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+li:target{background:var(--panel)}
+#bibliography p{margin:4px 0}
+#series{margin-bottom:36px}
+footer{border-top:1px solid var(--rule)}
+dialog{background:var(--page);color:var(--ink);width:min(510px,94vw);border:1px solid var(--rule);padding:0;max-height:85vh}
+dialog::backdrop{background:#100d09a8}
+body:has(dialog[open]){overflow:hidden}
+.panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
+#panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
+#panelBody p{color:var(--dim);margin:12px 0}
+#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
+#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+@media(max-width:940px){
+ .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
+ aside{position:static;max-height:none;margin:10px 0}
+ aside summary{padding:6px 0;margin:0}
+ .front{padding:38px 0;gap:28px}
+}
+@media(max-width:670px){
+ :root{--font:18px}
+ header div,footer{font-size:13px;gap:15px;padding:0 4vw;height:54px}
+ .logo{font-size:17px}
+ #type{padding:7px 0}
+ #type span{display:none}
+ .front{grid-template-columns:1fr;padding:32px 0 20px;gap:24px}
+ .title small{font-size:12px}
+ .title .line{display:block}
+ .title h1:has(.line){font-size:clamp(24px,8.15vw,40px);text-wrap:wrap}
+ .title .line span{display:none}
+ h1{font-size:clamp(30px,8vw,40px);margin:12px 0}
+ .title a{margin-top:18px}
+ .hero img{height:auto;max-height:56vw}
+ .title p{font-size:13px}
+ .bar{font-size:13px}
+ section{margin-top:2.6em;line-height:1.88}
+ section h2{font-size:1.38em}
+ .turn{font-size:13px}
+ dialog{width:100vw;max-width:100vw;margin:auto 0 0;max-height:82vh;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ #panelBody{max-height:calc(82dvh - 80px - env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+ .title p{column-gap:.5em}
+ .title p span+span:before{margin-right:.5em}
+}
+@media(max-width:350px){header div{gap:10px}.logo{font-size:15px}.title p{font-size:12px}}
+@media print{header,.turn,aside,.title a,footer{display:none}.layout,.front{display:block}body{background:white;color:black}.bar{break-inside:avoid}h2{break-after:avoid}}
+
+aside i, #series i, #panelBody i{white-space:nowrap;flex:none;min-width:1.45em}
+h1{line-break:strict}
+#bibliography>a{color:var(--red)}
+@media(min-width:941px){aside a{padding:7px 0}}
+@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}</style></head><body id="top" data-story="21">
+<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/31">主线 · 第31章</a>
+<a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
+<main><div class="front"><div class="title"><small>档案长篇 · 第五辑　/　工厂、围城与斯大林格勒</small><h1><span class="line">东迁的坦克厂</span>与下塔吉尔的孩子</h1><p><strong>第 21 篇</strong><span>1941—1942</span><span>17,605 字</span><span>约 59 分钟</span></p>
+<a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v4/archive/factory.jpg" target="_blank"><img src="../../assets/thumbs/480/v4/archive/factory.webp" alt="莫斯科弹药厂的四位女工"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Moscow_womens_on_ammunition_factory.jpg">莫斯科弹药厂的四位女工　<span class="plateDate">1941.11 ↗</span></a></figcaption></figure></div>
+<div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="#s1"><i>01</i>一九四一年，车辆厂停造货车</a><a href="#s2"><i>02</i>两座工厂各拆一半</a><a href="#s3"><i>03</i>克里维奇在下塔吉尔接厂</a><a href="#s4"><i>04</i>十月七日以后，第二批人也得上车</a><a href="#s5"><i>05</i>一间房里的两家人</a><a href="#s6"><i>06</i>十一月的装配计划和十二月的工钱</a><a href="#s7"><i>07</i>克拉拉交班时又见到同一个人</a><a href="#s8"><i>08</i>食堂的午饭券和一封运送零件的电报</a><a href="#s9"><i>09</i>炉前女工下班要爬的一道坡</a><a href="#s10"><i>10</i>一次提前回家和一份军法案卷</a><a href="#s11"><i>11</i>下塔吉尔的第一批坦克怎样交给军队</a><a href="#s12"><i>12</i>巴顿院士和焊接车间的新学徒</a><a href="#s13"><i>13</i>斯大林格勒的履带板和美国的机床</a><a href="#s14"><i>14</i>从乌拉尔车辆厂站到拉多加湖</a><a href="#bibliography">资料与注释　45</a><a href="#series">本辑五篇</a><a href="archive.html#voices5">工人、居民与前线官兵</a><a href="archive.html#set5">史料索引 ↗</a></details></aside>
+<article id="start"><nav class="turn"><a href="20.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="22.html">下一篇 →</a></nav><div class="lead"><p>一九四一年秋天，一列列车把兵器厂往乌拉尔送去。在火车开往的那座城市里，赖莎·阿列克谢耶夫娜·奥格涅托娃已经在一家工厂有了差事。上一个学年结束，她在下塔吉尔第二十三学校念完六年级，开战后进了铁路车辆厂第四七〇车间，做记录员。将来查考第一个冬天苏联怎样恢复军工生产的人，倘若沿着这条铁路去找从西边撤来的技工，端详他们卸下的机器，很容易错过刚刚上工的这个女孩。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p></div><section id="s1"><small>01　/　14　　 约 5 分钟</small><h2>一九四一年，车辆厂停造货车</h2><p>车间里造的是炸弹和炮弹。车站缺人手的时候，班里的姑娘们也去装车。铸铁弹体沿铺好的跳板滚动，力气大些的在车厢里接。女孩很瘦，记起那时有的炸弹两臂合抱不拢。她还干过清扫铁道的活。到了把试车回来的坦克擦干净，揩拭里面的机件，准备交给前线的时候，下塔吉尔的这座工厂已经换了个名字。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<p>赖莎的哥哥们先在这里找到了工作。父亲参加过第一次世界大战，后来又打过内战，三十年代过世了。母亲带大五个孩子，赖莎最小。战前不久，一家人从基洛夫州迁来。姐姐夫家住在维亚一带，那里有赖莎原来的学校。上工以后家里挪了一次窝，搬到人称瓦贡卡的厂区住。瓦贡在俄语里就是铁路车厢。在靠工厂立起来的居民区里，刚从外地来投亲找事做的一家人，转眼便要算作本地人了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>在下塔吉尔这座以矿山和炼铁闻名的城市，三十年代新建的乌拉尔车辆厂，有供铸造、锻压和总装用的大片厂房。车辆厂也早就接了军用订货。一九三九年一项厂令给第一机械装配车间派炮车前车和弹药箱，第二车间做车轮，第三车间做爆破弹的弹体。就在这些任务添上来的时候，铁路车辆的日产量还在上升，一九四〇年一月平均每天二十辆，到十一月已经有五十一辆上下。国家铁路需要货车，运矿石，运粮食，把分散各地的新企业连起来。到一九四一年夏天，想把厂房改作别用的人，正愁货车不够。设备装上火车以后，从前制造这种车辆的地方将腾出来安装设备。九月，厂里的铁路车辆生产停了下来。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup><sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup><sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>到这里来的是哈尔科夫的第183厂，冠有共产国际的名字。从前那里造过机车。一九三八年，列宁格勒工学院毕业、在基洛夫厂干过的尤里·叶夫根尼耶维奇·马克萨廖夫出任厂长。在他负责的这几年里，一辆中型坦克从设计室里的几种选择之一，变成了红军催着工厂成批送去的东西。档案中可以看见它取得自己的名字的时刻。苏联人民委员会所属国防委员会一九三九年十二月十九日第443号绝密决议，先规定履带式的Т-32须作哪些变动，跟着给定型后的车指定了名称。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup><sup><a href="#n6" data-note="6" aria-label="注 6">6</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Присвоить название указанному танку Т-34</blockquote>将上述坦克定名为T-34。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></details><p>定名以后，还有一段新旧并存的年月。决议要一九四〇年制成两辆样车，试产一批十辆，当年出车不得少于二百辆。原有的БТ快速坦克照做，换装柴油机，全年任务至少一千辆。整个工厂退出这项旧生产，原定要到一九四二年。马里乌波尔的冶金厂还要给旧车供应装甲，修理厂也得有料可用。哈尔科夫的工人已经在承担两种义务。把新车的毛病找出来，教同班的人怎样制造，留足时间给还在使用旧车的军队。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<p>一九四一年五月，国防人民委员铁木辛哥同总参谋长朱可夫给斯大林送来的报告上，这种中型坦克的订货提前完成。第一季度军方原订三百八十辆，实交四百六十辆，四月原订一百八十辆，实交二百零三辆。数字合计了向军方交货的厂家。这一点在战争开始以后特别要紧。早在作出给新车定名的决定时，伏尔加河边的斯大林格勒拖拉机厂也接到了生产准备的任务。一旦哈尔科夫停下来，另一个能供应同种坦克的地方，会为乌拉尔的安装工争取时间。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup><sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
+<p>一厂还能造多久，一厂须停下来多久，第三家能替它做哪些工作，这些问题具有战役一样的时限。白俄罗斯的包围战已使红军急着补充坦克和能开车打仗的人。战争的头几个月，挽救生产的第一件事，很可能恰是留下最有用的机器，让它在原地再运转一个班。由此产生的风险，到命令拆厂的那一天，会首先落到一批奉命留在后面的人身上。</p>
+</section>
+<section id="s2"><small>02　/　14　　 约 4 分钟</small><h2>两座工厂各拆一半</h2><p>七月初，马克萨廖夫还在哈尔科夫，乌拉尔车辆厂已经有人要了。中型机器制造人民委员维亚切斯拉夫·马雷舍夫看中它的铸锻条件，作总装有现成的空地，供应装甲和柴油机的地方也比别处合适。他建议从列宁格勒搬来基洛夫厂的坦克和火炮车间。七月十一日，国防委员会决定向这个方向作准备。隔了两个月，基洛夫厂的目的地才改成车里雅宾斯克。绕过拉多加湖，给列宁格勒的技工找座位，成了另一场艰难的转运。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>所以，哈尔科夫得以在东面找到一座远离德国空军主要基地的大厂，既有三十年代造厂时留下的余地，也有别的城市先后陷入危险的次序。车里雅宾斯克拖拉机厂已经在学造重型坦克，把列宁格勒同种坦克的生产合过去，容得下两批人共同使用一些设备。把下塔吉尔让出来给哈尔科夫，另一个问题又来了。哈尔科夫自己就有几座厂，各自领着坦克上的一部分工作，原来城里的运输，现在常要变成两地的铁路运输。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>九月十二日，掌管战时最高权力的国防委员会接连通过第666、667号绝密决议。第七十五厂的柴油机生产将去车里雅宾斯克。前一天才成立的坦克工业人民委员部接下了执行的责任。乌拉尔车辆厂刚刚划归这个部门。<sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>十三日，马雷舍夫以新职务签署第四号命令，指示马克萨廖夫向下塔吉尔撤运。命令付印的时刻也留下来了，十三日二十三点五十分收件，十四日零点四十分又印十份全文和两份摘件。厂里要赶的第一个期限是十月十日。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup><sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>在这之前，哈尔科夫要撤完第一批。以正在制造T-34的设备为准，撤一半，连同操纵、管理这些机器的工人和工程技术人员一道走。总工程师克里维奇带一组人先出发去安排接车和安装。留下的一半继续出车。什么时候开始动第二批，在命令里有一句十分清楚的规定。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Эвакуацию второй очереди начать после установки и пуска в действие первой очереди.</blockquote>等第一批设备装好并且开动以后，再开始第二批的撤运。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></details><p>同一道命令交给另一位厂长加尔马绍夫。他掌管的马里乌波尔伊里奇厂，做装甲零件的机器也分两批去下塔吉尔，轧装甲板用的设备另有分配。这个亚速海岸边的厂在撤运期间，要能照每天八辆坦克的用量给哈尔科夫送装甲零件，此外还得顾上第264厂的协作。马克萨廖夫在撤运期间的任务则是每天出七辆。两个厂长每天都须打电报报告装运进度、列车的编号和走到了哪里。全厂撤完两个月以后，乌拉尔车辆厂应当有每天出十五辆的本事。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>把报表上的百分之五十译成一个车间的工作，不免碰到命令里没有写的问题。两套工序倘能各自从头做到尾，先走一套，确有可能接替。若两条线共用一道检验手续，或者只有一个人晓得一部旧机床在加工哪一批零件时需要另加调整，抽掉一半便会使两端都不能独立出货。新厂要求原有的骨干赶到，旧厂保住日产量也得靠他们。马雷舍夫把负责安装的总工程师先派走，等于已经承认有一种劳动须在机器尚未分作两半以前就作选择。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>命令的后几款还得给随厂迁移的工人及家属安排住处。乌拉尔车辆厂原厂长亚历山德罗夫要赶在元旦以前，分三批盖好能住四万人的标准木屋。供给建设部门的木料，九月两千车，十月、十一月各三千车，推迟给别的用户的交货来保证。十一月一日前，轧板机的地基也得打好。十二月一日前要再建两座平炉。特许必要的建筑工程不等设计和预算就动工。到冬天，给炉子打地基和给孩子挡风的墙，哪一项能等一等，会在这同一纸命令下分出轻重。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+</section>
+<section id="s3"><small>03　/　14　　 约 4 分钟</small><h2>克里维奇在下塔吉尔接厂</h2><p>第一批工人中究竟哪几个不能等，四天以后已经有了分晓。九月十七日的第五号命令，点出哈尔科夫第七〇〇车间，令一组工人、工程技术人员带一座焊接车体用的台架和最急用的工装，越过正常的装运次序先走。其余焊机怎么办？厂里还有一大半活，连设备带工人搬空，便要误了另一头的事。命令嘱咐这批人一下车就用乌拉尔车辆厂的焊接设备，找当地的焊工开工。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<p>铸钢车间另挑二十至二十五人，专找做过装甲铸件的，带上模型、芯盒，同样借车辆厂的铸钢车间开炉。芯盒供铸工做出安放在铸型里的砂芯，使凝固的钢件内部留有要求的空腔。钢水、厂房、工人都到了，若还得从头摸索空腔的形状，头一批合用的零件就不容易按日子拿出来。这几件随人走的东西，带去了新厂一时还来不及取得的经验。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<p>同日开往车里雅宾斯克的优先货物中有三套发动机试验台架，装配、试验车间选二十五至三十人同行。另有一队铸工，要求调砂、造型、制芯、熔炼各门手艺都得有人。从前给一大批人派同样的工资等级，便于算出某厂还缺多少熟练工。现在却得在几十个名额里排出能合作的几种人。铁路线上一辆车能拉多少吨，有车辆的定额可查。把哪几个人编在同一次出发的队伍里，到了以后才可以少等一列车，凭的是车间内部的履历。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup></p>
+<p>九月二十五日，马雷舍夫在下塔吉尔下令，马克萨廖夫从此兼任两家工厂的厂长，马里乌波尔迁来的装甲零件生产也交给他。他人还要管西边的撤运。先行到东边的总工程师潘捷列伊蒙·米特罗法诺维奇·克里维奇，成了两厂在车辆厂这边的代理厂长。马里乌波尔的总工程师尼岑科接管装甲生产。东道主原来的总工程师佩尔措夫斯基被任为副职，管若干特种产品，明文规定中型坦克和一种主要的火炮牵引车不归他管。几个带着相同头衔上车的人，此后要对不同的上司负责了。<sup><a href="#n9" data-note="9" aria-label="注 9">9</a></sup></p>
+<p>交接时还有前一项生产留下的财产关系。车辆厂仓库里存有已经配好的材料，车间里有只差几道加工手续的零件。克里维奇得在三天内算出各车间到哪一天能腾空，列明哪些零件可以当铁路的备件，哪些作半成品交修车厂，每间车间的模具、工装和专用工具逐项清点，落实保管人。德国军队深入腹地，国营工厂之间也得交代一副模具的去向。新厂明天要占的场地上，还放着国家铁路明年可能得用的东西。<sup><a href="#n9" data-note="9" aria-label="注 9">9</a></sup></p>
+<p>同一个三天之内，他还得报上新设备接收、安装和开动的日程，各车间、各工段逐一指定负责人。再给两天，拿出生产日程。总机械师休金分管机器的安装，总动力师丘林管供能设计和电气安装。车辆厂副厂长切尔诺科夫同第183厂厂长助理西采沃伊也有三天，要排定家属安置和用饭的办法。东来的一个家庭到了下塔吉尔，安排家里人的住处和决定其中几个人去哪个车间，正式讲分属不同的负责人。<sup><a href="#n9" data-note="9" aria-label="注 9">9</a></sup></p>
+<p>当时间还允许把撤迁分成两步时，哈尔科夫已经在用乌拉尔的工人，乌拉尔也开始受哈尔科夫的工程师指挥。所谓后备工业基地，在九月里这样取得了它的实际内容。即使所有列车都如期到达，也须有人同意自己造了好几年铁路货车的本领由外厂来的师傅另派用场。一个地区的生产能给另一个地区接替，先要由双方的一部分人留在同一间厂房里共事。</p>
+</section>
+<section id="s4"><small>04　/　14　　 约 5 分钟</small><h2>十月七日以后，第二批人也得上车</h2><p>如果第二批停产一定要等到第一批在乌拉尔开车，哈尔科夫的工人会等到哪一天？十月七日，在德军装甲部队合围维亚济马的同一天，马雷舍夫签发第五十三号绝密命令，执行国防委员会十月四日的决定。文件的题目仍是关于疏散第二批，正文却把可以动身的条件整个撤掉了。第183厂、第七十五厂、哈尔科夫拖拉机厂和马里乌波尔伊里奇厂，立即全面撤运设备和人员。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup><sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Эвакуацию закончить 15 октября с.г.</blockquote>疏散须于当年十月十五日完成。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></details><p>七日算在内，厂长还有九天。这些厂的车辆可以越次供应，列车同特种军用货物一样优先放行。第183厂还有造机车的设备和人员要分出来，另去鄂木斯克和乌兰乌德的修车厂。十一月一日起，下塔吉尔应该正常出坦克，车里雅宾斯克应该正常出柴油机。两厂都给了同一个日期，已把一头接济另一头的困难写了出来。到十一月一日，柴油机在那边的厂门口已经算成品，在这边的装配工手里还要再等一趟货车。<sup><a href="#n10" data-note="10" aria-label="注 10">10</a></sup></p>
+<p>九月第一道命令给哈尔科夫第183厂安排了三千辆货车，其中九百辆装人。假定全都供给了，机器和材料还可以分到两千一百辆。到较晚的时候，研究这场疏散的历史学家阿尔谢尼·叶尔莫洛夫在撤运文件里找到一笔两千七百二十一件的设备账。件数多过车辆数，不能据此说多运了货。一辆车可以装几台小机器，拆散的大机器也可能要好几辆车，一列车里有保管工人的行李，有接了就能装到坦克上的半成品，还得留出人和看管物资所需的位置。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup><sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup></p>
+<p>列车在路上走了多久，转运记录留下的一处异文尤其值得注意。坦克工业人民委员部在次年一月通报，十二月一日还有从哈尔科夫第183厂发出的三百二十车、第七十五厂的二百三十六车和马里乌波尔的七百车没有运抵。叶尔莫洛夫一文所举的日期却是十二月三十日，中间一项作二百三十五车，另外两数相同。两处可能沿用同一次清点，不能断言铁路在这二十九天里只多送来了一车。叶尔莫洛夫估计途中损失很重。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup><sup><a href="#n20" data-note="20" aria-label="注 20">20</a></sup>对车间主任来说，若新任务等不到货，这个判断合乎实情。要替国家铁路清理一九四一年失散的货物，又得把两个月未到、误送别处、途中毁坏和永远无从追认分别查实。凭这几笔统计，还不能把每一车勾销。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>人更难清点。按疏散材料，第183厂向下塔吉尔转移了五千二百三十四人。工人二千八百五十九，工程技术人员一千四百五十六，职员一百一十九，余下的八百名是附属工厂学校的学生。前一年工厂有工人一万七千九百八十八名，工程技术人员三千五百九十一名。以战前一年各自的人数相比，运到乌拉尔来的工人约当六分之一，工程技术人员约当五分之二。两类人的比重变了。工厂保留了相当一部分知道生产过程应当怎样组织的人，需要找到许多尚不会做这种工作的手。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>拿一九四〇年的底数减掉随厂迁移的人数，很容易算出一个没有去乌拉尔的庞大人群。可是前一年和这一秋相隔着征兵、调职、转厂、受伤和空袭，还有发车时正好没能回到原单位的种种情形。即使知道一个工人留在了城里，也难由此判断他拒绝过什么。十月下旬哈尔科夫被德军占领以后，问那个人为什么没能上车尤其困难。后来恢复起来的企业有部门替它保存名单，原住处毁坏、亲人失散的一家人，却常常连递交一张寻人启事的机会都要等很多年。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
+<p>十月十九日，一个叫克拉拉的姑娘乘的列车停了下来。给车上人说明情况的人，按她后来记住的话，先报了地名，下塔吉尔，告诉大家要住在这里，给前线准备武器，仗打完就可以回家。她没有在这一页开头交待出发站。对于从前的工厂已经拆到哪里，也没有留下一个字。她能够把来这里的第一件事说得极详细，那是同哪一家住在一间屋子里。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></p>
+<figure class="chart"><h3>第183厂随迁人员来自哪些岗位</h3><small>1941 年秋从哈尔科夫迁到下塔吉尔 · 人</small><div class="bar"><span>工人</span><span class="scale"><i style="width:100%"></i></span><b>2,859</b></div><div class="bar"><span>工程技术人员</span><span class="scale"><i style="width:50.9268975166142%"></i></span><b>1,456</b></div><div class="bar"><span>职员</span><span class="scale"><i style="width:4.16229450856943%"></i></span><b>119</b></div><div class="bar"><span>附属厂校学生</span><span class="scale"><i style="width:27.981811822315493%"></i></span><b>800</b></div><figcaption>合计 5,234 人。未计其他厂派来的人和随迁家属。1940 年的在册人数不能直接当作撤运前夕的在岗人数。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></figcaption></figure></section>
+<section id="s5"><small>05　/　14　　 约 4 分钟</small><h2>一间房里的两家人</h2><p>来人姓舍伊琴科。父亲伊万·谢苗诺维奇是个白铁工，去了一六〇车间。女儿克拉拉在一二五车间干转塔车床，十四岁的尤拉到第七百部门当电工，十二岁的加利娅进了第二十五技工学校。母亲塔季扬娜·瓦西里耶夫娜留在家里照管四岁的娜佳。这六个人同阿布拉姆·布兰克一家合住。克拉拉后来姓佩切尼齐娜，市档案馆给她的手稿著录了两个叶码。说到安顿下来的第一件事，她把父亲同孩子们分开来写。工人上工去了，工人的孩子在找工作。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></p>
+<p>在九月的下塔吉尔市执行委员会，已有一套关于腾房的规定。按房间数算，四间的住宅腾两间，三间的腾一间，私人住宅加进一个家庭。单身的住集体宿舍。家有幼儿和老人、劳力在工业和建筑上派不上用场的，安排往市外的彼得罗卡缅斯基、维西姆等区去住。疏散途中保持一家人的联系，到了以后让其中能工作的人尽快报到，市里希望两件事都做到。可是一个母亲带着小孩留在厂区，往往是另一个孩子能够出门做工的条件。按个人分别登记劳力的时候，账上并没有这份工作。<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<p>地方史研究者贡佐娃收集过老住户的说法。共青团街和捷尔任斯基街相交处的一座半砖石住宅里，四个房间原有三个住了人。一间是一对做买卖工作的母女，一间一位母亲带两个孩子，还有一间住了讲述人一家四口。一九四二年初，临时空着的那间又分了几份，母子两个占一角，一对夫妻占一角，余下的地方给两名单身的会计。每个房间有一座炉子。行政上可以把一个房间分给四户，生火用的地方仍只有一个。<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<p>柳德米拉·加夫里洛娃记得，大屋给外来人住下以后，自己家搬到厨房里睡。姑娘们上炉台，母亲和外婆还有床。把这份回忆同市里的决定摆在一起，才好理解有人腾出了一间房究竟做了什么。一家有孩子的住户让出的往往还是最便于看管小孩、摆下一张床和一张桌子的地方。国家把相当一部分安置费用交给了原住户，计算支出时不大容易看见。挪到厨房里去睡的一家，替疏散者取得了等新房落成的时间。<sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<p>而新房尚远。按原有决定，元旦时四万人应当住进新造的标准木屋。贡佐娃查到，坦克厂到一九四二年初交用的，有一百七十三座半地下的窝棚，按一万一千人准备。铺墙用的木板没等干透，收缩后开出大缝，有的屋顶一住进去就得再铺。叶尔莫洛夫查到二月底一项范围较大的汇报，板棚和地窝子合计约可安置二万人。此外，坦克厂还接过了原车辆厂二十余万平方米的住宅。住进同事家里的人，借的是过去十年工厂陆续建起来的一座小城。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup><sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup><sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<p>数字容易让人误以为又过了两个月，新到的住房问题差不多已经解决一半。计划上四万人住的是一种房屋，二月底实际可住两万人又是另一种。一个扛着几件铺盖、到新厂做十二小时白班的人，冬天从门缝灌进来的冷风已经足以使他睡不好。等到开春，赶工时顾不上仔细察看地势的地方又有积水灌进去。房屋即使在一月交付过一次，这家人也很可能在三月再成为一次等待安置的人。<sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup><sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup></p>
+<p>赖莎的母亲住进瓦贡卡的私人住宅，克拉拉的母亲在两个家庭合用的房间照看小女儿。她们留下过怎样的约定，家里有几个晚上等不齐上工的人，两篇回忆都没有回答。倒是坦克工业人民委员部留下了一份可以同手稿互证的记录。十二月初，人民委员过问了克拉拉和她父亲干活的那两间车间，认为给车间里的人算工钱的办法不能照旧了。</p>
+</section>
+<section id="s6"><small>06　/　14　　 约 4 分钟</small><h2>十一月的装配计划和十二月的工钱</h2><p>十一月六日，赶在十月革命纪念日的前一天，马雷舍夫在下塔吉尔撤了克里维奇的职。第0203/48号命令的正文只有一句，理由是疏散设备在布置、安装和投入运行上拖延得不能容忍，免去总工程师，调到基层工作。九月二十五日的命令曾给这个人三天时间，定下设备摆在什么地方，怎样接收和安装。至于后来有多少车还在路上，这道免职令没提。<sup><a href="#n9" data-note="9" aria-label="注 9">9</a></sup><sup><a href="#n13" data-note="13" aria-label="注 13">13</a></sup></p>
+<p>到了一月，国家监察人民委员部组织检查，事情有了另一种讲法。坦克工业人民委员部在设备开始运抵一个月以后，才批准第183厂车间和设备布置的最后方案。已经装好的一百一十一台机床得再拆一次，挪地方。部里给各厂的命令一面警告马克萨廖夫等人再有迟误就要负责任，一面转达政府要追查列车去向的决定，限十天找到并送达。开车的人须对进度负责，批准开车地点的机关也在延误它应当保障的进度。克里维奇被撤的时候，上级对自己这份责任还没有同样简明的说法。<sup><a href="#n20" data-note="20" aria-label="注 20">20</a></sup></p>
+<p>另一个问题在十一月七日给下塔吉尔制定的当月计划里出现了。一个月五十辆，准许动用从哈尔科夫带来的机械零件和车体三十套，新制二十套。单给车体的月计划却是七十五个。赶制车体，准用哈尔科夫和马里乌波尔带来的现成装甲零件五十套，另造二十五套。再向上一道工序追，装甲零件车间的任务又加到一百套，准用马里乌波尔带来的装甲材料。<sup><a href="#n14" data-note="14" aria-label="注 14">14</a></sup></p>
+<p>这些不相等的数字，最能说明疏散期间一座工厂如何可能早日交货。先到的材料和装好的部件，能让某些车间不等前一道工序恢复就开始干活。它们也在给年末的厂长出一道难题。一个月内若顺利组装五十辆，带来的车体却用掉三十个，下一个月还要从哪里找出同样多的车体？最靠近原料的那些车间，打从头一个月起就接到了比整车数大得多的任务。在途运输已经吃掉了一部分时间，靠存货赶出来的时间也会迅速用完。</p>
+<p>十二月一日，下塔吉尔先后收到两道奖励命令。米哈伊尔·索伊别尔曼的车体装配车间先按进度交出了车体和炮塔。协助调好机床的格里戈里·科布赞应领三千卢布，另拨五万卢布交索伊别尔曼奖励工程技术人员和工人。另一张奖金单表彰铸造炮塔和履带板进步快，列了造型的格里修克、管砂芯的福金、管浇注的马尔金、管清理的罗曼诺夫。经过车站的时候，这几种人曾经是要给他们找到同一列车的那几种人。现在依靠这几道手艺，新厂能自己供应一部分零件了。<sup><a href="#n15" data-note="15" aria-label="注 15">15</a></sup><sup><a href="#n16" data-note="16" aria-label="注 16">16</a></sup></p>
+<p>两天以后，轮到人事助理菲尔索夫挨批评。上头原要削减辅助工、职员和工程技术人员，把人放到机床旁边，检查发现到十二月一日人数反而比十一月一日多。马克萨廖夫受责备，批评他只顾把命令发下去。还有一项，十一月坦克和装甲生产车间使用计件工资的工人只占百分之四十七，五个特别要紧的车间合计只有百分之四十一点五。名单上的一二五、一六〇，恰好就是舍伊琴科父女俩上班的地方。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<p>十二月十五日，前一组车间的计件比例至少要提到百分之五十五，元旦达到百分之七十。给每个工人开工单，事先写明做多少件、付多少钱。拆卸、打地基、装机器这些只做一次的事，很难照每天做同一批零件的办法发工资。等到上面要求工单上写明件数和单价，便有一个具体的时刻，工长得向新来的工人说明，在这台磨合不久的机器旁边，干到什么程度才算干够了一班。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup></p>
+<figure class="plate"><a href="../../assets/v4/archive/denisov.jpg" target="_blank"><img loading="lazy" src="../../assets/thumbs/480/v4/archive/denisov.webp" alt="给第 34 厂建设负责人的复工指示"></a><figcaption><a target="_blank" href="https://commons.wikimedia.org/wiki/File:Letter_from_Mikhail_Denisov_to_the_head_of_construction_of_Factory_No._34,_1941.jpg">给第 34 厂建设负责人的复工指示　<span class="plateDate">1941.11.13 ↗</span></a><p>信中要求尽用当地材料和运输工具，在收到指示后五天内报送修订进度表，以后每五天报告一次。第五项可见手写的七万五千卢布，用于奖励表现突出的工人和工程技术人员。下一段又把按时开工的责任落到收信人身上。</p></figcaption></figure></section>
+<section id="s7"><small>07　/　14　　 约 5 分钟</small><h2>克拉拉交班时又见到同一个人</h2><p>克拉拉回想她的工作，写过一小段换班日程。平时厂里分日班和夜班，从早八点干到晚八点，从晚八点接到早八点。两班交换昼夜时，一班从早八点做到午夜，另一班从午夜接上，干到下午四点，头一班从这天下午四点再干到第二天早晨八点。轮班变动的这一段，她记了三个连续的十六小时。不能把这个例子推成全厂每天的工时。倒是她后来补上的一句话，清楚地交代了一个已经上完班的人为什么不能随便消失。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Кому сдал смену от того принимал.</blockquote>交班交给了谁，接班还从谁手里接。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></details><p>在转塔车床旁，刀具可以事先按顺序装好，转动刀架依次工作。一个才学会操作的姑娘，面对上一个班留下的工件，比面对管理科规定的平均工时要容易知道下面做什么。反过来，第二天早晨来接班的还是那个知道上次留下哪些活的人。战时工业史经常说，机器使不熟练工很快能够代替熟练工。这张轮班表还显示，两个逐渐彼此熟悉的人，得有一个按时回到机床前，另一个才可以作为随时能换班的人离开。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<p>十一月初，坦克厂需要的是能收拾旧设备、赶紧把厂开起来的人。到十二月九日，马雷舍夫在车里雅宾斯克给马克萨廖夫签发第七十号命令，要他把汽车、拖拉机工厂的做法移到坦克上来。主要部件的工艺在次年一月十日以前重新安排，尽量改用半自动机床、多刀机床和转塔车床。这次专门提到克拉拉的工种，理由之一在命令里也很直截了当，厂里还缺一些机床。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<p>一个做熟了的车工能够凭手艺在一台机器上处理不同的活。要让许多才到的人守住两班，先得把老师傅到时候再决定的事，尽量交给准备刀具、调好机床的人预先做一遍。如果原来先后两次装卡的零件能够一次做成，既腾出一台机器，也省了一个人从头找准位置的工夫。这样的节省是有来历的。制造夹具、磨刀、做量规的职工，先得替几百个新学徒考虑到哪一步最容易出错。</p>
+<p>莫斯科撤来的奥尔忠尼启则机床厂在这里派上了新的用处。命令给它布置的任务，先要收完手里的两种在制机床，再用机器给坦克加工零件。以这家厂的工具车间为底子，再添一百五十至二百台机床，新工具车间须紧急制造普通和专用的切削工具、量具。原来供应工业设备的厂，把自己造出来的生产资料留在了最后用户的土地上。一座将来还要给全国工厂添置机床的企业，用掉了将来的一部分力量，替下塔吉尔省下眼前三十天里的工夫。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup></p>
+<p>一九四二年二月十二日，第183厂的铣工德米特里·博瑟在一台铣床上用一组铣刀同时加工几件工件，当日完成定额的14.8倍。下塔吉尔博物馆把他列为战时这场劳动竞赛的发起人。俄文报纸把做到百分之一千的工人叫作тысячники，意思是完成十倍定额的工人。《真理报》称赞博瑟善用机器，又能想出新办法。让同一台机器多出活，正是人民委员希望在各厂推广的事。报纸却没法同样快地告诉每个新工人，明天开始究竟按哪一份工时领钱。<sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+<p>在顿巴斯，斯达汉诺夫的工作面上曾增添了专管支护的帮手，才腾出让风镐连续开动的时间。在瓦贡卡，不增加机床而让几把刀一次切下去，也使一个人的成绩超过了别处几个人。区别在于，矿上的支护工在同一班里还容易找到，在铣床上替一件活省了几道手续的人，却可能随着撤运列车从另一座城市来到这里，归另一位车间主任管。能让学徒很快独立上机的工厂，比过去更加依靠那些不守在一台生产机床旁边的人。十二月里，若把那些能替整间车间准备工装的人也调去守一台机器，机床旁多出的一个人，有可能要用许多工人等工具的工夫来抵偿。<sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup><sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup><sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+</section>
+<section id="s8"><small>08　/　14　　 约 4 分钟</small><h2>食堂的午饭券和一封运送零件的电报</h2><p>给工人吃什么，九月二十五日已经交给了西采沃伊。这位从哈尔科夫先到的厂长助理，在下塔吉尔的地方史里留下了一次颇有名的调货。史家亚历山大·叶尔马科夫记载，他向还有食品存货的旧厂发出电报，催运霍杜金的零件。霍杜金在伙食部门工作，也到了下塔吉尔。厂里的人看明白了电报，把食品装车封门，照这位伙食干部的名字给货物挂牌。转述说一列车里夹带一两辆这样的车，以避开不许用车皮运食品的规定。<sup><a href="#n9" data-note="9" aria-label="注 9">9</a></sup><sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<p>九月的任命书可以核实主管伙食的是谁，不能替这封电报证明每一列车都曾运过食品。值得注意的是，直到在地面上要给工人办饭吃，两个负责配给资源的机关才会对同一车货物的轻重发生这样大的分歧。对调度员来说，一车食品在抢运机器的通道上占去一个位置。对一个到了外地，还没有来得及编入当地供应名单的家庭来说，沿旧厂发货的渠道再运来一批粮食，有可能使这个家庭在这里头几个星期过得下去。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<p>乌拉尔城市从八月十五日实行面包卡，十一月又管到糖、粮粒制品、肉、鱼和油脂。上班的人由工作单位领，受赡养的家属找房屋管理处。克拉拉把进食堂的手续写得很细。吃午饭有张通行券，验票的人剪下那天的日期，收钱，给汤、第二道菜和茶。第二道常有鱼饼。面包另有卡。这里面有三道门，得有资格进食堂，手里有现钱，还得留下当天的票。名册上写了一个人的定量，不能代替其中任何一道手续。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<p>工厂的饭桌因此有了超过这顿饭本身的用处。一九四二年三月报给俄罗斯联邦人民委员会的一份材料说，没有编入内部食堂的疏散者，要在残存的对外食堂吃一顿饭，可以花上四五个钟头。对十二小时倒班的工人，若还得自己到城里排这个队，等于在班与班之间再搭上小半个班。对没有工作单位的母亲，若四岁的孩子要由她带着，花这几个钟头又有另一重困难。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<p>克拉拉记得工人一天七百克，最重的活有一公斤，孩子三百克，供养人口二百克。叶尔马科夫据供应类别写的又有不同，第一类工人多数八百克，最重的可到一公斤，儿童和受供养者四百克。配给标准战时有变，疏散者的手稿并没在这一段标明月份。留下两套说法，有助于看清一件比找出克拉拉究竟少记了几克更切实的事。无论照哪套数，家里一个孩子开始进厂，家里人就有理由重新安排一天的面包怎么分。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<p>赖莎那班姑娘早晨把面包卡交到一个人手里，给全班领回来。她们拿水泡着吃，希望能顶饿久一点。有一回，邻居去看在塔吉尔建设区食堂工作的妻子，带赖莎同行。母亲给女儿一个小罐，食堂盛进去的汤比平时浓些，油水也多。她把这一罐饭带回住处，全家分了。六十多年后说到这顿饭，她还记得那一次家里人差不多吃饱了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>从家里带个罐子出去，邻居的妻子就有办法让赖莎的亲人也尝到那一顿饭。把卡交给一个同班的姑娘，其余的人便可以留在原来的地方继续做活。一个国家给几百万人分粮的本领，落实到一天里，也包括人们相信其中一位同伴拿着全班的口粮凭据走了还会回来。失去这个把握，卡片并没有少发一张，许多本来能省下来做别的事情的时间却要另外花出去。</p>
+</section>
+<section id="s9"><small>09　/　14　　 约 5 分钟</small><h2>炉前女工下班要爬的一道坡</h2><p>在瓦贡卡，冬天叫人犯愁的还有柴火。赖莎跟哥哥进林子去弄柴，有一回冻得很厉害，回家好久才缓过来。火炉里添上木柴才有暖和的屋子，弄到木柴也得消耗一个小孩子的体力。城里最难熬的地方，到了开春也没有好过多少。坦克厂是一九四二年春天市里出现斑疹伤寒的地区之一。这个夏天的七月、八月，厂里因病损失的工时合十万个工作日，研究者特别提到维生素缺乏症和流感。病假账上只能记下开得出证明的那一段时间。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup><sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup></p>
+<p>在另一座厂，古比雪夫冶金厂，工人法伊娜·沙鲁诺娃对这种衰弱留下了一个尺度。出厂门有一道小坡，从前毫不起眼。到了下班连这道坡也上不去的时候，要在地上找根棍子，拄着一步步爬过去。她曾见过男工昏倒。她记得的山坡给有关乌拉尔工人体力的研究提出了一个问题。在这一班的最后一刻，那些人还是能够做重活的工人。出了厂门，他们还能独自回到住处吗？<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup></p>
+<p>沙鲁诺娃有一张穿工作服的照片。今天下塔吉尔博物馆讲妇女对后方的贡献时，把她放在高炉炉前工的位置上，这份工作同下塔吉尔出的装甲钢还有一道关系，战争中她参与冶炼炼钢所需的锰铁。她一九三一年就参加了工作，一九三六年在机械车间，一九四〇年转去高炉做炉前工的助手，一九四三年做到高级炉前工。假使把她算作填补打仗去了的丈夫留下的空缺，会把她在男人还没出征时已经花在学习这门本领上的时间一并抹去。<sup><a href="#n43" data-note="43" aria-label="注 43">43</a></sup></p>
+<p>这段经历对于理解工人的再生产很要紧。要让生产接续下去，明天须有同样多的人能来接班，明年还须有人比今年多懂几道工序。一个人能在战前从机械车间调去学看高炉，在战时继续学下去，做到另外一群工人的带头人，社会便获得了一份需要几年才能形成的力量。一个人回家的路上日益感到一小段坡的难走，这份力量又在一点一点损耗。两件事发生在同一副身体上。授勋的履历能写得很清楚，损耗却可能要等到她讲一件跟授勋毫不相干的事时才留下记录。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup><sup><a href="#n43" data-note="43" aria-label="注 43">43</a></sup></p>
+<p>在梅洛·庞蒂关于身体的研究里，熟悉的地方怎样出现在眼前，同身体已经习得的本领有关。一个天天经过的坡道，本来可以在想着家里的事时不知不觉走过。到需要拄棍子才上得去，坡有多陡、脚下哪里可以落稳，就成了眼前最迫切的事。所谓知觉的历史，在这里可以有相当朴素的读法。对于每日走这条路的人，工厂同住所的距离确实变长了。按住处离厂门几公里计算工人能不能按时到班的安排，仍旧沿用着她有力气那年画的地图。<sup><a href="#n34" data-note="34" aria-label="注 34">34</a></sup></p>
+<p>到工厂里来得最晚的孩子也在消耗以前养成的体力。克拉拉的妹妹加利娅进了第二十五技工学校。次年八月二十八日，接任坦克工业人民委员的伊萨克·萨尔茨曼给这所学校和第七工厂训练学校的校长打电报，要求在一四〇车间干活的学生到九月一日这段时间实行十一小时工作日。电报没有列学生姓名，无法认定加利娅在内。可以认定的是，能否让学生少上一阵课、多在车间停留几小时，已经值得部长一级的人亲自去催。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n37" data-note="37" aria-label="注 37">37</a></sup></p>
+<p>工厂学校原是预支几年时间，使少年长成手艺人的地方。在这个夏天，军队要补充坦克，今天的一个长班就有火烧眉毛的用处。将来能管一座炉子的人，今年在炉前该花多少时间看师傅做，能够腾出几小时识图、上算术课，渐渐成了除了校长以外，还有人能从远处过问的事。生存的要求在这里分出了彼此争夺时间的两代人。派往前线的坦克若迟到，士兵有今天的危险。一个孩子若在进厂以前就耗尽了用来学一门好手艺的时间，他所失去的东西须到许多年后才看得出来。</p>
+</section>
+<section id="s10"><small>10　/　14　　 约 5 分钟</small><h2>一次提前回家和一份军法案卷</h2><p>赖莎记得有一回，班里的姑娘决定走。那天的任务没干完，大家饿得腿软，实在撑不下去了。第二天人回来了，得把昨天那一份欠账和今天的新任务一起做完。她把这件事写在车间主任安德烈耶夫见她们挨饿受冻，额外给了一次面包的记忆旁边。手稿没有注明年月，没有提到法院。若直接用后来关于军工企业逃亡的法令把这些姑娘称作逃亡者，便把在厂里还可以自己设法了结的一次交涉，送进了她们没有说过曾经去过的地方。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<p>一九四一年十二月二十六日的法令把飞机、坦克、武器、弹药、军用造船和军事化学等企业的男女职工，包括疏散企业和按协作关系为军工服务的企业职工，在战争期间视作已受动员，固定在本企业。擅自离开企业，交军事法庭，以逃亡论，监禁五至八年。一次缺勤可以按旷工追究，认定一个人擅离企业则触动了另一种刑罚。厂里决定把一段不在场的时间记在什么名目下，关系到这个人还有没有第二天回来补做的机会。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup><sup><a href="#n41" data-note="41" aria-label="注 41">41</a></sup></p>
+<p>一月四日苏联检察长颁下落实法令的第一号命令。到十日，坦克工业人民委员部把厂长须交的材料开列出来。最迟在确定擅离的次日送交军事检察长，当地没有这项职务的，交区或市检察长。卷内得有厂方认定擅离的命令摘件、据以作出决定的文书，厂里保管的护照、军人证等个人证件，过去若受过纪律处分，再附证明。一个人怎么进厂，厂里一向有份档案。现在这些入厂时留在办公室的东西，又可以用来追他回来。<sup><a href="#n24" data-note="24" aria-label="注 24">24</a></sup><sup><a href="#n26" data-note="26" aria-label="注 26">26</a></sup></p>
+<p>十四日司法人民委员部和检察长的联名函，对材料齐全以后的速度有更严的要求。检察官不再作预审侦查，立即签发追诉决定，移到就近的军事法庭。适用一九四一年六月二十二日军事法庭条例的审判不准上诉，其他军事法庭的判决留有通常的上诉办法。工厂不是审判机关。正因从交卷到审判的间隔可以压得这样短，那个给厂长起草第一份摘件的人，反而要在很短的时间内替后来读材料的人确定，最后一次离开厂门是一件什么性质的事。<sup><a href="#n23" data-note="23" aria-label="注 23">23</a></sup></p>
+<p>进入这个冬天，各厂都在为好不容易找到的人又要离开而发愁。二月十三日最高苏维埃主席团颁布动员城市劳动力参加生产和建筑的法令。当天政府通过第一八八号决定，市和州的劳动力登记分配机构拟定名单，区或市执行委员会批准，各人民委员部须办短训或安排个别带教，训练期间有工资规定。追记一九四一年十月的情景时，克拉拉写孩子们到了就找工作。四个月以后，再来到一座工业城的家庭，得添问一件事，家里还有哪些人已经被地方机关列入了准备分配的名单。<sup><a href="#n27" data-note="27" aria-label="注 27">27</a></sup><sup><a href="#n40" data-note="40" aria-label="注 40">40</a></sup></p>
+<p>车里雅宾斯克的基洛夫厂，同下塔吉尔有来往，也保留了比较具体的处理数字。自一九四二年一月一日至十月二十三日，交检察机关的擅自离厂案件三千六百一十八件，统计到被判刑的有八百九十四人，其中本人出庭的二百八十一人，缺席判决六百一十三人。两笔差数都不宜从轻解释。移送后尚未见判决，未必已经撤案。判决已经作出，也不表示被判的人已押送服刑。十月二十八日，内务、司法和检察机关还得合发一道专门追查和执行缺席判决的命令。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup><sup><a href="#n25" data-note="25" aria-label="注 25">25</a></sup></p>
+<p>一份处分的后果也会留给在岗的人。厂里找不着那个走掉的人，给他定了罪，原来同他交换昼夜班的人明天还缺一个接手的。留下来的人越要延长工时，下一次又有人熬不下去的危险便越大。坦克工业人民委员部各厂登记的擅离人数从五月八百四十九上升到七月一千八百二十六，九月还有一千七百零六。各月招进了多少人，限期办案又查出了多少从前没记下的事，都会影响这张表。能够确定的至少有一点，惩罚加重以后，企业仍得不断寻找让新来的人留得下去的别种办法。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup></p>
+<figure class="chart"><h3>有多少人擅自离厂</h3><small>1942 年坦克工业人民委员部各厂登记 · 人</small><div class="bar"><span>5 月</span><span class="scale"><i style="width:46.49507119386637%"></i></span><b>849</b></div><div class="bar"><span>6 月</span><span class="scale"><i style="width:53.285870755750274%"></i></span><b>973</b></div><div class="bar"><span>7 月</span><span class="scale"><i style="width:100%"></i></span><b>1,826</b></div><div class="bar"><span>8 月</span><span class="scale"><i style="width:91.34720700985761%"></i></span><b>1,668</b></div><div class="bar"><span>9 月</span><span class="scale"><i style="width:93.42825848849945%"></i></span><b>1,706</b></div><figcaption>各厂合计，不能当作第183厂的人数或法院定罪数。各月在岗人数和查报情况不同，无法直接换算擅离比例。<sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup></figcaption></figure></section>
+<section id="s11"><small>11　/　14　　 约 5 分钟</small><h2>下塔吉尔的第一批坦克怎样交给军队</h2><p>在被调去基层以前，总工程师克里维奇遇到的那批机床也有人记得。彼得·采列尼亚说，十一月十一日头一次走进厂门，原来组装车辆的地方已经搬空。做坦克行走部分的一一〇车间刚装机器，有几台立式车床能转。随哈尔科夫的列车一批批进来，他同安装工一道卸车，立机器，拿一块块短木铺地。十八岁的尼娜·佩尔纳奇也来卸。她写手碰到冻透的钢铁，感觉像烫了一下。把监察机关那一百一十一台重新移位的机床还原成搬过两遍的重量，先要记起这些人的手。<sup><a href="#n20" data-note="20" aria-label="注 20">20</a></sup><sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup></p>
+<p>到十二月，装配工靠着从哈尔科夫带来的部件拼出了头一批二十五辆。当年的车辆厂年报从一月记到十月便结束了。两个厂还联署命令到十一月中，此后只用第183厂的名字。几张纸标出的改厂日期，各有各的根据。第一条总装流水线一九四二年一月七日开动，第二条到四月一日，主管部批准国营第183厂的章程、从法律上办完这场合并，要到七月十日。<sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup><sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>其中还有一家企业先有了单独的账，过了一阵又把账交了回去。莫斯科撤来的奥尔忠尼启则机床厂，按十二月十九日的厂令，在联合企业里独立核算，有自己的资产负债表和银行结算账户。三月十日，马雷舍夫确认取消它以第184厂名义独立存在的安排，留在第183厂的设备、人员降作一个车间。从十二月九日奉命把工具车间的本领用到坦克上，到独立账户失去意义，这家厂用了三个月。国家计划下的两家工厂，即使已经挤在同一堵围墙里，谁有权支配一台机器，还有一笔会计和行政手续要走。<sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup><sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>总装线也不能规定一辆车算在哪一天交货。十二月七日，第七十六厂长接到要在元旦前给下塔吉尔发运一百四十台柴油机的任务，要求分批均匀发货。同一道命令还决定，有些未能完全达到一种柴油机技术条件的零件，可改供另外两种机型使用。这里留下的余地究竟会不会危及车上人员，须看零件不合原条件的地方和换用它的发动机究竟需要什么。单凭厂长领到的任务书，既不能判作一百四十台发动机均已如期入库，也不能判作一百四十台都带了毛病。<sup><a href="#n18" data-note="18" aria-label="注 18">18</a></sup></p>
+<p>在元旦后的头两周里，军方和工厂连交接数也还没有取得一致。国防委员会一月十四日批准新的验收条件，次日起执行。由红军装甲坦克主管机关的驻厂军事代表接收，每辆T-34跑五公里，车载机枪按规定试射，主炮每十辆抽一辆打。试出来的毛病要消除，随车物品得配齐。文件头一页特意要求一天一天的交车报告不得再出现厂方一个数、军代表另一个数的事情。<sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></p>
+<p>翻到条件最后一款，却有一份准许短缺的清单。厂里一时没有，可以缺钟表、速度计，冬天可以缺炮塔通风机，部分仪表准用指示灯代替，还有无线电台。另有备件工具缺项，要事先通知军代表商量。这解释了当时的验收为什么既需军队来人，又要用统一的命令保护一个同意缺件接收的人。在整条战线上，今天交一辆不带电台的坦克，和推迟若干天交一辆设备齐全的坦克，可能使某一个旅在当天的战斗里有车可用。把这一笔交接作成完全合格的数字以后，指挥那辆车的人仍要自己想办法和邻车联系。<sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></p>
+<p>这时再看赖莎同伙伴们到试车后的坦克上去揩拭机件的那件事，已能知道它在工厂里大概排在什么地方。坦克的试车场在工人的一班和军人的第一次出动之间。试车决定着有多少东西得退回去重做，有多少可以先交给军队。一个姑娘在那里干过活，并不表示她看见过验收单。她手里的一块抹布，和军代表手里的一张表，关系到的恰是同一个问题，运输的这一天到底还要等多久。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n30" data-note="30" aria-label="注 30">30</a></sup></p>
+</section>
+<section id="s12"><small>12　/　14　　 约 5 分钟</small><h2>巴顿院士和焊接车间的新学徒</h2><p>服役的是同名的坦克，制造它的工厂还远没有相同的本领。一月十五日，斯大林格勒拖拉机厂、高尔基的第一一二厂和下塔吉尔的第183厂，接到一项两星期以内交卷的任务。把上一年动过的图纸、变更过的技术条件整理出来，除了向上级第二处报告，厂与厂之间还要各送一份，有关装甲车体的部分另送第264厂。今后每季照办，季度过完半个月以前交。<sup><a href="#n31" data-note="31" aria-label="注 31">31</a></sup></p>
+<p>十六日另一份命令公布几种差距。在红色索尔莫沃厂，每辆T-34耗费的工时比从前的第183厂和当时的斯大林格勒拖拉机厂多两千五百至三千。造一台型号相同的柴油机，第七十六厂要二千七百小时，基洛夫厂一千八百小时，从前的第七十五厂六百小时。一个比较把今日在不同地方做同样工作的工人排在一起，另一个还把已经撤走的原厂放了进来。改一改工艺应当能省下许多时间，人民委员部据此责备一些厂长没有好好下工夫。工人熟悉机器要用的几个月，供应商迟到的时候已经干好的零件要等多久，却未必都能用另一个厂的工时表核定。<sup><a href="#n32" data-note="32" aria-label="注 32">32</a></sup></p>
+<p>到乌拉尔来的人里面，有一位七十多岁的学者，正打算让一门需要多年练习的手艺换个传授办法。乌克兰科学院电焊研究所所长叶夫根尼·奥斯卡罗维奇·巴顿带着研究人员在车辆厂落脚。九月取道哈尔科夫来的那批人，带的是一个车体焊接台架，盼着一到就能借当地焊工开工。十二月九日的命令却要求在一月十五日以前，在巴顿指导下把车体的自动焊接搬上流水线。下塔吉尔的焊工够不够用，很快成了全厂能把出车数提到多高的问题。<sup><a href="#n8" data-note="8" aria-label="注 8">8</a></sup><sup><a href="#n19" data-note="19" aria-label="注 19">19</a></sup><sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup></p>
+<p>焊一条长缝，工人得掌握焊条对准的位置，控制速度，防止空气影响熔化中的金属。巴顿一班人的办法，让电弧在一层颗粒状焊剂底下工作，焊丝由机器持续送进。把容易安排成长直线的外部接缝交给设备走，伸到车体里才够得着的地方仍用手工。厂史整理者写到一条车间里的小铁路，二十六辆小车载着要焊的车体，做完一段往下一个位置走，末一个位置卸下车体，再用吊车把空车送回开头。那是流水作业做起来以后的样子。不能把它原封不动放回一九四二年一月的厂房。<sup><a href="#n38" data-note="38" aria-label="注 38">38</a></sup></p>
+<p>巴顿的《回忆录》给这幅图补上了人在起步时的麻烦。车间外能预先做的工作，他们在自己的工场做了。搬到操作位置，意外的问题又把开动机器的日子拖长。工长领着一群姑娘来看装置，她们挤在一处，怕头顶吊运的车体，伸手捂住耳朵。巴顿后来记一部新焊头头一次试开，用的日期已经是一九四二年十一月。一个办法被写进命令，工人开始照这个办法干活，研究所把装置改到另一批工人也能接过去用，之间可以相隔一个生产年度。<sup><a href="#n39" data-note="39" aria-label="注 39">39</a></sup></p>
+<p>把一道焊缝交给机器以后，究竟是谁学会了焊接？若培训名单上只登记操作的人，这个问题好像很容易回答。厂里明天另找十个新手，若没有今天调好焊头的人来处理故障，缺少制备焊剂和供应焊丝的人，机器上的十个人未必还能交出十份成品。黑格尔在《法哲学原理》第一九八节谈分工，专门说到一个人的工作愈趋简单，他的手在这一部分工作上愈快，劳动也愈可能交给机械。跟着发生的还有另一面，个人在满足其余需要时，对别人的依赖变得普遍而确实。<sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></p>
+<p>在下塔吉尔，这个推论可以再往前走一步。当局看中的，是一个年轻人很快能替一名老工人守住他原来的岗位。实际产生的结果，是保存经验的责任从那位老工人身上分散到了训练、维护、设计和协作生产当中。工人阶级在战争里的再形成，包含着这一段不很显眼的历史。新人能很快独立上班，全厂却比旧日的每个熟练工更容易受到远方一次供应中断的伤害。</p>
+</section>
+<section id="s13"><small>13　/　14　　 约 5 分钟</small><h2>斯大林格勒的履带板和美国的机床</h2><p>克里维奇在十一月被免职，临近新年，上级追问的仍是厂长什么时候可以交出足够多的整车。二月里，马克萨廖夫本人也从厂长调任总工程师，一度由在车里雅宾斯克管基洛夫厂的萨尔茨曼主持这里的工作。五月二十八日马克萨廖夫复职。到七月，萨尔茨曼接替马雷舍夫当了人民委员。过去两个人在同一座厂里遇到的困难，现在一个要给另一个下命令解决。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup><sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup><sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup></p>
+<p>七月七日，国防委员会把第183厂的生产目标提到从十月一日起每天二十五至二十七辆T-34，还须供给相应的备件。十二日，萨尔茨曼签发第五一六号绝密命令，怎样筹措设备、安置资金、向哪家工厂调什么货，列了许多条。第一批急用的东西中有给负重轮外缘包橡胶的设备。下塔吉尔想把这项工作留在厂里，须分别向鄂木斯克和科斯特罗马派人订货。在新车间开工前，雅罗斯拉夫尔轮胎厂得帮它包胶。下塔吉尔先替那边造三十副压模，借出去，自己开工时再要回来。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>还有一宗生意可以由主管部直接指定哪位顾客靠后等候。给巴尔瑙尔柴油机厂造的一批机床推迟一个季度，腾出力量替下塔吉尔赶制专机。工业银行到年底以前，准许不等工程设计和预算，照马克萨廖夫批准的单价给建设工程拨款。外贸人民委员部可以从手头存货拨给这个厂价值五万卢布的工业金刚石和金刚石粉。这批存货从哪里来，文件没有说。一张拨给令在国内把几家工厂的交货次序改了一遍，到了必须向国外取得某些物资的时候，苏联人的签字就只能决定其中一部分。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>八月十三日，华盛顿发给驻苏大使的一份电报，谈到苏联按照第二期供应议定书提出的若干要求。美国经办人员核对了锻压设备、机床、电炉、检验量具、硬质合金和刀具等项目，认为订数已大大超过议定范围。若有不可预见又格外紧要的新需要，准许撤回等值的旧订货。还得先问美国厂里旧订的机器做到了哪一步，以免拿已经快做好的东西换一个还没有开始加工的新项目。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></p>
+<p>这正是工业企业在战争中不断遇到的一种时间上的困难。今天下一份订单所依据的前线位置，几个月以后机器做好了，可能已经落入敌手。催交的时候，厂里算的是还缺多少部机器，船运机关算的是多少吨货能在码头找到泊位。租借供应同一般商业采购的差别之一，在于同盟国政府承担了很大一部分取得物资的费用和组织工作。它们没有因此取得一套能替各地决定哪一台机器非先送不可的共同次序。</p>
+<p>美国国务院的艾迪生·索萨德十二月十五日写给上级的备忘录，列出当年七月起十二个月的供应清单，武器弹药约一百一十万吨，机器、工业设备及材料约一百八十万吨，食品四百三十万吨。这是意向清单的几个大项。苏联大使、采购委员会和经军方转来的要求有时同时在变，美方军需机关也会因自己的战场告急而重新分配。至于苏联采购人员有没有向莫斯科详报码头拥挤，索萨德有自己的猜疑。他声明消息多来自非正式交谈。站在华盛顿抱怨接单的为难，也不能证明下塔吉尔的人不该改主意。<sup><a href="#n45" data-note="45" aria-label="注 45">45</a></sup></p>
+<p>八月六日，萨尔茨曼已急着要各厂改一次主意。这一回所缺的东西，斯大林格勒拖拉机厂原能帮忙供应。几家坦克厂还盼着别处送来履带板，斯大林格勒的形势却已使这种协作靠不住了。新命令统一采用斯大林格勒的履带板式样，规定各厂分期改产。第183厂八月要做八百套，还要挤出两对造型机支援乌拉尔重型机器制造厂，自己则等基洛夫厂赶运一百五十套来。战争在南面逼近伏尔加河，下塔吉尔的厂长也接到了改变考绩的通知。上级衡量他的成绩，首先要看履带板的任务做得怎么样。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup></p>
+<details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">До сего времени не проведена унификация трака для танка Т-34.</blockquote>到现在为止，T-34坦克的履带板还没有统一规格。<sup><a href="#n29" data-note="29" aria-label="注 29">29</a></sup></details><p>从战前就希望有几家工厂能在需要时相互替代，到了要断供的关头，同名坦克上还要做这样一番补课。最初指望斯大林格勒能争取时间，让哈尔科夫的人在乌拉尔安顿下来。眼下须当心的变成怎样使别处的工人接过斯大林格勒的活。让一种式样的零件可以在几家厂制造，让几个不同的港口都有机会把一批刀具送出去，都是在往后的某一天还留给别人一次改变决定的可能。</p>
+</section>
+<section id="s14"><small>14　/　14　　 约 6 分钟</small><h2>从乌拉尔车辆厂站到拉多加湖</h2><p>一九四二年，下塔吉尔的第183厂生产了五千六百八十四辆T-34。按三百六十五天平摊，一天约十五辆半，差不多是当初马雷舍夫希望全部迁完两个月以后达到的日产量。九月的目标出自一项最后没有照办的两批撤运方案。全年平均又把刚刚开动第一条总装线的冬天，同政府催着厂里向二十五辆努力的秋天放在了一起。从全年总数既看不出哪一天赶上了原定进度，也不能知道哪一天有多少能动的车到了前线。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup><sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup><sup><a href="#n42" data-note="42" aria-label="注 42">42</a></sup><sup><a href="#n44" data-note="44" aria-label="注 44">44</a></sup></p>
+<p>厂长重新有能力增产的时候，连他借以取得这种能力的办法也在改变了。九月第一道命令要建能住四万人的木屋，车辆厂原有的房子和住户先顶上去。第二年七月，建设部门又领到十一月一日以前交给第183厂三十栋板房的任务。据乌拉尔的研究者弗拉基米尔·扎帕里所查，到这一年年底还没有把这批房子的建设铺开。同样在七月，给坦克厂赶制设备却可以把巴尔瑙尔的机床订货推到下一季。制造坦克的计划和安置制造者的计划，在同一个权力机关手里，一再取得不同的优先地位。<sup><a href="#n7" data-note="7" aria-label="注 7">7</a></sup><sup><a href="#n22" data-note="22" aria-label="注 22">22</a></sup><sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>经济史家马克·哈里森估算，战争初期留在苏联掌握下的地域实际产出下降约三分之一，到一九四二年，食品、燃料、金属的生产比战前少了一半或更多。外来援助在这一年增加的资源约当苏联自身资源的百分之五，后两年才达到约百分之十。一批量具对于等待它的车间，分量会超过它在所有物资总值里占的那一小点。反过来，一家坦克厂恢复得这样快，也不表示工人放下饭盒、离开厂门以后过的生活，已经有了同等程度的恢复。<sup><a href="#n35" data-note="35" aria-label="注 35">35</a></sup></p>
+<p>付出代价的人中，有一些从来没有在军工企业的名单上出现过。集体农庄交上去的粮，经过城市里分等级的配给，较有把握地到达必须保持出勤的职工和有建制的军人手里。农民自己能够留下多少粮食，有些地方连赶往城里做工的家属能不能捎回一点吃的，成了另一场生存危机的一部分。仅凭对一个工业城市的调查，没有办法写出粮食从哪个村庄来。工人的口粮里有一份需要别人放弃优先权才能取得的相对保障，这个关系不能因为工人也挨着饿就略去。<sup><a href="#n21" data-note="21" aria-label="注 21">21</a></sup><sup><a href="#n35" data-note="35" aria-label="注 35">35</a></sup></p>
+<p>黑格尔论市民社会的需要体系，讲到各人为自己生活所作的劳动，同时成为满足别人的需要的条件。置于战争里，这种彼此依赖究竟能给什么样的个人以生存的保证，就有了逼人的内容。克拉拉打造一个零件，把一份工钱交还家里，母亲带小妹妹，另一个家庭腾出住处，有人从很远的地方把粮送到食堂。只要其中的一家成了永远可以再挤一挤的住户，或某一批人的口粮成了总可以留到下次会议再解决的事项，所谓共同利益便会从这批人身上失去它的现实根据。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n12" data-note="12" aria-label="注 12">12</a></sup><sup><a href="#n33" data-note="33" aria-label="注 33">33</a></sup></p>
+<p>有一件事使这场战争里的工人不能只按他受了哪一种待遇来描写。克拉拉在书面回忆里把一二五车间来过军人的事同发工资的事连起来。工人从工资里拿钱资助组建坦克纵队，军人来谢谢他们把车造得好，车间的人盼着这些人打完了仗能够平安回来。那一年留下的命令能告诉后人计件工资该增加到什么比例，不能据此替她判定当时说这些话的心情。反过来，几位来客使克拉拉知道有一批具体的人在等自己的劳动，丝毫没有使一个擅自离厂的工人得到替自己申辩的更多时间。<sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup><sup><a href="#n17" data-note="17" aria-label="注 17">17</a></sup><sup><a href="#n23" data-note="23" aria-label="注 23">23</a></sup></p>
+<p>从生存论来读，克拉拉记下的那句战后可以回家的许诺，给工厂里的日子开了一个很远的期限。它使一个人在许多不能选择的事情中，仍能把同另一个人的相互约定看作自己的事情。这样取得的行动能力，在战争里有它的分量。两个轮班工人知道彼此今天干到了哪一步，可以把活接过去，也可以在发现定额不可能完成时替同伴作证。国家取得前一种协作的力量以后，是否也容得下后一种判断，应当成为考察这场动员的一条标准。那班饿得先回家的孩子第二天还得把旧活补完。在工厂里有多大权利改变一班的长度，和有多大力量共同造出一辆坦克，始终隔着很长一段距离。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n11" data-note="11" aria-label="注 11">11</a></sup></p>
+<p>萨尔茨曼那份给坦克厂筹办物资的七月命令，还有几款没有读完。南乌拉尔铁路的福尔马乔沃站，第三、第四季度各运五万吨铸造用砂，目的站叫车辆厂。为了运泥炭、煤和劈柴，要开一批固定往返的列车，准许从服务别的工业部门的车次里面扣。造货车的地方已经改了行，铁路上还留着它原先的名字。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+<p>另有三台浇铸起重机、三只浇包、二百五十台金属切削设备和其他器材，准许从列宁格勒基洛夫厂和伊若拉厂调出。列宁格勒市委和方面军军事委员会协助，内河船运人民委员部负责把设备运过拉多加湖，再由铁路供车，送到第183厂。写在这里的是许可和任务。要知道这些笨重的东西有几件真的能搬到岸边，哪些人在装船，还得去查湖那边的账。下塔吉尔正在等货。给它发货的城市，已经被围了十个月。<sup><a href="#n28" data-note="28" aria-label="注 28">28</a></sup></p>
+</section>
+<a class="next" href="22.html"><small>下一篇　/　1941—1942 →</small><b>列宁格勒，冰上的生命线</b></a>
+<section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set5">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://ntgia.ru/post/719/">赖莎·奥格涅托娃的回忆手稿，2005年4月23日 ↗</a><p>下塔吉尔市历史档案馆，НТГИА，ф. 645，оп. 1，д. 30，л. 2–6。馆方俄文转录。第四七〇车间的工种、饭卡和欠工，部分往事未注日期。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://www.ntgia.ru/post/425/">下塔吉尔市档案馆《马克萨廖夫街》 ↗</a><p>地方档案馆据厂史、任免材料编写的人物纪念文，附НТГИА，ф. 577，оп. 1，д. 15，л. 5об照片。二月去职的具体缘由，文中也只作推断。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58191">苏联人民委员会国防委员会第443сс号决议，1939年12月19日 ↗</a><p>苏俄历史文献库第110号文献。ГА РФ，ф. Р-8418，оп. 28，д. 92，л. 121–129。读型号定名、哈尔科夫和斯大林格勒的分厂任务，计划与实交分列。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58652">铁木辛哥、朱可夫关于军工订货的报告，1941年5月27日 ↗</a><p>苏俄历史文献库第203号文献。АП РФ，ф. 3，оп. 46，д. 346，л. 118–133。T-34栏分别列第一季度和四月，不能拆成单厂实绩。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://tagil-press.ru/publications/9037/jevakuacija-predprijatij-sovetskoj-tankovoj-promyshlennosti-v-1941-g-unikalnoe-istoricheskoe-javlenie-ili-masshtabnaja-neudacha">阿·尤·叶尔莫洛夫《1941年苏联坦克工业各企业的疏散》，2010年 ↗</a><p>《俄罗斯人民友谊大学学报》俄国史系列，塔吉尔地方资料站转载。南方厂群部分及注12至24。第183厂第一批期限、未到车辆的日期与第7、20注有异，分别校读。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://historyntagil.ru/books/11_10_05_06.htm">《捷尔任斯基区的人和年代》马克萨廖夫小传 ↗</a><p>地方史资料网，见За каждым орденом — сражение一节。列宁格勒求学、基洛夫厂和1938年调职可供核对。文中对厂长的赞誉出自纪念文章。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-09-13_Ord_NKTP_4cc.html">马雷舍夫关于第183厂和马里乌波尔伊里奇厂撤运的第四号命令，1941年9月13日 ↗</a><p>Т-34 Информ刊俄国家经济档案馆文件，РГАЭ，ф. 8752，оп. 4，д. 2，л. 7–10，附件л. 5–6。区分转移中装甲零件按八辆供应与总装日交七辆。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-09-17_Ord_NKTP_5.html">坦克工业人民委员部第五号补充命令，9月17日 ↗</a><p>РГАЭ，ф. 8752，оп. 1，д. 1，л. 25–26。第七十五厂和第183厂先遣各组的工种、随行工装和当地设备。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-09-25_Ord_NKTP_32c.html">两厂人事任命及接收办法，第32с号命令，9月25日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 2，л. 72–74。第1至10款，东道主、先遣人员及住房伙食分工。人名西采沃伊据第21注还原，部令转录省去一辅音。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-10-07_Ord_NKTP_53cc.html">关于哈尔科夫等厂第二批转移的第53сс号命令，10月7日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 3，л. 47–48。撤运截止和恢复生产是两项不同要求。优先放行的规定不能证明全部如期抵达。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.ntgia.ru/post/721/">克拉拉·佩切尼齐娜的战时生活回忆手稿 ↗</a><p>НТГИА，ф. 645，оп. 1，д. 147，л. 19–20。档案馆定为二十一世纪头十年。两班换班的三个时段照手稿，未把它推广成常日工时。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://tagil-press.ru/publications/21865/dissertacija-povsednevnaja-zhizn-naselenija-nizhnego-tagila-v-gody-velikoj-otechestvennoj-vojny-goncova-m-a-chast-2">贡佐娃《卫国战争年间下塔吉尔居民的日常生活》，2011年 ↗</a><p>历史学学位论文第二部分，见注211至213附近的市政安排及住户回忆、地窝子交用和维修段。转载页题名与内页所列作者缩写不一。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-11-06_Ord_NKTP_0203-48.html">免去克里维奇总工程师职务，第0203/48号命令，1941年11月6日 ↗</a><p>РГАЭ，ф. 8752，оп. 1，д. 1，л. 114。只载上级决定和理由，未附本人申辩。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-11-07_Ord_NKTP_17prch.html">第183厂十一月生产安排，第17пр/ч号命令，11月7日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 4，л. 49–51。第1至3款分别规定整车、车体和装甲零件，不可把三项相加。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-12-01_Ord_NKTP_52-95.html">关于车体装配车间的第52/95号命令，12月1日 ↗</a><p>РГАЭ，ф. 8752，оп. 1，д. 2，л. 58。开始按进度送装配，不能据此确定当日交军数字。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-12-01_Ord_NKTP_54-96.html">炮塔和履带板铸造奖励令，第54/96号，12月1日 ↗</a><p>РГАЭ，ф. 8752，оп. 1，д. 2，л. 59–60。第563车间获奖名单提供各工种责任人，无从追认他们是否结伴东来。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-12-03_Ord_NKTP_57-104.html">关于第183厂人员和工资的第57/104号命令，12月3日 ↗</a><p>РГАЭ，ф. 8752，оп. 1，д. 2，л. 76–77。十一月检查数字与十二月目标分读。五个车间合计数，不能直接用作克拉拉的计薪记录。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-12-07_Ord_NKTP_67cc.html">关于十二月柴油机供给的第67сс号命令，12月7日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 6，л. 69。注意第2款发货数量及第3款对不同机型零件的处置。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1941-12-09_Ord_NKTP_70c.html">为一月生产作准备的第70с号命令，12月9日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 6，л. 75–79。第一部分列出工艺、焊接与机床厂改造期限，均为下达任务。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1942-01-05_Ord_NKTP_93Mcc.html">关于东迁各厂恢复进度的第93-Мсс号命令，1942年1月5日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 8，л. 97–98。转述国家监察部门检查结论。第3条有移装机床数，第5条未到车辆统计截至1941年12月1日。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://tagil-press.ru/publications/10257/obespechenie-tagilchan-prodovolstviem-v-gody-velikoj-otechestvennoj-vojny">亚·弗·叶尔马科夫《卫国战争年间下塔吉尔人的食品供应》，2012年 ↗</a><p>《Веси》第6期，总第82期。区分供应标准、三月报告和工人回忆。霍杜金的故事见注7，未据原始电报或货运清单核定。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://tagil-press.ru/publications/9128/k-voprosu-o-probleme-trudovogo-dezertirstva-vsledstvie-chrezvychajnogo-haraktera-uprvlenija-v-tankovoj-promyshlennosti-urala-perioda-velikoj-otechestvennoj-vojny">弗·瓦·扎帕里《乌拉尔坦克工业的劳动逃亡问题》 ↗</a><p>乌拉尔联邦大学研究者据档案整理。文中注46至50，РГАСПИ，ф. 82，оп. 2，д. 575，л. 8、10、12–13。工业部月数、下塔吉尔工作日、车里雅宾斯克案件各有范围。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-24393">司法人民委员部和苏联检察长第6А/112/52号联名函，1942年1月14日 ↗</a><p>苏俄历史文献库第79项节录，见第1至5款。不同军事法庭的上诉规定有别。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-68814">苏联检察长第01号命令，1942年1月4日 ↗</a><p>苏俄历史文献库题录，所附档案为ГАВО，ф. Р-3174，оп. 2，д. 1，л. 12–14。仅据题录核发文日期和事项，诉讼手续另据第23、26注。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-68845">三机关关于追查和执行缺席判决的第002375/00438/118сс号命令，10月28日 ↗</a><p>苏俄历史文献库题录，ГАВО，ф. Р-3174，оп. 2，д. 1，л. 62–62об。仅据文题确认命令的对象，未据此推算实际拘押人数。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1942-01-10_Ord_NKTP_16-M.html">坦克工业人民委员部第16-М号命令，1月10日 ↗</a><p>РГАЭ，ф. 8752，оп. 1，д. 4，л. 41。移送期限从确认擅离时算起，附卷材料及收件机关见第一款。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://www.prlib.ru/item/1350197">动员城市劳动人口从事生产和建筑的第160/1号法令，2月13日 ↗</a><p>总统图书馆著录原件，ГА РФ，ф. Р-7523，оп. 4，д. 50，л. 98–99。适用范围须同第40注实施办法合读。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1942-07-12_Ord_NKTP_516cc.html">第183厂提高日产的第516сс号命令，7月12日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 92，л. 105–101，附件л. 100–99，按网页所列顺序。执行国防委员会第2000сс号决定，铁路与湖运为任务书。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1942-08-06_Ord_NKTP_572c.html">关于生产和调运履带板的第572с号命令，8月6日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 93，л. 163–159，叶序照录。总额与旬任务分读，未用日指标倒算实际供应。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1942-01-14_Ord_NKTP_113Mcc.html">坦克交接条件，第113-Мсс号命令及附件，1月14日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 8，л. 170–171、169。国防委员会第1148сс号决定所批附件，试车、试射和准许缺项分别列举。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1942-01-15_Ord_NKTP_24c.html">关于工艺变更资料互送的第24с号命令，1月15日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 9，л. 99。科京签发，第一款和第四款规定各厂的材料和报送期限。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://t34inform.ru/doc/1942-01-16_Ord_NKTP_117Mc.html">降低坦克和柴油机劳动量，第117-Мс号命令，1月16日 ↗</a><p>РГАЭ，ф. 8752，оп. 4，д. 82，л. 1–2。所列工时是上级用来督促生产的比较，不能假设各厂外购件范围和统计办法相同。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔《法哲学原理》市民社会一节 ↗</a><p>英译本第198至199节，劳动的分割、机械化与相互依赖。用于考察史实中的关系，未推定当事人采用此种论证。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/merleau-ponty/">《斯坦福哲学百科全书》梅洛·庞蒂条目 ↗</a><p>参看现象学中当前身体、习惯身体与行动可能的论述。对女工上下坡经历的应用是本文推论。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://warwick.ac.uk/fac/soc/economics/staff/mharrison/public/wareconomy2003.pdf#page=1">马克·哈里森《战争经济》，2003年 ↗</a><p>华威大学所存《俄国史百科全书》稿，第1页。实际产出、部门产量与外援所增资源分母各异。作者关于经济可能崩溃的反事实判断未用作事实。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://history.state.gov/historicaldocuments/frus1942v03/d599">美国国务卿致驻苏大使，第230号电，1942年8月13日 ↗</a><p>美国外交文件1942年第三卷第599号，861.24/1032a，麦凯布转费蒙维尔。第二期议定书执行中的设备限额和运输安排。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://museum-nt.ru/content/science/publications/detail.php?ELEMENT_ID=7584">下塔吉尔博物馆《铣工能手与完成十倍定额的竞赛》 ↗</a><p>Д. Ф. Босый的夹具、1942年2月12日成绩和8月28日萨尔茨曼致两校电报节录。电报只涉及在一四〇车间干活的学生。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://mem-book.ru/ocherki/publikatsii-ob-utz-183/tankovyy-zavod-voennogo-vremeni">第183厂《纪念册》战时坦克厂一章 ↗</a><p>见彼得·采列尼亚、尼娜·佩尔纳奇回忆摘录以及焊接流水线说明。仅取个人可见经历和工序，厂的正式合并时间另核第42注。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://litresp.ru/chitat/ru/%D0%9F/paton-evgenij-oskarovich/vospominaniya/4">叶·奥·巴顿《回忆录》第四部分《火的考验》 ↗</a><p>俄文书摘，见姑娘参观装置和1942年11月新焊头试开段。回忆者主持相关工作，不能代替新工人的自述。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://meganorm.ru/mega_doc/dop_fire/postanovlenie_pravitelstva_rf_ot_03_02_2020_N_80_o_priznanii/0/postanovlenie_snk_sssr_ot_13_02_1942_N_188_o_poryadke.html">人民委员会关于动员城市劳动力的第188号决定，1942年2月13日 ↗</a><p>规范性文件转录。第1至6款，登记、名单审批与生产训练。只据明载的职权和手续。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/ussr_4336.php">最高苏维埃主席团关于军工职工擅自离厂责任的法令，1941年12月26日 ↗</a><p>法律文本转录第1至3款。适用企业、战时动员、刑期和军事法庭管辖另与该部命令对照。</p></li><li value="42" id="n42"><a target="_blank" rel="noopener" href="https://www.ntgia.ru/post/1504/">下塔吉尔市档案馆《乌拉尔车辆制造巨厂的诞生》 ↗</a><p>厂史专题所列НТГИА，ф. 417，оп. 1，д. 100，л. 10，д. 193，л. 133，д. 215，л. 12，另见注25至34。厂令签名、独立核算结束和章程批准日期有别。</p></li><li value="43" id="n43"><a target="_blank" rel="noopener" href="https://museum-nt.ru/content/science/publications/detail.php?ELEMENT_ID=5430">下塔吉尔博物馆《劳动功勋之城，后方的妇女》 ↗</a><p>见沙鲁诺娃1942年工作照及其机械车间、炉前任职经历，未据纪念文判定全国或世界首例。</p></li><li value="44" id="n44"><a target="_blank" rel="noopener" href="https://ukr.bulletpicker.com/pdf/%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%91%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%9C%D0%B0%D1%88%D0%B8%D0%BD%D1%8B%20%D0%A5%D0%A5%20%D0%92%D0%95%D0%9A%20%D0%A2%D0%9E%D0%9C%202%201941-1945.pdf#page=10">《二十世纪本国装甲车辆》第二卷，1941至1945年 ↗</a><p>俄文专业书表3所列第183厂下塔吉尔生产数，取1941年末与1942年两栏核对。生产数和部队收到的可用车数量不同。</p></li><li value="45" id="n45"><a target="_blank" rel="noopener" href="https://history.state.gov/historicaldocuments/frus1942v03/d636">美国国务院索萨德致默钱特备忘录，1942年12月15日 ↗</a><p>美国外交文件1942年第三卷第636号，第749至752页。议定书清单、计划调整和航运障碍均据美方经办人员叙述。定货数不得当成抵苏数。</p></li></ol></section>
+<section id="series"><small>第五辑　/　1941—1943</small><h2>工厂、围城与斯大林格勒</h2><a href="21.html" aria-current="page"><i>21</i><span>东迁的坦克厂与下塔吉尔的孩子</span></a><a href="22.html"><i>22</i><span>列宁格勒，冰上的生命线</span></a><a href="23.html"><i>23</i><span>从冬季反攻到顿河大撤退</span></a><a href="24.html"><i>24</i><span>斯大林格勒的渡口与巷战</span></a><a href="25.html"><i>25</i><span>第六集团军的覆灭与红军的反攻</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a></section><nav class="turn"><a href="20.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="22.html">下一篇 →</a></nav></article></div></main>
+<footer><a href="../../volume-4.html#chapter/31">回到第31章</a><a href="#top">页首 ↑</a></footer>
+<dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
+<script>// Navigation and citations also work without scripts.
+;(function(){
+ const $=q=>document.querySelector(q),root=document.documentElement
+ const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
+ const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
+ const key='turn-reading-'+document.body.dataset.story
+ const menu=$('#contents'),d=$('#panel'),inside=$('#panelBody')
+ const toc=menu.querySelector('details')
+ const mobile=matchMedia('(max-width:940px)')
+ if(mobile.matches)toc.open=false
+ const show=(name,html)=>{
+  $('.panelHead b').textContent=name
+  inside.innerHTML=html
+  d.showModal()
+  inside.scrollTop=0
+ }
+ const type=$('#type')
+ function style(){
+  const sz=Number(safeRead('turn-size'))||19
+  root.style.setProperty('--font',sz+'px')
+  root.dataset.theme=safeRead('turn-theme')||'paper'
+  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String([String(sz),root.dataset.theme].includes(b.value))))
+ }
+ style()
+ if(d.showModal){
+  // Keep adjacent source anchors intact for readers without dialog support.
+  for(const first of document.querySelectorAll('article sup')){
+   if(!first.isConnected)continue
+   const run=[first]
+   while(run.at(-1).nextSibling?.tagName==='SUP')run.push(run.at(-1).nextSibling)
+   if(run.length<3)continue
+   const ids=run.map(s=>s.querySelector('a').dataset.note)
+   const a=first.querySelector('a')
+   a.textContent='注·'+ids.length
+   a.setAttribute('aria-label','查看这 '+ids.length+' 条资料与注释')
+   a.dataset.notes=ids.join(',')
+   run.slice(1).forEach(s=>s.remove())
+  }
+  type.hidden=false
+  type.onclick=()=>{
+   const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
+   show('阅读设置','<h3>正文字号</h3>'+choices('size',[[17,'小'],[19,'标准'],[21,'大'],[24,'特大']])+'<h3>纸色</h3>'+choices('theme',[['paper','纸白'],['dark','夜读']])+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
+   style()
+  }
+  $('#close').onclick=()=>d.close()
+  d.onclick=e=>{
+   if(e.target.dataset.pref){save('turn-'+e.target.dataset.pref,e.target.value);style()}
+   if(e.target===d||e.target.closest('a'))d.close()
+  }
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a')
+   if(!a)return
+   const n=a.dataset.note
+   if(n){
+    e.preventDefault()
+    if(a.dataset.notes){
+     show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
+    }else show('资料与注释　'+n,$('#n'+n).innerHTML)
+   }else if(a.classList.contains('tocLink')){
+    e.preventDefault()
+    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+   }
+  })
+ }
+ const posts=Array.from(document.querySelectorAll('article section[id^="s"]:not(#series)'))
+ posts.forEach(s=>Array.from(s.querySelectorAll(':scope > p')).forEach((p,j)=>p.id=s.id+'p'+(j+1)))
+ const point=safeRead(key)
+ if(point&&/^s\d+p\d+$/.test(point)&&document.getElementById(point)){
+  const restore=()=>{if(location.hash==='#resume')location.replace('#'+point)}
+  window.addEventListener('hashchange',restore)
+  restore()
+  $('#continue').href='#'+point
+  $('#continue').textContent='续读第 '+point.split('p')[0].slice(1)+' 节 ↓'
+ }
+ let busy=false,prev,active
+ const bar=$('#progress')
+ function refresh(){
+  busy=false
+  const length=$('#bibliography').offsetTop-$('#start').offsetTop
+  bar.style.width=Math.min(100,Math.max(0,(scrollY-$('#start').offsetTop+100)*100/length))+'%'
+  let sec=null
+  for(const s of posts)if(s.getBoundingClientRect().top<135)sec=s
+  if(sec&&sec!==active){
+   if(active)menu.querySelector('[href="#'+active.id+'"]').removeAttribute('aria-current')
+   menu.querySelector('[href="#'+sec.id+'"]').setAttribute('aria-current','location')
+   active=sec
+  }
+  if(!sec||$('#bibliography').getBoundingClientRect().top<120)return
+  const ps=sec.querySelectorAll(':scope > p')
+  let p=ps[0]
+  for(const node of ps)if(node.getBoundingClientRect().top<135)p=node
+  if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
+ }
+ document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
+ window.addEventListener('load',()=>{
+  refresh()
+  if('serviceWorker' in navigator&&location.protocol!=='file:'){
+   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
+    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
+    r.active.postMessage({type:'reader-seed',urls})
+   }).catch(()=>{})
+  }
+ })
+})()</script></body></html>

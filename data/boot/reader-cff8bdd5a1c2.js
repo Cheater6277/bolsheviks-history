@@ -567,17 +567,25 @@ function portraitHits(q){
  const hits=window.historyCases.matches(q)
  return join(hits,p=>`<div class="result"><a href="people.html#${p.id}"><span>人物册</span><div><b>${esc(p.name)}</b><p>${esc(p.years+'　'+p.role)}</p></div>${icon('open',16)}</a></div>`)
 }
+// 只在主站载入少量人名和别称，正文与史料仍在各篇内。
+const turnKeywords={
+ 21:'工业东迁 军工厂 乌拉尔 赖莎 奥格涅托娃 工人 后方',
+ 22:'列宁格勒围城 里亚宾金 饥饿 拉多加湖冰路',
+ 23:'哈尔科夫会战 伊久姆 刻赤 克里米亚 米列罗沃 蓝色方案 伊万诺夫 第二二七号命令',
+ 24:'斯大林格勒保卫战 沃罗宁娜 伏尔加河 227号命令',
+ 25:'斯大林格勒反攻 天王星行动 保卢斯 梅特尔曼 第6集团军'
+}
 function searchOutside(){
  const terms=searchTerm.trim().toLowerCase().split(/\s+/)
  const rows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
  const items=rows.filter(t=>terms.every(w=>[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase().includes(w)))
  const social=streetBook.results(searchTerm)
  const long=(window.TURN_BOOK||[]).filter(b=>{
-  const text=[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+b.i+'篇','第'+numeral[b.i]+'篇',...b.topics].join(' ').toLowerCase()
+  const text=[b.date,b.title,b.set,'档案长篇',turnLabel(b),'第'+turnPart(b)+'辑','第'+b.i+'篇','第'+numeral[b.i]+'篇',turnKeywords[b.i],...b.topics].join(' ').toLowerCase()
   return terms.every(t=>text.includes(t))
  })
  const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>七卷索引与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">七卷索引检索题名、人名、日期和地点。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第五辑”“第23篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')
@@ -850,7 +858,10 @@ const turnIssues=[
   voices:'工人、干部与家属证言'},
  {photo:'v4/archive/volunteer',alt:'1941 年 6 月 23 日，莫斯科十月区兵役机关登记志愿者',years:'1939 — 1941',
   description:'十年备战，为什么没能挡住边境上的溃败？从布列斯特没有拉出要塞的炮，到图拉卸车就参战的坦克，再到莫斯科没赶上疏散列车的两名司机，追踪一支军队和一座城市怎样重新组织抵抗。',
-  voices:'平民与军人的战争经历',credit:'volume-4.html#photo/v4-volunteer'}
+  voices:'平民与军人的战争经历',credit:'volume-4.html#photo/v4-volunteer'},
+ {photo:'v4/archive/factory',alt:'1941 年 11 月，莫斯科弹药厂的四位女工',years:'1941 — 1943',
+  description:'下塔吉尔的车间里，刚念完六年级的赖莎开始做记录员。列宁格勒的尤拉还想念海军中学。读两个孩子的战时生活，再沿着红军撤退的路线，走到伏尔加河边，看守城的人怎样等来反攻。',
+  voices:'工厂、围城与前线的证言',credit:'volume-4.html#photo/v4-factory'}
 ]
 const turnPart=b=>Math.ceil(b.i/5)
 const turnLabel=b=>'第'+numeral[turnPart(b)]+'辑'
@@ -873,12 +884,14 @@ function longRead(ch){
   const resume=last===intro
   const link=series+intro.i+'.html'+(resume?'#resume':'')
   const action=(resume?'续读第 '+pad(intro.i)+' 篇':'从第 '+pad(start.i)+' 篇读起')+'　→'
-  const {photo,alt,years,description,voices,credit}=turnIssues[part-1]
+  const issue=turnIssues[part-1]
+  if(!issue)return '<nav class="wrap turnSlim"><a href="'+series+start.i+'.html#series">档案长篇　/　'+esc(set)+'　→</a></nav>'
+  const {photo,alt,years,description,voices,credit}=issue
   const testimony=voices?'<a href="'+series+'archive.html#voices'+(part===2?'':part)+'">'+voices+' ↗</a>':''
   const source=credit?'<a href="'+credit+'">封面照片与署名 ↗</a>':''
   return `<section class="wrap turnHome"><a class="turnCover" href="${link}"><img loading="lazy" src="assets/thumbs/480/${photo}.webp" alt="${alt}"><span>${years}</span></a>
    <div><small>档案长篇　/　${turnLabel(start)}</small><h2><a href="${link}">${esc(set)}</a></h2><p>${description}</p>
-   <div><a href="${link}">${action}</a><details><summary>本辑五篇</summary>
+   <div><a href="${link}">${action}</a><details><summary aria-label="${turnLabel(start)} · ${esc(set)} · 本辑五篇">本辑五篇</summary>
    ${join(entries,b=>'<a href="'+series+b.i+'.html"><small>'+pad(b.i)+'</small>'+esc(b.title)+'</a>')}
    ${testimony}<a href="${series}archive.html#set${part}">本辑史料索引 ↗</a>${source}</details></div></div></section>`
  }).join('')
