@@ -150,10 +150,11 @@
    </div></article><div id="progress"></div>`
  }
  // 每个主线段落最多接一份展开的材料，其他材料可按需展开。
- const after=[0,9,11,13,7,6,3,7,4,5,8,7,10,7,5,3,6,5,8,7,10,9,9,7,7,5,6,4,1,3,3,3,3,3,3,5]
+ const after=[0,9,11,13,7,6,3,7,4,5,8,5,10,5,10,3,8,7,8,5,10,9,9,7,7,5,"afterword",12,12,5,7,7,8,10,4,11,10]
  function insert(c,i){
   const items=forChapter(c.id)
-  if(!items.length||i!==Math.min(c.sections.length,after[c.id])-1)return ''
+  const at=after[c.id]
+  if(!items.length||i!==(at==='afterword'?at:Math.min(c.sections.length,at)-1))return ''
   return `<section class="streetNote"><span>民间记录　/　${items.length} 则</span>${items.map((t,j)=>{
    const story=`<p>${esc(t.body)}</p><a href="${url(t.book,t.book.sections[t.section-1].anchor||t.section)}">${esc(t.book.name)}　·　阅读全文与出处 ↗</a>`
    return j?`<details data-street-id="${t.book.id}"><summary>${esc(t.title)}</summary>${story}</details>`:`<div data-street-id="${t.book.id}"><h2>${esc(t.title)}</h2>${story}</div>`
