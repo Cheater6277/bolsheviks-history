@@ -183,3 +183,15 @@ window.VOCAL_EDITIONS={
 // 演唱录音超出选取年代或无法断代，只在手动选择时播放。
 window.MANUAL_RECORDINGS=['yablochko','dubinushka','eyes']
 window.INSTRUMENTAL_FIRST=['kalinka','nightingales',...window.MANUAL_RECORDINGS]
+
+// 独立民歌曲目。排在旧目录末尾，保持既有唱片序号。
+window.SONGBOOK.push({
+  id:'minka',title:'哥萨克与姑娘',ru:'Der Kosak und sein Mädchen',lang:'de',
+  alias:'Schöne Minka 美丽的敏卡 Їхав козак за Дунай 哥萨克骑马过多瑙河',era:'民歌',year:'1896 年歌本',cover:'M',length:123,
+  credit:'乌克兰民歌的德文传本 · 本站按旧谱编配',
+  question:'歌本里的告别，哪一段才轮到姑娘回答？',
+  story:'在德国流传的《美丽的敏卡》沿用了乌克兰民歌《哥萨克骑马过多瑙河》的曲调。翻到一八九六年歌本第 525 首，第一段写在音符下方，离乡的骑手向敏卡告别。姑娘直到第三段才开口。这时只剩印在下方的一排小字，她的回答要唱回同一行谱。',
+  note:'每遍十六小节。第八小节歇半小节，第九小节从更高的地方接话。这里连续奏三遍，先由钢琴领奏，再换两件乐器。另有手风琴独奏。与红旗歌舞团《哥萨克之歌》分列。',
+  cues:[[0,'第一遍'],[20,'第二句起头'],[41,'换音色'],[78,'末次重奏']],
+  links:[['《德国学生歌集》1896 年第 525 首影印页','https://commons.wikimedia.org/wiki/File:Sch%C3%B6ne_Minka,_ich_muss_scheiden_(ADK_1896).jpg'],['曲调的流传','https://de.wikipedia.org/wiki/Sch%C3%B6ne_Minka']]
+})
