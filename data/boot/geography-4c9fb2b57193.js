@@ -3514,13 +3514,7 @@ function save(label,data){
  try{localStorage.setItem('history-atlas-'+label,JSON.stringify(data))}catch{}
 }
 const panel=$('#panel')
-const sizes=[16,18,20,22,24]
-let size=read('size',1),night=read('night',false),active=null
-function typography(){
- document.documentElement.style.setProperty('--body-size',(sizes[size]||18)+'px')
- document.documentElement.classList.toggle('night',night)
-}
-typography()
+let active=null
 const row=(c,i)=>`<li><a href="#${c.id}">
  <span class="ordinal">${pad(i+1)}</span>
  <img ${bookImage(picture(c).src)} alt="">
@@ -3667,12 +3661,6 @@ function search(value){
  $('#count').textContent=term?'找到 '+hits.length+' 处相关内容':'按章浏览'
  $('#results').innerHTML=hits.join('')
 }
-function settings(){
- const selected=(v,current)=>`aria-pressed="${v===current}"`
- $('#body').innerHTML=`<div class="option"><h3>正文字号</h3>${list(sizes,(s,i)=>`<button data-size="${i}" ${selected(i,size)}>${s}</button>`)}</div>
- <div class="option"><h3>纸张</h3><button data-theme="day" ${selected(false,night)}>浅色</button><button data-theme="night" ${selected(true,night)}>夜读</button></div>
- <p class="sample">一个要改变世界的政权，怎样被世界改变？</p>${readerLayout.networkOptions()}`
-}
 function menu(){
  openPanel('阅读目录',`${active?`<h3>${esc(active.title)}</h3>${sectionsNav(active)}`:''}
  <div class="menuList"><a href="#countries">国别史 · 十二章</a>
@@ -3721,7 +3709,7 @@ const actions={
   field.focus()
   search('')
  },
- type(){openPanel('阅读设置','');settings()}
+ type(){openPanel('阅读设置',window.companionReader.settings())}
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
@@ -3737,14 +3725,7 @@ document.addEventListener('click',e=>{
  if(d.point!==undefined)chooseCity(+d.point)
  if(d.shelf!==undefined)chooseShelf(+d.shelf)
  if(d.action)actions[d.action]?.()
- if(d.size!==undefined||d.theme){
-  if(d.theme)night=d.theme==='night'
-  else size=Number(d.size)
-  save('size',size);save('night',night)
-  window.readerLayout.keepPlace(typography)
-  settings();progress()
-  $('#body button['+(d.theme?'data-theme="'+d.theme:'data-size="'+size)+'"]').focus()
- }
+
 })
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!$('dialog[open]')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
@@ -3858,6 +3839,7 @@ addEventListener('scroll',()=>{
  task=requestAnimationFrame(()=>{task=0;progress();remember()})
 },{passive:true})
 addEventListener('resize',progress)
+addEventListener('booklayout',progress)
 function saveReading(){
  remember()
  if(currentKey!==history.state?.worldKey)return

@@ -1156,7 +1156,7 @@ window.HISTORY_VOICES.push({
     return `<details class="soundReel" data-reel="${escape(v.id)}">
       <summary><i aria-hidden="true"></i><span><time>${escape(v.date)}　/　${v.src?'站内原声 · '+Math.round(v.length)+' 秒':'馆藏与节目'}</time><b>${escape(title)}</b></span></summary>
       <div class="reelBody">
-       ${v.src?`<audio controls preload="none" src="${escape(v.src)}" aria-label="${escape(title)}"></audio>`:out(v.url,'前往原站收听')}
+       ${v.src?`<audio controls preload="none" src="${escape((document.body.dataset.bookRoot||'')+v.src)}" aria-label="${escape(title)}"></audio>`:out(v.url,'前往原站收听')}
        ${v.ru?`<div class="reelTranscript"><span lang="${v.lang||'ru'}">${escape(v.ru)}</span>${escape(v.zh)}</div>`:''}
        <div>${escape(v.context)}</div>
        <small>${escape(v.credit)}</small>
@@ -1779,6 +1779,8 @@ window.SONGBOOK.push({
 ;(() => {
   'use strict'
   // 唱片随站点发布。用户自行导入的文件留在浏览器的 IndexedDB。
+  const bookRoot=document.body.dataset.bookRoot||''
+  const mediaPath=file=>file.startsWith('assets/')?bookRoot+file:file
   const fileOf=name=>'assets/records/'+name.slice(name.lastIndexOf('/')+1)
   const songs = [
     {id:'birch', title:'田野里有一棵白桦树', ru:'Во поле берёза стояла',
@@ -2204,6 +2206,11 @@ window.SONGBOOK.push({
   themesById.set('本章',{label:'本章配乐',ids:[]})
   const context=()=>{
     const path=location.pathname,hash=location.hash.slice(1).split(/[/?]/)
+    if(bookRoot){
+      // 段落、注释和导读线索只改变锚点，不打断同一篇的播放进度。
+      const program=chapterProgram(Number(document.body.dataset.chapter))
+      return program?.cuts.length?['archive/'+path,'本章',program.cuts[0].id,program]:['archive','','internationale']
+    }
     if(path.endsWith('world.html')){
       const chapter=window.ATLAS?.find(c=>c.id===hash[0])
       const which=chapter?.id||({'country-china':'china-japan','country-germany':'rapallo','country-usa':'united-states','country-turkey':'iran-middle-east'})[hash[0]]||'book'
@@ -2407,7 +2414,7 @@ window.SONGBOOK.push({
   function setupOffline(){
     const saveLocal=el('[data-offline=save]'),clear=el('[data-offline=clear]')
     const label=el('.gramOffline summary'),msg=el('.gramOffline [role=status]')
-    const base=new URL('./',location.href).href
+    const base=new URL(bookRoot||'./',location.href).href
     const bucket='reader:'+base, browse='reader-browse:'+base
     const clearBrowse=el('[data-offline=browse]'),pause=el('[data-offline=pause]')
     const metadata=base+'data/edition.json'
@@ -2417,7 +2424,7 @@ window.SONGBOOK.push({
       return
     }
     // 注册由页面开头发起。第一次安装的空档中，SW 没有收到 HTML 与首批样式请求。
-    const worker=()=>navigator.serviceWorker.register('sw.js',{scope:'./'})
+    const worker=()=>navigator.serviceWorker.register(base+'sw.js',{scope:base})
     function seed(reg){
       if(!reg)throw Error('worker')
       navigator.serviceWorker.addEventListener('message',e=>{
@@ -2550,7 +2557,7 @@ window.SONGBOOK.push({
     }
   }
   const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’()‑–\-]/g,'').replaceAll('œ','oe').replaceAll('ё','е').replace(/[\s·，,、—！!？?《》]/g,'').replaceAll('的前进','地前进').replaceAll('人们的军队','人民的军队')
-  const songFile=s=>s.file||'assets/'+(s.vocal&&studio.has(s.id)?'vocals':instruments[edition]?edition:'music')+'/'+s.id+'.mp3'
+  const songFile=s=>s.file?mediaPath(s.file):bookRoot+'assets/'+(s.vocal&&studio.has(s.id)?'vocals':instruments[edition]?edition:'music')+'/'+s.id+'.mp3'
   const links=s=>s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
   function updateMode(){
     el('.gramStation span').textContent=queueCuts&&!follow?(themesById.get(station)?.label||'曲库')+' · '+queueCuts.length+' 首':themesById.get(station)?.label||'全曲库'
@@ -2886,7 +2893,7 @@ window.SONGBOOK.push({
     ch.hidden=!chapterNow||special||!!search.value
     if(chapterNow&&!ch.hidden){
       ch.setAttribute('aria-pressed',String(scope==='本章'))
-      ch.innerHTML='<b>'+(chapterNow.n===58?'终章':'第 '+chapterNow.n+' 章')+'配乐</b><span>'+chapterNow.label+'</span>'
+      ch.innerHTML='<b>'+(bookRoot?'对应主线 · ':'')+(chapterNow.n===58?'终章':'第 '+chapterNow.n+' 章')+'配乐</b><span>'+chapterNow.label+'</span>'
     }
     const groups=workIndex()
     el('#gramTitle span').textContent='· '+groups.size+' 首'
@@ -3050,7 +3057,7 @@ window.SONGBOOK.push({
       return `<button type="button" data-seconds="${sec}" aria-label="从 ${clock(sec)} 播放，${caption}">${icon('play',13)} ${clock(sec)}　${caption}</button>`
     }).join('')
     el('.gramLinks').innerHTML=links(s)
-    if(s.id==='minka')el('.gramLinks').insertAdjacentHTML('beforeend','<a download="哥萨克与姑娘.mid" href="assets/music/minka.mid">下载单旋律 MIDI ↓</a>')
+    if(s.id==='minka')el('.gramLinks').insertAdjacentHTML('beforeend','<a download="哥萨克与姑娘.mid" href="'+bookRoot+'assets/music/minka.mid">下载单旋律 MIDI ↓</a>')
     if(s.accordion)el('.gramLinks').insertAdjacentHTML('beforeend','<small>手风琴采样取自 <a href="https://freepats.zenvoid.org/Organ/accordion.html" target="_blank" rel="noreferrer noopener">FreePats · Button Accordion HN</a>。Jeff Stauffer 录制 Hohner 按钮手风琴，michael02022 制作音色库（CC0）。</small>')
     else if(!s.vocal&&hasPiano(s))el('.gramLinks').insertAdjacentHTML('beforeend','<small>钢琴采样由 Alexander Holm 录制，取自 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noreferrer noopener">Salamander Grand Piano V3</a>。本站重新调音和编配，采样采用 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer noopener">CC BY 3.0</a> 许可。</small>')
     updateMode()
@@ -3072,7 +3079,7 @@ window.SONGBOOK.push({
   }
   function headers(){
     const playing=isOn()&&!audio.paused&&!audio.ended
-    for(const b of document.querySelectorAll('[data-action="music"]')){
+    for(const b of document.querySelectorAll('[data-action="music"],[data-book-tool="music"]')){
       b.classList.toggle('playing',playing)
       b.classList.toggle('played',playing)
       b.setAttribute('aria-label',playing?'正在播放，'+now().title+'，打开音乐':'打开唱片机')
@@ -3391,4 +3398,655 @@ window.SONGBOOK.push({
     resumeAfterVoice(){if(intent==='paused'&&!leaving)start()},
     get state(){return {chapter:chapterNow?.n,program:chapterNow?.cuts.map(c=>({...c})),id:now().id,intent,level,muted:audio.muted,position:elapsed(),mode,follow,station,edition,piano:edition==='piano',accordion:edition==='accordion',vocal:!!now().vocal}}}
   window.dispatchEvent(new Event('historymusicready'))
+})()
+
+;
+// data/companion.js
+// 档案长篇、人物传记、国际史共用的阅读控件。正文、注释与目录仍由各卷维护。
+;(()=>{
+ const $=s=>document.querySelector(s)
+ const root=document.documentElement,body=document.body,kind=body.dataset.library
+ if(!kind)return
+ const archive=!!body.dataset.bookRoot,story=kind==='story',shelf=kind==='shelf',guide=kind==='guide'
+ const get=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
+ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+ const prefKey='history-typesetting',sizes=[16,18,20,22,24]
+ const legacy=kind==='people'?'lives-':'history-atlas-'
+ const oldSize=archive?get('turn-size',18):kind==='people'?get(legacy+'size',18):sizes[get(legacy+'size',1)]
+ function old(key,value){try{return localStorage.getItem('turn-'+key)===value}catch{return false}}
+ function preferences(){
+  const p=get(prefKey,{})
+  const nearest=sizes.reduce((best,n,i)=>Math.abs(n-oldSize)<Math.abs(sizes[best]-oldSize)?i:best,1)
+  return {size:sizes[p.size]?Number(p.size):nearest,paper:p.paper??(archive?!old('theme','dark'):!get(legacy+'night',false)),
+   plain:p.plain??old('layout','flat'),space:p.space??old('space','loose'),sans:p.sans??old('face','sans')}
+ }
+ let prefs=preferences()
+ const controls=[
+  ['size','字号',sizes],['plain','版式',['书页','简洁']],['sans','字体',['宋体','黑体']],
+  ['space','行距',['标准','宽松']],['paper','底色',['夜读','暖纸']]
+ ]
+ function apply(){
+  const px=sizes[prefs.size]+'px'
+  root.style.setProperty('--font',px)
+  root.style.setProperty('--body-size',px)
+  root.style.setProperty('--book-leading',prefs.space?'2.24':'1.95')
+  root.dataset.layout=prefs.plain?'flat':'book'
+  root.dataset.theme=prefs.paper?'paper':'dark'
+  root.dataset.face=prefs.sans?'sans':'serif'
+  root.dataset.space=prefs.space?'loose':'normal'
+  root.classList.toggle('night',!prefs.paper)
+  for(const b of document.querySelectorAll('.bookPrefs [data-pref]')){
+   b.setAttribute('aria-pressed',String(Number(prefs[b.dataset.pref])===Number(b.dataset.index)))
+  }
+ }
+ function settings(){
+  const sample=document.createElement('p')
+  const excerpt=$('article .lead p,.lifeText .opening,#reading:not([hidden]) .copy p')||$('article .lead,.front>div>p,main .intro p')||$('main p')
+  const text=excerpt?.textContent.trim()||document.title
+  sample.textContent=text.length>44?text.slice(0,44)+'…':text
+  const rows=controls.map(([key,title,choices])=>{
+   if(key==='plain'&&(shelf||kind==='sources'||(!archive&&!inEssay())))return ''
+   const buttons=choices.map((label,i)=>{
+    const size=key==='size',tone=key==='paper'
+    const value=tone?(i?'paper':'dark'):size?label:i
+    const data=size?' data-size="'+(kind==='world'?i:label)+'"':tone?' data-theme="'+(i?'day':'night')+'" data-night="'+(1-i)+'"':''
+    return '<button type="button" data-pref="'+key+'" data-index="'+i+'" value="'+value+'"'+data+' aria-pressed="'+(Number(prefs[key])===i)+'">'+label+'</button>'
+   }).join('')
+   return '<div role="group" aria-label="'+title+'"><b>'+title+'</b>'+buttons+'</div>'
+  }).join('')
+  return '<div class="bookPrefs"><div class="bookSample">'+sample.outerHTML+'</div>'+rows+
+   '<small>排版设置在这台设备上的各卷之间共用。</small></div>'+(window.readerLayout?.networkOptions()||'')
+ }
+ // 调整字号时保留页眉下第一段及段内的相对位置。
+ function reflow(change){
+  if(window.readerLayout?.keepPlace)window.readerLayout.keepPlace(change)
+  else{
+   const y=Math.max(0,$('#header')?.getBoundingClientRect().bottom||0)+12
+   const item=Array.from(document.querySelectorAll('main :is(p,h2,li,summary,.sectionNumber,.turn,figure)')).find(el=>{
+    if(!el.matches('summary')&&el.closest('details:not([open])'))return false
+    const r=el.getBoundingClientRect()
+    return r.height&&r.bottom>y&&r.top<innerHeight
+   })
+   const r=item?.getBoundingClientRect()
+   change()
+   if(r){
+    const pin=Math.max(y,r.top),now=item.getBoundingClientRect()
+    scrollBy(0,now.top+(pin-r.top)/r.height*now.height-pin)
+   }
+  }
+  window.dispatchEvent(new Event('booklayout'))
+ }
+ apply()
+ window.companionReader={settings}
+ if(story)$('#type').hidden=false
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('.bookPrefs [data-pref]')
+  if(!b)return
+  const key=b.dataset.pref
+  prefs[key]=key==='size'?Number(b.dataset.index):!!Number(b.dataset.index)
+  const ok=save(prefKey,prefs)
+  reflow(apply)
+  if(!ok)b.closest('.bookPrefs').querySelector('small').textContent='存储不可用。本次设置仅在当前页生效。'
+ })
+ function resumePrefs(){
+  if(!get(prefKey,null))return
+  const next=preferences()
+  if(Object.keys(prefs).every(k=>prefs[k]===next[k]))return
+  prefs=next
+  reflow(apply)
+ }
+ addEventListener('pageshow',e=>{if(e.persisted)resumePrefs()})
+ addEventListener('storage',e=>{if(e.key===prefKey)resumePrefs()})
+
+ const paths={
+  back:'M15 5l-7 7 7 7',list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',
+  music:'M8 17V6l12-3v11M8 10l12-3M8 17a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0M20 14a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0',
+  bookmark:'M5.5 4q0-1 1-1h11q1 0 1 1v17L12 17l-6.5 4z',book:'M12 6C8 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-.5-6 0-10 2v14'
+ }
+ const icon=id=>id==='type'?'<b aria-hidden="true">Aa</b>':'<svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></svg>'
+ const dock=document.createElement('div')
+ dock.id='readDock'
+ dock.className='bookTools'
+ dock.setAttribute('role','navigation')
+ dock.setAttribute('aria-label','阅读工具')
+ const tools=[[shelf?'book':'back',shelf?'主线':'返回'],['list',guide?'选篇':'目录'],['type','排版'],['music','听歌'],['bookmark',archive?'书签':'收藏']]
+ dock.innerHTML=tools.map(([id,label])=>'<button type="button" data-book-tool="'+id+'">'+icon(id)+'<span>'+label+'</span></button>').join('')
+ body.append(dock)
+ const mark=dock.lastElementChild
+ const alert=document.createElement('div')
+ alert.className='bookToast'
+ alert.setAttribute('role','status')
+ body.append(alert)
+ let timeout
+ function notify(text){
+  clearTimeout(timeout)
+  alert.textContent=text
+  timeout=setTimeout(()=>alert.textContent='',2000)
+ }
+ function openMusic(){
+  if(window.historyMusic)historyMusic.open()
+  else notify('唱片机暂未加载，请刷新后重试。')
+ }
+ if(archive){
+  const button=document.createElement('button')
+  button.className='bookTune'
+  button.dataset.action='music'
+  button.setAttribute('aria-label','打开唱片机')
+  button.innerHTML=icon('music')
+  button.onclick=openMusic
+  if(story)$('#type').before(button)
+  else if(shelf)$('#find').before(button)
+  else if(guide)$('#header>div').append(button)
+  // 史料索引的两行分辑导航占满页眉，保留底栏和独立播放条。
+ }
+ const panel=document.createElement('dialog')
+ panel.className='bookSheet'
+ panel.setAttribute('aria-labelledby','bookSheetTitle')
+ panel.innerHTML='<div class="bookSheetHead"><strong id="bookSheetTitle"></strong><button type="button" autofocus>关闭 ×</button></div><div class="bookSheetBody"></div>'
+ const sheet=panel.lastElementChild
+ panel.querySelector('button').onclick=()=>panel.close()
+ panel.onclick=e=>{if(e.target===panel||e.target.closest('a'))panel.close()}
+ function show(title,html){
+  if(!panel.isConnected)body.append(panel)
+  panel.querySelector('strong').textContent=title
+  sheet.innerHTML=html
+  panel.showModal()
+  panel.scrollTop=0
+ }
+ // 保留普通链接作无脚本及新标签页后备。查看大图时不离开正文或打断唱片。
+ if(story||guide)document.addEventListener('click',e=>{
+  const link=e.target.closest('main figure>a')
+  const img=link?.querySelector('img')
+  if(!img||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0||!panel.showModal)return
+  e.preventDefault()
+  show('图版','')
+  panel.classList.add('bookPhoto')
+  const full=img.cloneNode()
+  full.removeAttribute('srcset')
+  full.loading='eager'
+  full.src=link.href
+  full.onerror=()=>{full.onerror=null;full.src=img.currentSrc||img.src}
+  const zoom=document.createElement('button')
+  zoom.type='button'
+  zoom.setAttribute('aria-label','放大或还原图版')
+  zoom.setAttribute('aria-pressed','false')
+  zoom.append(full)
+  zoom.onclick=()=>zoom.setAttribute('aria-pressed',String(zoom.getAttribute('aria-pressed')!=='true'))
+  sheet.append(zoom)
+  const caption=link.closest('figure').querySelector('figcaption')
+  if(caption)sheet.append(caption.cloneNode(true))
+  panel.addEventListener('close',()=>{panel.classList.remove('bookPhoto');sheet.replaceChildren()},{once:true})
+ })
+ // 档案沿用原有书签和篇内目录。人物、国际史收藏用稳定的条目地址。
+ const store='book-saved-'+kind
+ const section=()=>$('#contents a[aria-current="location"]')?.hash||'#s1'
+ const markButton=()=>document.getElementById(section().slice(1))?.querySelector('.sectionMark')||$('.sectionMark')
+ const entry=()=>location.hash.slice(1).split('/')[0]
+ const inEssay=()=>!!$('main .lifeText,#reading:not([hidden]) h1,#reading:not([hidden]) h2')
+ function saved(){
+  const list=get(store,[])
+  return Array.isArray(list)?list.filter(m=>m&&typeof m.title==='string'&&/^[\w-]+$/.test(m.id)):[]
+ }
+ function updateMark(){
+  if(story)mark.setAttribute('aria-pressed',markButton()?.getAttribute('aria-pressed')||'false')
+  else if(!archive)mark.setAttribute('aria-pressed',String(saved().some(m=>m.id===entry())))
+ }
+ function bookmarks(){
+  const items=saved(),here=entry()
+  const current=items.some(m=>m.id===here)
+  show('本册收藏','')
+  if(inEssay()&&/^[\w-]+$/.test(here)){
+   const toggle=document.createElement('button')
+   toggle.className='bookSave'
+   toggle.textContent=current?'取消收藏本篇':'收藏本篇'
+   toggle.onclick=()=>{
+    const title=document.title.split(' · ')[0]
+    const next=current?items.filter(x=>x.id!==here):[{id:here,title},...items]
+    if(!save(store,next)){toggle.textContent='无法保存，请检查浏览器存储权限';return}
+    updateMark()
+    panel.close()
+    notify(current?'已取消收藏':'已加入本册收藏')
+   }
+   sheet.append(toggle)
+  }
+  if(!items.length)sheet.append('暂无收藏。阅读时可在这里收藏本篇。')
+  for(const item of items){
+   const a=document.createElement('a')
+   a.href='#'+item.id
+   a.textContent=item.title
+   sheet.append(a)
+  }
+ }
+ function activate(id){
+  switch(id){
+   case 'book':location.href='../../index.html';break
+   case 'back':
+    if(archive)location.href=$('.title a[href*="#issue"]')?.href||'index.html'
+    else if(inEssay()||location.hash)location.href=kind+'.html'
+    else location.href='index.html'
+    break
+   case 'list':
+    if(story)$('.tocLink').click()
+    else if(guide)$('main nav')?.scrollIntoView({block:'start'})
+    else if(shelf){
+     $('[data-view="list"]').click()
+     $('#catalog').scrollIntoView()
+    }else if(archive)location.href='index.html#catalog'
+    else $('#header [data-action=contents]').click()
+    break
+   case 'type':
+    if(story)$('#type').click()
+    else if(!archive)$('#header [data-action=type]').click()
+    else show('阅读设置',settings())
+    break
+   case 'music':openMusic();break
+   case 'bookmark':
+    if(story){
+     const target=markButton()
+     if(!target)break
+     target.click()
+     if(target.textContent==='无法保存'){notify('无法保存书签');break}
+     notify((target.getAttribute('aria-pressed')==='true'?'已标记 · ':'已移除 · ')+target.closest('section').querySelector('h2').textContent)
+     updateMark()
+    }else if(archive)location.href='index.html#marks'
+    else bookmarks()
+    break
+  }
+ }
+ dock.onclick=e=>{
+  const b=e.target.closest('[data-book-tool]')
+  if(b)activate(b.dataset.bookTool)
+ }
+ if(story){
+  const observer=new MutationObserver(updateMark)
+  observer.observe($('#contents'),{subtree:true,attributes:true,attributeFilter:['aria-current']})
+  observer.observe($('#start'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']})
+ }
+ if(!archive)addEventListener('hashchange',()=>{
+  if(panel.open)panel.close()
+  updateMark()
+ })
+ addEventListener('pageshow',updateMark)
+ updateMark()
+})()
+
+;
+// people.js
+'use strict'
+;(()=>{
+ const $=q=>document.querySelector(q)
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const list=(arr,f)=>arr.map(f).join('')
+ const ext=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
+ const number=n=>String(n).padStart(2,'0')
+ const volume=['','第一卷','第二卷','第三卷','第四卷','第五卷','第六卷','第七卷','第八卷']
+ const people=new Map(LIFE_INDEX.map(p=>[p.id,p]))
+ const longReads=['lenin','krupskaya','trotsky','kollontai','stalin','bukharin','zhukov',...window.SECOND_INTERNATIONAL.five]
+ const stories=longReads.map(id=>LIVES.find(b=>b.id===id)).filter(Boolean)
+ for(const b of stories)people.get(b.id).bio=b
+ const recordGroups=['左翼','德意志帝国','芬波','英美法','轴心国','基层']
+ const shelves=['俄德社会民主派','德意志帝国','芬兰与波兰','英国、美国与法国','轴心国','矿井、农田与前线']
+ const shelf=p=>shelves[recordGroups.indexOf(p.record?.group)]
+ const bioOf=p=>p.bio||p.record
+ const subjects=LIFE_INDEX.filter(p=>p.record)
+ const caption=p=>ext(p.photoUrl,p.credit)+(p.license?'　'+ext(p.license,'查看影像许可'):'')
+ function essays(p){
+  if(p.record)return p.record.sections.map(s=>({role:s.period,question:s.title,body:s.body,refs:s.refs.map(i=>({title:p.record.sources[i-1][0],url:p.record.sources[i-1][1]}))}))
+  const early=window.EARLY_LIVES?.[p.id]
+  if(!early)return p.profiles
+  return [{...early,role:early.period,question:early.title},...p.profiles]
+ }
+ const chapters=new Map(HISTORY_DIRECTORY.filter(e=>e.type==='chapter').map(c=>[c.id,c]))
+ const url=(vol,type,id)=>(vol===1?'index':'volume-'+vol)+'.html#'+type+'/'+id
+ const photo=(p,role)=>`<img ${bookImage(p.src,role)} alt="">`
+ const prefs=(name,init)=>{try{return JSON.parse(localStorage.getItem('lives-'+name))??init}catch{return init}}
+ const save=(name,value)=>{try{localStorage.setItem('lives-'+name,JSON.stringify(value))}catch{}}
+ let active,filter=0
+ const root=$('#main'),panel=$('#panel')
+ const essay=window.SECOND_INTERNATIONAL
+ const isFive=p=>essay.five.includes(p?.id)
+ const figureName=id=>id==='liebknecht'?'李卜克内西':people.get(id).name
+ function cast(){
+  return `<nav class="delegateList" aria-label="五人长传">${list(essay.five,id=>`<a href="#${id}">${photo(people.get(id))}<b>${figureName(id)}</b></a>`)}</nav>`
+ }
+ function entryEssay(){
+  return `<section class="frame congressEntry" id="five">
+   <a href="#international" class="issueLink"><span>人物合读　 /　 1889—1923</span>
+    <h2>第二国际的分裂</h2><p>${essay.title}</p><b>读比较史　 →</b></a>
+   ${cast()}
+  </section>`
+ }
+ function essayNav(){
+  return `<nav class="chapternav" aria-label="比较史目录">${anchor(essay,'top',essay.name)}
+   ${list(essay.sections,(s,i)=>anchor(essay,i+1,number(i+1)+'　'+s.title)+(i===6?anchor(essay,'compare','对照彼得格勒与柏林'):''))}
+   ${anchor(essay,'profiles','五人长传')}</nav>`
+ }
+ function essayRef(key,detail=false){
+  const [label,href,note]=essay.sources[key]
+  return detail?`<div class="iCitation">${ext(href,label)}<p>${esc(note)}</p></div>`:ext(href,label)
+ }
+ function viewpoint(index,selected){
+  const [id,n,title,text,key]=essay.debates[index][3][selected]
+  const person=people.get(id),part=person.bio?.sections[n-1]
+  return `<div class="stance"><h3>${esc(title)}</h3><p>${esc(text)}</p>
+  <a href="#${id}${part?'/'+n:''}"><b>${figureName(id)}传${part?' · 第 '+n+' 节':''}</b>${esc(part?.title||person.record.role)} →</a>
+  <small>${essayRef(key)}</small></div>`
+ }
+ function opinions(index){
+  const [,date,label,choices]=essay.debates[index]
+  return `<div class="discussion" data-discussion="${index}">
+   <div class="debateByline">${date}　 /　 立场对读 · 编者转述</div><h3>${label}</h3>
+   <div role="group" class="pickSpeaker" aria-label="${label}">${list(choices,([id],i)=>`<button data-speaker="${i}" aria-pressed="${i===0}">${photo(people.get(id))}<b>${figureName(id)}</b></button>`)}</div>
+   <div class="statements" aria-live="polite">${viewpoint(index,0)}</div></div>`
+ }
+ function spread(i){
+  const [,title,ru,de,refs]=essay.comparison[i]
+  return `<div class="comparePage"><h3>${title}</h3>
+   <div class="columns"><div><b>彼得格勒　1917</b><p>${ru}</p></div><div><b>柏林　1918</b><p>${de}</p></div></div>
+   <details><summary>核对这一项的材料</summary>${list(refs.split(' '),key=>essayRef(key))}</details></div>`
+ }
+ function compare(){
+  return `<section class="parallelCities" data-place="compare"><div class="debateByline">德俄革命对照　/　1917—1918</div>
+   <h2>谁能让一项决定生效？</h2>
+   <div role="group" class="pickSubject" aria-label="选择比较角度">${list(essay.comparison,([title],i)=>`<button data-subject="${i}" aria-pressed="${i===0}">${title}</button>`)}</div>
+   <div id="spread" aria-live="polite">${spread(0)}</div></section>`
+ }
+ function fullEssay(){
+  return `<article class="life international">
+  <header class="iCover"><div class="frame">
+   <div><a href="#five">← 时代人物志</a><div class="labelLine">欧洲工人运动　/　1889—1923</div>
+   <h1>${essay.name}</h1><p>${essay.title}</p></div>${cast()}</div></header>
+  <div class="frame lifeLayout"><aside>${essayNav()}</aside><div class="lifeText">
+   <div class="lifeTools"><button data-action="contents">篇内目录</button><button data-annotations hidden>随文注解</button>${anchor(essay,'compare','德俄对照 ↓')}</div>
+   <div class="prose"><p class="opening">${essay.lead}</p><p>${essay.intro}</p></div>
+   ${list(essay.sections,(s,i)=>{
+    const debate=essay.debates.findIndex(d=>d[0]===i+1)
+    return `<section class="prose" data-place="${i+1}">
+     <time>${number(i+1)}　/　${s.date}</time><h2>${s.title}</h2>
+     ${list(s.body,p=>`<p>${esc(p)}</p>`)}
+     <details class="iRefs"><summary>本节依据 · ${s.refs.length}</summary>${list(s.refs,key=>essayRef(key,true))}</details>
+     ${debate>=0?opinions(debate):''}
+    </section>${i===6?compare():''}`
+   })}
+   <section data-place="profiles" class="fromEssay"><h2>沿着五个人的经历重读</h2>${cast()}</section>
+   <nav class="turn"><a href="index.html#chapter/3">俄国十月革命 ↗</a><a href="world.html#rapallo/1">魏玛德国与苏俄 ↗</a></nav>
+  </div></div></article>`
+ }
+ function setOpinion(i,j){
+  const area=root.querySelector('[data-discussion="'+i+'"]')
+  if(!area)return
+  area.querySelectorAll('[data-speaker]').forEach((button,k)=>button.setAttribute('aria-pressed',j===k))
+  area.querySelector('.statements').innerHTML=viewpoint(i,j)
+ }
+ function setComparison(j){
+  root.querySelectorAll('[data-subject]').forEach((button,k)=>button.setAttribute('aria-pressed',j===k))
+  $('#spread').innerHTML=spread(j)
+ }
+ function essayState(){
+  return {subjects:+(root.querySelector('[data-subject][aria-pressed=true]')?.dataset.subject||0),speakers:Array.from(root.querySelectorAll('[data-speaker][aria-pressed=true]'),el=>+el.dataset.speaker)}
+ }
+ function shortVersion(p){
+  const r=p.record
+  return `<details class="earlier"><summary>简读 · ${p.name}小传</summary>
+   ${list(r.sections,s=>`<h3>${esc(s.title)}</h3>${list(s.body,t=>`<p>${esc(t)}</p>`)}${list(s.refs,n=>ext(r.sources[n-1][1],r.sources[n-1][0]))}`)}
+  </details>`
+ }
+ function entry(b,i){
+  const p=people.get(b.id)
+  return `<a class="lifeCard" href="#${p.id}">
+   <div>${photo(p)}<span>${number(i+1)}</span></div>
+   <div><small>${p.years}</small><h3>${p.name}</h3><p>${esc(b.title)}</p></div><span aria-hidden="true">↗</span></a>`
+ }
+ function tile(p){
+  return `<a class="face" href="#${p.id}">${photo(p)}<span><strong>${p.name}</strong><time>${p.years}</time><small>${esc(p.record?.role||p.profiles[0].role)}</small></span></a>`
+ }
+ function home(){
+  const last=prefs('last',{}),recent=last.id===essay.id?essay:people.get(last.id)
+  return `<section class="album"><div class="frame stage">
+   <div><div class="folio"><i></i> 布尔什维克　/　人物传记</div>
+   <h1>时代人物志</h1>
+   <p>伯恩施坦与考茨基合写党纲，后来为它争论，又在大战中联名反对吞并。普列汉诺夫把希望寄托在德国工人身上，为什么在十月起义后，又劝彼得格勒工人放弃独自执政？</p>
+   <div class="begin"><a href="#international">读第二国际 <span>→</span></a><a href="#meetings">事件对读 ↓</a><a href="#index">全部 ${people.size} 人 ↓</a></div>
+   ${recent?`<a class="resumeLife" href="#${recent.id}/${last.landmark||1}">接着读 · ${recent.name}　→</a>`:''}</div>
+   <div class="prints">${list(['luxemburg','lenin','plekhanov'],id=>{const p=people.get(id);return `<a href="#${id}">${photo(p,'portrait')}<span>${p.name} <i>${p.years}</i></span></a>`})}</div>
+  </div></section>
+  ${entryEssay()}
+  <section class="frame encounters" id="meetings">
+    <div class="lifeHeading"><h2>同时代的人</h2><span>人物对读　/　沿事件找人</span></div>
+    <nav class="shelfShortcuts" aria-label="按群体浏览">${list(shelves,(s,i)=>`<a href="#index" data-shelf="${i+6}">${s} ↘</a>`)}</nav>
+    ${window.partyDebate?.render()||''}
+    ${window.historyCases.deck()}
+  </section>
+  <section class="frame" id="portraits"><div class="lifeHeading"><h2>人物长传</h2><span>十二篇　/　俄德原文与中译</span></div>
+  <div class="featured">${list(stories,entry)}</div></section>
+  <section class="frame" id="index"><div class="lifeHeading"><h2>人物索引</h2><button data-action="search">查找人物　⌕</button></div>
+  <div class="filters">${list(['全部','革命与内战','新经济政策','工业化与清洗','卫国战争','战后重建','解冻年代','勃列日涅夫时期','改革与解体','人物小传',...shelves],(s,i)=>`<button data-filter="${i}">${s}</button>`)}</div>
+  <div id="faceResult" aria-live="polite"></div><div id="faces"></div></section>`
+ }
+ function showFaces(){
+  const filtered=LIFE_INDEX.filter(p=>!filter||(filter>9?p.record?.group===recordGroups[filter-10]:filter===9?!p.bio:
+   p.profiles.some(t=>t.vol===filter)||p.record?.chapters.some(n=>chapters.get(n)?.vol===filter)))
+  $('#faceResult').textContent=filter?'本组 '+filtered.length+' 人':''
+  $('#faces').innerHTML=list(filtered,tile)
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.filter)===filter))
+ }
+ const refList=(b,refs)=>list([...new Set(refs)],n=>{
+  const [label,link,note]=b.sources[n-1]
+  return `<div class="reference"><span>${number(n)}</span><div>${ext(link,label)}<p>${esc(note)}</p></div></div>`
+ })
+ const anchor=(p,id,name)=>`<a href="#${p.id}/${id}">${esc(name)}</a>`
+ const original=(b)=>`<section class="testimony" data-place="voice">
+  <div class="folio">${b.voice.lang==='de'?'德文':'俄文'}原录　/　中译</div>
+  <blockquote lang="${b.voice.lang||'ru'}">${b.voice.lang==='de'?'„'+esc(b.voice.ru)+'“':'«'+esc(b.voice.ru)+'»'}</blockquote>
+  <p>${esc(b.voice.zh)}</p><cite>${ext(b.sources[b.voice.ref-1][1],b.voice.by)}</cite>
+  <small>${esc(b.voice.note)}</small></section>`
+ function explainTie(b,i){
+  const [id,label,detail,n]=b.ties[i],other=people.get(id)
+  const otherBio=bioOf(other)
+  const counter=otherBio?.ties.find(([target])=>target===(b.id||active.id))
+  const paired=counter?`<details><summary>对读${other.name}传中的记录</summary><p>${esc(counter[2])}</p>${counter[3]?ext(otherBio.sources[counter[3]-1][1],otherBio.sources[counter[3]-1][0]):''}</details>`:''
+  return `<h3>${other.name}　<span>${esc(label)}</span></h3>
+  <p>${esc(detail)}</p>${paired}<div>${n?ext(b.sources[n-1][1],'材料 '+number(n)):'<a href="#'+active.id+'/sources">本传史料</a>'}<a href="#${id}">读${other.name}${other.bio?'传':'小传'} →</a></div>`
+ }
+ function graph(p){
+  const b=bioOf(p)
+  return `<section class="network" data-place="ties">
+  <h2>${p.name}的关系图谱</h2><small>点选人物查看合作、冲突或历史对照。对照人物未必曾经见面。</small>
+  <div class="branches"><div class="subject">${photo(p)}<b>${p.name}</b></div>
+  <div class="contacts">${list(b.ties,([id,label],i)=>`<button data-tie="${i}" aria-pressed="${i===0}" aria-controls="tie">
+  ${photo(people.get(id))}<b>${people.get(id).name}</b><span>${esc(label)}</span></button>`)}</div></div>
+  <div id="tie" aria-live="polite">${explainTie(b,0)}</div></section>`
+ }
+ function chapterLinks(p){
+  const ids=new Set([...(bioOf(p)?.chapters||[]),...p.profiles.flatMap(e=>e.chapters)])
+  const related=[...chapters.values()].filter(ch=>ids.has(ch.id))
+  return `<details class="also"><summary>对照八卷主线 · ${related.length} 章</summary>${list(related,ch=>{
+   return `<a href="${url(ch.vol,'chapter',ch.id)}"><span>${ch.label||number(ch.id)}</span>${esc(ch.title)} ↗</a>`
+  })}</details>`
+ }
+ function toc(p){
+  if(p===essay)return essayNav()
+  const b=p.bio
+  return `<nav aria-label="生平目录" class="chapternav">
+  ${anchor(p,'top',p.name+' · '+p.years)}
+  ${b?anchor(p,'origins','家庭与教育')+list(b.sections,(s,i)=>anchor(p,i+1,s.period+'　'+s.title))+anchor(p,'voice',b.voice.lang==='de'?'德文原录与中译':'俄文原录与中译')+anchor(p,'parallel','生平对读')+anchor(p,'ties','关系图谱'):list(essays(p),(t,i)=>anchor(p,i+1,t.question))}
+  ${p.record&&!b?anchor(p,'ties','关系图谱'):''}
+  ${window.historyVoices.filter('person',p.id).length?anchor(p,'recordings','历史原声'):''}
+  ${anchor(p,'sources','资料与相关章节')}</nav>`
+ }
+ function profile(p){
+  const b=p.bio
+  const long=!!b
+  const base=long?stories.map(s=>people.get(s.id)):p.record?subjects.filter(x=>x.record.group===p.record.group):LIFE_INDEX.filter(x=>!bioOf(x))
+  const book=bioOf(p)
+  const meetings=window.historyCases.rows.filter(r=>r[5].split(' ').includes(p.id))
+  const next=base[(base.indexOf(p)+1)%base.length]
+  const incoming=LIFE_INDEX.filter(x=>bioOf(x)?.ties.some(t=>t[0]===p.id)&&!book?.ties.some(t=>t[0]===x.id))
+  const split=b?.voice.after!=null?b.voice.after-1:b?Math.max(0,b.sections.findIndex(s=>s.refs.includes(b.voice.ref))):-1
+  return `<article class="life">
+   <div class="biocover"><div class="frame">
+    <div class="nameplate"><a href="#${long?'portraits':'index'}">← ${long?'人物长传':'人物索引'}</a>
+    <div class="folio">${isFive(p)?'第二国际':long?'长传　/　'+number(base.indexOf(p)+1):shelf(p)||'人物小传'}　<span class="lifeYears">${p.years}</span></div>
+    <h1>${p.id==='liebknecht'?'卡尔·<span class="surname">李卜克内西</span>':esc(p.name)}</h1><p>${esc(p.ru)}</p></div>
+    <figure><button data-action="portrait" aria-label="查看${p.name}的配图与来源">${photo(p,'portrait')}<span>↗</span></button>${p.imageLabel?'<figcaption>'+p.imageLabel+'</figcaption>':''}</figure>
+    <div class="subtitle">${esc(b?.title||p.record?.role||p.profiles[0].role)}</div>
+   </div></div>
+   <div class="frame lifeLayout">
+    <aside>${toc(p)}</aside>
+    <div class="lifeText">
+     <div class="lifeTools"><button data-action="contents">${long?'生平':'本篇'}目录</button><button data-annotations hidden>随文注解</button>${book?anchor(p,'ties','关系图谱 ↓'):anchor(p,'sources','资料 ↓')}</div>
+     ${isFive(p)?`<nav class="fromLife"><a href="#international">第二国际的分裂　 /　 读比较史 →</a>${shortVersion(p)}</nav>`:''}
+     ${b?`<div class="prose"><p class="opening">${esc(b.lead)}</p></div>
+     <dl data-place="origins">${list([['姓名',p.full],['生卒',[b.born,b.died].join(' — ')],['出生地',b.place],['家庭',b.family],['教育',b.education],['兴趣',b.interest]],([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`)}</dl>
+     ${list(b.sections,(s,i)=>`<section class="prose" data-place="${i+1}">
+      <time>${esc(s.period)}</time><h2>${esc(s.title)}</h2>${list(s.paragraphs,t=>`<p>${esc(t)}</p>`)}
+      <details><summary>本节出处 · ${s.refs.length}</summary>${refList(b,s.refs)}</details>
+     </section>${i===split?original(b):''}`)}
+     <div data-place="parallel">${window.historyScenes.render('person',p.id)}</div>
+     ${window.historyVoices.render('person',p.id)}
+     ${graph(p)}`:
+     `<p class="realname">${p.full}</p>
+     ${p.record?`<div class="prose"><p class="opening">${esc(p.record.intro)}</p></div>`:''}
+     ${list(essays(p),(t,i)=>`<section class="prose" data-place="${i+1}">
+       <time>${p.record?'':(volume[t.vol]||"早年")+'　/　'}${esc(t.role)}</time><h2>${esc(t.question)}</h2>
+       ${list(t.body,x=>`<p>${esc(x)}</p>`)}
+       <details><summary>本节出处 · ${t.refs.length}</summary>${list(t.refs,r=>ext(r.url,r.title))}</details>
+      </section>`)}
+     ${p.record?graph(p):''}`}
+     ${list(incoming,s=>`<a class="crosslife" href="#${s.id}/ties-${bioOf(s).ties.findIndex(t=>t[0]===p.id)}">见${s.name}传 · 人物对读 →</a>`)}
+     ${!long?window.historyVoices.render('person',p.id):''}
+     <section class="lifeSources" data-place="sources">
+     <h2>资料与相关章节</h2>
+     ${book?`<details class="allSources"><summary>书信、回忆与研究 · ${book.sources.length}</summary>${refList(book,book.sources.map((_,i)=>i+1))}</details>`:''}
+     <details><summary>${p.imageLabel?'配图':'肖像'}与来源</summary>${caption(p)}</details>
+     ${meetings.length?`<details class="also" open><summary>同一事件中的不同人物</summary>${list(meetings,([n,date,,title])=>`<a href="#meetings/${n}">${date}　${esc(title)} →</a>`)}</details>`:''}
+     ${p.record?.world.length?`<details class="also" open><summary>对照国际史</summary>${list(p.record.world,id=>`<a href="world.html#${id}">${WORLD_DOSSIERS.find(c=>c.id===id)?.title} ↗</a>`)}</details>`:''}
+     ${p.profiles.length?`<details><summary>${long?'各卷人物专题':'本卷人物档案'} · ${p.profiles.length}</summary>${list(p.profiles,t=>`<a href="${url(t.vol,'person',t.id)}">${volume[t.vol]}　${esc(t.question)} ↗</a>`)}</details>`:''}
+     ${chapterLinks(p)}
+     </section>
+     <nav class="turn"><a href="#index">← 全部人物</a><a href="#${next.id}">下一篇 · ${next.name} →</a></nav>
+    </div>
+   </div></article>`
+ }
+ function modal(title,html){
+  $('#panelTitle').textContent=title
+  $('#body').innerHTML=html
+  if(!panel.open)panel.showModal()
+  panel.scrollTop=0
+ }
+ function search(q){
+  const query=q.trim().toLowerCase()
+  const matches=LIFE_INDEX.filter(p=>[p.name,p.ru,p.full,p.years,p.record?.role,p.record?.intro,p.record?.keywords,shelf(p),...essays(p).flatMap(t=>[t.role,t.question,...t.body]),p.bio?.title,p.bio?.place,...(p.bio?.sections||[]).flatMap(s=>[s.title,...s.paragraphs])].join(' ').toLowerCase().includes(query))
+  $('#count').textContent='找到 '+matches.length+' 人'
+  const results=essay.sections.map((s,i)=>({...s,n:i+1})).filter(s=>query&&[s.title,s.brief,s.date,...s.body].join(' ').includes(query))
+  if(results.length)$('#count').textContent+='，比较史 '+results.length+' 节'
+  $('#results').innerHTML=list(results,s=>`<a class="resultChapter" href="#international/${s.n}"><small>第二国际的分裂　/　${s.date}</small><b>${esc(s.title)} ↗</b></a>`)+list(matches,tile)
+ }
+ function options(){
+  modal('阅读设置',window.companionReader.settings())
+ }
+ function contents(){
+  modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#international">第二国际的分裂 · 德俄革命比较史</a><a href="#meetings">同时代的人　·　事件对读</a><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">八卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`)
+  window.readerLayout.markMenu(panel,root.querySelector('.chapternav .current'))
+ }
+ function select(i){
+  document.querySelectorAll('[data-tie]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.tie)===i))
+  $('#tie').innerHTML=explainTie(bioOf(active),i)
+ }
+ document.addEventListener('click',e=>{
+  const el=e.target.closest('button,a')
+  if(!el)return
+  if(el.matches('a')&&panel.open)panel.close()
+  if(el.matches('a')&&el.getAttribute('href')===location.hash){e.preventDefault();jump()}
+  const d=el.dataset
+  if(d.speaker!=null)setOpinion(+el.closest('[data-discussion]').dataset.discussion,+d.speaker)
+  if(d.subject!=null)setComparison(+d.subject)
+  if(d.tie){
+   select(Number(d.tie))
+   history.replaceState({...history.state,contact:Number(d.tie)},'','#'+active.id+'/ties-'+d.tie)
+  }
+  if(d.shelf){filter=Number(d.shelf);showFaces()}
+  if(d.filter){filter=Number(d.filter);showFaces()}
+  switch(d.action){
+   case 'portrait':modal(active.name,`<figure>${photo(active,'original')}<figcaption>${caption(active)}</figcaption></figure>`);break
+   case 'contents':contents();break
+   case 'search':modal('查找人物','<input type="search" aria-label="查找人物" placeholder="姓名、原文、职务或经历"><div id="count"></div><div id="results"></div>');search('');$('#body input').oninput=e=>search(e.target.value);$('#body input').focus();break
+   case 'type':options();break
+   case 'music':window.historyMusic.open();break
+   case 'close':panel.close();break
+  }
+ })
+ let places=[],currentKey,frame
+ const historyPositions=new Map()
+ function jump(){
+  const [id,suffix='']=location.hash.slice(1).split('/')
+  const [mark,tie]=suffix.split('-')
+  if(id==='meetings'&&window.historyCases.rows.some(row=>row[0]===+suffix)){
+   window.historyCases.restore({event:suffix})
+   $('.caseDeck').scrollIntoView()
+   return
+  }
+  const element=active?places.find(el=>el.dataset.place===mark):['portraits','index','meetings','five'].includes(id)?document.getElementById(id):null
+  if(active&&mark==='ties'&&bioOf(active)?.ties[tie])select(Number(tie))
+  if(mark==='sources'&&active&&bioOf(active))document.querySelector('.allSources').open=true
+  if(element)element.scrollIntoView()
+  else scrollTo(0,0)
+ }
+ function progress(){
+  window.readerLayout.mastProgress(active===essay?'第二国际':active?.id==='liebknecht'?'李卜克内西':active?.name)
+  if(!active)return
+  const mark=places.filter(el=>el.getBoundingClientRect().top<innerHeight*.35).at(-1)?.dataset.place||'top'
+  for(const a of root.querySelectorAll('.chapternav a'))a.classList.toggle('current',a.hash==='#'+active.id+'/'+mark)
+  save('last',{id:active.id,landmark:mark})
+ }
+ function snapshot(){
+  return {y:scrollY,filter,debates:active===essay?essayState():null,cases:window.historyCases.remember(),opened:Array.from(root.querySelectorAll('details'),el=>el.open)}
+ }
+ function savePosition(){
+  if(currentKey===history.state?.peopleKey)history.replaceState({...history.state,portrait:snapshot()},'')
+ }
+ addEventListener('pagehide',savePosition)
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('a')
+  if(link&&link.pathname!==location.pathname)savePosition()
+ })
+ function render(){
+  if(panel.open)panel.close()
+  if(currentKey)historyPositions.set(currentKey,snapshot())
+  if(!history.state?.peopleKey)history.replaceState({peopleKey:Math.random().toString(36).slice(2)},'')
+  const key=currentKey=history.state.peopleKey
+  const id=location.hash.slice(1).split('/')[0]
+  const p=id===essay.id?essay:people.get(id)
+  if(active!==p||!root.children.length){
+   active=p
+   root.innerHTML=p===essay?fullEssay():p?profile(p):home()
+   if(!p)showFaces()
+   window.readingNotes.attach(root,0,p?.id)
+   document.title=(p?p.name+' · ':'')+'时代人物志 · 布尔什维克人物传记'
+   $('.skip').href=p?'#'+p.id+'/1':'#portraits'
+   places=Array.from(root.querySelectorAll('[data-place]'))
+  }
+  root.focus({preventScroll:true})
+  const previous=historyPositions.get(key)||history.state.portrait
+  if(previous){
+   if(!p&&previous.filter!==filter){filter=previous.filter;showFaces()}
+   window.historyCases.restore(previous.cases)
+   if(previous.debates&&p===essay){
+    previous.debates.speakers.forEach((j,i)=>setOpinion(i,j))
+    setComparison(previous.debates.subjects)
+   }
+   if(p&&bioOf(p)?.ties[history.state.contact])select(history.state.contact)
+   root.querySelectorAll('details').forEach((el,i)=>{el.open=!!previous.opened[i]})
+  }
+  const to=()=>previous?window.historyCases.returnTo(previous.y,previous.cases?.marker):jump()
+  to();progress()
+  const y=scrollY
+  document.fonts.ready.then(()=>{if(key===currentKey&&Math.abs(y-scrollY)<4){to();progress()}})
+ }
+ history.scrollRestoration='manual'
+ addEventListener('hashchange',render)
+ addEventListener('resize',progress)
+ addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;progress()})},{passive:true})
+ addEventListener('booklayout',progress)
+ render()
 })()

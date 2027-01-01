@@ -8,7 +8,7 @@
     return `<details class="soundReel" data-reel="${escape(v.id)}">
       <summary><i aria-hidden="true"></i><span><time>${escape(v.date)}　/　${v.src?'站内原声 · '+Math.round(v.length)+' 秒':'馆藏与节目'}</time><b>${escape(title)}</b></span></summary>
       <div class="reelBody">
-       ${v.src?`<audio controls preload="none" src="${escape(v.src)}" aria-label="${escape(title)}"></audio>`:out(v.url,'前往原站收听')}
+       ${v.src?`<audio controls preload="none" src="${escape((document.body.dataset.bookRoot||'')+v.src)}" aria-label="${escape(title)}"></audio>`:out(v.url,'前往原站收听')}
        ${v.ru?`<div class="reelTranscript"><span lang="${v.lang||'ru'}">${escape(v.ru)}</span>${escape(v.zh)}</div>`:''}
        <div>${escape(v.context)}</div>
        <small>${escape(v.credit)}</small>

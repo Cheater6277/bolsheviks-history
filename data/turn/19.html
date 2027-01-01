@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>巴巴罗萨行动与西方面军的崩溃 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,14 +204,25 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}</style></head><body id="top" data-story="19">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/29">主线 · 第29章</a>
+}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="29" data-story="19">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/29">主线 · 第29章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue4">档案长篇 · 第四辑 ↖</a>　/　从边境到莫斯科</small><h1><span class="line">巴巴罗萨行动</span>与西方面军的崩溃</h1><p><strong>第 19 篇</strong><span>1941.06—09</span><span>15,784 字</span><span>约 53 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v4/archive/border.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v4/archive/border.webp" alt="德军越过苏联边界"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Germans_crossing_the_Soviet_border,_1941.jpg">德军越过苏联边界　<span class="plateDate">1941.06.22 · 据图录 ↗</span></a></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue4">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>从军区发出的电报到要塞里的一匹马</a><a href="#s2"><i>02</i>占领铁路桥和占领布列斯特</a><a href="#s3"><i>03</i>比亚韦斯托克突出部的两翼</a><a href="#s4"><i>04</i>六月二十三日的反突击与一辆找不到部队的弹药车</a><a href="#s5"><i>05</i>从旧国境到明斯克的第二重包围</a><a href="#s6"><i>06</i>德军总参谋长提前结算的战争</a><a href="#s7"><i>07</i>处决西方面军领导人以后</a><a href="#s8"><i>08</i>亚尔采沃，先有参谋部还是先有部队</a><a href="#s9"><i>09</i>斯摩棱斯克以东的渡口</a><a href="#s10"><i>10</i>基辅以北，撤退的许可迟到几天</a><a href="#s11"><i>11</i>切尔尼戈夫，一个州委干部失去了他的办公室</a><a href="#s12"><i>12</i>普季夫利市苏维埃的夜班</a><a href="#s13"><i>13</i>被俘以后，战争有另一套日程</a><a href="#s14"><i>14</i>九月二十八日，基辅街头的布告</a><a href="#s15"><i>15</i>战争把什么样的社会重新组织起来</a><a href="#bibliography">资料与注释　34</a><a href="#series">本辑五篇</a><a href="archive.html#voices4">平民与军人的战争经历</a><a href="archive.html#set4">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="18.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="20.html">下一篇 →</a></nav><div class="lead"><p>六月二十二日清早，德国驻莫斯科使馆通知住在外面的人赶快回来。宿舍管理员领到指示，每人收拾两只箱子，此后留在楼内。使馆人员施塔克在日记里记下一件暂时还能做的事。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Еще действует телефон.</blockquote>电话还通。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>从凌晨三点接到柏林的密电，销毁最后一批密码材料，到五点二十五分大使舒伦堡和通晓俄语的外交官希尔格动身去克里姆林宫，六点十分大使返回，施塔克给德国外交在苏联的最后几个钟头留下了一张时刻表。照日记的记载，莫洛托夫听取大使通报时已经知道战争爆发了。意大利和罗马尼亚的使节倒还没有从自己的政府得到消息。以后由哪个国家保护德国的利益，连这类事情也有办法交涉。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><p>往西约一千公里，沿莫斯科经明斯克到华沙的公路走，在抵达边境重镇布列斯特以前，有一座叫科布林的小城。负责保卫这段国境的苏军第四集团军司令部设在这里。照参谋长列昂尼德·桑达洛夫的回忆，大约凌晨两点，布列斯特自来水站先断了电，随后科布林也暗了下来。通信主任利特维年科上校前来报告。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Исправной осталась одна линия на Пинск.</blockquote>只剩往平斯克的一条线路还好用。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></details><p>平斯克在东面。集团军需要找的军区司令部在东北面的明斯克，需要从营房里叫起来的部队在西面的布列斯特。此刻一个将军和一个等车离境的使馆职员，谁有办法让一件事在远处发生，得先看那一头还有谁接电话。</p></div><section id="s1"><small>01　/　15　　 约 4 分钟</small><h2>从军区发出的电报到要塞里的一匹马</h2><p>苏军在和平时期把西部国境分段交给几个特别军区。战争一来，军区的野战指挥机关改组为方面军，辖几个集团军，每个集团军指挥若干军、师。西部特别军区司令员巴甫洛夫在明斯克，他部下的第四集团军司令员科罗布科夫在科布林。布列斯特要塞里的第四十二步兵师和第六步兵师各有一部分人马在外，师部要把命令交给团，团又得在短时间内把人领出狭窄的出口，走向预先划分的地段。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
+<article id="start"><nav class="turn"><a href="18.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="20.html">下一篇 →</a></nav><div class="lead"><p>六月二十二日清早，德国驻莫斯科使馆通知住在外面的人赶快回来。宿舍管理员领到指示，每人收拾两只箱子，此后留在楼内。使馆人员施塔克在日记里记下一件暂时还能做的事。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Еще действует телефон.</blockquote>电话还通。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>从凌晨三点接到柏林的密电，销毁最后一批密码材料，到五点二十五分大使舒伦堡和通晓俄语的外交官希尔格动身去克里姆林宫，六点十分大使返回，施塔克给德国外交在苏联的最后几个钟头留下了一张时刻表。照日记的记载，莫洛托夫听取大使通报时已经知道战争爆发了。意大利和罗马尼亚的使节倒还没有从自己的政府得到消息。以后由哪个国家保护德国的利益，连这类事情也有办法交涉。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><p>往西约一千公里，沿莫斯科经明斯克到华沙的公路走，在抵达边境重镇布列斯特以前，有一座叫科布林的小城。负责保卫这段国境的苏军第四集团军司令部设在这里。照参谋长列昂尼德·桑达洛夫的回忆，大约凌晨两点，布列斯特自来水站先断了电，随后科布林也暗了下来。通信主任利特维年科上校前来报告。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Исправной осталась одна линия на Пинск.</blockquote>只剩往平斯克的一条线路还好用。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></details><p>平斯克在东面。集团军需要找的军区司令部在东北面的明斯克，需要从营房里叫起来的部队在西面的布列斯特。此刻一个将军和一个等车离境的使馆职员，谁有办法让一件事在远处发生，得先看那一头还有谁接电话。</p></div><section id="s1"><small>01　/　15　　 约 4 分钟</small><h2>从军区发出的电报到要塞里的一匹马</h2><p>苏军在和平时期把西部国境分段交给几个特别军区。战争一来，军区的野战指挥机关改组为方面军，辖几个集团军，每个集团军指挥若干军、师。西部特别军区司令员巴甫洛夫在明斯克，他部下的第四集团军司令员科罗布科夫在科布林。布列斯特要塞里的第四十二步兵师和第六步兵师各有一部分人马在外，师部要把命令交给团，团又得在短时间内把人领出狭窄的出口，走向预先划分的地段。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
 <p>在军区值班室里，事情发生得早些。《军事历史杂志》刊出的西方面军战斗日志节录，把接到莫斯科密电的时间记在约一点，向下发报记在两点到两点半之间。上一章所引转令原件上，收文是一时四十五分，发文是二时二十五分至三十五分。同在军区这一站，两份材料的载时已不全相合，不能据相差的几十分钟认定哪一名值班员耽误了发报。日志给第三和第四集团军留下了一点余地，说它们来得及译出命令，作了部分安排。第十集团军却在开战以后才译出警报。把笔移到第四集团军参谋部，桑达洛夫战后撰写的战史里，恰是两点钟起线路中断，直到三点半才恢复。两处记录各有自己的起算点。两点半发出的指示，不能从两点半起算作下级可以用来调兵的时间。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
 <p>桑达洛夫把最后接到的两件东西分开记。先来一份明码电报，要部队戒备，防备挑衅。科罗布科夫赶在三点四十五分以前亲自打了两个电话，一个给第四十二师参谋长，要求把部队带出要塞，一个给筑垒地域的指挥官，涉及守备工事。那份较长的指示接收完毕已在四点一刻到四点二十分左右。此时城里挨炮轰已有一阵。集团军自己的战斗日志保存在俄国防部中央档案馆，六月二十二日至二十七日共十一叶。这里的分钟取自两种公开刊本，不拿档案目录替其中任何一种校表。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup><sup><a href="#n5" data-note="5" aria-label="注 5">5</a></sup></p>
 <p>有理由对参谋长的时钟保持警觉。科罗布科夫后来和巴甫洛夫一起被枪决。证明已经下令，对死者的名誉、对幸存参谋的责任都有关系。桑达洛夫有两种文字传世，回忆录写到通信兵来报有的地方缺了几十米线，战史把断线地点记在扎普鲁德和扎宾卡。两次叙述都出自一人，不能算两份独立旁证。更不能据几处断线，把此后几百公里上的通信混乱全都归给潜入的德国破坏人员。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
@@ -336,12 +337,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="20.html"><small>下一篇　/　1941.10—12 →</small><b>莫斯科保卫战中的军队与市民</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set4">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-24877">施塔克日记，1941年6月22日 ↗</a><p>《第三帝国外交内幕》附录，俄文由德文译出。时刻和使馆内的见闻依日记作者所述，不作前线开火时间。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/sandalov1/05.html">桑达洛夫《亲历记》第五章 ↗</a><p>《Пережитое》，科布林司令部亲历与转引第六师报告、靶场军官叙述，见纸本第92至103页附近。三者见闻范围不同。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://zhistory.org.ua/sandlov2.htm">桑达洛夫《战争初期第四集团军的作战行动》 ↗</a><p>《军事历史杂志》1988年第12期起刊载的部分，核对通信中断、两次电话和营区位置。同一作者的研究与回忆不重复计证。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://militera.lib.ru/periodic/0/v/voenno-istorichesky-zhurnal/vij_1989-05.pdf#page=51">《军事历史杂志》1989年第5期，印本第45页 ↗</a><p>PDF第51页下半，西方面军战斗日志节录。军区发出与集团军接收分列，时间为约数。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.prlib.ru/item/1850586">西方面军第四集团军战斗日志，6月22日至27日 ↗</a><p>俄国防部中央档案馆，ф. 318，оп. 4631，д. 22，л. 1–11。总统图书馆馆藏目录供核卷次，未据此转录内文。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://azbyka.ru/otechnik/6/1941-god-v-dvuh-knigah-dokumenty-kniga-vtoraja/4">德国中央集团军群作战处6月22日8时战报 ↗</a><p>《1941年》文献集第二册附录俄译。读第四集团军段的渡口与铁路桥。战报的时钟自成一系。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://virtualbrest.ru/m/news/27095">瓦西里·科瓦连科答布列斯特守军七十问 ↗</a><p>地方媒体刊载的晚年访谈，见妇女儿童、取水和本团炮兵三个问题。保留受访者对目击范围的限定。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/USA/USA-EF-Decision/USA-EF-Decision-1.html">齐姆克、鲍尔《从莫斯科到斯大林格勒》第一章 ↗</a><p>美国陆军军事史中心战史，巴巴罗萨兵力为德国陆军总部配属口径，含装甲师和摩托化师，非全轴心国参战人数。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/USA/USA-EF-Decision/USA-EF-Decision-2.html">齐姆克、鲍尔《从莫斯科到斯大林格勒》第二章 ↗</a><p>合围、战线推进、德国陆军总部对战争期限的估计。战俘为战史依德军战果汇总，不能和苏军损失相加。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-26092">红军火炮系统及反坦克旅的分布，附表5.5 ↗</a><p>文献库收录的2003年统计汇编。分区栏、梯队栏与全军各口径另列，原表内部有差额，不据此推算可用率。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://nurembergtrial.histrf.ru/books/pdf/docs/sb_vov-docs9_9.pdf#page=96">6月22日给各方面军军事委员会的第三号指令 ↗</a><p>军令汇编，核对当晚的敌情判断、苏瓦乌基与卢布林两方向的任务及期限。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/sandalov1/06.html">桑达洛夫《亲历记》第六章 ↗</a><p>6月23日扎宾卡、普鲁扎内战斗与供给问题。留意作者对集团军与军区两级仓库的区分。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/sandalov1/07.html">桑达洛夫《亲历记》第七章 ↗</a><p>斯卢茨克筑垒地域、巴拉诺维奇补给和邻师配合。限于该段工事。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/sandalov1/08.html">桑达洛夫《亲历记》第八章 ↗</a><p>6月28日前后别列津纳河、博布鲁伊斯克及明斯克方向。对话按战后追述理解。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://djvu.online/file/DLa0uWyeVhlMC">克里沃舍耶夫主编《二十世纪战争中的俄国与苏联》 ↗</a><p>白俄罗斯战略防御作战表，1941年6月22日至7月9日。全役比西方面军一项多列的损失要分开计算。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/310165-direktiva-snk-sssr-i-tsk-vkp-b-partiynym-i-sovetskim-organizatsiyam-prifrontovyh-oblastey-29-iyunya-1941-g">人民委员会、联共（布）中央给前线地区党政组织的指示 ↗</a><p>1941年6月29日，撤离、销毁物资、伤员和敌后工作的政策。执行情况另以地方日记说明。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://www.prlib.ru/history/2127276">总统图书馆，国防委员会的设立 ↗</a><p>6月30日机构的五名初始成员和权限。国防委员会与最高统帅部不同。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://grachev62.narod.ru/stalin/t18/t18_099.htm">战时国防人民委员第0250号命令 ↗</a><p>1941年7月28日公布巴甫洛夫等四人案判决。列明的是国家认定的罪责，不能取代作战分析。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-66013">国防委员会第187号绝密决定 ↗</a><p>1941年7月17日，《政治局与国家安全机关》第575页。特别处职权及隶属关系见第一至五款。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-25279">《拦截队的组建与使用》，西北战区个案 ↗</a><p>《社会、环境、发展》2012年第2期，第46至51页。地方文书显示查验方法与统计项目，不能外推全军比例。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://base.garant.ru/71016496/">最高统帅部第270号命令 ↗</a><p>8月16日。分别看指挥员、政治工作人员和普通红军战士的条款，区别命令的威吓与实际执行。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://zhistory.org.ua/zhbdgc41.htm">德军中央集团军群战斗日志，6月22日 ↗</a><p>俄文两译对照。晨报第四集团军项写到桥与要塞，后文第九集团军战区的列车记载不移到布列斯特。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/rokossovsky/03.html">罗科索夫斯基《军人的天职》之《亚尔采沃高地》 ↗</a><p>《Солдатский долг》，对出发时的装备、临时参谋部和通信的战后回忆。人物对话按作者复述。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/250048-boevoe-rasporyazhenie-shtaba-glavnogo-komandovaniya-zapadnogo-napravleniya-ot-28-iyulya-1941-g-komanduyuschemu-gruppoy-voysk-general-mayoru-rokossovskomu-na-unichtozhenie-protivnika-v-rayone-yartsevo-solovievskaya-pereprava">西方向总指挥部参谋部给罗科索夫斯基的作战指示 ↗</a><p>1941年7月28日，见文件题名所列部队集群、亚尔采沃和索洛维约沃渡口。任务与战果分列。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/300299-zapis-peregovorov-stavki-s-komandovaniem-yugo-zapadnogo-fronta-s-kritikoy-predlozheniya-fronta-ob-otvode-voysk-ot-kieva-11-sentyabrya-1941-g">最高统帅部与西南方面军的谈话记录 ↗</a><p>9月11日，最高统帅部对撤出基辅建议的批评。与第五集团军战史及德方推进速度对读。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/vladimirsky/04.html">弗拉基米尔斯基《西南方面军第五集团军在1941年6至9月的作战》第四章 ↗</a><p>9月17日前后集团军分割、突围与通信的次序。出自参战参谋人员事后研究。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-21684">波普德连科日记 ↗</a><p>《乌克兰游击战争》2010年版，本库该件据中文转录。8月23日至9月18日。对失职、告密及处决均按日记者单方陈述。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-21678">科夫帕克日记第一部分 ↗</a><p>同书，俄文。以7月3日开篇的跨月回述，器物数量按自报备办数，不能当成部队实领数。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://encyclopedia.ushmm.org/content/en/article/commissar-order">美国大屠杀纪念馆，政委令 ↗</a><p>德国武装力量最高统帅部6月6日命令及其执行背景，区别军队与警察机关责任。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://encyclopedia.ushmm.org/content/ru/article/the-treatment-of-soviet-pows-starvation-disease-and-shootings-june-1941january-1942">美国大屠杀纪念馆，苏联战俘的饥饿、疾病和遭遇 ↗</a><p>俄文专题。集中关押的供应、露宿和疾病。不把全战死亡数分摊到某次包围。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://encyclopedia.ushmm.org/content/en/article/kiev-and-babi-yar">美国大屠杀纪念馆，基辅与娘子谷 ↗</a><p>9月29至30日的屠杀、执行者、凶手汇报的数字及普罗尼切娃的战后作证。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/sl/slactual.htm">黑格尔《小逻辑》第148节 ↗</a><p>《哲学全书》第一部，现实性一节。条件、事情与活动的关系供事后解释，非当事人自述。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://history.kby.kiev.ua/publication/doc_37.html">普罗尼切娃在基辅审判中的证言，1946年1月12日 ↗</a><p>基辅电子文献集《娘子谷，人、权力与历史》第37件，俄文节录。本文只据已见节录写家庭、集合、证件和问路，未据此复原全部脱险经过。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://istmat.org/node/21685">波普德连科日记，1941年俄文分卷 ↗</a><p>与注27中文本对照。9月7、11、13日记有老人、三名村民各自被指控的事项和修桥。日期依日记标注。</p></li></ol></section>
-<section id="series"><small>第四辑　/　1939—1941</small><h2>从边境到莫斯科</h2><a href="16.html"><i>16</i><span>苏德互不侵犯条约与波兰的分割</span></a><a href="17.html"><i>17</i><span>列宁格勒的安全与芬兰的独立</span></a><a href="18.html"><i>18</i><span>苏联的战前动员与边境戒备</span></a><a href="19.html" aria-current="page"><i>19</i><span>巴巴罗萨行动与西方面军的崩溃</span></a><a href="20.html"><i>20</i><span>莫斯科保卫战中的军队与市民</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="18.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="20.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第四辑　/　1939—1941</small><h2>从边境到莫斯科</h2><a href="16.html"><i>16</i><span>苏德互不侵犯条约与波兰的分割</span></a><a href="17.html"><i>17</i><span>列宁格勒的安全与芬兰的独立</span></a><a href="18.html"><i>18</i><span>苏联的战前动员与边境戒备</span></a><a href="19.html" aria-current="page"><i>19</i><span>巴巴罗萨行动与西方面军的崩溃</span></a><a href="20.html"><i>20</i><span>莫斯科保卫战中的军队与市民</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="18.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="20.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-4.html#chapter/29">回到第29章</a><a href="index.html#issue4">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -356,46 +357,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -410,18 +371,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -433,7 +385,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -504,14 +456,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

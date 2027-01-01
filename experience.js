@@ -307,6 +307,15 @@ function setType(){
  document.documentElement.classList.toggle('bookReader',!s.plain&&!!document.querySelector('main>.reading'))
  document.documentElement.classList.toggle('sansReader',s.sans)
 }
+function syncBookType(){
+ let other
+ try{other=JSON.parse(localStorage.getItem('history-typesetting'))}catch{return}
+ if(!other||!Object.keys(uiPreferences).some(k=>k in other&&uiPreferences[k]!==other[k]))return
+ Object.assign(uiPreferences,other)
+ window.readerLayout.keepPlace(setType)
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)syncBookType()})
+window.addEventListener('storage',e=>{if(e.key==='history-typesetting')syncBookType()})
 function typePanel(){
  const s={...uiPreferences,paper:paperTone()}
  const switches=[['sans','字体','宋体','黑体'],['space','行距','标准','宽松'],['paper','底色','夜读','暖纸']]

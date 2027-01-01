@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>巴格拉季昂行动，红军怎样越过白俄罗斯 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,14 +204,25 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}</style></head><body id="top" data-story="29">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/36">主线 · 第36章</a>
+}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="36" data-story="29">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/36">主线 · 第36章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue6">档案长篇 · 第六辑 ↖</a>　/　从库尔斯克到明斯克</small><h1><span class="line">巴格拉季昂行动<span>，</span></span>红军怎样越过白俄罗斯</h1><p><strong>第 29 篇</strong><span>1944.06—08</span><span>17,969 字</span><span>约 60 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/turn/t29a.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/turn/t29a.webp" alt="白俄罗斯第一方面军的指挥员"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Подготовка_Белорусской_наступательной_операции.jpg">白俄罗斯第一方面军的指挥员　<span class="plateDate">1944 ↗</span></a><p>按图录自左至右为瓦连尼科夫、朱可夫、卡扎科夫与罗科索夫斯基，不能据图断定正在讨论哪一项部署。摄影者未详 / Mil.ru / CC BY 4.0</p></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue6">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>德鲁季河的报务员</a><a href="#s2"><i>02</i>十一次攻势以后，电台和炮弹究竟在哪里</a><a href="#s3"><i>03</i>普里皮亚季沼泽两边的德军司令</a><a href="#s4"><i>04</i>一个方面军为什么有两处主攻</a><a href="#s5"><i>05</i>在第六十五集团军试造一条路</a><a href="#s6"><i>06</i>六月二十三日，维捷布斯克两侧的预备队</a><a href="#s7"><i>07</i>师长的副官和不肯前进的自行火炮</a><a href="#s8"><i>08</i>坦克集团军没有赶上步兵的下午</a><a href="#s9"><i>09</i>博布鲁伊斯克城外的两座桥</a><a href="#s10"><i>10</i>德军第四集团军司令部走完三十英里用了九个钟头</a><a href="#s11"><i>11</i>游击队知道的路和德军不敢走的路</a><a href="#s12"><i>12</i>明斯克在作战日历上迟到的一天</a><a href="#s13"><i>13</i>七月三日以后，明斯克还有谁</a><a href="#s14"><i>14</i>维尔纽斯的两种作战目的</a><a href="#s15"><i>15</i>从布列斯特到华沙，进攻在哪里停了下来</a><a href="#s16"><i>16</i>七月二十七日的边界协定和两天后的岗哨名单</a><a href="#s17"><i>17</i>战役的终点和一个人的下落</a><a href="#bibliography">资料与注释　40</a><a href="#series">本辑五篇</a><a href="archive.html#voices6">官兵、居民与归乡者的证言</a><a href="archive.html#set6">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="28.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="30.html">下一篇 →</a></nav><div class="lead"><p>亚历山大·叶菲莫维奇·卡什普尔掉进泥里时，同他一起跑的另一个报务员还在往前赶。卡班佐夫带着一支卡宾枪，背上又背着卡什普尔的步枪。他替同伴多带一支枪，是因为同伴得背一部二十三公斤重的电台。刚刚涉过德鲁季河，水在脚下时，卡什普尔还能够把电台高举过头。过了河，跟着步兵越过几道壕沟，两个人从一个草墩跳到另一个草墩上去，偏在看得见草的地方，脚底下忽然踩不到东西了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Я не должен уронить в воду рацию! Там аккумуляторы. Я всех подведу!</blockquote>决不能让电台掉进水里！里头有蓄电池。那就把大家都坑了！<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details></div><section id="s1"><small>01　/　17　　 约 3 分钟</small><h2>德鲁季河的报务员</h2><p>照他老年的讲法，最费力的一下，是把电台推上旁边的干地。这时他已经看见卡班佐夫的背影在远去。他想着同伴发现少了个人，会转回来找到电台。等这件事有了着落，才想到自己还在往下沉。跑过去的本营一个战士听见喊声，伸来一支卡宾枪。他死死攥住，两人合力才爬了出来。倒掉靴筒里的泥水，重新在草墩上往前跳。他给这段经历的结局只留了几个字，赶上自己人，把通信接通了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<article id="start"><nav class="turn"><a href="28.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="30.html">下一篇 →</a></nav><div class="lead"><p>亚历山大·叶菲莫维奇·卡什普尔掉进泥里时，同他一起跑的另一个报务员还在往前赶。卡班佐夫带着一支卡宾枪，背上又背着卡什普尔的步枪。他替同伴多带一支枪，是因为同伴得背一部二十三公斤重的电台。刚刚涉过德鲁季河，水在脚下时，卡什普尔还能够把电台高举过头。过了河，跟着步兵越过几道壕沟，两个人从一个草墩跳到另一个草墩上去，偏在看得见草的地方，脚底下忽然踩不到东西了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Я не должен уронить в воду рацию! Там аккумуляторы. Я всех подведу!</blockquote>决不能让电台掉进水里！里头有蓄电池。那就把大家都坑了！<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details></div><section id="s1"><small>01　/　17　　 约 3 分钟</small><h2>德鲁季河的报务员</h2><p>照他老年的讲法，最费力的一下，是把电台推上旁边的干地。这时他已经看见卡班佐夫的背影在远去。他想着同伴发现少了个人，会转回来找到电台。等这件事有了着落，才想到自己还在往下沉。跑过去的本营一个战士听见喊声，伸来一支卡宾枪。他死死攥住，两人合力才爬了出来。倒掉靴筒里的泥水，重新在草墩上往前跳。他给这段经历的结局只留了几个字，赶上自己人，把通信接通了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>在快到博布鲁伊斯克的时候，卡什普尔跟着营长，每隔半小时同团部通一次话。他要报告坐标，领下一步任务，听左右邻居走到了哪里。如今读一张标有某日傍晚各部所达位置的图，画线的那个人所享有的便利，其中一份就靠他从泥里救出来的机器。半小时里若有一营消失在团部的视野之外，另一营继续推进，应当把侧面交给谁？前面的路已经能走，却要因为后面几公里外出了什么事而停步，或者恰好相反，旁边有人出乎意料地打穿了防线，整个团得改道往那边去。能不能在对面重排阵地以前作出决定，关系到后面数万人这一天能走多远。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>他记得那天是六月二十三日，早晨五点开炮，打足两个钟头，记忆里每公里竟有上千门炮。访谈的整理者在他说到上级来察看渡河地点的地方，补注了罗曼年科指挥第四十八集团军、罗科索夫斯基指挥白俄罗斯第一方面军的关系。两位将领的职务可以核定，炮数和日期却不能照抄进态势图。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>一九四四年六月二十四日八时，红军总参谋部编成第一七六号作战综报。白俄罗斯第一方面军在二十三日继续加固阵地，同敌人交火，实施战斗侦察。在毗邻的第六十五集团军地段，三个加强营已经出击，一支侦察分队还夺下一处居民点。往北，波罗的海沿岸第一方面军、白俄罗斯第三和第二方面军的主力进攻都已开始。由北到南，上百万人的会战并没有一个共同的起跑时刻。转录本把卷首一行年份排成了一九四三年，紧随其后的报头、番号和战况却都指向一九四四年。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
@@ -341,12 +342,12 @@ aside a[aria-current=location] i{color:inherit}
 <figure class="chart" data-wide><h3>白俄罗斯战略进攻战役的苏军损失</h3><small>1944 年 6 月 23 日至 8 月 29 日 · 人</small><div class="bar"><span>不可恢复损失</span><span class="scale"><i style="width:30.39410326438598%"></i></span><b>178,507</b><small>包括失踪等项</small></div><div class="bar"><span>卫生减员</span><span class="scale"><i style="width:100%"></i></span><b>587,308</b><small>伤病者中有人随后归队</small></div><figcaption>两项合计 765,815 人。合计数不能当作阵亡人数。<sup><a href="#n36" data-note="36" aria-label="注 36">36</a></sup></figcaption></figure></section>
 <a class="next" href="30.html"><small>下一篇　/　1943—1944 →</small><b>解放以后，谁能回家</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set6">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://iremember.ru/memoirs/svyazisti/kashpur-aleksandr-efimovich/">亚历山大·叶菲莫维奇·卡什普尔，通信兵访谈 ↗</a><p>俄语口述史网站《我记得》。德鲁季河、卡班佐夫、向团部定时联络、别列津纳河。讲述时间和编者补注均与当日文书分读。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://pawet.net/library/history/bel_history/_rwar/0084/5/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B%2C_%D1%87%D0%B0%D1%81%D1%82%D1%8C_1.html">《巴格拉季昂行动，白俄罗斯的解放》，文献第一部第1件 ↗</a><p>莫斯科，2004年，Pawet 转录。总参谋部第176（1214）号作战通报，六月二十四日八时，回报二十三日情况。网页题头年份与正文日付相抵，依内文及文集次序。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://military.wikireading.ru/6612">阿列克谢·伊萨耶夫《巴格拉季昂行动》罗加乔夫方向 ↗</a><p>第四十八集团军的进攻、渡河条件、实际进展，与报务员口述对时。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://battlefield.ru/ru/documents/87-orders-and-reports/302-report-to-stalin-11-04-1944.html">国防委员会调查组给斯大林的报告，1944年4月11日 ↗</a><p>西方面军战果及损失、炮兵、军情上报和下级无线电通信等节。属着眼于追究责任的调查结论。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/USA/USA-EF-Defeat/USA-EF-Defeat-15.html">厄尔·齐姆克《从斯大林格勒到柏林》第十五章 ↗</a><p>美国陆军战史，中央集团军群的崩溃。德军兵力转用、各级战时日志及命令据作者英译和研究转述。华沙以东的战斗见印本第340—341页附近。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/sovtankv/10.html">《苏联坦克兵1941—1945》第十章 ↗</a><p>苏联军事史合著，白俄罗斯作战中各方面军的坦克部队、战役展开和使用方法。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/rokossovsky/18.html">罗科索夫斯基《军人的天职》白俄罗斯战役准备 ↗</a><p>两路主攻、统帅部讨论和作战设想的战后自述，与正式指令区分。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://kartaslov.ru/%D0%BA%D0%BD%D0%B8%D0%B3%D0%B8/%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%A1%D0%B8%D0%BD%D0%B8%D1%86%D1%8B%D0%BD_%D0%9E%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F_%D0%91%D0%B0%D0%B3%D1%80%D0%B0%D1%82%D0%B8%D0%BE%D0%BD_%D0%9E%D0%B1%D0%B0_%D1%83%D0%B4%D0%B0%D1%80%D0%B0_%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B5_%D0%9A_75-%D0%BB%D0%B5%D1%82%D0%B8%D1%8E_%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8/3">米哈伊尔·西尼岑《两路突击都是主攻》博布鲁伊斯克行动的计划 ↗</a><p>2019年。五月四日报告、方面军内部拟案及朱可夫对回忆录的异议，均据作者所引。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/%D0%94%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D0%B0_%D0%A1%D1%82%D0%B0%D0%B2%D0%BA%D0%B8_%D0%92%D0%93%D0%9A_%D0%BE%D1%82_31.05.1944_%E2%84%96_220113">最高统帅部第220113号指令，1944年5月31日 ↗</a><p>俄文转录。第一、二款规定突击方向和发展战果的手段，另见准备、发起日期的决定权限。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/217650-direktiva-stavki-verhovnogo-glavnokomandovaniya-locale-nil-220113-komanduyuschemu-voyskami-1-go-belorusskogo-fronta-na-razgrom-bobruyskoy-gruppirovki-protivnika-31-maya-1944-g">俄国历史文献电子图书馆，第220113号指令档目 ↗</a><p>俄国防部中央档案馆，全宗148а，目录3763，卷139，叶212—213。与前条同一文件，供定位。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/batov/08.html">帕维尔·巴托夫《在历次战役中》巴格拉季昂行动 ↗</a><p>第六十五集团军司令写沼泽、训练、工程准备和进攻中的调整。参看原书第396—407页。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://military.wikireading.ru/6613">伊萨耶夫《巴格拉季昂行动》帕里奇方向 ↗</a><p>六月二十三至二十七日，第六十五集团军、近卫第一坦克军及近卫第十六坦克旅。区分集结、投入与抵达。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://pawet.net/library/history/bel_history/_rwar/0084/5/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B%2C_%D1%87%D0%B0%D1%81%D1%82%D1%8C_1.html">德军第三装甲集团军作战日志节录，1944年6月 ↗</a><p>同第2注文集第一部，查俄译本第三装甲集团军六月二十三至二十五日及二十八日各条。敌我称谓按德方视角。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://iremember.ru/memoirs/pekhotintsi/kuzmenko-petr-nikitovich/">彼得·尼基托维奇·库兹缅科，步兵访谈 ↗</a><p>《我记得》。师长副官回忆自行火炮军官的拒绝，军中谈话据其追述。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/dorogami_pobed/09.html">《胜利之路》第九章，在白俄罗斯和立陶宛 ↗</a><p>近卫第五坦克集团军战史，第219—246页。预定方向、道路拥挤、鲍里索夫、渡口施工、进出明斯克的时间。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/chuykov/05.html">崔可夫《从斯大林格勒到柏林》斯大林格勒段 ↗</a><p>克雷洛夫任第六十二集团军参谋长时的处置，接读第二十四篇。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/rokossovsky/19.html">罗科索夫斯基《军人的天职》击溃敌军 ↗</a><p>博布鲁伊斯克、明斯克及后续任务，从白俄罗斯第一方面军司令的视角写会师。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://iremember.ru/memoirs/tankisti/nechaev-yurii-mikhailovich/">尤里·米哈伊洛维奇·涅恰耶夫，坦克兵访谈 ↗</a><p>《我记得》。轻型坦克的行动条件和乘员的体感。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://pobeda.elar.ru/issues/operatsiya-bagration-chast-ii-osvobozhdenie-minska/minskaya-operatsiya/">《胜利日历》明斯克战役 ↗</a><p>鲍里索夫解放和各路部队协同的战役概要，配合集团军战史。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://belisrael.info/?p=23879">伊戈尔·卡诺尼克《父亲眼中的明斯克隔离区》第三部分 ↗</a><p>英文刊本。苏哈亚街的藏身处、戈贝尔曼家、作者在部队听到的故事及父亲的补充，留意转述层次。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://blogs.7iskusstv.com/?p=28918">亚历山大·比尔格尔《明斯克隔离区史片段》 ↗</a><p>俄文，2013年10月20日。出地窖日期与家属所记的遇见士兵日期并列。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://trostenez.org/ru/ausstellung/">特罗斯捷涅茨历史展，马雷特罗斯捷涅茨 ↗</a><p>俄文线上展览，1944年7月14日勘察记录及照片。区分棚屋、布拉戈夫希纳与沙什科夫卡。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://eng.ipn.gov.pl/en/news/11322%2CThe-80th-Anniversary-of-Operation-Gate-of-Dawn-Vilnius-Lithuania-6-7-July-2024.html">波兰国家记忆研究院，黎明门行动八十周年 ↗</a><p>行动意图、七月七日及十七日、国家军指挥员的遭遇。纪念文的政治判断另论。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://nsarchive.gwu.edu/sites/default/files/documents/r16iwd-msuel/1944.07.14%20Polish%20Emigre%20Gov%27t.pdf#page=1">苏军最高统帅部第220145号指示，7月14日22时 ↗</a><p>美国国家安全档案馆所收俄文影印，第1页。地域范围、禁止接洽、解除武装、遇抵抗的处置和呈报。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://grachev62.narod.ru/stalin/orders/chapt136.htm">苏军最高统帅第136号命令，1944年7月13日 ↗</a><p>维尔纽斯战果公告和受到表扬的参战部队，苏方对城市地位的表述。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/328668">马利宁关于解除波兰武装的指令，7月16日 ↗</a><p>白俄罗斯第一方面军参谋长，据俄国历史文献电子图书馆目录核发文者、日期和主题。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/477307">贝利亚关于维尔纽斯一带波兰地下力量的报告，7月16日 ↗</a><p>俄联邦国家档案馆，全宗Р-9401，目录2，卷65，叶378—382。按题录核对收件人，不据此复原会面过程。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/rokossovsky/20.html">罗科索夫斯基《军人的天职》进入波兰 ↗</a><p>开篇关于卢布林以北联络、起义时部队位置，随后关于普拉加作战及空投的追记。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://military.wikireading.ru/221">米哈伊尔·梅利秋霍夫《1944年8月》华沙战事 ↗</a><p>俄文军事史论文，特别是作者转引的七月底苏军通报和米科瓦伊奇克访苏谈话。作者对停止进攻的总判断需另作检验。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://history.state.gov/historicaldocuments/frus1944v03/d1260">哈里曼自莫斯科致美国总统及代理国务卿，1944年8月15日20时 ↗</a><p>《美国对外关系文件》1944年第三卷，第1260件，第3000号电。转述维辛斯基来函和当天交涉。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://encyclopedia.ushmm.org/content/en/article/the-warsaw-polish-uprising">美国大屠杀纪念馆《华沙起义》 ↗</a><p>起义者控制的地区、沃拉屠杀、十月二日战事结束。与1943年犹太隔离区起义相区别。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://eng.ipn.gov.pl/download/2/24527/Firsttofightenglish.pdf#page=84">波兰国家记忆研究院《率先战斗》华沙起义日程 ↗</a><p>特别参看九月十三至二十三日条目。波兰第一集团军渡河同城内国家军的行动须分辨。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://go2warsaw.pl/en/warsaw-uprising/?trk=public_post_comment-text">华沙市历史导览，1944年起义日期表 ↗</a><p>九月十八日美军空投和起义者收取的困难。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-66047">贝利亚报斯大林，恢复国境警卫，1944年7月29日 ↗</a><p>文献库俄文全文，网页转录第819/6号。已执勤地段、白俄罗斯区拟派总队、预计密度。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-66050">苏联国防委员会关于保障现役红军后方和交通线的决议 ↗</a><p>文献库俄文全文，1944年12月18日。内务与国防两个人民委员部的分工，两个编成期限。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://ru.djvu.online/file/DLa0uWyeVhlMC">克里沃舍耶夫主编《二十世纪战争中的俄国和苏联》 ↗</a><p>2001年版，白俄罗斯战略进攻战役各方面军损失表，查合计栏2331700、178507、587308、765815。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/sl/slactual.htm">黑格尔《小逻辑》现实性，第155—158节 ↗</a><p>相互作用、斯巴达政制与风俗、必然性向自由的过渡。借此理解战役中的不同自由，属本文解释。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://encyclopedia.ushmm.org/content/en/article/vilna">美国大屠杀纪念馆《维尔纳》 ↗</a><p>两战之间至1940年城市的归属变动和不同地名。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://history.state.gov/historicaldocuments/frus1944v03/d1204">哈里曼自莫斯科发出第2923号电，1944年8月10日 ↗</a><p>《美国对外关系文件》1944年第三卷，第1204件。总理离开日期及苏方允诺空投。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/270306">苏联政府与波兰民族解放委员会关于苏波边界的协定 ↗</a><p>俄国历史文献电子图书馆，1944年7月27日，莫斯科。题录核日期、签署双方与主题。</p></li></ol></section>
-<section id="series"><small>第六辑　/　1943—1944</small><h2>从库尔斯克到明斯克</h2><a href="26.html"><i>26</i><span>库尔斯克，红军如何选择战场</span></a><a href="27.html"><i>27</i><span>从第聂伯河两岸到基辅</span></a><a href="28.html"><i>28</i><span>从突破封锁到列宁格勒解围</span></a><a href="29.html" aria-current="page"><i>29</i><span>巴格拉季昂行动，红军怎样越过白俄罗斯</span></a><a href="30.html"><i>30</i><span>解放以后，谁能回家</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="28.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="30.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第六辑　/　1943—1944</small><h2>从库尔斯克到明斯克</h2><a href="26.html"><i>26</i><span>库尔斯克，红军如何选择战场</span></a><a href="27.html"><i>27</i><span>从第聂伯河两岸到基辅</span></a><a href="28.html"><i>28</i><span>从突破封锁到列宁格勒解围</span></a><a href="29.html" aria-current="page"><i>29</i><span>巴格拉季昂行动，红军怎样越过白俄罗斯</span></a><a href="30.html"><i>30</i><span>解放以后，谁能回家</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="28.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="30.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-4.html#chapter/36">回到第36章</a><a href="index.html#issue6">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -361,46 +362,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -415,18 +376,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -438,7 +390,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -509,14 +461,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

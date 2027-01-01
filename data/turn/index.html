@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>档案长篇 · 1927—1991 · 布尔什维克</title><meta name="description" content="从一封申诉信到一张选票，沿着工人、军人和家属的经历，读苏联的六十四年。">
 <link rel="icon" href="../../assets/star.svg"><link rel="preload" href="../../assets/fonts/folio.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"History Folio";src:url(../../assets/fonts/folio.woff2) format("woff2");font-weight:900;font-display:swap}
 *{box-sizing:border-box}
@@ -213,9 +213,21 @@ dialog::backdrop{background:#16120ede}
  .blurb{transition:transform .24s}
  summary:hover .blurb{transform:translateX(5px)}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head>
-<body id="top">
-<header><div class="wrap"><a class="brand" href="../../index.html"><b>★</b>布尔什维克</a><div class="divider"></div><span class="kind">档案卷</span>
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head>
+<body id="top" data-library="shelf" data-book-root="../../">
+<header id="header"><div class="wrap"><a class="brand" href="../../index.html"><b>★</b>布尔什维克</a><div class="divider"></div><span class="kind">档案卷</span>
 <nav aria-label="卷外与检索"><a href="../../index.html">八卷主线</a><a href="archive.html">史料索引</a><button id="find" aria-label="搜索全卷" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><span>搜索</span></button></nav></div></header>
 <main><div class="cover"><div class="wrap spread">
 <div class="intro"><div class="kicker">苏联史　 /　 独立卷</div>
@@ -451,13 +463,5 @@ dialog::backdrop{background:#16120ede}
   if(!$('#marks').hidden)renderMarks()
  })
  navigate()
- if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete&&i.naturalWidth).map(i=>i.currentSrc||i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  })
- }
 })()</script>
 </body></html>

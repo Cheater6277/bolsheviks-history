@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>保密工厂和鸭绿江上空 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,17 +204,28 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
+}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
 .pathway summary{padding:14px 0;color:var(--red);font-weight:600}
 .pathway a{display:block;padding:11px 0;border-top:1px solid var(--rule)}
-@media print{.pathway{display:none}}</style></head><body id="top" data-story="902">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-5.html#chapter/40">主线 · 第40章</a>
+@media print{.pathway{display:none}}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="40" data-story="902">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-5.html#chapter/40">主线 · 第40章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue9">档案长篇 · 第九辑 ↖</a>　/　斯大林的最后几年</small><h1>保密工厂和鸭绿江上空</h1><p><strong>第 42 篇</strong><span>1949—1953</span><span>18,602 字</span><span>约 63 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="guide9.html">导读与选篇 ↗</a></div><figure class="hero"><a href="../../assets/turn9/t902a.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/turn9/t902a.webp" alt="美军照相枪拍到的米格－15，朝鲜上空"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:MiG-15_Over_Korea.jpg">美军照相枪拍到的米格－15，朝鲜上空　<span class="plateDate">1953.04 ↗</span></a><p>连续画面留下了机身和曳烟。仅凭机型认不出驾驶员是哪一国派来的。美国陆军遗产与教育中心藏，维基共享资源标为美国公有领域。</p></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue9">档案卷 · 全卷目录 ↗</a><a href="guide9.html">第九辑导读 ↗</a><a href="#s1"><i>01</i>第一总局来订货</a><a href="#s2"><i>02</i>尼娜的劳动手册</a><a href="#s3"><i>03</i>女化学家和她的邻居</a><a href="#s4"><i>04</i>换一口井要用多少年</a><a href="#s5"><i>05</i>两份关于八月二十九日的消息</a><a href="#s6"><i>06</i>预算中的国防费和厂里的九百二十七台机床</a><a href="#s7"><i>07</i>军代表拒收的五架飞机</a><a href="#s8"><i>08</i>平壤交给北京的一句莫斯科的话</a><a href="#s9"><i>09</i>先说需要哪一国出兵</a><a href="#s10"><i>10</i>十月十三日，两个月以后才有的空军</a><a href="#s11"><i>11</i>佩佩利亚耶夫挑出的三十个人</a><a href="#s12"><i>12</i>江桥的哪一头准许轰炸</a><a href="#s13"><i>13</i>谁来填写飞行手册和阵亡通知书</a><a href="#s14"><i>14</i>新义州的一床毯子</a><a href="#s15"><i>15</i>开城桌边没有苏联代表</a><a href="#s16"><i>16</i>送来多少人，教会多少人</a><a href="#s17"><i>17</i>旅顺的撤军期限</a><a href="#s18"><i>18</i>金日成说，若把轰炸撇开</a><a href="#s19"><i>19</i>三月十九日，莫斯科另拟一封信</a><a href="#s20"><i>20</i>让危险过去的人</a><a href="#bibliography">资料与注释　51</a><a href="#series">五篇长文与通读篇</a><a href="archive.html#voices9">农户、医生、囚犯与工人的证言</a><a href="archive.html#set9">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="901.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="903.html">下一篇 →</a></nav><div class="lead"><p>柳德米拉·季霍米罗娃在白大褂的右胸袋里别着一件东西。那是她们实验室人人都得戴的剂量计。厂里送来的样品装在试管里，每人一天受多少照射，有专门的规矩。偏有一回，来的是一整瓶不合格的料，二十升装的大瓶子。生产上等着返工。讲起那一天，她把平日说得很严格的一条规矩撇开了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Дело было срочное, рентгены не считали.</blockquote>事情紧急，顾不上算多少伦琴了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>她没有责备谁。紧接着说到的，是大家都懂得这件工作有多要紧，觉得自己对它有责任。七十多年以后，一位九十五岁的女化学家仍肯把那个紧急时刻认作自己一生的骄傲。可是厂外河边一个村庄里，也有人说起过当年家里人怎样接触到来自同一座厂的放射性物质。他想知道，叫他们走的时候，为什么连多年积攒的家什也不许带。</p><p>厂里和河边离得不算远。在国家受到威胁的时候，有人能为一桩要紧的事业决定自己愿意冒怎样的险，有人直到日常生活全给打乱，还不知道国家在什么地方用上了自己。到一九五〇年秋天，在离南乌拉尔很远的鸭绿江上空，苏联又要一些人去冒险，保卫一座桥、一座电站，保卫一个同刚刚打完的卫国战争很不相同的边界。这一回，谁又能断定，到了什么地步事情便不再紧急？</p></div><section id="s1"><small>01　/　20　　 约 3 分钟</small><h2>第一总局来订货</h2><p>一九四五年八月二十日，德国投降已过三个多月，日本天皇宣布接受波茨坦公告刚过五天，战时统辖经济和军事大事的苏联国防委员会签发第九八八七号绝密文件。以贝利亚为主席另立特别委员会，管起从地质勘探到制造原子弹的一应事务。文件特意提到保加利亚和捷克斯洛伐克的矿藏。红军沿途经过的国家，还在议论本国将来土地怎样分配、谁来组阁的时候，其中有些地方的地下资源，已经列入莫斯科下一场国防建设的打算里。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<article id="start"><nav class="turn"><a href="901.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="903.html">下一篇 →</a></nav><div class="lead"><p>柳德米拉·季霍米罗娃在白大褂的右胸袋里别着一件东西。那是她们实验室人人都得戴的剂量计。厂里送来的样品装在试管里，每人一天受多少照射，有专门的规矩。偏有一回，来的是一整瓶不合格的料，二十升装的大瓶子。生产上等着返工。讲起那一天，她把平日说得很严格的一条规矩撇开了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Дело было срочное, рентгены не считали.</blockquote>事情紧急，顾不上算多少伦琴了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>她没有责备谁。紧接着说到的，是大家都懂得这件工作有多要紧，觉得自己对它有责任。七十多年以后，一位九十五岁的女化学家仍肯把那个紧急时刻认作自己一生的骄傲。可是厂外河边一个村庄里，也有人说起过当年家里人怎样接触到来自同一座厂的放射性物质。他想知道，叫他们走的时候，为什么连多年积攒的家什也不许带。</p><p>厂里和河边离得不算远。在国家受到威胁的时候，有人能为一桩要紧的事业决定自己愿意冒怎样的险，有人直到日常生活全给打乱，还不知道国家在什么地方用上了自己。到一九五〇年秋天，在离南乌拉尔很远的鸭绿江上空，苏联又要一些人去冒险，保卫一座桥、一座电站，保卫一个同刚刚打完的卫国战争很不相同的边界。这一回，谁又能断定，到了什么地步事情便不再紧急？</p></div><section id="s1"><small>01　/　20　　 约 3 分钟</small><h2>第一总局来订货</h2><p>一九四五年八月二十日，德国投降已过三个多月，日本天皇宣布接受波茨坦公告刚过五天，战时统辖经济和军事大事的苏联国防委员会签发第九八八七号绝密文件。以贝利亚为主席另立特别委员会，管起从地质勘探到制造原子弹的一应事务。文件特意提到保加利亚和捷克斯洛伐克的矿藏。红军沿途经过的国家，还在议论本国将来土地怎样分配、谁来组阁的时候，其中有些地方的地下资源，已经列入莫斯科下一场国防建设的打算里。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>贝利亚以掌握内务机关闻名。只说斯大林让一个警察头子来管科学家，还很难懂这件事怎样办成。特别委员会旁边有一个技术委员会，研究所的计划、报告，建厂的设计，都要有人先看出其中的毛病。政府下面又设第一总局，主持日常工作。掌管这个新机关的鲍里斯·万尼科夫，刚刚管过一场大战中红军所用的弹药。一个工厂答应接一件新产品，厂房从哪里来，谁给它添人，哪家厂包下设备，又该从别的用户订货里扣去多少，这些问题他并不生疏。</p>
 <p>文件第七条有个很小的会计名称。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Специальные расходы ГКО</blockquote>国防委员会特别开支。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></details><p>用这个名目记进国家计划委员会分配平衡表的，除了钱，还有劳动力和物资。数量由特别委员会给第一总局核定。国家计委要另外组织一个局来保证它的任务。到了第十一条，连同外单位承做的订货在内，检查的权力也交给特别委员会。没有专门许可，旁的机关不得干预，还不得索取有关工作的情况。</p>
@@ -359,12 +360,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="903.html"><small>下一篇　/　1948—1953 →</small><b>收据上的活人</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set9">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://strana-rosatom.ru/2020/07/01/plutonij-dlya-berii-vospominaniya-odno/">菲利波娃采访柳德米拉·季霍米罗娃 ↗</a><p>《俄原子能之国》，2020年7月1日。采访附个人照片。开篇所述急件未载日期，不能据一句回忆推定剂量或一贯做法。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://rvsn.info/library/docs/doc_1_0004.html">国防委员会关于特别委员会的第9887сс/оп号决定 ↗</a><p>1945年8月20日，俄文转录，核第1—5、7—11项。文书题录另见俄罗斯历史文献电子图书馆第327997号。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://sarpust.ru/2018/09/trudovaya-knizhka-odnogo-iz-pervyh-sotrudnikov-obekta-kb-11/">尼娜·格里戈里耶娃的劳动手册 ↗</a><p>《萨罗夫地方史家》，附手册照片。参看图3、5、6和作者依据生平所作的说明。人数为其叙述的约数。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://history.wikireading.ru/159138">弗·马秋什金《阿尔扎马斯十六号的日常生活》 ↗</a><p>第二章《保密》。参看1947年通行证制度、1949年更名及私人通信的地址。各保密城市规章不能互相套用。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://kedr.media/research/fonyashhee-nasledie-sssr/">穆斯柳莫沃的拉斐尔·尼加马季扬诺夫等人口述 ↗</a><p>《雪松》调查《苏联留下的辐射》，据本人关于水边生活、巡逻和搬家的一段。没有用受访者判断替代流行病学调查。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://sucmb.ru/page11271120.html">乌拉尔放射医学科学实践中心，沿革 ↗</a><p>关于1949—1956年排放、1951年初查、1955年设防治所与1957年事故的区分。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://e-ecolog.ru/docs/qAbOhhn-cirHF_OR2MHy-">俄罗斯国家卫生防疫委员会，累积剂量重建办法 ↗</a><p>МУ 2.6.1.024-95，1995年3月28日，2003年修订。第2.1表及注、第2.2节、2.3.4款。换算系数并非累积剂量。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://ipae.uran.ru/sites/default/files/publications/ipae/5341_1997_NovoselovTolstikov_0.pdf#page=43">诺沃肖洛夫、托尔斯季科夫，两座村庄的水源 ↗</a><p>1997年研究，见梅特利诺水井、守卫及1953年12月1—20日委员会工作。此处打井的记载属于梅特利诺，勿与注5混同。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/410268">贝利亚与库尔恰托夫致斯大林，试验初报 ↗</a><p>1949年8月30日，俄罗斯历史文献电子图书馆，按题录。试验日期另见注1。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/412029">贝利亚给斯大林的试验总结报告摘录 ↗</a><p>1949年10月28日，同馆题录。两件题录只能确定署期，不能由此认定收件人何时第一次得知消息。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.trumanlibrary.gov/library/public-papers/216/statement-president-announcing-first-atomic-explosion-ussr">杜鲁门声明，宣布苏联发生首次原子爆炸 ↗</a><p>1949年9月23日，杜鲁门总统图书馆，前两段。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://history.milportal.ru/formirovanie-obraza-atomnogo-sssr-na-zapade-v-1945-1950-gg/?print=print">娜·梅利尼科娃论西方报刊中的苏联原子工程 ↗</a><p>《军事历史杂志》文，塔斯社回应据原注19引1949年9月25日《真理报》第1版。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.marxists.org/russkij/stalin/t16/t16_31.htm">斯大林答《真理报》记者 ↗</a><p>1951年10月6日刊，俄文集第16卷第151页前后。对谈判条件的判断属于当事人。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://history.state.gov/milestones/1945-1952/NSC68">美国国务院史学家办公室，第68号文件 ↗</a><p>《美国外交关系史里程碑》专题页，含起草时间、反对意见与1950、1953年两个国内生产总值占比。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://malenkov.sssr.su/19530808.pdf#page=6">马林科夫在最高苏维埃第五次会议上的讲话 ↗</a><p>1953年8月8日，预算国防项和1952年比较。亦见当月9日《劳动报》第187期第1版。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://istmat.org/node/57531">格·伊·哈宁论苏联五十年代经济 ↗</a><p>历史材料网，检索Яременко、прочее конечное потребление，原注16。数字系哈宁对投入产出表的解释，非财政部公开国防项目决算。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://military.wikireading.ru/21430">叶·伊·波德列普内《斯大林的喷气式飞机突破》 ↗</a><p>第二章第二节，第一厂与第二十一厂，尤其原注291—304。两厂成本见该节引航空工业部第736号命令。第一厂和第一五三厂是成本比较，勿把后者误认作高尔基厂。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://www.commonprogram.science/documents/115977.pdf">罗申致斯大林密电，1950年5月13日 ↗</a><p>威尔逊中心文献115977，俄文译英。周恩来转述当晚会面，罗斯钦亦作罗申。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.commonprogram.science/documents/115976.pdf">维辛斯基转斯大林答复，1950年5月14日 ↗</a><p>威尔逊中心文献115976。附带条件见电文中他国意见有分歧时延期再议的说明。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://www.archives.gov/research/foreign-policy/cold-war/conference/stueck.html">威廉·斯图克，朝鲜战争研究的进展 ↗</a><p>美国国家档案馆会议论文。对照半岛内部冲突、南方形势和莫斯科同平壤的关系。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://digitallibrary.un.org/record/280535">联合国安理会第82号决议 ↗</a><p>1950年6月25日。另对照第83号决议。安理会的要求和当事国采取军事行动的次序分开。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://www.trumanlibrary.gov/library/public-papers/173/statement-president-situation-korea">杜鲁门就朝鲜局势发表声明 ↗</a><p>1950年6月27日，美国海空军命令及第七舰队、台湾海峡两岸的要求。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://commonprogram.science/documents/113658.pdf">金日成、朴宪永致斯大林 ↗</a><p>信署1950年9月29日，什特科夫转电另记10月1日。按威尔逊中心公布的英译，系先从朝鲜语译为俄语。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.commonprogram.science/documents/113729.pdf">菲利波夫致北京，1950年10月1日 ↗</a><p>威尔逊中心文献113729，第3页俄文。莫斯科9月16日意见与人民军有无执行均按斯大林自述。引文依转录调整逗号前空格。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://www.commonprogram.science/documents/113743.pdf">罗申关于毛泽东意见的补充急电 ↗</a><p>1950年10月13日，第25629号密电，俄罗斯总统档案馆全宗45、目录1、卷335、页1—2。按英译，非中共中央会议逐字记录。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://dangshi.people.com.cn/n/2015/0324/c85037-26739519-2.html">《击落“头号王牌”》第二页，入朝前后的空中掩护 ↗</a><p>人民网党史频道，2015年3月24日。用10月19日过江和掩护问题的叙述，空战战果不在本篇采用之列。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/20c2/02.html">《二十世纪下半叶诸战争中的俄国与苏联》朝鲜篇 ↗</a><p>第六十四歼击航空军任务地域与变化，见原书第90页前后。作者转述总参谋部对作战的评价，不当作对各个设施完好率的统计。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/pepelyaev_eg/07.html">叶·格·佩佩利亚耶夫《米格对佩刀》第七章 ↗</a><p>《出差》，夜航事故、处分、组团与本人所述动机。未以事后口述替代事故调查结论。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://iremember.ru/memoirs/letchiki-shturmoviki/zaytsev-vladimir-ivanovich/">弗拉基米尔·伊万诺维奇·扎伊采夫口述 ↗</a><p>“我记得”口述史，查КОРЕЙСКАЯ ВОЙНА一节。据其回忆入朝、训练及同伴姓名，航空军成立日期与部队番号另据战史。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://history.state.gov/historicaldocuments/frus1950v07/d758">参谋长联席会议致麦克阿瑟，暂缓轰炸 ↗</a><p>《美国对外关系文件》1950年第七卷第758件。11月6日上午电及编者注所录麦克阿瑟复电。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://history.state.gov/historicaldocuments/frus1950v07/d773">参谋长联席会议致麦克阿瑟，准许有条件轰炸 ↗</a><p>同卷第773件，11月6日晚电。这里只讲这一次授权的边界，不据此推断后来水电设施始终免受攻击。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://www.xinhuanet.com/politics/2020-10/23/c_1126645737.htm">《志愿军雄赳赳跨过鸭绿江上多少桥》 ↗</a><p>新华社2020年10月走访。分别据安东和上河口两段，注意河口断桥、上河口铁路桥与安东两桥位置不同。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/pepelyaev_eg/18.html">佩佩利亚耶夫《米格对佩刀》第十八章 ↗</a><p>原第三二四师第一九六团团长回顾保密、战报、离开安东与发薪。通知书用语据其概括，没有把它当成下文阵亡者家属收到的原件。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/pepelyaev_eg/16.html">佩佩利亚耶夫《米格对佩刀》第十六章 ↗</a><p>布拉戈维申斯基一行与佩列沃兹奇科夫少校的死。作者交代了得知消息的场所，此处系其转述。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://ipus.snu.ac.kr/eng/wp-content/uploads/sites/2/2020/08/07_Taewoo-Kim.pdf#page=4">金泰佑，朝鲜战争中北方居民日常生活时空的颠倒 ↗</a><p>Taewoo Kim，Overturned Time and Space，第244—246页。朝鲜劳动党1950年材料和妇女调查团1951年走访均由作者转引，户主姓名保留英文转写。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://legaciesofthekoreanwar.org/story/reverend-duk-joong-won/">元德仲牧师的口述，离家与重逢 ↗</a><p>Legacies of the Korean War，Reverend Duk Joong Won，中文依读音暂译。按英文访谈文字。返乡年份在口述中前后有出入，未据此定年。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://www.commonprogram.science/documents/110374.pdf">斯大林致毛泽东密电，1951年6月30日 ↗</a><p>威尔逊中心文献110374，关于医院船、开城、署名和由谁主持。拟稿不能径作前线最后发出的电文。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54232">斯大林与毛泽东互致电报，1952年2月 ↗</a><p>苏俄历史原始文献库，见毛泽东致斯大林的贺电俄文刊本。本文所引中方文书的俄文表述来自苏方刊本。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54242">维辛斯基呈斯大林，关于增派来华专家 ↗</a><p>1952年7月21日。俄文正文、附件4的逐部委比较及编者末注。第2项申请涉及东北，三年的例外适用于其中25名设计人员。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54249">周恩来致莫洛托夫，关于技术资料 ↗</a><p>1952年9月6日。信末提出由驻苏商务机构经办。编者脚注另引8月29日报告，未将其附列的专家总数与7月外交部统计合并。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://www.commonprogram.science/documents/railwaytreaty.pdf#page=2">中国长春铁路、旅顺口及大连协定 ↗</a><p>1950年2月14日，参看第二条所定旅顺撤军条件及1952年年底的最后期限。英文刊本。</p></li><li value="42" id="n42"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54251">中苏关于延长共同使用旅顺海军基地期限的换文 ↗</a><p>1952年9月15日，苏俄历史原始文献库。周恩来、维辛斯基照会俄文，区分两国各自同日本缔约的条件与后来实际撤军日期。</p></li><li value="43" id="n43"><a target="_blank" rel="noopener" href="https://www.commonprogram.science/documents/16-09-1952.pdf">周恩来关于访苏交涉的报告 ↗</a><p>1952年9月16日。威尔逊中心文献208218，引《建国以来周恩来文稿》第七册第143—147页，本文据英译转述。所列贷款和贸易为设想数。</p></li><li value="44" id="n44"><a target="_blank" rel="noopener" href="https://commonprogram.science/documents/111244.pdf">斯大林与周恩来谈话记录 ↗</a><p>1952年8月20日，俄罗斯总统档案馆全宗45、目录1、卷329、页54—72。据丹尼·罗萨斯英译，尤其第7—8页。俘虏总数有取整，分项不强求相合。</p></li><li value="45" id="n45"><a target="_blank" rel="noopener" href="https://www.commonprogram.science/documents/04-09-1952.pdf">斯大林与金日成、朴宪永、周恩来及彭德怀的会谈 ↗</a><p>1952年9月4日，俄罗斯总统档案馆全宗45、目录1、卷348、页71—82，据英译。另有9月12日晚餐，不能混作一次会议。</p></li><li value="46" id="n46"><a target="_blank" rel="noopener" href="https://www.commonprogram.science/documents/113649.pdf">苏联部长会议第858-372сс号决定并所附信稿 ↗</a><p>1953年3月19日，俄罗斯总统档案馆全宗3、目录65、卷830、页60—71。按威尔逊中心英译第2—4页，注意信稿、拟复函与实际发表声明的区别。</p></li><li value="47" id="n47"><a target="_blank" rel="noopener" href="https://zhouenlai.people.com.cn/n1/2020/1230/c409117-31983420-2.html">周恩来与尼赫鲁在朝鲜停战问题上的接触 ↗</a><p>人民网周恩来纪念网，核1953年3月30日中国声明及印度的斡旋。</p></li><li value="48" id="n48"><a target="_blank" rel="noopener" href="https://history.state.gov/historicaldocuments/frus1952-54v15p2/d611">美国国务卿约谈韩国总理的记录 ↗</a><p>美国对外关系文件1952—1954年第十五卷下册，第611件，1953年6月18日。由东北亚事务办公室主任杨记录。</p></li><li value="49" id="n49"><a target="_blank" rel="noopener" href="https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state">朝鲜停战协定及签署说明 ↗</a><p>美国国家档案馆英文文本。停火、两侧后撤与遵守责任分别见第一条和第二条，协定有别于和平条约。</p></li><li value="50" id="n50"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔《法哲学原理》第二百三十二至二百三十四节 ↗</a><p>英译，市民社会章，公共管理部分。将私人行为引致的风险问题引向兼为业主的公共机关，是本文的推论。</p></li><li value="51" id="n51"><a target="_blank" rel="noopener" href="https://www.bibliongo.ru/images/%D0%BC%D0%BE%D1%8F-%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0/%D0%B0%D1%82%D0%BE%D0%BC%D0%B3%D1%80%D0%B0%D0%B4%D1%8B-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B8/%D1%82%D0%B5%D1%80%D1%80%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D1%8F-%D1%80%D0%BE%D1%81%D0%B0%D1%82%D0%BE%D0%BC%D0%B0/%D0%B2.%D0%BD.-%D0%BA%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BE%D0%B2---%D0%BB%D0%B5%D1%82%D0%BE%D0%BF%D0%B8%D1%81%D0%B5%D1%86-%D1%8F%D0%B4%D0%B5%D1%80%D0%BD%D0%BE%D0%B3%D0%BE-%D1%83%D1%80%D0%B0%D0%BB%D0%B0/26_%D0%BA%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BE%D0%B2-%D0%B2.%D0%BD.-%D0%B7%D0%B0%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%87%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F-%D0%B1%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C-%D0%B8-%D0%B1%D0%BE%D1%80%D1%8C%D0%B1%D0%B0-%D0%B7%D0%B0-%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C_2025.pdf#page=37">弗·尼·库兹涅佐夫关于秘密疾病与居民生活的研究 ↗</a><p>参1953年12月31日呈文所拟次年首批十六个村庄。人数按作者列数，未作实际迁出人数。</p></li></ol></section>
-<section id="series"><small>第九辑　/　1949—1953</small><h2>斯大林的最后几年</h2><a href="901.html"><i>41</i><span>留在农庄的人，进了城的人</span></a><a href="902.html" aria-current="page"><i>42</i><span>保密工厂和鸭绿江上空</span></a><a href="903.html"><i>43</i><span>收据上的活人</span></a><a href="904.html"><i>44</i><span>大赦之后，北极圈内的罢工</span></a><a href="905.html"><i>45</i><span>斯大林死后的六个月</span></a><a href="41.html"><i>通读</i><span>给斯大林写信的人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="901.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="903.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第九辑　/　1949—1953</small><h2>斯大林的最后几年</h2><a href="901.html"><i>41</i><span>留在农庄的人，进了城的人</span></a><a href="902.html" aria-current="page"><i>42</i><span>保密工厂和鸭绿江上空</span></a><a href="903.html"><i>43</i><span>收据上的活人</span></a><a href="904.html"><i>44</i><span>大赦之后，北极圈内的罢工</span></a><a href="905.html"><i>45</i><span>斯大林死后的六个月</span></a><a href="41.html"><i>通读</i><span>给斯大林写信的人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="901.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="903.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-5.html#chapter/40">回到第40章</a><a href="index.html#issue9">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -379,46 +380,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -433,18 +394,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -456,7 +408,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -527,14 +479,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>哈萨克草原的饥荒，1928—1933 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,14 +204,25 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}</style></head><body id="top" data-story="7">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-3.html#chapter/20">主线 · 第20章</a>
+}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="20" data-story="7">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-3.html#chapter/20">主线 · 第20章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue2">档案长篇 · 第二辑 ↖</a>　/　集体化、饥荒与新工人阶级</small><h1>哈萨克草原的饥荒，1928—1933</h1><p><strong>第 07 篇</strong><span>1928—1933</span><span>16,712 字</span><span>约 56 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v3/archive/full-steppe.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v3/archive/steppe.webp" alt="第一个五年计划末期的哈萨克自治共和国地图"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Kazassr1932.jpg">第一个五年计划末期的哈萨克自治共和国地图　<span class="plateDate">约 1932 年的地区 · 1937 年版 ↗</span></a></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue2">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>牧场的井归谁使用</a><a href="#s2"><i>02</i>从冬牧地到夏牧场</a><a href="#s3"><i>03</i>卡扎林斯克的牧户为什么要交小麦</a><a href="#s4"><i>04</i>一九三二年五月，三天里的三份电文</a><a href="#s5"><i>05</i>送往工业城市的羊群</a><a href="#s6"><i>06</i>定居点和特别移民村</a><a href="#s7"><i>07</i>通往新疆的山路</a><a href="#s8"><i>08</i>雷斯库洛夫的两笔牲畜账</a><a href="#s9"><i>09</i>奥伦堡，教堂里的一顿饭</a><a href="#s10"><i>10</i>舅舅梅萨加利的车</a><a href="#s11"><i>11</i>五个人给地方党委写信</a><a href="#s12"><i>12</i>一百万普特救济粮</a><a href="#s13"><i>13</i>幸存者的职业和死者的数目</a><a href="#bibliography">资料与注释　32</a><a href="#series">本辑五篇</a><a href="archive.html#voices">家书、申诉与回忆</a><a href="archive.html#set2">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="6.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="8.html">下一篇 →</a></nav><div class="lead"><p>捷列别尔格尼有工作。他是西西伯利亚一家国营牧场的工人，牧场名叫《养羊人》。一九三二年，他途经马里诺夫卡村，《劳动》集体农庄的马夫起了疑心，扣下了他。农庄主席提议把人送到村苏维埃去。一路上，村里的人拿棍子打他，用枪托砸他，又拿绳子套住他的脖子，拖到苏维埃。俄文报告没有交代他骑马还是步行，为什么经过这里。甚至连马夫认为他做了什么坏事，也只字未提。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p></div><section id="s1"><small>01　/　13　　 约 4 分钟</small><h2>牧场的井归谁使用</h2><p>这份八月八日送到上级手里的报告，题目说的是从哈萨克斯坦迁来的人的处境。国家政治保卫总局秘密政治处把捷列别尔格尼记在两类人里面。按职业，他是国营农场的工人。按来历，他是个откочевщик。这个词根同转场游牧有关。用在当时的文件里，它可以指一个赶着牲畜离开原来牧地的人，也可以指一个早已失去牲畜、徒步出来寻找食物的人。在汇报他受伤经过的那一段里，这项身份跟在他身上，一直跟进他已经找到工作的企业。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<article id="start"><nav class="turn"><a href="6.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="8.html">下一篇 →</a></nav><div class="lead"><p>捷列别尔格尼有工作。他是西西伯利亚一家国营牧场的工人，牧场名叫《养羊人》。一九三二年，他途经马里诺夫卡村，《劳动》集体农庄的马夫起了疑心，扣下了他。农庄主席提议把人送到村苏维埃去。一路上，村里的人拿棍子打他，用枪托砸他，又拿绳子套住他的脖子，拖到苏维埃。俄文报告没有交代他骑马还是步行，为什么经过这里。甚至连马夫认为他做了什么坏事，也只字未提。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p></div><section id="s1"><small>01　/　13　　 约 4 分钟</small><h2>牧场的井归谁使用</h2><p>这份八月八日送到上级手里的报告，题目说的是从哈萨克斯坦迁来的人的处境。国家政治保卫总局秘密政治处把捷列别尔格尼记在两类人里面。按职业，他是国营农场的工人。按来历，他是个откочевщик。这个词根同转场游牧有关。用在当时的文件里，它可以指一个赶着牲畜离开原来牧地的人，也可以指一个早已失去牲畜、徒步出来寻找食物的人。在汇报他受伤经过的那一段里，这项身份跟在他身上，一直跟进他已经找到工作的企业。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>捷列别尔格尼挨打的地方是西西伯利亚边疆区的库平斯克区。那里还住着许多跟他来历相似的人。七顶毡房搭在《养羊人》国营场一处牧地上。按保卫机关的记录，该场副经理帕诺夫、七号分场负责人普罗卡耶夫和管后勤的奥利费尔把毡房连同里面的财物烧了。报告随后另列一件事。场里一名叫多尔戈夫的管事下令不许给哈萨克人水喝，发现有人用场里的井，就动手把人打走。材料没有说被烧去毡房的那几家是否也到井边取过水，更无法断定他们同捷列别尔格尼有什么亲属关系。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>企业开设在这里，取得一块地，地上的牧草、饮水设施都得有人照管。在一张说明牧场生产能力的表上，井会被列成家底。临近牧地的几户人家若是丢了牲口，在草场边上支起毡房，只想取水煮点东西，值守的人却能自行判断他们是否占了牧场便宜。国家把放牧组织到了规模更大的企业里。一个懂得在这一带养羊的人，即便取得这里的工作，也未必能使同来的家人有地方歇脚。在同一份报告上，一家国营场既是逃荒者取得工资的地方，也是他们遭到驱逐的地方。</p>
 <p>保卫机关另有不少段落记录这些新来的人对当地生活造成的冲击。扎维亚洛沃一带，六月三日有人进食堂厨房拿走锅中的食物。六月十日，二十人从一家酪蛋白厂的食堂取走了全部凝乳。乡下还报来牲畜丢失、守畜人被杀的消息。到库平斯克区，报告里挨打的人有的当时只是被怀疑偷了牲口。一个叫巴扎尔巴耶夫的人遭村苏维埃干部殴打，又被带到各个农庄作业队，新的打人者不断加入。把几处失窃案同各处的嫌疑人合起来写成一个故事，很容易沿用当时那个马夫判断人的办法。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
@@ -329,12 +330,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="8.html"><small>下一篇　/　1932—1933 →</small><b>乌克兰与北高加索的饥荒，1932—1933</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set2">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-37753">国家政治保卫总局秘密政治处关于西西伯利亚边疆区哈萨克迁徙者处境的特别情况说明，1932年8月8日 ↗</a><p>指定文库俄文正文。《苏联农村的悲剧》第三卷，文件161，第454至455页。受害人姓名按俄文音译。警方报告调查进展，无审判结论。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://blogs.loc.gov/kluge/2016/08/the-kazakh-famine-of-the-1930s/">萨拉·卡梅伦谈二十世纪三十年代的哈萨克饥荒，2016年 ↗</a><p>美国国会图书馆克鲁格中心访谈。草原移民、粮食贸易和死亡估计的研究者概述。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.sciencespo.fr/mass-violence-war-massacre-resistance/en/document/kazakh-famine-beginnings-sedentarization.html">伊莎贝尔·奥阿永《哈萨克饥荒与定居化的开始》 ↗</a><p>巴黎政治学院研究综述，含畜群、人口流动、返乡安置与统计争议。逃亡者人数随时期和登记地变化。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://www.cambridge.org/core/journals/contemporary-european-history/article/ukraine-and-kazakhstan-comparing-the-famines/D1D006A6A53BFD27F68E43CB8D91C6AA">尼科洛·皮安乔拉《乌克兰与哈萨克斯坦的饥荒比较》 ↗</a><p>《欧洲当代史》论文，重点参看第十六次党代会后的肉畜调拨决定、供应方向及作者对政治优先次序的解释。计划额不等于到货量。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-55122">阿尔尚斯基关于哈萨克斯坦征粮与政治状况的第11792号直通电话记录，不早于1930年9月9日 ↗</a><p>指定文库俄文正文。《契卡等机关眼中的苏联农村》第三卷第一册，文件146，第453至455页。内文有截至十日的数据，古谢夫一项所列为全村平均单产。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-31722">哈萨克斯坦全权代表处自阿拉木图发往国家政治保卫总局的第1771号直通电报，1930年9月11日 ↗</a><p>指定文库俄文正文，文件222。卡扎林斯克小麦任务、卡利宁区面积和奇利克试打记录。关于抗议的定性沿用保卫机关口径。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/24908">戈洛晓金致斯大林关于追加征粮的电报，1932年5月27日 ↗</a><p>《苏联饥荒，1929至1934》第一卷。六千吨为包含磨坊实物征收在内的争取数。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/24909">切尔诺夫致斯大林关于答复戈洛晓金的意见，1932年5月28日 ↗</a><p>同上。四千吨后的普特数同上下文不合，保留版本疑问。区分全国征购任务和可供调配的预计收入。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://istmat.org/node/24910">斯大林关于哈萨克斯坦追加征粮致戈洛晓金，1932年5月29日 ↗</a><p>同上。复电保留原任务，特别指明磨坊实物收入的用途。无最终完成数。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.research.unipd.it/handle/11577/3440028">皮安乔拉《草原饥荒，农业集体化与哈萨克牧民，1928至1934》 ↗</a><p>帕多瓦大学研究成果库收录的专业论文。用于考察收购、屠宰与畜群繁殖周期的关系，查阅权限随版本而异。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://e-history.kz/ru/e-resources/show/13080">阿克塔耶娃《哈萨克斯坦中央国家档案馆馆藏中的民族悲剧文献》，2012年 ↗</a><p>国际会议论文，见注5至10所引保卫机关通报、詹多索夫报告。肉联厂告急数字为集结数，运输损耗据报告，未作全区外推。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://azh.kz/ru/news/view/15089">《妹妹还有一口气，弟弟已经死了》 ↗</a><p>地方报纸《Ақ Жайық》“拜谢伊托夫证言”段。参战者日记节选，父亲的经历据家属回忆，未核对判决书。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.degruyterbrill.com/document/doi/10.1515/9781501730443-008/html">卡梅伦《饥饿的草原》第五章《暴力、出走与饥饿》，2018年 ↗</a><p>康奈尔大学出版社，第122至142页。出版社预览第122页记铁克利一行四十户的遭遇，未能逐户确认结局。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://e-history.kz/ru/amp/history-of-kazakhstan/show/9252">《作为集体化与饥荒后果的哈萨克斯坦人口大迁徙》 ↗</a><p>哈萨克斯坦国家历史门户所引1930年初国家政治保卫总局材料。1929年户数分项可加，人口分项、总数及百分比有疑问。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://sg.istmat.org/node/37815">联共中央政治局《关于哈萨克斯坦农业特别是畜牧业》，1932年9月17日 ↗</a><p>俄文决议。将公布的定居户数、播种面积占比与具体扶助措施分读，不能当作竣工和交付证明。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://www.wki.istmat.org/node/38006">雷斯库洛夫致斯大林关于恢复哈萨克斯坦畜牧业的报告，1932年10月6日 ↗</a><p>俄罗斯联邦人民委员会副主席的政策建议。1928年基数两种，现存数参照1932年二月普查。各畜种减幅不能一律当作屠宰比例。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-25733">全俄中央执行委员会儿童委员会工作组关于中伏尔加边疆区哈萨克儿童处境的报告，1932年4月14日 ↗</a><p>指定文库中文译文。区分市、区与跨区会议的统计，安置人数和救济申请并非实际到手人数或款额。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://e-history.kz/ru/amp/news/show/4193">《雷斯库洛夫为哈萨克人请命》 ↗</a><p>哈萨克斯坦国家历史门户人物文章。参看其早期经历、土西铁路工作、1933年三月致斯大林信的内容概述及戈洛晓金讲话。牲畜数以十月六日报告为准。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://blogs.loc.gov/kluge/2025/09/25-25-cameron/">美国国会图书馆克鲁格中心介绍《饥饿的草原》，2025年 ↗</a><p>学术专著介绍。说明卡梅伦寻访口述史的过程及哈萨克人口损失的概数，非新的普查。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://e-history.kz/ru/seo-materials/show/29885">《十九世纪末至二十世纪初哈萨克人的传统经济》 ↗</a><p>哈萨克斯坦国家历史门户。牧区类型、季节放牧与定居农业，地区差异甚大。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://e-history.kz/ru/history-of-kazakhstan/show/9237">《新经济政策时期哈萨克斯坦的阿乌尔与村庄》 ↗</a><p>哈萨克斯坦国家历史门户。1928年没收财产的折算门槛与卡尔卡拉林斯克分配例。七百户为预定范围。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://www.perlego.com/book/1685446/law-and-custom-in-the-steppe-the-kazakhs-of-the-middle-horde-and-russian-colonialism-in-the-nineteenth-century-pdf">弗吉尼亚·马丁《草原上的法律与习惯》 ↗</a><p>中玉兹与十九世纪俄国殖民统治研究，在线试读部分涉及水源、牧权、雪灾与协商。早期习惯到苏联年代已有变化。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://e-history.kz/ru/news/show/5072">《五人信》 ↗</a><p>哈萨克斯坦国家历史门户。见署名者职务、对自愿原则的申辩及1932年七月五日联席会议的反应。网页后半另述其他信件。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-49099">苏联人民委员会关于拨款安置特别移民的第197号绝密决议，1931年9月12日 ↗</a><p>指定文库俄文正文及编者注。消费合作社贷款申请、雅戈达转请和财政部门意见见附注，不等于该项贷款获准。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54868">联共中央特别移民委员会会议记录，1932年3月16日 ↗</a><p>指定文库俄文正文，第四项。三月三十一日经政治局批准，记录北哈萨克畜牧托拉斯欠薪和对负责人的处理决定。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://adebiportal.kz/en/news/view/dedicated-to-the-victims-of-ethnocyd__18954">《献给遇难者》所载涅瓦多夫斯卡娅记录与照片 ↗</a><p>哈萨克斯坦文学门户英译资料，叙述递水、取食及捐赠经过。不同网页记述年龄有出入，不据此判断当日年龄。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://e-history.kz/ru/news/show/4356">《十九世纪末伊犁地区及其居民的命运》 ↗</a><p>哈萨克斯坦国家历史门户。核对伊犁移民及东干人的历史背景，不据以推定1930年同行各户的家史。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/30989">苏联人民委员会第702/134号绝密决议《关于援助迁离牧地的哈萨克人》，1933年4月10日 ↗</a><p>俄文档案刊本，见第1至5项。分别规定立即交付、月内发运、经费、增列儿童和防疫安排。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://archive.president.kz/upload/osobo-tsennye-dokumenty/%D1%84%20141%20%D0%BE%D0%BF%201%20%D0%B7%D0%B0%201933.pdf">哈萨克斯坦总统档案馆第141全宗第1目录，1933年 ↗</a><p>特别珍贵档案目录，查三月二十九日致莫洛托夫函摘要。目录只列要旨，不代替原函全文。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://istmat.org/node/38701">苏联人民委员会《关于援助迁离牧地的哈萨克人》，1933年4月10日，另一刊本 ↗</a><p>参阅署名及儿童委员会沿革注释。与第28号为同一决定，不重复累计拨款。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://vlast.kz/clique/20076-zuldyzbek-abylhozin-istorik-na-pike-stroitelstva-turksiba-zemlanye-raboty-vrucnuu-vypolnali-30-40-tys-celovek.html">《权力》杂志访谈历史学家茹尔德兹别克·阿布勒霍任 ↗</a><p>访谈中节引米尔佐扬关于境内辗转者的报告。约三十万人不含已离境人口。报道以四月为时点，与档案目录所录三月函分列。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://nabrk.kz/FileStore/dataFiles/c0/a7/1063417/content/full.pdf?isPortal=true&amp;key=d277b704142430ca9edce86ee383fb65&amp;time=1749009906332#page=97">斯蒂芬·惠特克罗夫特论哈萨克斯坦1931至1933年的饥荒 ↗</a><p>哈萨克斯坦国家学术图书馆所藏论文集，第97页起。参看死亡登记中断、税务资料和普查年龄结构的局限。</p></li></ol></section>
-<section id="series"><small>第二辑　/　1931—1933</small><h2>集体化、饥荒与新工人阶级</h2><a href="6.html"><i>06</i><span>农户入庄以后，1931—1933</span></a><a href="7.html" aria-current="page"><i>07</i><span>哈萨克草原的饥荒，1928—1933</span></a><a href="8.html"><i>08</i><span>乌克兰与北高加索的饥荒，1932—1933</span></a><a href="9.html"><i>09</i><span>从农家到高炉，谁建造了马格尼托哥尔斯克</span></a><a href="10.html"><i>10</i><span>从纺织厂的罢工到工会改组，谁代表工人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="6.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="8.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第二辑　/　1931—1933</small><h2>集体化、饥荒与新工人阶级</h2><a href="6.html"><i>06</i><span>农户入庄以后，1931—1933</span></a><a href="7.html" aria-current="page"><i>07</i><span>哈萨克草原的饥荒，1928—1933</span></a><a href="8.html"><i>08</i><span>乌克兰与北高加索的饥荒，1932—1933</span></a><a href="9.html"><i>09</i><span>从农家到高炉，谁建造了马格尼托哥尔斯克</span></a><a href="10.html"><i>10</i><span>从纺织厂的罢工到工会改组，谁代表工人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="6.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="8.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-3.html#chapter/20">回到第20章</a><a href="index.html#issue2">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -349,46 +350,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -403,18 +364,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -426,7 +378,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -497,14 +449,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

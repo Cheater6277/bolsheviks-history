@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>从维斯瓦河到奥得河，红军为什么停下 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,17 +204,28 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
+}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
 .pathway summary{padding:14px 0;color:var(--red);font-weight:600}
 .pathway a{display:block;padding:11px 0;border-top:1px solid var(--rule)}
-@media print{.pathway{display:none}}</style></head><body id="top" data-story="32">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/36">主线 · 第36章</a>
+@media print{.pathway{display:none}}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="36" data-story="32">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/36">主线 · 第36章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue7">档案长篇 · 第七辑 ↖</a>　/　红军越过国境</small><h1><span class="line">从维斯瓦河到奥得河<span>，</span></span>红军为什么停下</h1><p><strong>第 32 篇</strong><span>1945.01—02</span><span>25,020 字</span><span>约 84 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="guide7.html">导读与选篇 ↗</a></div><figure class="hero"><a href="../../assets/turn/t32a.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/turn/t32a.webp" alt="华沙火车总站的废墟"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Dworzec_Główny_-_ruiny_w_styczniu_1945.jpg">华沙火车总站的废墟　<span class="plateDate">1945.01.17 ↗</span></a><p>波兰军事摄影社摄，刊于华沙《首都》周刊一九七三年第七期。维基共享资源标注为公有领域。</p></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue7">档案卷 · 全卷目录 ↗</a><a href="guide7.html">第七辑导读 ↗</a><a href="#s1"><i>01</i>波兰街头，坦克上的乘客</a><a href="#s2"><i>02</i>马格努谢夫，崔可夫请准提前渡河</a><a href="#s3"><i>03</i>从两个渡口到三百八十万发炮弹</a><a href="#s4"><i>04</i>希特勒不肯让出的八公里</a><a href="#s5"><i>05</i>丘吉尔的去信与科涅夫的电话</a><a href="#s6"><i>06</i>桑多梅日，德军预备队在集结地迎战</a><a href="#s7"><i>07</i>马格努谢夫，炮兵备了两张时间表</a><a href="#s8"><i>08</i>皮利察河上，两军共用一条退路</a><a href="#s9"><i>09</i>斯凯尔涅维采，接在华沙后面的一行战报</a><a href="#s10"><i>10</i>华沙的一月十九日，阅兵和解散令</a><a href="#s11"><i>11</i>华沙的冰上检查站和临时政府的卡车</a><a href="#s12"><i>12</i>村里的牛丢了，该向谁报案</a><a href="#s13"><i>13</i>一月二十七日，第六十集团军报告的营地</a><a href="#s14"><i>14</i>医生留下来以后，谁给医生帮忙</a><a href="#s15"><i>15</i>上西里西亚，为什么给德军留一条退路</a><a href="#s16"><i>16</i>波兹南，留在进军路线背后的要塞</a><a href="#s17"><i>17</i>铁道兵沿着刚刚修好的铁轨往回走</a><a href="#s18"><i>18</i>库斯特林，第一营想找一本书</a><a href="#s19"><i>19</i>进柏林的炮兵在路上接到北转的命令</a><a href="#s20"><i>20</i>解放者需要怎样为自己的行动负责</a><a href="#bibliography">资料与注释　49</a><a href="#series">本辑五篇</a><a href="archive.html#voices7">解放与占领的亲历者</a><a href="archive.html#set7">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="31.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="33.html">下一篇 →</a></nav><div class="lead"><p>伊奥西夫·舍韦廖夫走过波兰，记得有两座城的人欢喜得几乎要扑到坦克底下去。鲜花从人群里纷纷投过来。到老年，讲起这段路，他记得一个地名，斯凯尔涅维采。访谈的整理者在这里插进一句，一九四五年一月十七日，坦克旅占领该城，守到步兵上来。他没有说这就是两座城中的一座。还有一件事倒能说得极细，行军的时候他喜欢骑在坦克车身右前方那挺机枪上，坐到后面要闻一路的废气。如今想起当时竟敢这样坐车，他自己也吃惊。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Видел своими глазами счастливых, радостных людей.</blockquote>我亲眼见到那些幸福、快活的人。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details></div><section id="s1"><small>01　/　20　　 约 3 分钟</small><h2>波兰街头，坦克上的乘客</h2><p>舍韦廖夫属于第二二〇独立坦克旅里搭乘坦克作战的步兵。他在机枪阵地上带过一个排，也用过迫击炮。采访人问他怎么当上坦克搭载步兵的，老人从住院说起，经莫斯科，走波罗的海沿岸，几次停下来想地名、年份，讲到部队装车开往华沙，终于能很有把握地说出番号。接下去从维斯瓦河直到奥得河，中间经过多少地方，压在了短短几句话里。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<article id="start"><nav class="turn"><a href="31.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="33.html">下一篇 →</a></nav><div class="lead"><p>伊奥西夫·舍韦廖夫走过波兰，记得有两座城的人欢喜得几乎要扑到坦克底下去。鲜花从人群里纷纷投过来。到老年，讲起这段路，他记得一个地名，斯凯尔涅维采。访谈的整理者在这里插进一句，一九四五年一月十七日，坦克旅占领该城，守到步兵上来。他没有说这就是两座城中的一座。还有一件事倒能说得极细，行军的时候他喜欢骑在坦克车身右前方那挺机枪上，坐到后面要闻一路的废气。如今想起当时竟敢这样坐车，他自己也吃惊。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Видел своими глазами счастливых, радостных людей.</blockquote>我亲眼见到那些幸福、快活的人。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details></div><section id="s1"><small>01　/　20　　 约 3 分钟</small><h2>波兰街头，坦克上的乘客</h2><p>舍韦廖夫属于第二二〇独立坦克旅里搭乘坦克作战的步兵。他在机枪阵地上带过一个排，也用过迫击炮。采访人问他怎么当上坦克搭载步兵的，老人从住院说起，经莫斯科，走波罗的海沿岸，几次停下来想地名、年份，讲到部队装车开往华沙，终于能很有把握地说出番号。接下去从维斯瓦河直到奥得河，中间经过多少地方，压在了短短几句话里。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>他说这是一次凯旋。刚说完波兰人往车上投花，又说苏军后来在那里干了不少坏事，随即回到两个城市的欢呼。对坏事他没有在这一段里列举，也没有留下一个可供核对的受害人的名字。不能拿几句追悔替他作一份认罪笔录。同样，两座城里的欢迎也不能替整个波兰签署一项政治委托。</p>
 <p>恰在坦克旅经过斯凯尔涅维采的这一天，向东几十公里，也有部队进了一座波兰城市。格但斯克车站附近的高架桥垮了，安娜·谢莱维奇从瓦砾堆中看见一个穿黑长大衣的人，从原来犹太隔离区的方向慢慢走下来。总算见到人了。她迎上去，对方张开手臂，流着泪抱住她，问，这就已经是军队了？她说是。那人还得再问一遍，真的来了吗？<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>这座城市是华沙。早在上一个夏天，华沙就有一支按自己的计划发动战斗、打算在盟军到达时以主人身份迎接它的军队。起义失败，投降协定签订，德军把大批幸存居民赶走，把留下来的城市分区拆毁。到波兰第一集团军入城时，还有极少数人藏在废墟里。对他们当中有些人来说，解放这件事已经发生了好几天，他们却还没有得到消息。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
@@ -413,12 +414,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="33.html"><small>下一篇　/　1945.02—06 →</small><b>雅尔塔，谁能代表波兰</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set7">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://iremember.ru/memoirs/pekhotintsi/shevelev-iosif-sheftelevich/">伊奥西夫·舍夫捷列维奇·舍韦廖夫访谈 ↗</a><p>俄文口述史项目《我记得》。查「Как вы попали в танковый десант?」一问前后。行军姿势、波兰人的欢迎、掉队的坦克均系本人回忆。斯凯尔涅维采的日期和部队行动出自整理者。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://muzhp.pl/wiedza-on-line/wyzwolenie-ktorego-nie-byko-75-lat-temu-wojsko-polskie-zajmuje-warszawe">波兰历史博物馆《一九四五年一月十七日，波兰军队进入华沙》 ↗</a><p>波兰文，城市撤防及「Wyzwoleni」一节。谢莱维奇、什皮尔曼、普希博拉和赫梅莱夫斯基等人据馆方转引。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://dzieje.pl/wiadomosci/varsavianista-17-stycznia-zolnierze-polscy-i-radzieccy-weszli-do-miasta-widmo">波兰通讯社采访华沙史研究者里沙德·蒙切夫斯基 ↗</a><p>波兰历史门户 Dzieje.pl，原隔离区周边、废墟中的藏身者和回城情形。幸存人数系估算。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/chuykov2/03.html">瓦·伊·崔可夫《第三帝国的末日》第三章《维斯瓦河》 ↗</a><p>俄文转录，印本第56—69页前后。七月三十一日同罗科索夫斯基的通话为战后追述。波兰坦克过河日期另参波兰两馆。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.skansen-mniszew.pl/o-skansenie/historia-walk-na-przyczolku-warecko-magnuszewskim">米尼谢夫军事露天博物馆《瓦尔卡—马格努谢夫桥头堡战史》 ↗</a><p>波兰文，八月九日过河的坦克数、十七日换防及波兰步兵在桥头堡的行动。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://muzeumwp.pl/timeline/poczatek-bitwy-pod-studziankami/">波兰军队博物馆《斯图江基战斗开始》 ↗</a><p>波兰文大事记，第一装甲旅组建、规模与分批投入。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/USA/USA-EF-Defeat/USA-EF-Defeat-19.html">厄尔·齐姆克《从斯大林格勒到柏林》第十九章 ↗</a><p>美军战史，印本第416—428页及本章注21—56，德军情报评估、司令部日记、谈话速记均据作者转述。炮弹储备见第420页，非发射实绩。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/kovalev_iv/15.html">伊·瓦·科瓦廖夫《卫国战争中的运输》第十五章 ↗</a><p>苏联战时交通人民委员战后所著运输史，印本第366页附近。两线能力以列车对数计，复通指军列可以运行。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/nadysev_gs/05.html">格·谢·纳德谢夫《在司令部工作》第五章 ↗</a><p>白俄罗斯第一方面军炮兵参谋长回忆。查印本第206—210、218—219页附近，库尔巴托夫的情报、射击时间表与弹药积压。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://hrono.ru/libris/stalin/sc45_01.html">斯大林同丘吉尔往来信件，一九四五年一月 ↗</a><p>《Хронос》俄文转录，一月六、七日函电。一月十五日信作参照，非两方面军的作战命令。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/konev_is2/text.html#t1">伊·斯·科涅夫《一九四五年》第一章《从维斯瓦河到奥得河》 ↗</a><p>本人战后对一月九日通话、桑多梅日突破、雷巴尔科的转向与西里西亚工业区的追述。涉及斯大林未明言的意图时保留叙述者归属。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://eng.ipn.gov.pl/download/2/24527/Firsttofightenglish.pdf#page=84">波兰国家记忆研究院《率先战斗》华沙起义日程 ↗</a><p>英文版九月中下旬条目。起义的主要组织者国家军和九月渡河的波兰第一集团军分属不同领导系统。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/chuykov2/04.html">瓦·伊·崔可夫《第三帝国的末日》第四章 ↗</a><p>近卫第八集团军司令追述一月十四日炮火、十五日铁路路堤、十七日皮利察河、其后的罗兹等地。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://historyrussia.org/images/Arxiv_doki/Polsha/Poland_4.pdf">白俄罗斯第一方面军司令部第〇〇七一号战报 ↗</a><p>俄国防部中央档案馆，ф.233 оп.2356 д.570 л.173—178。1945年1月18日零时四十五分，一月十七日战况，尤其原件第二、三页的番号、地点与时间。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://historyrussia.org/images/Arxiv_doki/Polsha/Poland_3.pdf">第六十一集团军司令部第〇〇一六号特别报告 ↗</a><p>原件影印，1945年1月17日，俄国防部中央档案馆 ф.233 оп.2356 д.576 л.9 и об. 本文采用文件落款日，背面另有发文标记。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://muzeumskierniewic.pl/aktualnosci/17-stycznia-1945-r/">皮奥特尔·帕拉多夫斯基《一九四五年一月十七日》 ↗</a><p>斯凯尔涅维采历史博物馆，车站空袭及第一批坦克入城，纪念活动见开头。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://eng.ipn.gov.pl/en/digital-resources/articles/7366%2CquotFreedom-and-Independencequot-WiN.html">波兰国家记忆研究院《自由与独立》 ↗</a><p>英文版，奥库利茨基发布解散命令、各人自行负责的要求及地下活动随后的分化。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-66050">苏联国防委员会关于现役红军后方和交通线警卫的第七一六三号绝密决议 ↗</a><p>文献库俄文正文及附表，1944年12月18日。表列拨调非战斗人员的来源，不能当作在各国的部署地点。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-66057">苏联国防委员会关于航空弹药安全的第七四二三号绝密决议摘录 ↗</a><p>文献库俄文第十三款，1945年1月29日。装药厂警卫队与空军航空弹药仓库，非地面炮兵部队的储量报告。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-66059">贝利亚就改组内务人民委员部特派员机构致斯大林的便笺 ↗</a><p>文献库俄文全文，1945年6月22日。开首回顾一月派驻，随后为拟议改组，不能作为全部建议已获批准的证据。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://djvu.online/file/6zKL5fT7EqzWt">尼基塔·彼得罗夫《按斯大林的剧本》，莫斯科，2011年 ↗</a><p>第89页，一九四五年一月十一日内务人民委员部第〇〇一六号命令。该命令和第六十一集团军特别报告恰好同号。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://inslav.ru/images/stories/pdf/1994_NKVD_i_polskoe_podpolje_1944-1945.pdf#page=94">伊万·谢罗夫向贝利亚报告华沙情况，一月十九日 ↗</a><p>《内务人民委员部与波兰地下组织，1944—1945年》1994年版第21件，印本第93—95页。ГАРФ ф.9401 оп.2 д.92 л.143—145。传送日期与文中「昨天」的出入保留。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://historyrussia.org/images/Arxiv_doki/Polsha/Poland_7.pdf">给四个方面军军事委员会的第一一一六一号密电 ↗</a><p>1945年2月26日自莫斯科发，转达前一天国防委员会第7591сс号决议部分条款。ЦАМО ф.236 оп.2712 д.398 л.191。仅据电令谈分配。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://historyrussia.org/images/Arxiv_doki/Polsha/Poland_16.pdf#page=4">白俄罗斯第一方面军军事委员会《给波兰解放区军事警备司令的指示》 ↗</a><p>1944年8月23日，印本第3、5、7页，军管人员任免、承认何种地方当局、对其他武装的处理。俄国防部中央档案馆 ф.32 оп.11289 д.578。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://inslav.ru/images/stories/pdf/1994_NKVD_i_polskoe_podpolje_1944-1945.pdf#page=92">伊万·谢罗夫向贝利亚报告农民营与国家军成员的登记 ↗</a><p>同一文集第20件，第91—92页，1945年1月13日，原文误写为1944年，编者据分发日期校正。ГАРФ ф.9401 оп.2 д.92 л.117—118。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://historyrussia.org/images/Arxiv_doki/Polsha/Poland_17.pdf">苏军大本营关于在波兰划定战利品范围的命令 ↗</a><p>第220318/сс号，档案目录归在1944年，印件未署月日。第3—7条，财产保管、申诉、补偿与传达范围。ЦАМО ф.236 оп.2727 д.33 л.71 и об.</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://historyrussia.org/images/Arxiv_doki/Polsha/Poland_18.pdf">第六十五集团军关于劫掠事件的第八号命令 ↗</a><p>1945年1月6日，ЦАМО ф.856 оп.1 д.305 л.6。涉及一个乡十天内五起登记案，不当作全军发生率。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://historyrussia.org/images/Arxiv_doki/Polsha/Poland_5.pdf#page=3">乌克兰第一方面军第六十集团军作战日志所存三份战报 ↗</a><p>1945年1月25—27日，第00101、00105、00108号。重点核二十六日21时30分、二十七日19时30分两件。ЦАМО ф.417 оп.10564 д.1248 л.102、106及背面、109。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://www.dekoder.org/ru/gnose/chto-v-rossii-pomnyat-i-chto-zabyli-ob-osvobozhdenii-osvencima/">斯韦特兰娜·季汉金娜《俄罗斯人记得和遗忘了哪些解放奥斯维辛的事》 ↗</a><p>Dekoder，2022年1月26日俄文，库罗奇金的命令和第322师战报据作者转引。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://www.auschwitz.org/en/education/e-learning/podcast/evacuation-and-liberation-of-auschwitz-in-accounts-of-witnesses/">奥斯维辛－比克瑙国家博物馆《在证言里听撤营与解放》 ↗</a><p>博物馆口述史节目英译逐字稿。开头所列获救人数、营区划分与口述中的亲历场景分别使用。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://www.auschwitz.org/en/liberation-of-kl-auschwitz-80/witnesses-accounts-80/">奥斯维辛－比克瑙国家博物馆《证人讲述》 ↗</a><p>据英文整理本转述囚犯医生伊雷娜·科涅奇纳、前线摄影师沃龙佐夫、波兰红十字会护士玛丽亚·罗戈日。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://www.auschwitz.org/en/history/liberation/first-help">奥斯维辛－比克瑙国家博物馆《最初的救护》 ↗</a><p>两所苏军野战医院、波兰红十字会医院、卧床病人营养恢复和藏面包的记录。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://historyrussia.org/images/Arxiv_doki/Polsha/Poland_20.pdf">煤炭资源利用管理局关于转交上西里西亚十七座煤矿给布尔加宁的报告 ↗</a><p>1945年5月10日，比托姆。交接期间、四个联合企业所属名单。影印只见报告页，未据此推测单矿产量。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://edukacja.ipn.gov.pl/download/210/549377/DeportacjeGornoslazakowNAUCZYCIEL.pdf#page=30">莫妮卡·巴齐克《我的爸爸在哪儿？》 ↗</a><p>波兰国家记忆研究院卡托维兹分院2014年家庭史征文选段，波兰文，PDF第30、35、38、41页，搜 Monika Batzik。分清母亲的话、劳动手册的转述和女儿自己的回忆。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/chuykov2/05.html">瓦·伊·崔可夫《第三帝国的末日》第五章 ↗</a><p>俄文，波兹南城下的改令、过壕的三名工兵及库斯特林以南的渡河见印本第126、142、157页前后。二十三日电话一处番号省略「坦克」一词，采用他与卡图科夫会面的记述。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://iremember.ru/memoirs/pekhotintsi/vul-iosif-isaakovich/">伊奥西夫·伊萨科维奇·武尔访谈 ↗</a><p>《我记得》俄文整理稿，查第一三七三步兵团的奥得河桥头堡一问。过河、战友借书和交还残页为亲历，第一营受攻时他在第三营。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/zheleznodorozhnye_voyska_rossii/25.html">《俄罗斯铁道兵》第七章《铁路的恢复》 ↗</a><p>印本第230—234页附近，安季片科的话据此转引。华沙以西两段的改轨速度、杜纳耶茨河断桥和登比察至克拉科夫线沿途居民的劳动。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://www.ibiblio.org/hyperwar/USA/USA-EF-Defeat/USA-EF-Defeat-20.html">厄尔·齐姆克《从斯大林格勒到柏林》第二十章 ↗</a><p>美军战史，第一节及「Operation SONNENWENDE」，注12—13、30—36。二月十七日决定和德国攻势间的因果判断归于作者。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/nadysev_gs/06.html">格·谢·纳德谢夫《在司令部工作》第六章 ↗</a><p>俄文，波美拉尼亚一节，第232—235页。作战科长和参谋长两头堵截车队，预备炮兵改向和三月一日进攻。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prmorali.htm">黑格尔《法哲学原理》第二部「道德」 ↗</a><p>§117、§118及附释，知情、行为及其后果。历史事例和制度责任的讨论为本文引申。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://eng.ipn.gov.pl/en/news/81%2CDeportations-of-the-Upper-Silesians-to-the-USSR-in-1945.html">波兰国家记忆研究院与上西里西亚博物馆《一九四五年上西里西亚居民被送往苏联》 ↗</a><p>英文展览说明，2006年8月17日。有关强制劳动的一般背景，不能据此复原巴齐克父亲个人的运输路线和去向。</p></li><li value="42" id="n42"><a target="_blank" rel="noopener" href="https://militera.lib.ru/docs/da/berlin_45/01.html">《俄罗斯档案·伟大卫国战争》第十五卷之四、五《柏林战役》 ↗</a><p>俄文编者导言，参见第18—20号文献的说明及二月至三月两方面军的关系。与齐姆克对二月进军可能性的判断对读。</p></li><li value="43" id="n43"><a target="_blank" rel="noopener" href="https://history.milportal.ru/tylovoe-obespechenie-vojsk-v-vislo-oderskoj-strategicheskoj-nastupatelnoj-operacii-12-yanvarya-3-fevralya-1945-g/?print=print">弗·费·沃尔辛、尤·维·斯涅戈娃《维斯瓦河－奥得河战略进攻战役的后勤保障》 ↗</a><p>《军事历史杂志》俄文，注17、18、24、25。换装站及改轨决定转引自1963年铁道兵史，两位司机据作者引俄国防部中央档案馆 ф.67 оп.267214 д.58 л.22。</p></li><li value="44" id="n44"><a target="_blank" rel="noopener" href="https://history.wikireading.ru/hTLefCnY0w">阿·瓦·伊萨耶夫《通往柏林的路》第六章《强攻“波兹南要塞”》 ↗</a><p>俄文战史，别利亚夫斯基指示、托尔科纽克回忆、朱可夫一月二十八日指示及第八十八师任务均由作者转引，见该章注130、131、139、140前后。末段对照二号堡坦克坡道的日期。</p></li><li value="45" id="n45"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/hetagurov_gi/06.html">格·伊·赫塔古罗夫《履行职责》第六章 ↗</a><p>近卫第八十二步兵师师长回忆，查本章末尾，师长观察右翼友邻、到广场同工兵和居民交谈。网页先作Леопард，紧接着作Леонард，名字据后者和波兰报纸。</p></li><li value="46" id="n46"><a target="_blank" rel="noopener" href="https://kultura.poznan.pl/mim/kultura/news.html?category=8&amp;co=print&amp;id=128634&amp;instance=1200&amp;lang=&amp;parent=">希蒙·马祖尔《要塞战士》 ↗</a><p>波兹南市文化网站，2019年。作者引述武卡什·舒达尔斯基的研究并分别叙述动员、组队、持械突击、救护和工程协助。数量系估计。</p></li><li value="47" id="n47"><a target="_blank" rel="noopener" href="https://www.wbc.poznan.pl/Content/553867/PDF/GW_1974_Wyd.AB_0085.pdf#page=3">塔德乌什·卡奇马雷克《从共同的战斗中》 ↗</a><p>波兰《大波兰之声》1974年第85期，Ze wspólnej walki，搜 Leonard Kujawa。库亚瓦的文字据报纸节引，未见其手稿。区分引文与撰稿人对波兰政治道路的解释。</p></li><li value="48" id="n48"><a target="_blank" rel="noopener" href="https://grachev62.narod.ru/stalin/orders/chapt284.htm">最高统帅致朱可夫和马利宁的第二八四号命令 ↗</a><p>1945年2月23日，俄文。苏联国防部军事出版社1975年《伟大卫国战争时期最高统帅命令集》第376—377页转录。请授荣誉名称的命令与实际受奖名单应分开。</p></li><li value="49" id="n49"><a target="_blank" rel="noopener" href="https://radiopoznan.fm/informacje/pozostale/niemcy-w-poznaniu-poddali-sie-23-lutego">波兹南电台《德军在波兹南于二月二十三日投降》 ↗</a><p>2016年2月23日，次日更新。纪念仪式现场记者转述扬·科奇谈父亲普罗科普。原页姓氏作 Koć 和 Koc，未依据这处拼法差别复原碑文。</p></li></ol></section>
-<section id="series"><small>第七辑　/　1944—1945</small><h2>红军越过国境</h2><a href="31.html"><i>31</i><span>多瑙河上的盟军与占领军</span></a><a href="32.html" aria-current="page"><i>32</i><span>从维斯瓦河到奥得河，红军为什么停下</span></a><a href="33.html"><i>33</i><span>雅尔塔，谁能代表波兰</span></a><a href="34.html"><i>34</i><span>柏林战役，谁能让战斗停下来</span></a><a href="35.html"><i>35</i><span>柏林的居民，谁来保护</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="31.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="33.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第七辑　/　1944—1945</small><h2>红军越过国境</h2><a href="31.html"><i>31</i><span>多瑙河上的盟军与占领军</span></a><a href="32.html" aria-current="page"><i>32</i><span>从维斯瓦河到奥得河，红军为什么停下</span></a><a href="33.html"><i>33</i><span>雅尔塔，谁能代表波兰</span></a><a href="34.html"><i>34</i><span>柏林战役，谁能让战斗停下来</span></a><a href="35.html"><i>35</i><span>柏林的居民，谁来保护</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="31.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="33.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-4.html#chapter/36">回到第36章</a><a href="index.html#issue7">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -433,46 +434,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -487,18 +448,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -510,7 +462,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -581,14 +533,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

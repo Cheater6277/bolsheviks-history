@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>解放以后，谁能回家 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,14 +204,25 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}</style></head><body id="top" data-story="30">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/36">主线 · 第36章</a>
+}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="36" data-story="30">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/36">主线 · 第36章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue6">档案长篇 · 第六辑 ↖</a>　/　从库尔斯克到明斯克</small><h1><span class="line">解放以后<span>，</span></span>谁能回家</h1><p><strong>第 30 篇</strong><span>1943—1944</span><span>19,455 字</span><span>约 65 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/turn/t30a.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/turn/t30a.webp" alt="明斯克，居民从燃烧的房舍搬出家当"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Minsk_civilians_return_home_1944.jpg">明斯克，居民从燃烧的房舍搬出家当　<span class="plateDate">1944.07 上旬 ↗</span></a><p>白俄罗斯国家档案馆藏，0-90583，摄影者未详。维基共享资源标注为白俄罗斯及美国公有领域作品。</p></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue6">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>八月五日清晨进城的人</a><a href="#s2"><i>02</i>克鲁普斯卡娅街二十五号</a><a href="#s3"><i>03</i>一名军官写给基辅的信</a><a href="#s4"><i>04</i>基辅检察官收到的两千多份申诉</a><a href="#s5"><i>05</i>刚进村的部队能不能在村里征兵</a><a href="#s6"><i>06</i>区委只有四个人的时候</a><a href="#s7"><i>07</i>一张党证和一支丢进灌木丛的步枪</a><a href="#s8"><i>08</i>白俄罗斯村庄的第一遍犁沟</a><a href="#s9"><i>09</i>地界重划，谁把种子投进了地里</a><a href="#s10"><i>10</i>生产队长的职位</a><a href="#s11"><i>11</i>游击队参谋长回城卖鞋</a><a href="#s12"><i>12</i>涅米加街二十一号与共青团街五号</a><a href="#s13"><i>13</i>罗夫诺，州机关先报到，医生还在林子里</a><a href="#s14"><i>14</i>国家安全人民委员为什么反对前线轻率抓人</a><a href="#s15"><i>15</i>教师留在学校，算替谁工作</a><a href="#s16"><i>16</i>弗赖多尔夫银行出纳员的交接</a><a href="#s17"><i>17</i>一袋豆子是怎样上了火车的</a><a href="#s18"><i>18</i>一个老党员不肯取回党证</a><a href="#s19"><i>19</i>谁能要求国家兑现它的保证</a><a href="#bibliography">资料与注释　49</a><a href="#series">本辑五篇</a><a href="archive.html#voices6">官兵、居民与归乡者的证言</a><a href="archive.html#set6">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="29.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="31.html">下一篇 →</a></nav><div class="lead"><p>弗拉基米尔·彼得罗维奇·博格丹奇科夫跟着先头部队进奥廖尔，路上还没有排雷，就去找玛尔法。窗户钉死了，门关着。他以为一个人也没有了。敲了一阵，孩子们先露了面。八月十日他给疏散到斯维尔德洛夫斯克州的亲人写信，前面好大一篇幅，把这几天问到的熟人逐个数了一遍。等数完了活人和死人，他才想起来还有一件事也得写进信里。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Ну, о родственниках и знакомых, кажется, все. Теперь кратко о городе.</blockquote>亲戚和熟人的事，大概都说到了。现在简短说说城里。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details></div><section id="s1"><small>01　/　19　　 约 3 分钟</small><h2>八月五日清晨进城的人</h2><p>一九四三年八月五日，莫斯科第一次为收复城市鸣礼炮，庆祝奥廖尔和别尔哥罗德的胜利。第二十六篇讲过，为了赶在德国人抽出兵力以前从奥廖尔侧背压下来，苏军得在库尔斯克会战尚未结束时发起反攻。那一天很容易写成一支军队已经有本事同时办两件大事的标志。对于跟着前锋回来的这个人，赶时间另有自己的缘故。科利亚已经被掳到德国去了。维佳也差一点让人带走，莉扎把他藏了起来。至少有些人的命运，要在回家以前很久就有人肯替他冒险，才有望赶得及。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<article id="start"><nav class="turn"><a href="29.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="31.html">下一篇 →</a></nav><div class="lead"><p>弗拉基米尔·彼得罗维奇·博格丹奇科夫跟着先头部队进奥廖尔，路上还没有排雷，就去找玛尔法。窗户钉死了，门关着。他以为一个人也没有了。敲了一阵，孩子们先露了面。八月十日他给疏散到斯维尔德洛夫斯克州的亲人写信，前面好大一篇幅，把这几天问到的熟人逐个数了一遍。等数完了活人和死人，他才想起来还有一件事也得写进信里。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">Ну, о родственниках и знакомых, кажется, все. Теперь кратко о городе.</blockquote>亲戚和熟人的事，大概都说到了。现在简短说说城里。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details></div><section id="s1"><small>01　/　19　　 约 3 分钟</small><h2>八月五日清晨进城的人</h2><p>一九四三年八月五日，莫斯科第一次为收复城市鸣礼炮，庆祝奥廖尔和别尔哥罗德的胜利。第二十六篇讲过，为了赶在德国人抽出兵力以前从奥廖尔侧背压下来，苏军得在库尔斯克会战尚未结束时发起反攻。那一天很容易写成一支军队已经有本事同时办两件大事的标志。对于跟着前锋回来的这个人，赶时间另有自己的缘故。科利亚已经被掳到德国去了。维佳也差一点让人带走，莉扎把他藏了起来。至少有些人的命运，要在回家以前很久就有人肯替他冒险，才有望赶得及。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>写信的人在奥廖尔长大，父亲是当地报馆的排字工人。他九岁那年父亲去世，自己进了孤儿院，后来读完工业技术学校，在哈勒欣河负过伤。退伍以后，经共青团介绍进内务机关。档案馆给信配的小传说，德军占领奥廖尔期间，他从叶列茨出发，曾多次越过战线执行任务，去过敌后的家乡。这一回跟着部队走进城，信里头一句感慨，竟是已经到了自家城里还不敢相信。以前也能到达的地方，今天可以过夜，明天还可以再来的地方，对他有很大分别。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>进城当天，他晚上回到玛尔法家里，几个人在那里聚齐。第二天才去河边的旧住处。莫罗佐娃家的房子给炸歪了，她起先没认出来客，过了一会儿，领他去喝牛奶、吃西红柿。碰巧保住了一头牛，菜园照种。写到城里，他一口气把奥卡河和奥尔利克河上的桥、车站、自来水厂、电站数到被拆走的电车线。信中那些整条街一座不剩的字眼，是一个刚进城的人对毁坏程度的估量。他对小菜园和那头牛的报告倒有一种市政调查很难替代的精确。那天一个不住在这院子里的人，也在这户人家吃上了东西。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>有一位从前住在他家的姑娘杜霞，后来往卡拉切夫附近的乡下去了。信里替她留下两个条件，等卡拉切夫解放，如果她还活着，大概会来找他。写信的时候，红军还在向西打。前线多向前走一天，就可能让一个音信断绝的人重新走上寻找亲友的路。收复失地后的重建从这种走动开始。就在这时，负责养活城市和补充军队的机关却有同样急迫的理由，弄清楚每一个正在路上的人打哪里来、该到哪里去。</p>
@@ -363,12 +364,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="31.html"><small>进入第七辑　/　1944—1945 →</small><b>多瑙河上的盟军与占领军</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set6">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://war.gaorel.ru/publications/pismo-iz-avgusta-1943-go-k-83-godovshine-osvobozhdeniya-goroda-orla/">弗拉基米尔·博格丹奇科夫，1943年8月10日家书 ↗</a><p>奥廖尔州国家档案馆刊录，写信人在城中两天的见闻、杜霞的去向及编者所附生平。给家人的见闻不作全城损失统计。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://proza.ru/2014/11/03/1101">伊戈尔·卡诺尼克《父亲眼中的明斯克隔离区》 ↗</a><p>俄文家史，第三部分写别列斯托夫斯卡娅传话、返回克鲁普斯卡娅街及改造车房。本人、亲人的回忆和后辈猜测分别处理。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://uplopen.com/books/9129/files/6f75797e-bf9c-4493-af29-6cdca27004f6.pdf#page=17">马丁·布莱克韦尔《作为政权中心的基辅》导言 ↗</a><p>Kyiv as Regime City，2016年。1944年10月28日科斯坚科致乌克兰领导人的信，据作者所引英文转述，未见原信。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://belisrael.info/?p=23879">伊戈尔·卡诺尼克的家史英译第三部分 ↗</a><p>同第2注，配父亲证件与家属照片，不另算独立目击者。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://uplopen.com/books/9129/files/6f75797e-bf9c-4493-af29-6cdca27004f6.pdf#page=50">布莱克韦尔，基辅住房会议，第一章第33—34页 ↗</a><p>1944年5月9日住房会议。市方、军方及军属如何争取居留许可，卡纳什送出军属一说据与会者发言。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://uplopen.com/books/9129/files/6f75797e-bf9c-4493-af29-6cdca27004f6.pdf#page=98">布莱克韦尔，基辅的住房分配，第三章第81—82页 ↗</a><p>同书参第107—108页。检察官材料以五月为限。申诉总量、军人来件、已办及清退分列，不能推出分组办结率。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://militera.lib.ru/docs/da/nko_1943-1945/08.html">苏军大本营第0430号命令，1943年10月15日 ↗</a><p>《苏联国防人民委员命令1943—1945》第172件，全宗4，目录11，卷76，叶201。越权动员及指定补充团。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://militera.lib.ru/docs/da/nko_1943-1945/08.html#:~:text=185%20000">苏军大本营第00141号命令，1943年11月16日 ↗</a><p>同集第175件，全宗4，目录11，卷74，叶381。七个方面军当月限额与被服，超额人员另行训练。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://nasu-periodicals.org.ua/index.php/uhj/article/view/7501">德米特罗·扎博林《黑衣步兵的悲剧》 ↗</a><p>《乌克兰历史杂志》2023年第2期，第179—193页。乌克兰语论文摘要，博胡斯拉夫区动员和损失的名册核对方法。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://sciup.org/proverka-lojalnosti-partii-pereregistracija-chlenov-vkp-b-v-brjuhoveckom-i-149151358">伊·格·伊万佐夫，库班两区党员重新登记研究 ↗</a><p>布留霍韦茨基区的党组织统计，1943年3月10日区委局第5号记录、1944年8月22日边疆区党委局第196号记录第63项，按作者刊录的地方档案。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.prlib.ru/item/1954931">苏联人民委员会和联共党中央关于解放区经济的紧急措施 ↗</a><p>1943年8月21日，俄总统图书馆题录。俄联邦国家档案馆全宗Р-5446，目录1，卷217，叶200—256、257—279。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-67328">最高法院全会关于军人在外服役期间农户财产分割的决定 ↗</a><p>文献库题录，1943年7月29日，第14/М/11/У号。只取审理问题及适用对象。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/375491">白俄罗斯人民委员会和党中央关于农业劳动使用牛的决定 ↗</a><p>1944年2月24日，白俄罗斯国家档案馆全宗4п，目录61，卷15，叶64—66。题录，不据此推定具体操作。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://gazeta-pravda.ru/issue/34-30966-15-18-maya-2020-goda/podnimali-iz-ruin-vsey-stranoy/">《维捷布斯克工人报》1944年5月25日第39号报道 ↗</a><p>据2020年5月《真理报》文章转引。基谢廖娃、铁锹和日报工作量，未独立计量。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/375552">梅尔库洛夫给安德烈耶夫的信，1944年10月4日 ↗</a><p>《白俄罗斯农业的恢复1943—1945》第125件，白俄罗斯国家档案馆全宗4п，目录29，卷5，叶79—80。题录记波列西耶州用人作挽力。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/375554">博布鲁伊斯克州关于基洛夫区还牛和牲畜过冬的决定 ↗</a><p>同集第127件，1944年11月27日。博布鲁伊斯克地区国家档案馆全宗1265，目录3，卷1，叶199。按题录。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://ru.djvu.online/file/89Gn2zY4O8f5B">格·伊·奥列赫诺维奇《卫国战争条件下的白俄罗斯经济》 ↗</a><p>1982年版第114—117页，表11、表12及脚注。第131—132页，作者档案中索洛维约娃的回忆及母牛编组。统计时间和地域有别。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/375493">白俄罗斯关于把占领时取作家用的奶牛归还农庄的决定 ↗</a><p>1944年10月10日。白俄罗斯国家档案馆全宗4п，目录61，卷82，叶36—40，按题录限定对象。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/375467">白俄罗斯关于农庄核算和个人播种转入集体后的劳动日 ↗</a><p>同日，同卷叶41—44，按题录核对议题。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://djvu.online/file/WrIRIWA8iRTmz">克拉皮温、库尔科夫《明斯克国营百货商店》 ↗</a><p>2001年，文献、回忆与访谈。战时人员小传及第43—47页，七月纪事，贸易人民委员部第107、113、125号命令。区分原文、摘记及店史作者判断。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-40111">萨夫琴科从基辅发往莫斯科的高频电话报告 ↗</a><p>文献库俄文全文，1944年2月5日。罗夫诺的医务人员、乡村控制、前线抓捕、斑疹伤寒及缺盐。另见二月九日和十日批办。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://www.encyclopediaofukraine.com/display.asp?linkpath=pagesU%5CK%5CUkrainianInsurgentArmy">《乌克兰百科全书》乌克兰起义军条 ↗</a><p>不同来源的部队、沃伦乡村控制及与德苏作战的关系，同苏方内部报告及波兰材料对读。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://eng.ipn.gov.pl/en/news/2008%2CCommemoration-of-the-76th-anniversary-of-the-Volhynian-Massacre-in-Janowa-Dolina.html">波兰国家记忆研究院，亚诺瓦多利纳遇难者纪念 ↗</a><p>2019年纪念文章。玄武岩采石场、工人聚居地、1943年四月屠杀和估计遇害人数。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-66046">人民委员会批准国家安全人民委员部编制的决议 ↗</a><p>文献库俄文全文，1943年11月19日，第1288-395сс号。区分现有编制和拟用于收复区的员额，编制不等于到岗人数。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/78455-postanovlenie-gosudarstvennogo-komiteta-oborony-o-preobrazovanii-osobyh-otdelov-nkvd-sssr-v-glavnoe-upravlenie-kontrrazvedki-nko-locale-nil-smersh-locale-nil-s-prilozheniem-19-aprelya-1943-g">国防委员会改组特别处的决定，1943年4月19日 ↗</a><p>俄总统档案馆全宗3，目录58，卷91，叶106—109。题录确认国防人民委员部反间谍总局的隶属。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-38995">内务人民委员部、内务部机构沿革，1943年4月至1953年3月 ↗</a><p>文献库俄文资料，查1943年5月15日成立内务系统反间谍处一节。同名机构须分清。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-68994">苏联检察长第1/6181с号指示，1943年4月24日 ↗</a><p>文献库题录。检察机关了解内务、国家安全机关办案指示。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-68999">苏联检察长第13/7998с号指示，1943年6月1日 ↗</a><p>文献库题录。库尔斯克与奥廖尔两州案件的侦查期限。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69016">苏联检察长第3/9506с号指示，1943年6月26日 ↗</a><p>文献库题录。查明及调查德国占领者及帮凶罪行的程序。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://constitutions.ru/?p=27080">苏联最高法院全会第22/М/16/У/СС号决议 ↗</a><p>1943年11月25日，俄文转录。序言及第一至三款，区分叛国、积极协助及不追究刑责的不同条件。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-67578">苏联司法人民委员第33号命令，1944年7月8日 ↗</a><p>文献库题录。定薪级时对军队及游击队服役时间的计算问题，不推定个人核薪结论。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/%D0%9F%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%93%D0%9A%D0%9E_%E2%84%96_5859%D1%81%D1%81_%D0%BE%D1%82_11.05.44">国防委员会第5859сс号决议，1944年5月11日 ↗</a><p>俄文条文。前言的行为指控、第一款强迁对象、第二款财产及运输、第三款安置与劳动。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://www.pomnirod.ru/materialy-k-statyam/pereseleniya-naseleniya/deportaciya-krymskih-tatar/telegramma-zamestitelya-narkoma-gosudarstvennoj-bezopasnosti-b.z.-kobulova-i-zamestitelya-narkoma-vnutrennih-del-i.a.-serova-narkomu-vnutrennih-del-l.p.-berii-ob-okonchanii-operacii-po-vyseleniyu-krymskih-tatar.html">科布洛夫和谢罗夫致贝利亚，1944年5月20日 ↗</a><p>俄联邦国家档案馆全宗Р-9401，目录1，卷2191，叶68—69。俄文转录。装车、已发和另列数字分开，合计原有疑义。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://www.svoboda.org/a/26520772.html">《回到故乡的权利》所辑五月电文 ↗</a><p>自由电台刊录。五月十日贝利亚建议，十八至二十日行动报告。二十日电文与前条同源。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://www.sciencespo.fr/mass-violence-war-massacre-resistance/en/document/suerguen-crimean-tatars-deportation-and-exile.html">巴黎政治学院大规模暴力与抵抗项目，克里米亚鞑靼人的强迁与流放 ↗</a><p>2008年专题，决策、军人、安置地点及人口统计范围。区分克里米亚全部特别移民与其中的鞑靼人。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://www.currenttime.tv/a/crimean-tatars-deportation/29917171.html">穆斯利莫夫与克里莫娃家庭口述及照片 ↗</a><p>俄文采访报道，两个孩子从不同地点被带走，家属死别、就医、党籍、求学及后来返乡。文中二人所述不得互换。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://history.org.ua/LiberUA/Krimskiy_arkhiv/DepKrTatNar.pdf#page=1">《克里米亚鞑靼人的强迁是怎样发生的》幸存者书面证言 ↗</a><p>《克里米亚研究》汇编，文件第1—4页。迪利亚韦尔·阿卜杜拉耶夫与埃斯玛·阿卜杜拉耶娃分属两家，时间与车厢见闻各据本人。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://m.glavnoe.in.ua/amp/a2057">马里扬·斯坦科夫《我是见证人》 ↗</a><p>哈尔科夫期间的家庭经历，与第二十六篇对读。母亲遭遇据儿子追述，没有原审案卷。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://istmat.org/node/24341">人民委员会关于战时保留军人住房面积及军属房租的决定 ↗</a><p>1941年8月5日，《苏联政府决议汇编》第17期第342条。第一、四款区分住房保留和临时住户腾退。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://elib.nlu.org.ua/view.html?id=2554">乌克兰国家图书馆，基辅市政负责人名录 ↗</a><p>1943年12月至1944年6月列名Леонід Вікторович Лебедь，布莱克韦尔书中作Luka Lebed’。正文从姓及职务。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔《法哲学原理》市民社会 ↗</a><p>第221—224节论司法过程与当事人的权利，第230节论个人生计。将它们用于行政等待与安置，是本文的解释。</p></li><li value="42" id="n42"><a target="_blank" rel="noopener" href="https://nbdrx.ru/pdf/Hakasia/1943/gx011943160-181.pdf#page=60">《苏维埃哈卡斯报》1943年8月27日第178号，第2版 ↗</a><p>刊载八月二十一日决定。乌克兰农庄疏散牲畜的核查、饲养、保管与期限。</p></li><li value="43" id="n43"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-2222">1935年农业劳动组合示范章程 ↗</a><p>文献库俄文全文。劳动分派、定额和劳动日核算，及第19—23条中大会、理事会、主席和生产队长的权限。</p></li><li value="44" id="n44"><a target="_blank" rel="noopener" href="https://e-ecolog.ru/docs/j3v2sjm9BD4bq6AO_F7s6">苏联部长会议和联共党中央第2157号决议 ↗</a><p>1946年9月19日，第四部分及处置第八项。禁止越过农庄大会任免主席，区分听取报告的期限和改选条件。</p></li><li value="45" id="n45"><a target="_blank" rel="noopener" href="https://nkvd.tomsk.ru/content/editor/DOCUMENTS/ArhiwnDokuments/SSSR/SSSR_1918_1988/131-08-01-45-Postanovlenie-Soveta-Narodnyh-Komissarov-SSSR.pdf#page=1">人民委员会第35号决定，1945年1月8日 ↗</a><p>特别移民的法律地位，对读第一、三款公民权与离开安置区的限制。</p></li><li value="46" id="n46"><a target="_blank" rel="noopener" href="https://istmat.org/node/18440">克鲁格洛夫给斯大林的报告，1946年8月15日 ↗</a><p>伊斯梅尔·别基罗夫的发言，由内务机关筛选转述。不能据此推定申诉已经受理。</p></li><li value="47" id="n47"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/362511">最高苏维埃主席团第123/12号法令，1948年11月26日 ↗</a><p>关于逃离强制永久安置地的刑事责任，俄罗斯联邦国家档案馆全宗Р-7523，目录36，卷450，叶87。按题录。</p></li><li value="48" id="n48"><a target="_blank" rel="noopener" href="https://nkvd.tomsk.ru/content/editor/DOCUMENTS/ArhiwnDokuments/SSSR/SSSR_1918_1988/239-28-04-56-Ukaz-Prezidiuma-Verhovnogo-Soveta-SSSR.pdf">最高苏维埃主席团第135/42号法令，1956年4月28日 ↗</a><p>第一、二条，解除特别移民登记、不返还被没收财产和不许回原迁出地。</p></li><li value="49" id="n49"><a target="_blank" rel="noopener" href="https://nkvd.tomsk.ru/content/editor/DOCUMENTS/ArhiwnDokuments/SSSR/271-05-09-67-Postanovlenie-Prezidiuma-Verhovnogo-Soveta-SSSR-494-a.pdf#page=1">最高苏维埃主席团关于适用1956年法令第二条的决议 ↗</a><p>1967年9月5日，《苏联最高苏维埃公报》第36期第494条。居住权与就业、护照制度。</p></li></ol></section>
-<section id="series"><small>第六辑　/　1943—1944</small><h2>从库尔斯克到明斯克</h2><a href="26.html"><i>26</i><span>库尔斯克，红军如何选择战场</span></a><a href="27.html"><i>27</i><span>从第聂伯河两岸到基辅</span></a><a href="28.html"><i>28</i><span>从突破封锁到列宁格勒解围</span></a><a href="29.html"><i>29</i><span>巴格拉季昂行动，红军怎样越过白俄罗斯</span></a><a href="30.html" aria-current="page"><i>30</i><span>解放以后，谁能回家</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="29.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="31.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第六辑　/　1943—1944</small><h2>从库尔斯克到明斯克</h2><a href="26.html"><i>26</i><span>库尔斯克，红军如何选择战场</span></a><a href="27.html"><i>27</i><span>从第聂伯河两岸到基辅</span></a><a href="28.html"><i>28</i><span>从突破封锁到列宁格勒解围</span></a><a href="29.html"><i>29</i><span>巴格拉季昂行动，红军怎样越过白俄罗斯</span></a><a href="30.html" aria-current="page"><i>30</i><span>解放以后，谁能回家</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="29.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="31.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-4.html#chapter/36">回到第36章</a><a href="index.html#issue6">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -383,46 +384,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -437,18 +398,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -460,7 +412,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -531,14 +483,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>
