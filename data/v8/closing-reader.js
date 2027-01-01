@@ -7,15 +7,17 @@ const closingRoutes=[
  ['workPath','工人怎样成为历史主体？',[[5,'矿上的学徒'],[2,'传单的来路'],[3,'查厂里的旧账'],[41,'八小时与阶级意识'],[49,'先锋党']]],
  ['commandPath','受托者怎样替工人作了主？',[[31,'内战中的一个团'],[4,'托洛茨基的两次回答'],[6,'工会与午休时间'],[12,'会场上的追问'],[40,'指挥权的归还']]],
  ['partyPath','苏共失去的权力到了谁手里？',[[24,'接收机关的人'],[25,'矿工的委托'],[27,'共和国与银行'],[28,'以谁的名义相信']]],
- ['legacyPath','列宁主义的哪些经验值得继承？',[[14,'战友的联署'],[17,'谈判的资格'],[37,'两厂怎样议事'],[45,'合作社的账'],[80,'留给下一班的时间']]],
+ ['legacyPath','列宁主义的哪些经验值得继承？',[[14,'战友的联署'],[17,'谈判的资格'],[37,'两厂怎样议事'],[45,'合作社的账'],[90,'留给下一班的时间']]],
  ['teachPath','谁来教育先锋党？',[[50,'女工与布尔什维克'],[51,'非党工人表决'],[52,'村里的改选'],[53,'被收走的报纸'],[54,'围城救助'],[55,'全票通过以后'],[56,'证人再度开口'],[57,'走不开的挤奶工'],[58,'书记参加罢工'],[59,'教育者也须受教育']]],
  ['statePath','国家怎样开始消亡？',[[60,'军邮局的委任状'],[61,'轮换公务'],[62,'村里的警察和法院'],[63,'斯大林的两次答辩'],[64,'军代表拒收坦克'],[65,'一百穗黑麦'],[66,'车站的同志审判会'],[67,'养蜂人的发言'],[68,'矿工的房间'],[69,'先锋党怎样使自己不再必要']]],
- ['workerPath','为什么有矿工支持叶利钦？',[[70,'矿工怎样交权'],[71,'列宁论罢工'],[72,'一班人的面包卡'],[73,'职工选厂长'],[74,'谁来签工资协定'],[75,'罢工中发煤'],[76,'反对自由派的选民'],[77,'保卫社会主义的工人'],[78,'顿巴斯的两项要求'],[79,'胜利中的自我否定']]]
+ ['workerPath','为什么有矿工支持叶利钦？',[[70,'矿工怎样交权'],[71,'列宁论罢工'],[72,'一班人的面包卡'],[73,'职工选厂长'],[74,'谁来签工资协定'],[75,'罢工中发煤'],[76,'反对自由派的选民'],[77,'保卫社会主义的工人'],[78,'顿巴斯的两项要求'],[79,'胜利中的自我否定']]],
+ ['ownershipPath','工人会成为集体资本家吗？',[[80,'工人自己的资本'],[81,'国有化的第二天'],[82,'机床搬了两遍'],[83,'选举与任命'],[84,'向谁罢工'],[85,'第十一个人'],[86,'煤层与投资'],[87,'鞋厂的会计员'],[88,'矿井的三成'],[89,'关厂以后']]]
 ]
 function closingGuide(c){
  const paths=c.sections.map((s,i)=>[i+1,s.title])
  const ref=n=>c.sources[c.bookRefs[n]-1][1],mp=n=>ref(10).split('#')[0]+'#page='+n
  const books=[
+  ['工厂归谁，谁能决定关厂','从马克思的合作工厂读到南斯拉夫的矿井、发动机厂和鞋厂。再看苏联的租赁企业，分清参加管理、分配收益和取得财产。',[['马克思 · 合作工厂',ref('ownCapital')],['共同计划',ref('marxCommon')],['南斯拉夫管理法',ref('manage50')],['煤矿罢工',ref('strikeYu')],['两座工厂',ref('tamLife')],['就业研究',ref('empYu')],['1974 · 宪法',ref('yu74')],['地区间投资',ref('yuFund')],['博罗沃',ref('boro')],['苏联租赁立法',ref('lease89')],['煤矿改组',ref(23)],['黑格尔 · 同业公会',ref('heCorp')],['齐泽克 · 向谁罢工',ref('ziYu')]]],
   ['一九九一年，矿工支持了什么','把两位罢工组织者和一位卡拉干达矿工的说法放在一起，再查谁能给钢厂发煤、谁在选举中得了票。',[['戈利科夫访谈',ref('62.16')],['谢尔盖耶夫回顾',ref('serg91')],['卡拉干达矿工',ref('karMiner')],['四月的保险协议',ref('ins91')],['六月 · 州委报告',ref('kemo')],['七月 · 代表调查',ref('pollK')],['乌拉尔工人',ref('wrk90')],['企业法',ref('factory90')],['三方协定',ref('partner')],['列宁论罢工',ref('unTrade')],['黑格尔论语言',ref('speech')],['齐泽克论剧变',ref('postWall')]]],
   ['国家怎样开始消亡','对照《国家与革命》里两个不同的时间，再读列宁的轮换办法和斯大林的两次答辩。士兵们替军邮委员定的期限，怎样才算到了？',[['列宁 · 第一章',ref('sr1')],['第三章 · 邮政',ref('sr3')],['第五章 · 分配',ref(9)],['士兵的提议',ref('mail132')],['1919 · 党纲草案',ref('s19draft')],['斯大林 · 1930',ref('s30st')],['1939 · 十八大',ref('s39st')],['1961 · 党纲',ref('prog61')],['黑格尔论扬弃',ref('h96')],['条件与活动',ref('h148')],['齐泽克论列宁',ref('seize')],['互被动',ref('belief')]]],
   ['谁来教育先锋党','先比较《提纲》第三条的两个版本，再看非党工人怎样评议党员，州委全会怎样听见罢工的理由。',[['马克思 · 手稿',ref('thOriginal')],['恩格斯 · 刊本',ref('thEng')],['两版中译',ref('thCN')],['列宁《论清党》',ref('lenp')],['黑格尔论经验',ref('hegExp')],['评判与承认',ref('judge50')],['齐泽克论空姿态',ref('zappear')],['斯大林主义',ref('zmean')],['矿工与州委',ref('kuz91')],['列宁格勒声明',ref('len90')]]],
@@ -47,8 +49,41 @@ function closingGuide(c){
  ${join(books,([name,desc,links])=>`<section><strong>${name}</strong><p>${desc}</p>${closingLinks(links)}</section>`)}
  </details>`
 }
+// 第85节的自拟算例。可分收入以份计，先汇总再四舍五入，第三种算法固定付给新来者四份。
+if(typeof customElements!=='undefined'&&!customElements.get('factory-shares')){
+ customElements.define('factory-shares',class extends HTMLElement{
+  constructor(){
+   super()
+   this.addEventListener('input',e=>{
+    if(!e.target.matches('input[type=range]'))return
+    const more=e.target.valueAsNumber
+    const share=(100+more)/11, fixed=(100+more-4)/10
+    this.querySelector('[data-added]').textContent=more
+    this.querySelector('[data-equal]').textContent=share.toFixed(2)
+    this.querySelector('[data-fixed]').textContent=fixed.toFixed(2)
+    this.querySelector('[data-result]').textContent=more<10?
+     '平分时，原来十人每人少得 '+(10-share).toFixed(2)+' 份。要维持人均十份，还差 '+(10-more)+' 份。':
+     more===10?'平分时，每人仍得十份。':'平分时，每人比原来多得 '+(share-10).toFixed(2)+' 份。'
+   })
+  }
+ })
+}
+function factoryShares(){
+ return `<factory-shares>
+ <details><summary>试算　多招一个人，谁能多分？</summary>
+ <p>假设原来十人共分一百份。拖动滑块，改变第十一个人带来的可分收入。</p>
+ <label>新增收入　<b data-added>6</b> 份<input aria-label="第十一个人新增的可分收入，单位为份" type="range" min="2" max="16" value="6"></label>
+ <table aria-label="三种招工办法的分配比较"><thead><tr><th>办法</th><th>旧人每人</th><th>新人</th></tr></thead>
+ <tbody><tr><td>不招人</td><td>10.00</td><td>—</td></tr>
+ <tr><td>同权平分</td><td data-equal>9.64</td><td>同额</td></tr>
+ <tr><td>付固定工资</td><td data-fixed>10.20</td><td>4.00</td></tr></tbody></table>
+ <output data-result>平分时，原来十人每人少得 0.36 份。要维持人均十份，还差 4 份。</output>
+ <p>数字为假定值。这里没给培训、少上夜班或厂外等待工作的人计价。</p></details>
+ </factory-shares>`
+}
 // 前三组按原表分列，单位由千人换算为万人。三图使用同一标尺，不把年平均与元旦在册数相连。
 function closingChart(c,part){
+ if(part===85)return factoryShares()
  if(part!==5&&part!==40)return ''
  const labour=part===5
  const source=path=>c.sources.find(row=>row[1].includes(path))?.[1]
@@ -84,7 +119,7 @@ function closingChart(c,part){
 
 function closingTexts(c,i){
  const docs=c.documents.map((d,j)=>({...d,key:c.docs[j]})).filter(d=>d.part===i+1)
- const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','英文':'en','英译本':'en','访谈英译':'en','德文':'de','乌克兰文':'uk'}
+ const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','英文':'en','英译本':'en','访谈英译':'en','德文':'de','乌克兰文':'uk','克罗地亚文':'hr','塞尔维亚文':'sr-Latn'}
  return closingChart(c,i+1)+(docs.length?`<div class="closingTexts">${join(docs,d=>`
  <details class="closeReading"><summary><b>对读</b><span>${esc(d.name)}</span>${icon('down',16)}</summary>
  <div><small>${esc(d.lang)}摘录</small><blockquote lang="${lang[d.lang]||'und'}">${esc(d.text)}</blockquote>

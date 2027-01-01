@@ -2730,6 +2730,15 @@ body:has(dialog.eraDialog[open]){overflow:hidden}
 @media(max-width:720px){.eightHero .art>span{display:none}.eightHero .art img{object-position:55% 73%}.eightHero .art span span{font-size:9px}.evidence8 p{min-height:5.46em}.evidence8 button{font-size:14px;padding-inline:9px}}
 
 /* 全书终章 */
+factory-shares{display:block;border-block:1px solid var(--stroke);margin:1.8em 0;font:16px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+factory-shares summary{padding:.9em 0;cursor:pointer;font-weight:650}
+.prose factory-shares p{font:inherit;text-indent:0;margin:0 0 1em;color:var(--soft)}
+factory-shares label{display:block;color:var(--light)}
+factory-shares input{display:block;box-sizing:border-box;min-height:44px;width:100%;margin:0;accent-color:var(--light);cursor:pointer}
+factory-shares table{width:100%;text-align:right;font:inherit;border-collapse:collapse}
+factory-shares :is(td,th){padding:.5em 0;border-bottom:1px solid var(--stroke)}
+factory-shares :is(td,th):first-child{text-align:left}
+factory-shares output{display:block;margin:1em 0}
 .closingGuide,.closingShelf,.closeReading{scroll-margin-top:5rem}
 .closingGuide{border-bottom:0;margin-bottom:0;padding-bottom:.55em}
 .closingGuide :is(.partyPath,.commandPath,.classPath){font-weight:650;padding-top:.85em;padding-bottom:.3em;min-height:44px}
