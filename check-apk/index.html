@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>安卓安装包校验 · 布尔什维克</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f1e6;--ink:#26221f;--red:#af3023;--muted:#645d52;--line:#cdc4b4;--green:#226240}
+@media(prefers-color-scheme:dark){:root{--paper:#1e1d1a;--ink:#f9f4e9;--red:#ff866b;--muted:#c0bcb3;--line:#55514a;--green:#8ed7ac}}
+*{box-sizing:border-box}body{max-width:40rem;margin:auto;padding:0 clamp(18px,5vw,40px) 3rem;font:16px/1.7 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);align-items:center;padding:14px 0;gap:1em}
+a{color:var(--red);text-underline-offset:4px}header a{text-decoration:none}header strong,h1,h2{font-family:"Songti SC",SimSun,serif}header strong{font-size:20px;color:var(--ink)}
+h1{margin:1.3em 0 .4em;line-height:1.35;font-size:clamp(26px,6vw,36px)}h2{font-size:21px;margin:0}p{margin:.5em 0}
+small,header span{color:var(--muted);font-size:14px}label,.download{display:block;position:relative;padding:13px;text-align:center;font-weight:650;cursor:pointer}
+label{margin-top:1.3rem;background:#ab3121;color:white}input{opacity:0;inset:0;position:absolute;width:100%;height:100%;cursor:pointer}
+label:focus-within{outline:3px solid var(--ink);outline-offset:3px}progress{width:100%;height:10px;accent-color:var(--red)}
+section{margin:1.5rem 0;border-left:3px solid currentColor;padding-left:1rem}section[data-kind=pass] h2{color:var(--green)}section[data-kind=warn] h2{color:var(--red)}
+footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1.3rem}.download{margin:1em 0;border:1px solid;text-decoration:none}
+details{margin-top:1.4em;color:var(--muted);font-size:15px}summary{cursor:pointer;padding:8px 0}code{word-break:break-all}
+</style>
+</head>
+<body>
+<header><a href="../index.html">★　<strong>布尔什维克</strong></a><span>安卓读本</span></header>
+<main>
+<h1>核对手机里的安装包</h1>
+<p>选择文件管理里的 APK，检查它是否与本书发布的 1.0.1 或 1.0.2 完全一致。即使文件被改过名字也可以核对。</p>
+<label><span id="action">选择 APK 文件</span><input type="file" id="file" aria-label="选择 APK 文件"></label>
+<small>只在本机读取，不上传文件。无需授予整个文件夹的权限。</small>
+<progress id="bar" max="100" hidden aria-label="校验进度"></progress>
+<section id="result" role="status" aria-live="polite" hidden><h2 id="status"></h2><p id="info"></p><small id="bytes"></small></section>
+<noscript>请用支持 JavaScript 的浏览器打开此页。</noscript>
+</main>
+<footer>
+<h2>安卓 1.0.2 · 离线完整版</h2>
+<p>已有旧版请直接选择更新。卸载或清除应用数据会删除本机的阅读进度和收藏。</p>
+<a class="download" href="https://github.com/Cheater6277/bolsheviks-history/releases/download/offline-aa1484b/bolsheviks-history-android-aa1484b.apk">下载签名 APK　约 414 MB ↓</a>
+<a href="https://github.com/Cheater6277/bolsheviks-history/releases/tag/offline-aa1484b">发布说明与校验值 ↗</a>
+<details><summary>怎样判断文件是否一致？</summary>
+<p>按每块 4 MiB 计算 SHA-256，再按原顺序对这些摘要计算一次 SHA-256，与已验证签名的发布原件比较。此页只核对已知版本，不能替代手机系统的安装检查。</p>
+<p>1.0.2 文件大小为 413,991,156 字节，整个文件的 SHA-256 为<br><code>dc55a6cd3998cab631609373dc9612924da966b61510b52a759e784ae5558891</code></p>
+<p>1.0.1 文件大小为 413,917,428 字节，整个文件的 SHA-256 为<br><code>0314e2eb102b2f7c0aa6d4be6c900ffdb147cd9e4e57ee034702137be0e88269</code></p>
+</details>
+</footer>
+<script>
+const books={
+ 413991156:['1.0.2','bf6e73b35da978d076b6774f0e63e700e582ac853963cb27e81f1c62dbd67531'],
+ 413917428:['1.0.1','1ccd66ac3346f92e567811cc72b32e28489863776c93bd3720bc857958560da1'],
+ 413876503:[null,'5fb5b87c5bc15c2768df0676db23f124c33ace53da5ff8663677648e0b428f26'],
+ 413875156:[null,'8548660d426325979fb548bace6b1704a8fb7950ef217c566effdb652b146f99'],
+ 413800731:[null,'388d7bd57ab26b684175ea454d00359127da200a774015354cd3ef5b81e5ff3d'],
+ 413802075:[null,'8d7422f8f15e23b764f674e70ddc88553fa10765e241a127957d4f785f51cd3e']
+}
+const el=id=>document.getElementById(id)
+const show=(kind,title,text)=>{
+ el('result').dataset.kind=kind
+ el('status').textContent=title
+ el('info').textContent=text
+ el('result').hidden=false
+}
+let request=0
+el('file').addEventListener('change',async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ e.target.value=''
+ const current=++request,bar=el('bar'),book=books[f.size]
+ el('action').textContent='重新选择 APK'
+ el('bytes').textContent='所选文件共 '+f.size.toLocaleString('zh-CN')+' 字节'
+ bar.hidden=true
+ if(!book)return show('warn','大小与发布包不符','请确认选中的是下载完成的 APK 文件。若文件有缺损，请从下方重新下载，先不要安装这个文件。')
+ if(!window.crypto?.subtle)return show('warn','当前浏览器无法校验','请在系统浏览器中通过 HTTPS 重新打开本页。')
+ show('busy','正在核对文件','请保持本页打开。')
+ bar.value=0
+ bar.hidden=false
+ try{
+  const step=4194304,n=Math.ceil(f.size/step),hashes=new Uint8Array(n*32)
+  for(let i=0;i<n;i++){
+   const buf=await f.slice(i*step,(i+1)*step).arrayBuffer()
+   const hash=await crypto.subtle.digest('SHA-256',buf)
+   if(current!==request)return
+   hashes.set(new Uint8Array(hash),i*32)
+   bar.value=100*(i+1)/n
+  }
+  const sum=await crypto.subtle.digest('SHA-256',hashes)
+  if(current!==request)return
+  const hex=Array.from(new Uint8Array(sum),b=>b.toString(16).padStart(2,'0')).join('')
+  if(hex!==book[1])show('warn','文件内容与发布包不同','虽然文件大小相同，内容校验没有通过。请勿安装这个文件，改用下方发布的 APK。')
+  else if(!book[0])show('warn','这是未签名的构建文件','这个中间文件不能直接安装。请使用下方已签名的安装包。')
+  else show('pass','与 '+book[0]+' 签名原件一致',book[0]==='1.0.1'?'这是旧版。请改用下方 1.0.2，已有旧版可直接更新。':'若系统仍提示缺少证书，请保留报错截图，并记录手机型号、系统版本和安装来源。不需要另装证书。')
+ }catch{
+  if(current===request)show('warn','未能读完文件','请先将文件完整保存到本机，再通过浏览器重新选择。')
+ }finally{if(current===request)bar.hidden=true}
+})
+</script>
+</body>
+</html>
