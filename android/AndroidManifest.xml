@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="cn.history.bolsheviks" android:versionCode="10001" android:versionName="1.0.1">
+    package="cn.history.bolsheviks" android:versionCode="10002" android:versionName="1.0.2">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
     <application android:label="布尔什维克" android:icon="@mipmap/book"
         android:allowBackup="false" android:usesCleartextTraffic="false"

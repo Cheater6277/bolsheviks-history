@@ -6,15 +6,15 @@ import argparse
 import hashlib
 import re
 import subprocess
-from build import DIGEST, HERE, adapt, companion_ui, paragraphs
+from build import DIGEST, HERE, adapt, paragraphs
 
 
 def verify(source, package, smoke):
     with source.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != DIGEST:
-            raise ValueError("Use the b967153 final edition ZIP")
+            raise ValueError("Use the aa1484b final edition ZIP")
     prefix = "assets/book/"
-    overlay = {k:v for k,v in companion_ui().items() if not k.endswith("/")}
+    overlay = {}
     for f in (HERE / "web").iterdir():
         if f.is_file():
             overlay[f.name if f.name == "shelf.html" else "app/" + f.name] = f.read_bytes()
@@ -25,6 +25,8 @@ def verify(source, package, smoke):
         if any(n.lower().endswith((".p12", ".jks", ".keystore", ".pem")) for n in entries):
             raise ValueError("Unexpected key material in APK")
         expected = {i.filename for i in book.infolist() if not i.is_dir() and i.filename != ".nojekyll"}
+        if expected & overlay.keys():
+            raise ValueError("App resources would overwrite a book file")
         actual = {n[len(prefix):] for n in entries if n.startswith(prefix)}
         if actual != expected | overlay.keys():
             raise ValueError(actual ^ (expected | overlay.keys()))

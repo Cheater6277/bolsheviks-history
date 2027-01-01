@@ -3,32 +3,15 @@
  'use strict'
  if(!Array.prototype.at) Object.defineProperty(Array.prototype,'at',{value:function(i){return this[i<0?this.length+i:i]},configurable:true,writable:true})
  if(!Object.hasOwn) Object.hasOwn=function(obj,k){return Object.prototype.hasOwnProperty.call(obj,k)}
- function replaceTabs(){
-  const tabs=document.querySelector('#header .series .volumes')
-  const selected=tabs?.querySelector('[aria-current]')
-  if(!selected)return
-  const holder=document.createElement('label')
-  holder.className='pocketChoice'
-  holder.textContent=selected.textContent.trim()
-  const list=document.createElement('select')
-  list.setAttribute('aria-label','切换卷次')
-  list.add(new Option('返回全书书架','/shelf.html'))
-  for(const t of tabs.children){
-   const name=t.title||t.textContent.trim()
-   list.add(new Option(name,t.getAttribute('href')||'#home',false,t===selected))
-  }
-  list.add(new Option('全书终章','/volume-8.html#chapter/58'))
-  list.addEventListener('change',()=>{const next=list.value;list.selectedIndex=Array.from(tabs.children).indexOf(selected)+1;location.href=next})
-  holder.appendChild(list)
-  tabs.replaceWith(holder)
+ function linkShelf(){
   const brand=document.querySelector('#header .brand')
   if(brand){brand.href='/shelf.html';brand.setAttribute('aria-label','布尔什维克，回到全书书架')}
  }
  window.addEventListener('DOMContentLoaded',()=>{
   const header=document.getElementById('header')
   if(!header||!/^\/(index|volume-[2-8])\.html$/.test(location.pathname))return
-  new MutationObserver(replaceTabs).observe(header,{childList:true})
-  replaceTabs()
+  new MutationObserver(linkShelf).observe(header,{childList:true})
+  linkShelf()
  })
  function saveLatest(){
   if(window.top!==window)return

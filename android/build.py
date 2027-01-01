@@ -2,12 +2,11 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 import argparse, hashlib, os, re, subprocess
-from io import BytesIO
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'build'
-DIGEST = '331079c124bc93937da2ce6dae46e9687fae89c8cdfb24751664333ec6ecbf6b'
-NAME = 'bolsheviks-history-android-b967153.apk'
+DIGEST = '50b8d52d269e96e55711dd4e73f90fca3d50bf792ca5a52d828ecf88022fd131'
+NAME = 'bolsheviks-history-android-aa1484b.apk'
 
 
 def adapt(name, raw):
@@ -28,20 +27,10 @@ def adapt(name, raw):
     if name=='music.js':
         text = text.replace('if(isOn()&&(deviceControls||deferAudio))', 'if(isOn()&&(deviceControls||!resumed))')
     if name=='experience.js':
-        text = text.replace('volume-[234567]', 'volume-[2-8]')
         text = text.replace("go('home','本卷','book')+", """(page==='home'?'<a href="/shelf.html">'+icon('book',21)+'书架</a>':go('home','本卷','book'))+""")
     if name=='data/refresh.html':
         text = text.replace('volume-[2-7]', 'volume-[2-8]')
     return text.encode('utf-8')
-
-
-def companion_ui():
-    # Pinned mobile toolbar for the archive, people and international volumes.
-    files=['experience.js','music.js','listening.js','people.html','people.js','world.html','world.js',
-           'data/turn','data/companion.js','data/companion.css']
-    with ZipFile(BytesIO(subprocess.check_output(['git','archive','--format=zip',
-            '36ecd1f9682942ac4e9fcb3237f344fa191462ce','--',*files],cwd=HERE.parent))) as ui:
-        return {p:ui.read(p) for p in ui.namelist() if not p.startswith('data/turn/') or p.endswith('.html')}
 
 
 def paragraphs(raw):
@@ -49,9 +38,6 @@ def paragraphs(raw):
 
 
 def pack(source, unsigned):
-    overlay=companion_ui()
-    for key in list(overlay):
-        if key.endswith('/'): del overlay[key]
     # Keep media seekable via AssetFileDescriptor.
     media=('.mp3','.mid','.jpg','.png','.jpeg','.webp','.woff2')
     with ZipFile(unsigned,'a') as apk,ZipFile(source) as book:
@@ -60,15 +46,8 @@ def pack(source, unsigned):
             name=info.filename
             if info.is_dir() or name=='.nojekyll': continue
             if name.startswith('/') or '..' in name.split('/'): raise ValueError(name)
-            base=book.read(name)
-            chosen=overlay.pop(name,base)
-            if re.fullmatch(r'data/turn/[0-9]+\.html',name) and paragraphs(base)!=paragraphs(chosen):
-                raise ValueError('Unexpected text change in '+name)
-            raw=adapt(name,chosen)
+            raw=adapt(name,book.read(name))
             apk.writestr('assets/book/'+name,raw,ZIP_STORED if name.endswith(media) else ZIP_DEFLATED)
-        for name,raw in overlay.items():
-            if name not in ('data/companion.js','data/companion.css'):raise ValueError(name)
-            apk.writestr('assets/book/'+name,raw,ZIP_DEFLATED)
         for p in sorted((HERE/'web').iterdir()):
             if p.is_file():
                 name=p.name if p.name=='shelf.html' else 'app/'+p.name
@@ -83,7 +62,7 @@ def main():
     opts=a.parse_args()
     if not opts.sdk:a.error('Set ANDROID_HOME or --sdk')
     with opts.book.open('rb') as fp:
-        if hashlib.file_digest(fp,'sha256').hexdigest()!=DIGEST: raise ValueError('Expected release offline-b967153')
+        if hashlib.file_digest(fp,'sha256').hexdigest()!=DIGEST: raise ValueError('Expected release offline-aa1484b')
     sdk=opts.sdk.resolve()
     tools=sdk/'build-tools/36.0.0'
     api=sdk/'platforms/android-36/android.jar'
