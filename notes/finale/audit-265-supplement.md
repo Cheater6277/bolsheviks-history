@@ -52,3 +52,7 @@
 - **189**　[叶利钦中心录音条目](https://yeltsin.ru/archive/audio/64784/)及[馆方说明](https://yeltsin.ru/news/polnaya-versiya-zapozdalye-izvestiya/)可核日期及版本史，未对声音逐秒核字。
 - **212**　[索尔格第117件](https://www.sorgesu.com/library.html?id=ISTMAT-29302)与[ИстМат 29302](https://istmat.org/node/29302)为同一组发言，正文仍按238互校。未取得两个独立版本。
 - **231**　[索尔格八大条目](https://www.sorgesu.com/library.html?id=ISTMAT-51514)与[ИстМат 八大记录](https://istmat.org/files/uploads/51514/8_sezd.pdf#page=163)同底本，速记发言不能替代决议。有关决议另见232。
+
+## 37cd831 之后的追记
+
+第183注已读到[梅津采夫报告印页55—56](<https://imwerden.de/pdf/reabilitatsiya_kak_eto_bylo_tom2_2003__ocr.pdf#page=56>)。37、35、13、8票是评议三人发言的四种方案。第一案获相对多数。戈尔丁要求前两案重投，梅津采夫自述经他说明没有重投。总决议的91票出自第184注的实验室政治部摘报，不能与四案票数相合计。补得此页时，原22项中4项有正文、12项有异本或摘页，另6项待追。以上保留上次统计，含此项在内的后续七项核对见[本次校勘录](audit-266-380.md#上轮七处缺口)。
