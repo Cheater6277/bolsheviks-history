@@ -72,11 +72,9 @@
  .readPair{grid-template-columns:1fr;gap:16px;margin:20px 0}
 }
 @media(max-width:640px){
- .hero.fourthHero{--scene:clamp(206px,55vw,275px);padding-top:var(--scene)}
  .fourthHero .art{height:calc(1.56 * var(--scene));--axis:50.5%;--portrait:min(144%,760px,calc(2.86 * var(--scene)))}
  .fourthHero .workers{top:7%}
  .fourthHero .sun{top:3%;height:72%}
- .fourthHero .credit{font-size:0;gap:0;top:calc(5px - var(--scene));bottom:auto;right:-10px;justify-content:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#141412ad 52%,transparent 54%)}
  .fourthHero .heroText p{max-width:100%;text-wrap:balance}
  .fourthHero .sky{mask-image:none;opacity:.38}
  .fourthHero .fade{background:linear-gradient(0deg,var(--ink) 0%,#141412f3 12%,#141412b8 32%,transparent 56%),linear-gradient(90deg,#1515135c,transparent 22%,transparent 91%,#1515134d)}
@@ -90,12 +88,6 @@
  .record .filters button,.debate .filters button{padding:7px 10px;font-size:13px}
  .debate .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .ruling>div{gap:16px}
-}
-/* 把底部阅读栏占用的高度留给首页按钮。 */
-@media(max-width:640px) and (max-height:740px){
- .hero.fourthHero{--scene:clamp(128px,calc(100svh - 478px),min(55vw,256px))}
- .fourthHero .heroActions{margin-top:13px}
- .fourthHero .heroText p{margin-top:9px}
 }
 .ref .localText{font-size:14px;color:#ec715c;display:flex;align-items:center;gap:6px;margin-top:11px}
 .ref .localText:hover{color:var(--paper)}
