@@ -522,7 +522,8 @@ function closestPassage(){
 }
 function jumpPassage(mark){
  const p=$$('.lead,.prose>p,.analysis>p,.waypoint p,.original blockquote,.pairGrid article>p,.pairGrid article>blockquote')[mark?.index]
- if(p)window.scrollBy(0,p.getBoundingClientRect().top-Math.min(innerHeight*.65,mark.y))
+ // 图版和人物卡可能占满一屏，最近的正文段落仍在屏外。旧书签也保留了它的实际偏移。
+ if(p&&Number.isFinite(mark.y))window.scrollBy(0,p.getBoundingClientRect().top-mark.y)
 }
 let resumeTimer
 function markChapter(){

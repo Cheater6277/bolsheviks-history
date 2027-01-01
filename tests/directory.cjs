@@ -13,6 +13,22 @@ async function test(browser,width){
  const dir=name=>tap('#panel [data-directory="'+name+'"]')
  const check=async()=>assert.ok(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#panel[open],.dirScroll,.bookList,.storyList')].every(x=>x.scrollWidth<=x.clientWidth+1)),p.url()+' overflow')
  try{
+  if(width===390){
+   await go('index.html#chapter/1')
+   const heading=p.locator('.caseCopy h3').filter({hasText:'战争拨款拆散了国际主义者'})
+   await heading.waitFor()
+   await p.evaluate(()=>document.fonts.ready)
+   const top=()=>heading.evaluate(el=>el.getBoundingClientRect().top)
+   await p.evaluate(y=>window.scrollBy(0,y-218),await top())
+   await p.waitForFunction(()=>JSON.parse(localStorage.getItem('bolsheviks-v1-progress-1'))?.mark?.y>innerHeight*.65)
+   const before=await top()
+   await p.goto('about:blank')
+   await go('index.html#chapter/1/resume')
+   await heading.waitFor()
+   await p.evaluate(()=>document.fonts.ready)
+   await p.waitForTimeout(460)
+   assert.ok(Math.abs(await top()-before)<4,'图文卡片处续读位置偏移')
+  }
   await go('index.html')
   await p.waitForSelector('.turnShelf[data-issue="1"]')
   assert.equal(await p.locator('.turnShelf img').count(),1)
