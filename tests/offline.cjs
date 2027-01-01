@@ -30,6 +30,90 @@ async function serve(){
   close(){if(server.listening){server.close();server.closeAllConnections()}}}
 }
 
+async function checkMusic(page,base,server){
+ const manifest=JSON.parse(await readFile(server?resolve(root,'offline.json'):new URL('offline.json',base),'utf8'))
+ const files=manifest.filter(path=>/^assets\/(music|vocals|records|piano|accordion)\/[^/]+\.mp3$/.test(path))
+ assert.equal(files.length,137,'离线清单中的曲库文件数')
+ const recordings=await page.evaluate(()=>Object.fromEntries(historyMusic.songs.filter(s=>s.file).map(s=>[s.id,s.file])))
+ assert.equal(Object.keys(recordings).length,17,'随书收录的录音')
+ const expectedFile=({id,v})=>{
+  if(v==='local'||v==='vocal'){
+   if(recordings[id])return recordings[id]
+   const voice='assets/vocals/'+id+'.mp3'
+   if(files.includes(voice))return voice
+  }
+  return 'assets/'+({mix:'music',vocal:'music',piano:'piano',accordion:'accordion'})[v]+'/'+id+'.mp3'
+ }
+ const player=page.locator('dialog.gram[open]')
+ const state=()=>page.evaluate(()=>historyMusic.state)
+ if((await state()).intent==='playing')await player.locator('[data-tune=play]').tap()
+ await player.locator('[data-topic=""]').first().tap()
+ // A work can have several recordings with distinct song IDs and the same edition label.
+ const rows=player.locator('.gramList .grRow[data-work]')
+ const works=await rows.evaluateAll(items=>items.map(row=>{
+  const t=row.querySelector('.grTrack').dataset
+  return {root:row.dataset.work,id:historyMusic.songs[Number(t.song)].id,v:t.playCut,
+   count:parseInt(row.querySelector('.grVariants')?.innerText)||1}
+ }))
+ assert.equal(works.length,54,'全曲库数量')
+ assert.equal(new Set(works.map(w=>w.root)).size,54,'全曲库曲目重复')
+ assert.equal(works.reduce((sum,w)=>sum+w.count,0),137,'列表标示的版本总数')
+ const instrumentalFirst=await page.evaluate(()=>window.INSTRUMENTAL_FIRST)
+ for(const id of instrumentalFirst)assert.equal(works.find(w=>w.root===id)?.v,'mix',id+' 应默认播放器乐')
+ const played=new Set(),counts={}
+ const playUntil=({id,v},start)=>page.waitForFunction(([id,v,start])=>{
+  const s=historyMusic.state
+  return s.id===id&&s.edition===v&&s.intent==='playing'&&s.position>start+.1
+ },[id,v,start])
+ for(const work of works){
+  const row=player.locator('.gramList .grRow[data-work="'+work.root+'"]')
+  let take=work
+  try{
+   const others=[]
+   if(work.count>1){
+    await row.locator('.grVariants').tap()
+    const versions=await row.locator('.grAlternates [data-disc][data-mix]').evaluateAll(items=>
+     items.map(b=>({id:b.dataset.disc,v:b.dataset.mix})))
+    assert.equal(versions.length,work.count,'展开的版本数')
+    others.push(...versions.filter(t=>t.id!==work.id||t.v!==work.v))
+    assert.equal(others.length,work.count-1,'展开后应含一个默认版本')
+   }
+   for(take of [work,...others]){
+    const {id,v}=take
+    const before=await state()
+    const keep=before.id===id&&before.edition!==v&&before.edition!=='vocal'&&v!=='vocal'
+    const button=take===work?row.locator('.grTrack'):row.locator('.grAlternates [data-disc="'+id+'"][data-mix="'+v+'"]')
+    await button.tap()
+    if(keep)assert.ok((await state()).position>=before.position-.05,'切换器乐版本后进度丢失')
+    await playUntil(take,keep?before.position:0)
+    const href=await player.locator('.gramDownload[download]').getAttribute('href')
+    assert.equal(href,expectedFile(take),'版本与下载文件不符')
+    assert.ok(!played.has(href),'重复播放 '+href)
+    played.add(href)
+    counts[v]=(counts[v]||0)+1
+    const start=(await state()).position
+    await playUntil(take,start)
+    if(played.size===1){
+     await player.locator('.gramStory summary').tap()
+     const cue=player.locator('.gramCues [data-seconds]').last()
+     const at=Number(await cue.getAttribute('data-seconds'))
+     assert.ok(at>start+2,'首曲缺少可跳转的导听点')
+     await cue.tap()
+     await playUntil(take,at)
+     assert.ok((await state()).position<at+3,'跳转超出选定段落')
+     await player.locator('.gramStory summary').tap()
+    }
+   }
+  }catch(e){
+   throw Error('离线试听失败 '+work.root+' / '+take.id+' / '+take.v+' '+JSON.stringify(await state()),{cause:e})
+  }
+ }
+ assert.deepEqual(counts,{vocal:33,mix:37,piano:35,accordion:21,local:11},'版本分类')
+ assert.deepEqual([...played].sort(),files.sort(),'实播曲库与离线清单不一致')
+ assert.deepEqual(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],.gramList,.grRow')]
+   .filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className)),[],'页面横向溢出')
+}
+
 async function check(browser,base,width,server){
  const context=await browser.newContext({viewport:{width,height:830},isMobile:width<600,hasTouch:true,reducedMotion:'reduce'})
  const page=await context.newPage()
@@ -254,80 +338,7 @@ async function check(browser,base,width,server){
  if(server)assert.ok(volume.fromServiceWorker(),'第四卷未从离线缓存加载')
  await page.waitForFunction(()=>window.historyMusic&&document.querySelector('.fourthHero h1'))
  await page.evaluate(()=>historyMusic.open())
- await page.locator('.gramFilter select').selectOption('')
- const rows=page.locator('.gramList [data-song]')
- const ids=await rows.evaluateAll(items=>items.map(b=>historyMusic.songs[Number(b.dataset.song)].id))
- assert.equal(ids.length,50,'全曲库数量')
- assert.equal(new Set(ids).size,50,'全曲库曲目重复')
- const playUntil=async(id,start)=>page.waitForFunction(([id,start])=>{
-  const s=historyMusic.state
-  return s.id===id&&s.intent==='playing'&&s.position>start+.1
- },[id,start])
- let pianoCount=0,recordingCount=0,alternateCount=0,accordionCount=0
- for(const [i,id] of ids.entries()){
-  try{
-   await rows.nth(i).tap()
-   await playUntil(id,0)
-   const href=()=>page.locator('.gramDownload[download]').getAttribute('href')
-   if(await page.evaluate(()=>historyMusic.state.vocal))recordingCount++
-   if(await page.locator('[data-version=vocal]').count()){
-    alternateCount++
-    if(await page.evaluate(id=>INSTRUMENTAL_FIRST.includes(id),id)){
-     assert.equal(await href(),'assets/music/'+id+'.mp3')
-     await tap('[data-version=vocal]')
-     await playUntil(id,0)
-    }
-    assert.equal(await href(),'assets/vocals/'+id+'.mp3')
-    await tap('[data-version=mix]')
-    await playUntil(id,0)
-    assert.equal(await href(),'assets/music/'+id+'.mp3')
-    await tap('[data-version=vocal]')
-    await playUntil(id,0)
-    assert.equal(await href(),'assets/vocals/'+id+'.mp3')
-    await tap('[data-version=mix]')
-    await playUntil(id,0)
-   }
-   assert.equal(await href(),'assets/music/'+id+'.mp3')
-   const start=await page.evaluate(()=>historyMusic.state.position)
-   await playUntil(id,start)
-   if(i===0){
-    await tap('.gramStory summary')
-    const cue=page.locator('.gramCues [data-seconds]').last()
-    const at=Number(await cue.getAttribute('data-seconds'))
-    assert.ok(at>start+2,'首曲缺少可跳转的导听点')
-    await cue.tap()
-    await playUntil(id,at)
-    assert.ok(await page.evaluate(()=>historyMusic.state.position)<at+3,'跳转超出选定段落')
-    await tap('.gramStory summary')
-   }
-   if(await page.locator('[data-version=piano]').count()){
-    const time=await page.evaluate(()=>historyMusic.state.position)
-    await tap('[data-version=piano]')
-    await playUntil(id,time)
-    assert.equal(await page.locator('.gramDownload').getAttribute('href'),'assets/piano/'+id+'.mp3')
-    assert.ok(await page.evaluate(()=>historyMusic.state.piano))
-    const soloTime=await page.evaluate(()=>historyMusic.state.position)
-    await tap('[data-version=mix]')
-    await playUntil(id,soloTime)
-    if(await page.locator('[data-version=accordion]').count()){
-     const start=await page.evaluate(()=>historyMusic.state.position)
-     await tap('[data-version=accordion]')
-     await playUntil(id,start)
-     assert.equal(await href(),'assets/accordion/'+id+'.mp3')
-     await tap('[data-version=mix]')
-     await playUntil(id,start)
-     accordionCount++
-    }
-    pianoCount++
-   }
-  }catch(e){
-   const state=await page.evaluate(()=>historyMusic.state)
-   throw Error('离线试听失败 '+id+' '+JSON.stringify(state),{cause:e})
-  }
- }
- assert.deepEqual(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],.gramList')]
-   .filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className)),[],'页面横向溢出')
- assert.equal(accordionCount,21,'手风琴曲数')
+ await checkMusic(page,base,server)
  const map=await page.goto(base+'world.html#routes/harbin')
  if(server)assert.ok(map.fromServiceWorker(),'地图未从离线缓存加载')
  await tap('#atlasRoot [data-geo=follow]')
@@ -352,10 +363,7 @@ async function check(browser,base,width,server){
  await page.waitForSelector('main .evidence8[data-eighth="66"]')
  assert.equal(await page.innerText('main h1'),'工龄比国家长')
  assert.deepEqual(errors,[])
- assert.equal(pianoCount,35,'独奏切换')
- assert.equal(recordingCount,22,'人声默认播放')
- assert.equal(alternateCount,14,'实录和器乐切换')
- console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、50 首主曲、14 份选配演唱录音、35 首钢琴独奏、21 首手风琴、战役与事件地图、切换进度及选段跳转通过')
+ console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、54 首曲目全部 137 个版本、切换进度、选段跳转、战役与事件地图通过')
 }
 
 ;(async()=>{
