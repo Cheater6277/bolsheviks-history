@@ -69,7 +69,7 @@ function postCalc(){
 function postText(c,s){
  const buttons=value=>value.replace(/\[(\d+)\]/g,(_,n)=>`<button type="button" class="postCite" aria-label="查阅第 ${n} 条出处" data-source="p${c.id}n${n}"><sup>[${n}]</sup></button>`)
  const safe=esc(s)
- if(![5,6,8].includes(current.no))return buttons(safe)
+ if(![5,6,7,8].includes(current.no))return buttons(safe)
  // 让句尾与第一条引注同排，下一条引注仍可单独换行。
  const end=safe.match(/([\u3400-\u9fff]{1,3}[。！？][”」]?)(\[\d+\])((?:\[\d+\])*)$/)
  if(!end)return buttons(safe)
@@ -77,7 +77,7 @@ function postText(c,s){
 }
 function postEvidence(s,refs){
  const notes=sources(refs.join(" "))
- if(![5,6,8].includes(current.no))return notes
+ if(![5,6,7,8].includes(current.no))return notes
  const [n,part]=s.from||[]
  const article=n>=900?turnLabel({i:n})+"第"+(n%100)+"篇":"第"+n+"篇"
  const original=n&&part?`<a class="extractLink" href="${turnRoot}${n}.html#s${part}" aria-label="选编自《档案长篇》${article}第${part}节">档案长篇 · ${article}第${part}节 ↗</a>`:""
@@ -94,11 +94,11 @@ function afterReading(c){
  const card=(s,i)=>{
   const refs=[...new Set([...(i?[]:[c.lead]),...s.body].flatMap(p=>Array.from(p.matchAll(/\[(\d+)\]/g),m=>'p'+id+'n'+m[1])))]
   const records=c.documents.flatMap((d,j)=>{
-   if(d.part||!refs.includes("p"+id+"n"+d.ref)||((current.no===5||current.no===6)&&shownRecords.has(j)))return []
+   if(d.part||!refs.includes("p"+id+"n"+d.ref)||(current.no>=5&&current.no<=7&&shownRecords.has(j)))return []
    shownRecords.add(j)
    return [c.docs[j]]
   })
-  return `<section class="prose" data-endpart="${i+1}"><h2 data-serial="${pad(i+1)}">${esc(s.title)}</h2>${join(s.body,p=>'<p>'+postText(c,p)+'</p>')}
+  return `<section class="prose" data-endpart="${i+1}"><h2 data-serial="${pad(i+1)}">${esc(s.title)}</h2>${join(s.body,(p,k)=>'<p>'+postText(c,p)+'</p>'+(current.no===7&&s.farmPay&&k===1?farmChart(c,s.farmPay):''))}
   ${id===58?closingTexts(c,i):''}${postEvidence(s,refs)}</section>${records.length?'<div class="postRecords">'+join(records,k=>'<a href="#doc/'+k+'">'+icon('book',17)+'<span>'+esc(get('doc',k).title)+'</span>'+icon('open',15)+'</a>')+'</div>':''}
   ${id===58?closingReturn(i):''}${s.worktime?postCalc():current.no===8?eighthExercise(c,i):current.no===7?seventhExercise(c,i):current.no===6?sixthExercise(c,i):''}`
  }

@@ -9,7 +9,7 @@
 .sevenHero .heroText p{max-width:23em}
 .seventh .readHead img:is([src$="/51.jpg"],[src$="/57.jpg"],[src$="/56.jpg"]){object-position:50% 25%}
 .seventh .readHead img[src$="/54.png"]{object-fit:contain;background:#1d221a}
-.sevenDesk{border-color:#d86945;background:linear-gradient(120deg,#292521,#20201d)}
+.sevenDesk{border-color:#c74937}
 .sevenDesk label{display:block;color:#ffe6ca;font-size:17px;margin-top:1em}
 .sevenDesk label output{float:right;font-weight:bold}
 .sevenDesk input{display:block;width:100%;height:44px;margin:0;accent-color:#e66b47;cursor:pointer}
@@ -34,3 +34,30 @@
  .sevenHero .credit{left:0;right:auto}
  .sevenDesk .deskTabs button{font-size:15px;padding-inline:10px}
 }
+
+/* 第七卷的史料与正文跟随读者的纸色和字号。 */
+.postRead .sevenDesk{background:var(--note-paper);color:var(--note-ink);border-color:#c74937}
+.postRead .sevenDesk label,.postRead .sevenDesk .deskResult strong{color:var(--note-ink)}
+.postRead .sevenDesk .deskTabs button,.postRead .farmLedger button{min-height:44px}
+.postRead .sevenDesk [type=range]{box-sizing:border-box}
+.postRead .sevenDesk .deskResult p{font-size:clamp(16px,var(--body-size,19px),22px)}
+.postRead .sevenDesk .sevenGauge{background:color-mix(in srgb,var(--note-ink) 15%,var(--note-paper))}
+.postRead .farmLedger{margin:1.6em 0 2em;border-block:1px solid var(--note-line);padding:1.15em 0;font:16px/1.7 var(--song);text-align:left;text-indent:0;letter-spacing:normal;color:var(--note-ink)}
+.postRead .farmLedger small{color:var(--note-flare);font:600 14px/1.5 var(--roman),var(--song)}
+.postRead .farmLedger h3{margin:8px 0 .7em;font:700 clamp(21px,1.22em,29px)/1.5 var(--song);color:inherit}
+.postRead .farmLedger button{font-size:15px;padding-inline:13px}
+.postRead .farmSeries strong{display:block;font:600 15px/1.65 var(--song);margin:1em 0 .65em;color:inherit}
+.postRead .farmSeries ol{list-style:none;margin:0;padding:0}
+.postRead .farmSeries li{display:grid;align-items:center;grid-template-columns:3.3em minmax(1em,1fr) 3.65em;gap:.5em;margin:0;padding:3px 0;color:inherit;font:500 17px/1.65 var(--roman),var(--song);font-variant-numeric:tabular-nums}
+.postRead .farmSeries b{text-align:right}
+.postRead .farmRule{height:12px;background:color-mix(in srgb,var(--note-ink) 10%,transparent)}
+.postRead .farmRule i{display:block;height:100%;background:var(--note-flare);transform-origin:left}
+.postRead .farmSeries p{font:clamp(16px,.93em,20px)/1.8 var(--song);margin:.85em 0 .65em;text-indent:0;color:inherit}
+.postRead .farmLedger footer{display:block;color:var(--note-ink);font:14px/1.7 var(--song);border:0;margin:0;padding:0;text-align:left}
+@media (max-width:520px){
+ .postRead .farmLedger .deskTabs{display:grid;grid-template-columns:1fr 1fr}
+ .postRead .farmLedger .deskTabs button{padding:6px}
+ .postRead .sevenDesk{margin:1.35em 0 2em;padding:16px}
+ .postRead .sevenDesk .deskTabs button{font-size:15px}
+}
+@media (prefers-reduced-motion:no-preference){.farmRule i{animation:barIn .24s ease-out}}

@@ -52,6 +52,8 @@ async function check(browser,width,{no,first,last,title,person}){
    people:PEOPLE.map(t=>[t.id,t.name]),
    items:(vol===5?POSTWAR:vol===6?SIXTH:SEVENTH).map(c=>({
     id:c.id,title:c.title,sources:c.sources.map(r=>r[1]),
+    sections:c.sections.length,parallel:c.parallel,
+    excerpts:c.sections.filter(s=>s.from).map(s=>'data/turn/'+s.from[0]+'.html#s'+s.from[1]),
     cites:[c.lead,...c.sections.flatMap(s=>s.body)].flatMap(s=>[...s.matchAll(/\[(\d+)\]/g)].map(m=>+m[1])),
     docs:c.documents.map((t,i)=>({id:'v'+vol+'-'+c.id+'-'+(i+1),text:t.text,zh:t.zh,url:c.sources[t.ref-1]?.[1]}))
    }))
@@ -100,6 +102,19 @@ async function check(browser,width,{no,first,last,title,person}){
     await layout('互动 '+id)
    }
    if(no===7&&id<58){
+    assert.equal(await p.locator('.reading section.prose .sources').count(),c.sections,label+' 逐节注释')
+    assert.deepEqual(await p.locator('.reading .extractLink').evaluateAll(list=>list.map(a=>a.getAttribute('href'))),c.excerpts,label+' 节内档案对读')
+    assert.equal(await p.locator('.archiveParallel').getAttribute('href'),'data/turn/'+c.parallel.i+'.html#s'+c.parallel.n,label+' 章末档案对读')
+    if(id===52){
+     for(const [tab,values] of [[1,['230','230','243','257']],[2,['2.68','3.90','4.54','5.52']],[3,['74.6','101.1','127.3','149.7']],[0,['51.3','74.9','92.0','118.5']]]){
+      await hit('[data-farm-view="'+tab+'"]')
+      assert.deepEqual(await p.locator('.farmSeries b').allTextContents(),values,label+' 农业报酬表 '+tab)
+      assert.equal(await p.locator('[data-farm-view][aria-pressed=true]').getAttribute('data-farm-view'),String(tab))
+      await layout(label+' 农业报酬表 '+tab)
+     }
+    }
+    const docIds=await p.locator('.reading .postRecords a').evaluateAll(as=>as.map(a=>a.getAttribute('href')).sort())
+    assert.deepEqual(docIds,c.docs.map(d=>'#doc/'+d.id).sort(),label+' 正文摘译入口重复或缺失')
     const card=p.locator('.sevenDesk')
     const before=await card.locator('.deskResult').innerText()
     if(id===51)await card.locator('input').press('End')
@@ -223,7 +238,7 @@ async function check(browser,width,{no,first,last,title,person}){
    await layout('旧终章链接')
   }
   assert.deepEqual(errors,[])
-  console.log(width+' px · '+first+'—'+last+' 章、页首翻章、引注、'+(no<7?'跨卷往返及旧终章跳转':'工时滑块')+'、摘译、对读与 '+data.people.length+' 位人物通过')
+  console.log(width+' px · '+first+'—'+last+' 章、页首翻章、引注、'+(no<7?'跨卷往返及旧终章跳转':'工时滑块、农业报酬表与长篇链接')+'、摘译、对读与 '+data.people.length+' 位人物通过')
  }catch(e){
   console.error(width+' px · '+p.url(),...errors)
   throw e

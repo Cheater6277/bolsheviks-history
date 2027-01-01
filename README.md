@@ -20,6 +20,12 @@
 
 终章排在第六十六章之后，沿用原书签编号 58。旧卷的终章入口会转去第八卷。阅读顺序以卷内目录为准。
 
+## 第七卷第二轮重编　1964—1982
+
+[鼎盛与停滞](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/51)　[油田与农庄](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/52)　[干部与工人代表](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/57)　[七章文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-7.html)　[逐章校记](notes/volume-seven.md)
+
+从车间奖金、农庄的休假表和一封退会申请读到改革的限度。第 51—57 章保留旧章号，增订逐节引注、俄中摘译、农庄报酬图表及《档案长篇》对读。第 57 章接回 1989 年矿区的代表会议。全书终章在第八卷末。
+
 ## 第六卷第二轮重编　1954—1964，卷末专论至 1982 年
 
 [解冻与权力](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/44)　[新切尔卡斯克](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/47)　[第 50 章与卷末专论](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/50)　[逐章校记](notes/volume-six.md)
