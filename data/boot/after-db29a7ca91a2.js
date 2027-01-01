@@ -2960,7 +2960,7 @@ function installChapters(vol,chapters,pairs,events,citations){
   const docs=c.documents.map((d,j)=>{
    const id='v'+vol+'-'+c.id+'-'+(j+1)
    const [source,url]=c.sources[d.ref-1]
-   const date=d.name.match(/\d{4}/)?.[0]||(c.id===43&&j===2?'1954':'回忆录')
+   const date=d.name.match(/\d{4}/)?.[0]||(c.id===43&&j===2?'1954':c.id===58?'论著':'回忆录')
    DOCS.push({id,date,author:d.lang+' · '+label,language:d.lang,title:d.name,ruTitle:source,ru:d.text,zh:d.zh,note:d.note,chapters:[c.id],url,source})
    return id
   })
