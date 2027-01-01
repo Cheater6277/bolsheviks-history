@@ -10,7 +10,7 @@ function volumeHero(last){
  <h1>胜利以后</h1><h2>从复员列车到核电站</h2>
  <p>从柏林回来的人，要重新找工作、找房子，找回自己支配一天的权利。国家还在动员。和平从哪一天开始？</p>
  <div class="heroActions"><a class="primary" href="#chapter/${last||37}">${last?'继续阅读':'开始阅读'}${icon('next',21)}</a><button class="outline" data-action="intro">${icon('book',19)}卷首导言</button></div>
- <a class="postLast" href="volume-7.html#chapter/58">哲学终章　谁有权代表劳动者 ${icon('next',17)}</a>
+ <a class="postLast" href="volume-8.html#chapter/58">全书终章　谁能以劳动者的名义作决定 ${icon('next',17)}</a>
  </div><a class="credit" href="#photo/v5-plate-37">${icon('photo',16)}莫斯科 · 迎接复员军人，1945 年 ${icon('open',13)}</a></div></section>`
 }
 function volumeIntro(){
@@ -22,7 +22,7 @@ function volumeIntro(){
  <p>沿着这些信往下读，庄员能请上级撤换一个主席，工人能把菜地旁的路带进合同谈判。可等他们想再开一次会，看上回的决定到底办了没有，谁有权把人召回来？这个问题在波兰的计票站、朝鲜战场和基辅的实验室，还会有很不同的答案。</p>
  <p>第 43 章的两项工程把正文收在 1954 年。下一卷从苏联复查旧案写到赫鲁晓夫下台。读到不同意的地方，可以点正文的红色注号查出处，再读原件摘译。</p>
  <a class="inlineLink" href="#chapter/37">从那张戏票读起 ${icon('next',17)}</a>
- <a class="inlineLink" href="volume-7.html#chapter/58">直接读哲学终章 ${icon('next',17)}</a></div>`)
+ <a class="inlineLink" href="volume-8.html#chapter/58">直接读哲学终章 ${icon('next',17)}</a></div>`)
 }
 function volumeNotes(){
  if(current.no===8)return eighthNotes()
@@ -84,9 +84,9 @@ function postEvidence(s,refs){
  return `<div class="sectionEvidence">${notes}${original}</div>`
 }
 function afterReading(c){
- const id=c.id,next=get('chapter',id+1),first=id===current.first
- const prev=first?previousVol.file+'#chapter/'+(id-1):'#chapter/'+(id-1)
- const prevLabel=first?'上一卷':'上一章',nextLabel=next?(next.id===58?'哲学终章':'下一章'):followingVol?'下一卷':'回看八卷'
+ const id=c.id,next=CHAPTERS[CHAPTERS.indexOf(c)+1],first=id===current.first
+ const prev=nodeUrl(chapterNeighbor(id,-1))
+ const prevLabel=first?'上一卷':'上一章',nextLabel=next?(next.id===58?'全书终章':'下一章'):followingVol?'下一卷':'回看八卷'
  const nextURL=next?'#chapter/'+next.id:followingVol?followingVol.file+'#chapter/'+followingVol.first:'#guide'
  const minutes=Math.ceil([c.lead,...c.sections.flatMap(s=>s.body)].join('').length/300)
  const topics=ESSAYS.filter(e=>e.chapters.includes(id))
@@ -100,13 +100,13 @@ function afterReading(c){
   })
   return `<section class="prose" data-endpart="${i+1}"><h2 data-serial="${pad(i+1)}">${esc(s.title)}</h2>${join(s.body,p=>'<p>'+postText(c,p)+'</p>')}
   ${id===58?closingTexts(c,i):''}${postEvidence(s,refs)}</section>${records.length?'<div class="postRecords">'+join(records,k=>'<a href="#doc/'+k+'">'+icon('book',17)+'<span>'+esc(get('doc',k).title)+'</span>'+icon('open',15)+'</a>')+'</div>':''}
-  ${s.worktime?postCalc():current.no===8?eighthExercise(c,i):current.no===7?seventhExercise(c,i):current.no===6?sixthExercise(c,i):''}`
+  ${id===58?closingReturn(i):''}${s.worktime?postCalc():current.no===8?eighthExercise(c,i):current.no===7?seventhExercise(c,i):current.no===6?sixthExercise(c,i):''}`
  }
  return `<article class="reading wrap postRead" data-volume="${current.no}">
  ${topActions('chapter',c)}
- <div class="readHead">${poster(c.photo,'hero')}<div><small><b>第${id}章</b><i>${c.range}</i><span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question}</p></div></div>
+ <div class="readHead">${poster(c.photo,'hero')}<div><small><b>${id===58?'全书终章':'第'+id+'章'}</b><i>${c.range}</i><span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question}</p></div></div>
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
- <div class="measure"><nav class="pageTurns" aria-label="翻章"><a href="${prev}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="本章小节目录"><span>第 ${id} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextURL}">${nextLabel}${icon('next',16)}</a></nav>
+ <div class="measure"><nav class="pageTurns" aria-label="翻章"><a href="${prev}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="本章小节目录"><span>${id===58?'终章':'第 '+id+' 章'} · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextURL}">${nextLabel}${icon('next',16)}</a></nav>
  ${longRead(c.id)}
  <p class="lead">${postText(c,c.lead)}</p>
  ${id===58?closingGuide(c):''}
@@ -130,42 +130,46 @@ document.addEventListener('click',event=>{
  if(!key||!REFS[key])return
  const [chapter,n]=key.slice(1).split('n')
  const c=get('chapter',+chapter),j=c.documents.findIndex(d=>d.ref===+n)
- showPanel('第 '+chapter+' 章 · 注 '+n,`<div class="postNote">${refLine(key)}${j>=0?docExcerpt(c.docs[j]):''}</div>`)
+ showPanel(chapterLabel(+chapter)+' · 注 '+n,`<div class="postNote">${refLine(key)}${j>=0?docExcerpt(c.docs[j]):''}</div>`)
 })
 document.addEventListener('input',e=>{if(e.target.matches('[data-hours]'))hoursBalance(e.target)})
 
 /* Preserve older bookmarks and saved citations when the epilogue moves. */
 function oldEpilogueKey(key,vol){
- const old=vol===5?44:51
+ const old={5:44,6:51,7:58}[vol]
+ if(!old||typeof key!=='string')return key
  return key.replace(new RegExp('^chapter/'+old+'(?=/|$)'),'chapter/58')
-  .replace(new RegExp('v'+vol+'-'+old+'-(\\d+)(?=/|$)','g'),'v7-58-$1')
-  .replace('v'+vol+'-plate-'+old,'v7-plate-58')
-  .replace('v'+vol+'-event-'+old,'v7-event-58')
-  .replace('person/v'+vol+'-lenin','person/v7-lenin')
-  .replace('person/v6-gorbachev','person/v7-gorbachev')
+  .replace(new RegExp('v'+vol+'-'+old+'-(\\d+)(?=/|$)','g'),'v8-58-$1')
+  .replace('v'+vol+'-plate-'+old,'v8-plate-58')
+  .replace('v'+vol+'-event-'+old,'v8-event-58')
+  .replace('person/v'+vol+'-lenin','person/v8-lenin')
+  .replace(/^person\/v[67]-gorbachev$/,'person/v8-gorbachev')
+}
+function isOldFinale(key,vol){
+ return (vol===7&&/^chapter\/58(?:\/|$)/.test(key))||oldEpilogueKey(key,vol)!==key
 }
 function forwardEpilogue(){
- const key=location.hash.slice(1),newKey=oldEpilogueKey(key,current.no)
- if(key===newKey)return false
- location.replace('volume-7.html#'+newKey)
+ const key=location.hash.slice(1)
+ if(!isOldFinale(key,current.no))return false
+ location.replace('volume-8.html#'+oldEpilogueKey(key,current.no))
  return true
 }
 function transferEpilogue(vol,chapter){
  try{
-  const from='bolsheviks-v'+vol+'-',to='bolsheviks-v7-'
+  const from='bolsheviks-v'+vol+'-',to='bolsheviks-v8-'
   const list=JSON.parse(localStorage.getItem(from+'saved')||'[]')
-  const convert=k=>oldEpilogueKey(k,vol)
-  const older=list.filter(k=>k!==convert(k))
+  const older=list.filter(k=>isOldFinale(k,vol))
   if(older.length){
    const newer=JSON.parse(localStorage.getItem(to+'saved')||'[]')
-   localStorage.setItem(to+'saved',JSON.stringify([...new Set([...newer,...older.map(convert)])]))
+   localStorage.setItem(to+'saved',JSON.stringify([...new Set([...newer,...older.map(k=>oldEpilogueKey(k,vol))])]))
    localStorage.setItem(from+'saved',JSON.stringify(list.filter(k=>!older.includes(k))))
   }
   if(localStorage.getItem(from+'last')===String(chapter)){
    if(!localStorage.getItem(to+'last'))localStorage.setItem(to+'last','58')
    localStorage.removeItem(from+'last')
   }
- }catch{/* A reader can still use a direct link with storage disabled. */}
+ }catch{/* 浏览器禁止存储时，直达链接仍可使用。 */}
 }
 transferEpilogue(5,44)
 transferEpilogue(6,51)
+transferEpilogue(7,58)

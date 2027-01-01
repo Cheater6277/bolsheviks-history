@@ -151,5 +151,5 @@ window.VOLUME_ARGUMENTS[8]={
 window.RESEARCH_READINGS.push({
  title:'莫斯科建筑学院的两份名单',book:'《苏共中央消息》1990 年第 12 期，印本第 14 至 15 页',
  body:['先找人数。参加重新登记的党员有八十人，表决时留在会议厅的也有八十人。这一栏没有附上姓名。人数相等，无法说明登记的人都来投了票。','再看是谁写的。材料要求区委对基层组织负责。把哪些行为列为党组织瓦解的表现，取决于编写者认为一个基层组织本该怎样工作。','最后再读八月的密电。州委书记事后交代为什么不能每天只看上面的命令。合在一处，两份文件讲了一个组织怎样逐渐失去认定成员、代表成员和调度成员的能力。'],
- chapters:[59,60,63,65,66],refs:[['《苏共中央消息》扫描件','https://imwerden.de/pdf/izvestiya_ck_kpss_1990_12__ocr.pdf#page=15'],['托木斯克州委全会记录','https://cdnito.tomsk.ru/6498-2/']]
+ chapters:[59,60,63,65,66,58],refs:[['《苏共中央消息》扫描件','https://imwerden.de/pdf/izvestiya_ck_kpss_1990_12__ocr.pdf#page=15'],['托木斯克州委全会记录','https://cdnito.tomsk.ru/6498-2/']]
 })

@@ -79,7 +79,7 @@ const db={
 let favorites=db.read('saved',[]),last=db.read('last',null),timer,rail=0,activePage,filter='',searchTerm=''
 // 旧设备偶尔留下格式错误的收藏项。读取时容错，不改写本地记录。
 if(!Array.isArray(favorites))favorites=[]
-if((current.no===5&&last===44)||(current.no===6&&last===51))last=null
+if(last&&!get('chapter',last))last=null
 const available=Object.entries(groups).flatMap(([type,items])=>items.map(item=>({type,item,key:type+'/'+item.id})))
 prepareExperience()
 const headNav=active=>join(Object.entries(nav),([key,label])=>`<a href="${key==='world'?'world.html':'#'+key}" ${active===key?'class="active" aria-current="page"':''}>${label}</a>`)
@@ -125,7 +125,7 @@ const turnIssues=[
   voices:'石油工人与工程师的记述',credit:'volume-7.html#photo/v7-plate-52'},
  {photo:'v5/44',alt:'1989 年，莫斯科普希金广场的“民主联盟”集会',years:'1982 — 1990',
   description:'普里皮亚季的家庭临时登车离家，库兹巴斯停工的矿工接手了城里的供煤。事故和罢工让人们看见了哪些平日无从过问的决定？',
-  voices:'工人和代表的发言',credit:'volume-7.html#photo/v7-plate-58'},
+  voices:'工人和代表的发言',credit:'volume-8.html#photo/v8-plate-58'},
  {photo:'turn9/t45a',alt:'1991 年 8 月 20 日，莫斯科白宫入口附近的坦克',years:'1990 — 1991',
   description:'春天，同意保留一个革新过的联盟。冬天，赞成乌克兰独立。两次投票之间，这个国家能给选民的许诺发生了什么变化？',
   voices:'选民与亲历者的回忆',credit:'data/turn/45.html'}
@@ -133,7 +133,7 @@ const turnIssues=[
 // 保留旧版离线目录的题名与图版。新版永久地址与展示篇号独立。
 const legacyTurnIssue={photo:'v5/44',alt:'1989 年 10 月 20 日，莫斯科普希金广场的“民主联盟”集会',years:'1949 — 1991',
   description:'一个农庄约有八十匹马，挽具只够五匹用。米罗诺夫为此写信给斯大林。十七年后，西伯利亚的两班工人面对同一场严寒，却对是否停工作出了相反的判断。从申诉信到投票站，普通人能够决定什么？',
-  voices:'工人、囚犯与选民的证言',credit:'volume-7.html#photo/v7-plate-58'}
+  voices:'工人、囚犯与选民的证言',credit:'volume-8.html#photo/v8-plate-58'}
 const turnPart=b=>Number.isInteger(b.part)&&b.part>0?b.part:b.i>=900?Math.floor(b.i/100):Math.ceil(b.i/5)
 const turnNo=b=>b.no!==undefined?b.no:b.i>=900?5*(turnPart(b)-1)+b.i%100:b.i
 const turnNumber=b=>turnNo(b)==null?'通读':pad(turnNo(b))
@@ -191,7 +191,7 @@ function turnPreview(group){
  const {link,action,guide,testimony,sources,credit,cover,description}=turnCoverInfo(group)
  const intro='<div class="turnIntro">'+cover+'<div><small>'+turnLabel(entries[0])+'</small><h3><a href="'+link+'">'+esc(set)+'</a></h3></div><p>'+description+'</p><div class="turnPrimary"><a href="'+link+'">'+action+' '+icon('next',18)+'</a>'+guide+'</div></div>'
  const articles=join(entries,b=>{
-  const related=b.chapters?.some(c=>c>=current.first&&(!followingVol||c<followingVol.first))
+  const related=b.chapters?.some(c=>get('chapter',c))
   return '<a href="'+turnRoot+b.i+'.html"><small>'+turnNumber(b)+'</small><span>'+esc(b.title)+'</span>'+(related?'<i>本卷</i>':'')+icon('next',16)+'</a>'
  })
  return intro+'<div class="turnContents"><nav aria-label="'+esc(set)+' · 全文">'+articles+'</nav><div class="turnRefs">'+testimony+sources+credit+'</div></div>'
@@ -279,7 +279,7 @@ function home(){
       ${headLine('历史主线',`<button data-action="toc" class="toc">${icon('list',17)}全部章节</button><div class="transit"><button data-action="earlier" aria-label="上一组章节">${icon('prev')}</button><button data-action="later" aria-label="下一组章节">${icon('next')}</button></div>`)}
       <div class="rail">${join(CHAPTERS,c=>`<a class="chapterTile" href="#chapter/${c.id}">
         <div class="stamp"><i></i>${c.date}</div><div class="cover">${poster(c.photo)}
-        <div class="tileIn"><small>第${numeral[c.id]}章</small><h3>${c.title}</h3></div></div>
+        <div class="tileIn"><small>${chapterEntry(c.id)?.label||'第'+numeral[c.id]+'章'}</small><h3>${c.title}</h3></div></div>
       </a>`)}</div>
     </section>
     ${longRead()}
@@ -361,7 +361,10 @@ function chart(){
   return `<section class="chart"><small>读统计表　/　1917 — 1922</small><h2>工业企业工人年平均人数</h2><p>单位为万人。选择年份，查看与 1917 年的比较。</p><div class="bars">${join([259.64,201.11,133.45,122.28,118.55,109.62],(v,i)=>`<button data-count="${v}" aria-label="${1917+i} 年，${v} 万人" aria-pressed="${i===5}"><span style="--h:${100*v/259.64}%"><b>${v}</b></span>${1917+i}</button>`)}</div><div id="compare" aria-live="polite">${compare(109.62,1922)}</div><p>苏联统计所称的“цензовая промышленность”有企业规模门槛，一般为有动力机械至少 16 名工人、无动力机械至少 30 名，部分行业例外。表中包括初级勤杂人员。年平均人数的变化不能直接当作死亡人数，比例按原表人数复算。</p>${sources('workers')}</section>`
 }
 function compare(v,y){return '<strong>'+y+' 年</strong>　'+v+' 万人，约为 1917 年的 <strong>'+(v/259.64*100).toFixed(1)+'%</strong>'}
-const links=ids=>join(ids,id=>`<a class="inlineLink" href="#chapter/${id}"><span>${pad(id)}</span>${get('chapter',id).title}${icon('next',17)}</a>`)
+const links=ids=>join(ids,id=>{
+ const c=chapterEntry(id)
+ return `<a class="inlineLink" href="${nodeUrl(c)}"><span>${chapterMarker(id)}</span>${c.title}${icon('next',17)}</a>`
+})
 function docExcerpt(id){
  const d=get('doc',id)
  return `<a class="quote" href="#doc/${id}"><small>文献摘译 · ${d.date}${icon('open',16)}</small><blockquote>${d.zh}</blockquote><p>${d.author}　《${d.title}》</p></a>`
@@ -469,14 +472,17 @@ function renderResults(mode){
  if(mode==='search'&&$('[data-scope=all][aria-pressed=true]',panel))return searchOutside()
  const saved=mode==='saved',q=searchTerm.toLocaleLowerCase().trim()
  const terms=q.split(/\s+/)
- const records=saved?favorites.map(k=>available.find(r=>r.key===k)).filter(Boolean):!q?available:available.filter(({item})=>{
-  if(!localSearchText.has(item))localSearchText.set(item,Object.values(item).flat(3).join(' ').toLocaleLowerCase())
+ const records=saved?favorites.map(k=>available.find(r=>r.key===k)).filter(Boolean):!q?available:available.filter(({item,type})=>{
+  if(!localSearchText.has(item)){
+   const extra=type==='chapter'?[chapterKeywords(item.id),...item.sections.flatMap(s=>s.body?[s.title,...s.body]:[])]:[]
+   localSearchText.set(item,[...Object.values(item).flat(3),...extra].join(' ').toLocaleLowerCase())
+  }
   const text=localSearchText.get(item)
   return terms.every(w=>text.includes(w))
  })
  const social=saved?[]:streetBook.results(q)
  const relatedPeople=saved?[]:window.historyCases.matches(q)
- $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length+relatedPeople.length+social.length}</small>`+streetBook.hits(social)+(relatedPeople.length?portraitHits(q):'')+join(records,({type,item:t,key})=>`<div class="result"><a href="${type==='world'?'world.html#'+t.id:'#'+key}"><span>${labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!social.length&&!relatedPeople.length&&!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
+ $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length+relatedPeople.length+social.length}</small>`+streetBook.hits(social)+(relatedPeople.length?portraitHits(q):'')+join(records,({type,item:t,key})=>`<div class="result"><a href="${type==='world'?'world.html#'+t.id:'#'+key}"><span>${type==='chapter'&&chapterEntry(t.id)?.label||labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!social.length&&!relatedPeople.length&&!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
 }
 function show(name){
  switch(name){
@@ -498,7 +504,7 @@ function show(name){
  case 'close':panel.close();break
  case 'toc':{
   const [,chapter]=location.hash.match(/^#chapter\/(\d+)/)||[]
-  showPanel('全部章节','<div class="tocList">'+join(CHAPTERS,t=>`<a href="#chapter/${t.id}" ${t.id===Number(chapter)?'aria-current="page"':''}><span>${pad(t.id)}</span><div><b>${t.title}</b><p>${t.topic?t.topic+'<br>':''}${t.range}</p></div>${icon('next',18)}</a>`)+'</div>')
+  showPanel('全部章节','<div class="tocList">'+join(CHAPTERS,t=>`<a href="#chapter/${t.id}" ${t.id===Number(chapter)?'aria-current="page"':''}><span>${chapterMarker(t.id)}</span><div><b>${t.title}</b><p>${t.topic?t.topic+'<br>':''}${t.range}</p></div>${icon('next',18)}</a>`)+'</div>')
   $('.tocList [aria-current=page]',panel)?.scrollIntoView({block:'nearest'})
   break
  }
@@ -543,7 +549,7 @@ function route(){
  }
 }
 function renderRoute(){
- if([5,6].includes(current.no)&&forwardEpilogue())return
+ if([5,6,7].includes(current.no)&&forwardEpilogue())return
  const [type,id,mode]=location.hash.slice(1).split('/')
  const battle=type==='chapter'&&mode==='map'&&window.battleLinks&&!window.battleReader
  const wait=type==='society'?streetBook.prepare(id):null
@@ -663,12 +669,12 @@ function comparison(a,b) {
  const idx=PAIRS.findIndex(([x,y])=>ids.includes(x)&&ids.includes(y))
  const cross=bridges.find(([x,y])=>ids.includes(x)&&ids.includes(y))
  const pair=PAIRS[idx]||cross
- const destination=cross?cross[4]:idx+offset+1
+ const destination=cross?cross[4]:CHAPTERS[idx]?.id
  return `<section class="wrap comparison"><div class="actions"><a href="#archive">${icon('back',16)}史料档案</a></div>
    <h1>文献对读</h1><p>选择一组问题，或在下方分别选取两份文献。</p>
    <div class="pairLinks">${join(PAIRS,([x,y,title],i)=>`<a href="#archive/compare/${x}/${y}" class="${i===idx?'selected':''}">${title}</a>`)}</div>
    ${extended?`<div class="crossPairs"><small>跨卷对读　/　第一卷至${volumeName}</small><div class="pairLinks">${join(bridges,item=>`<a href="#archive/compare/${item[0]}/${item[1]}" class="${cross===item?'selected':''}">${item[2]}</a>`)}</div></div>`:''}
-   ${pair?`<div class="guidance"><small>编者提示 · 第 ${pad(destination)} 章</small><p>${pair[3]}</p><a href="#chapter/${destination}">阅读本章 ${icon('next',16)}</a></div>`:''}
+   ${pair?`<div class="guidance"><small>编者提示 · ${chapterLabel(destination)}</small><p>${pair[3]}</p><a href="${nodeUrl(chapterEntry(destination))}">阅读本章 ${icon('next',16)}</a></div>`:''}
    <div class="pairGrid">${join(ids,(id,i)=>'<label>文献 '+(i?'乙':'甲')+'<select data-side="'+i+'">'+join(comparePool,d=>'<option value="'+d.id+'" '+(id===d.id?'selected':ids[1-i]===d.id?'disabled':'')+'>'+(extended?'卷'+numeral[fromVolume(d.id).no]+'　':'')+d.date.slice(0,4)+' · '+d.title+'</option>')+'</select></label>')}
    ${join(ids,id=>{
       const t=lookupDoc(id)

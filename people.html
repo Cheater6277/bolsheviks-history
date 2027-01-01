@@ -100,19 +100,22 @@ html{background:#f7f2e8}
 
 <template id="readingBundles">
 <i data-file="data/boot/people-7237b01a65ff.css" data-integrity="sha256-cjewGmX/VgMk+zoQpzK52haLRpOJecnW8tPrt4vT5O0="></i>
-<i data-file="data/boot/opening-588ab370bdd5.js" data-integrity="sha256-WIqzcL3VYbUyyVgEuaxFHzGIdGY6L25998NoeEgIjYo="></i>
+<i data-file="data/boot/opening-b90bed563911.js" data-integrity="sha256-uQvtVjkRVe7fqYMVZa2yo0jxuXpiCODywAVZbsDTt2I="></i>
 <i data-file="data/boot/lives-6df6c3f9a448.js" data-integrity="sha256-bfbD+aRIhrAQMKMQEYQD8aPQMWYd71OmW44/r+OyC8A="></i>
-<i data-file="data/boot/catalog-bd5b0b9846bc.js" data-integrity="sha256-vVsLmEa8ekLWUD1BxQGOQPIlDjU2815Ffl+5kr/Iuu4="></i>
-<i data-file="data/boot/reading-a2f4a6580d7a.js" data-integrity="sha256-ovSmWA16SuIjd0pfvpUENv3NmXDe6aDAzZg8U4QOr7c="></i>
+<i data-file="data/boot/catalog-2ab4941be9d8.js" data-integrity="sha256-KrSUG+nYccFkfImOVwEriFiR6fCgkEV84DVvxTbjgKg="></i>
+<i data-file="data/boot/reading-54c35d0f22ab.js" data-integrity="sha256-VMNdDyKrzh1U0B8g/+o0yXx8b0l+McuYbFXvBjCCDI8="></i>
 </template>
 <script>// 显示所选章节的导语。即使网络半途断开也保留可操作的入口。
 ;(function(){
  var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
  var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(match&&match[1]==='58'&&!intro&&/volume-7\.html$/.test(location.pathname)){
+  document.getElementById('readerText').href='data/text/book-8.html#chapter-58'
+ }
  if(intro){
   document.getElementById('readerText').href+='#chapter-'+match[1]
   var cover=document.querySelector('#readerOpening div')
-  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('small').textContent='★　布尔什维克　 /　'+(match[1]==='58'?'全书终章':'第 '+match[1]+' 章')
   cover.querySelector('b').remove()
   cover.querySelector('p').remove()
   cover.appendChild(intro.content.cloneNode(true))

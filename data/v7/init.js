@@ -23,5 +23,4 @@ window.SEVENTH=[]
   id:'v7-plate-'+(51+i),title,date,credit,rights,note,url:pages[i],src:'assets/v7/'+(51+i)+(i===3?'.png':'.jpg'),
   related:rights==='CC BY-SA 3.0'?[['https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0']]:[]
  }))
- window.VOL7_PHOTOS.push({...window.VOL5_PHOTOS.at(-1),id:'v7-plate-58'})
 })()

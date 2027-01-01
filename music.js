@@ -415,7 +415,7 @@
         const part=await caches.has(bucket)
         const done=part&&await caches.match(base+'offline.json',{cacheName:bucket})
         const old=done&&done.headers.get('X-Reader-Mix')!=='5'
-        const missingVolume=done&&!(await caches.match(base+'volume-7.html',{cacheName:bucket}))
+        const missingVolume=done&&(done.headers.get('X-Reader-Finale')!=='8'||!(await caches.match(base+'volume-8.html',{cacheName:bucket})))
         if(!saveLocal.disabled){
           status(!!done,part)
           if(old){
@@ -423,7 +423,7 @@
             msg.textContent='此设备仍保存着旧版录音。联网更新后即可离线收听手风琴版。'
           }else if(missingVolume){
             label.textContent='更新离线版'
-            msg.textContent='新增第七卷《鼎盛与停滞》，全书终章已移至第 58 章。请联网更新一次，之后即可断网查阅。'
+            msg.textContent='全书终章《谁能以劳动者的名义作决定》现接在第八卷末尾。请联网更新离线版。'
           }
         }
       }catch{msg.textContent='无法读取浏览器存储，可下载 ZIP。'}
@@ -482,7 +482,7 @@
         const slow=window.readerNetwork?.limited||navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType)
         await Promise.all(Array.from({length:slow?2:5},download))
         if(controller.signal.aborted)throw Error('paused')
-        await cache.put(base+'offline.json',new Response(JSON.stringify(paths),{headers:{'X-Reader-Mix':'5'}}))
+        await cache.put(base+'offline.json',new Response(JSON.stringify(paths),{headers:{'X-Reader-Mix':'5','X-Reader-Finale':'8'}}))
         const retired=(await cache.keys()).filter(r=>!edition[r.url.slice(base.length)])
         await Promise.all(retired.map(r=>cache.delete(r)))
         navigator.serviceWorker.controller?.postMessage({type:'reader-saved',edition})

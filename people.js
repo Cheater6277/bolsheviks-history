@@ -188,10 +188,10 @@
   <div id="tie" aria-live="polite">${explainTie(b,0)}</div></section>`
  }
  function chapterLinks(p){
-  const ids=[...new Set([...(bioOf(p)?.chapters||[]),...p.profiles.flatMap(e=>e.chapters)])].sort((a,b)=>a-b)
-  return `<details class="also"><summary>对照八卷主线 · ${ids.length} 章</summary>${list(ids,id=>{
-   const ch=chapters.get(id)
-   return `<a href="${url(ch.vol,'chapter',id)}"><span>${number(id)}</span>${esc(ch.title)} ↗</a>`
+  const ids=new Set([...(bioOf(p)?.chapters||[]),...p.profiles.flatMap(e=>e.chapters)])
+  const related=[...chapters.values()].filter(ch=>ids.has(ch.id))
+  return `<details class="also"><summary>对照八卷主线 · ${related.length} 章</summary>${list(related,ch=>{
+   return `<a href="${url(ch.vol,'chapter',ch.id)}"><span>${ch.label||number(ch.id)}</span>${esc(ch.title)} ↗</a>`
   })}</details>`
  }
  function toc(p){
