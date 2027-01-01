@@ -41,6 +41,16 @@
  window.VOL8_DOCS=window.DOCS=[]
  window.PAIRS=[]
  window.REFS=window.VOL8_REFS=Object.fromEntries(['sorge','body','hegel','lacan','zizek','repeat'].map(k=>[k,VOL4_REFS[k]]))
+ for(const [id,i,n,title,question] of [
+  [59,44,1,"一九八三年，工人离开车间的三个钟头","工人离开岗位几小时要受处分，工厂让他空等时怎样算？"],
+  [60,44,2,"从加速生产到容许人说出耽误生产的事","为什么改革者要让公开批评成为生产制度的一部分？"],
+  [61,44,10,"撤军以前的九个月","撤军日期能够约定，阿富汗盟友的生活又靠什么保障？"],
+  [62,44,18,"工资从井筒还是从工作面算起","从井口走到工作面，哪一段时间应有人付钱？"],
+  [63,44,21,"在场的人能把意见带回去吗","选出一批代表以后，议场里的争论怎样回到日常生活？"],
+  [64,45,5,"宪法准许退出，谁有权划定投票的地方","若加盟共和国决定退出，境内少数居民还能怎样选择？"],
+  [65,45,9,"紧急状态委员会给收割机找零件","紧急状态委员会在广播里答应了什么，又准备让谁执行？"],
+  [66,45,18,"报社楼上的排字工场","给报纸排字的人能否决定明天印什么？"]
+ ])chapters.find(c=>c.id===id).parallel={i,n,title,question}
  installChapters(8,chapters,chapters.map(c=>c.pair),chapters.map(c=>c.event),REFS)
  window.VOL8_BRIDGES=[
  ['v4-diary','v8-58-1','日记与矿工的集体来信','谁会看到日常生活的记录，谁须作出答复？',58],
