@@ -120,6 +120,22 @@ for(const path of HISTORY_PATHS){
 for(const [n,postwar] of [[5,books[4]],[6,books[5]],[7,books[6]]]){
 assert.deepEqual(Array.from(postwar.CHAPTERS,c=>c.id),n===5?[37,38,39,40,41,42,43]:n===6?[44,45,46,47,48,49,50]:[51,52,53,54,55,56,57,58])
 for(const c of postwar.CHAPTERS){
+ if(n===5){
+  const {i,n:part,title}=c.parallel
+  const links=c.sections.flatMap(s=>s.from?[s.from]:[])
+  assert.ok(links.length,'第'+c.id+'章缺少档案选编')
+  for(const [id,j] of [...links,[i,part]]){
+   const turn=fs.readFileSync('data/turn/'+id+'.html','utf8')
+   const excerpt=turn.split('<section id="s'+j+'">')[1]?.split('</section>')[0]
+   assert.ok(excerpt,'第'+c.id+'章原节链接错误 '+id+'/'+j)
+   if(id===i&&j===part)assert.ok(excerpt.includes('<h2>'+title+'</h2>'),title)
+  }
+  const event=postwar.EVENTS.find(e=>e.chapter===c.id)
+  const keyword=['复员','换币','柏林','战俘','党章','肯吉尔','汽轮'][c.id-37]
+  assert.ok(event.body.join('').includes(keyword),'第'+c.id+'章事件取材节错位')
+  const cited=new Set(Array.from([c.lead,...c.sections.flatMap(s=>s.body)].join('').matchAll(/\[(\d+)\]/g),m=>new URL(c.sources[+m[1]-1][1]).hostname))
+  for(const domain of ['istmat.org','sorgesu.com'])assert.ok([...cited].some(host=>host===domain||host.endsWith('.'+domain)),'第'+c.id+'章缺少'+domain)
+ }
  const used=new Set()
  for(const p of [c.lead,...c.sections.flatMap(s=>s.body)]){
   const links=Array.from(p.matchAll(/\[(\d+)\]/g),m=>Number(m[1]))

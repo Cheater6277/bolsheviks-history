@@ -2,7 +2,7 @@
 
 从苏珊离开华沙时答应父亲两周后回家，到苏军士兵茨韦特诺伊从柏林索要一本德语书。把保卫祖国的不同理由，放回工人、军人、少数民族居民和失去家园的人自己的经历中。
 
-比较版本为 `9d5d3ef` 与本次重编稿。共 142 节，汉字从 18162 增至 67655。只计导语、分节正文和章末阐释中的汉字。其中包括选编自《档案长篇》的文字，共有 82 节附原节链接，选文有删改、重排或补叙。小标题、图注、互动旁证、注释、数字、标点和延伸阅读均未计入。
+比较版本为 `9d5d3ef` 与本次重编稿。共 142 节，汉字从 18162 增至 68237。只计导语、分节正文和章末阐释中的汉字。其中包括选编自《档案长篇》的文字，共有 82 节附原节链接，选文有删改、重排或补叙。小标题、图注、互动旁证、注释、数字、标点和延伸阅读均未计入。
 
 | 章 | 原节数 | 现节数 | 原文汉字 | 重编汉字 | IstMat 网址 | Sorgesu 网址 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -10,10 +10,10 @@
 | [28　苏芬战争与西部边界的重划](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/28) | 5 | 14 | 1616 | 7957 | 2 | 3 |
 | [29　巴巴罗萨行动与一九四一年的溃败](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/29) | 6 | 14 | 2026 | 6883 | 4 | 3 |
 | [30　莫斯科保卫战](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/30) | 5 | 14 | 1630 | 6688 | 1 | 1 |
-| [31　战时工业东迁](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/31) | 5 | 15 | 1666 | 7179 | 7 | 2 |
+| [31　战时工业东迁](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/31) | 5 | 15 | 1666 | 7439 | 7 | 2 |
 | [32　列宁格勒围城](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/32) | 5 | 14 | 1642 | 6327 | 1 | 1 |
 | [33　德占区的屠杀与抵抗](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/33) | 6 | 14 | 1934 | 6345 | 2 | 2 |
-| [34　斯大林格勒与库尔斯克](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/34) | 7 | 15 | 2258 | 6727 | 3 | 2 |
+| [34　斯大林格勒与库尔斯克](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/34) | 7 | 15 | 2258 | 7049 | 3 | 2 |
 | [35　俄国爱国传统与战时苏联的民族政策](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/35) | 5 | 13 | 1754 | 5921 | 5 | 1 |
 | [36　从明斯克到柏林](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/36) | 6 | 15 | 2006 | 7476 | 2 | 2 |
 
@@ -55,7 +55,7 @@
 
 ## 第31章　战时工业东迁
 
-对照第21篇的车间回忆、撤运令和验收条件，分开撤运、出车、合并日期。两库核对一月十四日联名函，补入二月十七日公房处置决定，未把个人住宅或未注明年月的早退套入法令。补斯维尔德洛夫斯克州五百零四户调查，分开人均出工天数、折算劳动日及预分粮食。
+对照第21篇的车间回忆、撤运令和验收条件，分开撤运、出车、合并日期。两库核对一月十四日联名函，补入二月十七日公房处置决定，未把个人住宅或未注明年月的早退套入法令。补斯维尔德洛夫斯克州五百零四户调查，分开人均出工天数、折算劳动日及预分粮食。对照[四月十三日决议](https://istmat.org/node/24337)第4、5、7条，区分少年单列的全年最低额、庄员分期欠额和队长应移送而不移送的责任。
 
 两库可从[IstMat · 24342](https://istmat.org/node/24342)、[Sorgesu · ISTMAT-24393](https://www.sorgesu.com/library.html?id=ISTMAT-24393)起查。
 
@@ -79,7 +79,7 @@
 
 ## 第34章　斯大林格勒与库尔斯克
 
-第24至27篇与第2406号决定、特别处任务草案对校。区分允许撤退与实际受令、失联与拒绝执行、作战损伤与永久损失。
+第24至27篇与第2406号决定、特别处任务草案对校。区分允许撤退与实际受令、失联与拒绝执行、作战损伤与永久损失。依克雷洛夫回忆录[第一章](https://militera.lib.ru/memo/russian/krylov_ni/01.html)、[第二章](https://militera.lib.ru/memo/russian/krylov_ni/02.html)、[第三章](https://militera.lib.ru/memo/russian/krylov_ni/03.html)校正其八月职务，并将洛帕京已发出的请示与集团军当时未收到的电报分开叙述。
 
 两库可从[IstMat · 66035](https://istmat.org/node/66035)、[Sorgesu · ISTMAT-66035](https://www.sorgesu.com/library.html?id=ISTMAT-66035)起查。
 

@@ -24,3 +24,10 @@ article h3[data-serial]{display:flex;align-items:baseline;margin-top:1.65em}
 article h3[data-serial]::before{content:attr(data-serial);font:italic .88em Georgia,serif;margin-right:.64em;opacity:.78}
 article h3:target{border-bottom:2px solid #bd4831;padding-bottom:.4em}
 article small a[href^="#note-"]{min-width:2em;text-align:center;padding:.7em .14em}
+.citeTail{white-space:nowrap}
+.textCite{display:inline-block;min-width:1.8em;text-align:center;padding:.25em .15em;font:600 .78em/1.25 system-ui;vertical-align:.24em;color:#962713;text-decoration:none;scroll-margin-top:6em}
+.textCite:target{outline:1px solid;border-radius:3px}
+.citeReturn{display:none}
+li:target .citeReturn{display:block}
+.citeReturn a{padding:.7em .45em}
+@media(prefers-color-scheme:dark){.textCite{color:#ff9982}}

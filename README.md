@@ -4,6 +4,14 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
+## 第五卷第二轮重编　1945—1954
+
+[从复员列车读起](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/37) · [连续文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-5.html) · [逐章校记和俄文材料](notes/volume-five.md)
+
+第 37—43 章从退伍军人找工作、工人追问运柴车的去向、庄员讨还工粮写起。战时一起守住城市的人，回乡以后怎样推举代表、让决定作数？这个问题穿过饥荒、东欧的政治改组和朝鲜战争，最后落到一间可以要求重算结果的实验室里。
+
+七章正文共 121 节。68 处随文入口通往《档案长篇》的对应段落，另附七组章末对读。逐章校记列明改订范围、证据差异和计数口径。
+
 ## 第四卷第二轮重编　1939—1945
 
 [从第 27 章读起](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/27)　[完整文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-4.html)　[逐章校记](notes/volume-four.md)

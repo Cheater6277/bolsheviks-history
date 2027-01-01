@@ -8,6 +8,22 @@ const para=s=>s.split('\n').map(p=>'<p>'+esc(p)+'</p>').join('')
 const row=([label,url,note])=>'<li>'+link(url,label)+(note?'<p>'+esc(note)+'</p>':'')+'</li>'
 function article(c,refs){
  const old=new Map()
+ // 第五卷的方括号是章内引注。记录每节第一次引用的位置，长注表可以回到原处。
+ const annotated=c.id>=37&&c.id<=43
+ const returns=new Map()
+ function cited(p,part){
+  if(!annotated)return para(p)
+  const linked=para(p).replace(/\[(\d+)\]/g,(_,ref)=>{
+   if(!c.sources[Number(ref)-1])throw Error('未找到注释 '+c.id+' / '+ref)
+   if(!returns.has(ref))returns.set(ref,new Map())
+   const back=returns.get(ref),id='cite-'+c.id+'-'+ref+'-'+part
+   const first=!back.has(part)
+   if(first)back.set(part,link('#'+id,part?'第'+part+'节':'导语'))
+   return '<a class="textCite" '+(first?'id="'+id+'" ':'')+'href="#note-'+c.id+'-'+ref+'" aria-label="本章注释 '+ref+'">['+ref+']</a>'
+  })
+  return linked.replace(/([\u3400-\u9fff]{1,3}[。！？][”」]?)(<a class="textCite"[^>]*>\[\d+\]<\/a>)/g,'<span class="citeTail">$1$2</span>')
+ }
+ const lead=cited(c.lead,0)
  function citations(keys){
   return keys.split(' ').filter(Boolean).map(key=>{
    const [where,what,href,note]=refs[key]
@@ -23,13 +39,22 @@ function article(c,refs){
  const sections=c.sections.map((s,i)=>{
   const heading='<h3 id="'+partId(i)+'" data-serial="'+serial(i)+'">'+esc(s.title||s[0])+'</h3>'
   const from=(c.extracts?.[i]||[]).map(([n,j])=>link('../turn/'+n+'.html#s'+j,'选编自《档案长篇》第'+n+'篇第'+j+'节 ↗')+' · ').join('')
-  if(s.body)return heading+s.body.map(para).join('')
+  if(s.body){
+   const [n,j]=s.from||[]
+   const article=n>=900?'第'+Math.floor(n/100)+'辑第'+n%100+'篇':'第'+n+'篇'
+   const origin=n&&j?'<small>'+link('../turn/'+n+'.html#s'+j,'选编自《档案长篇》'+article+'第'+j+'节 ↗')+'</small>':''
+   return heading+s.body.map(p=>cited(p,i+1)).join('')+origin
+  }
   return heading+para(s[1])+para(s[2])+'<small>'+from+citations(s[3])+'</small>'
  }).join('\n')
  const lens=c.reading?'<h3>'+esc(c.reading[1])+'</h3>'+para(c.reading[2])+'<small>'+citations(c.reading[3])+'</small>':''
  const parallel=c.parallel?link('../turn/'+c.parallel.i+'.html#s'+c.parallel.n,'档案长篇对读 · '+c.parallel.title+' →'):''
- const sources=(c.sources||[...old.values()]).map((r,i)=>row(r).replace('<li>','<li id="note-'+c.id+'-'+(i+1)+'">')).join('')
- return '<p class="question">'+esc(c.question)+'</p>'+para(c.lead)+toc+sections+lens+parallel+
+ const sources=(c.sources||[...old.values()]).map((r,i)=>{
+  const list=returns.get(String(i+1))
+  const back=list?'<div class="citeReturn">返回 '+[...list.values()].join(' ')+'</div>':''
+  return row(r).replace('<li>','<li id="note-'+c.id+'-'+(i+1)+'">').replace('</li>',back+'</li>')
+ }).join('')
+ return '<p class="question">'+esc(c.question)+'</p>'+lead+toc+sections+lens+parallel+
   '<details open><summary>本章资料与注释</summary><ol>'+sources+'</ol></details>'
 }
 module.exports=function generateText(titles,generate){
