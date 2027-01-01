@@ -91,8 +91,11 @@ def main():
     apk=OUT/NAME
     signer=['java','-jar',tools/'lib/apksigner.jar']
     run(*signer,'sign','--ks',opts.keystore.resolve(),'--ks-type','PKCS12','--ks-pass','env:BOOK_KEY_PASSWORD',
+        '--v1-signing-enabled','true','--v1-signer-name','BOOK',
+        '--v2-signing-enabled','true','--v3-signing-enabled','true',
         '--v4-signing-enabled','false','--out',apk,aligned)
-    run(*signer,'verify','--verbose','--print-certs',apk)
+    # Include the legacy JAR check alongside modern signatures. This does not change minSdk in the manifest.
+    run(*signer,'verify','--verbose','--min-sdk-version','23','--print-certs',apk)
     run(tools/('zipalign'+exe),'-c','4',apk)
     with apk.open('rb') as fp:
         print(apk,apk.stat().st_size,hashlib.file_digest(fp,'sha256').hexdigest())

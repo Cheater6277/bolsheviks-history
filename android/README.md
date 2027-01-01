@@ -28,4 +28,6 @@ python android/build.py bolsheviks-history-offline-aa1484b.zip
 python android/verify.py bolsheviks-history-offline-aa1484b.zip android/build/bolsheviks-history-android-aa1484b.apk --smoke
 ```
 
+如需核对安装包的签名，可用 Android SDK 的 `apksigner verify --verbose --min-sdk-version 23 --print-certs` 后接 APK 文件路径。指定 23 是为了把旧式 JAR 签名也纳入校验，应用的最低安装版本仍是 Android 8.0。正式版签名证书 SHA-256 为 `0d81ab5c0c66e4e5cc05b230454b27823f79803972ce3fe577d1d033ed5a147b`。安装包文件本身的 SHA-256 则随版本变化，可在对应发布页核对。
+
 校验会逐个比较打包内容、长篇段落与音频存储方式。可选的 `--smoke` 需要项目的 Node 依赖和 Chrome，在离线浏览器中用包内文件检查书架、续读、终章、地图、唱片机和各别册。它只在测试环境将文件提取到临时目录。发布还需用 Android SDK 的 `apksigner verify --verbose --print-certs` 核实签名，在安卓设备或模拟器上断网检查首次启动、返回、重启续读、地图缩放与音乐跳转。
