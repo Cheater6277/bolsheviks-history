@@ -25,9 +25,11 @@ const sections=blocks.map((s,i)=>{
  assert.ok(lines.length>=4,title)
  return {title,body:lines.map(cite),...(i===17?{worktime:true}:{})}
 })
-assert.equal(sections.length,41)
+assert.equal(sections.length,50)
 assert.match(sections[30].title,/内战/)
-assert.match(sections[40].title,/二十四小时/)
+assert.match(sections[40].title,/八小时/)
+assert.match(sections[48].title,/先锋党/)
+assert.match(sections[49].title,/二十四小时/)
 assert.ok(sections[17].title.includes('机器'))
 assert.ok(sections[24].title.includes('舍维亚科夫矿'))
 const documents=original.map(d=>{
@@ -40,7 +42,7 @@ const chapter={
  question:'让一个人有能力代表同志发言，和让他的同志有能力撤回委托，为什么成了两件难度悬殊的事？',
  lead:cite(opening),event:['1989.07','梅日杜列琴斯克','舍维亚科夫矿的工人大会',24],
  pair:'工人国家里的工人为什么还要自己组织起来？',
- sections,documents,sources,bookRefs:Object.fromEntries([...ids].filter(([k])=>Number(k)<38||['gotha','belief','manifesto','ryazanov','hegel575','suicide','commune','pr295','act','iron','tasks','tseT','actualFreedom','courage','plough','grandma','rsfsr18'].includes(k)))
+ sections,documents,sources,bookRefs:Object.fromEntries([...ids].filter(([k])=>Number(k)<38||['gotha','belief','manifesto','ryazanov','hegel575','suicide','commune','pr295','act','iron','tasks','tseT','actualFreedom','courage','plough','grandma','rsfsr18','marxFR','bolte','len02','bab99','reorg05','tan20','rZ','55','60','abolish'].includes(k)))
 }
 const out='// 生成来源 notes/finale，执行 npm run index\nwindow.EIGHTH.push('+JSON.stringify(chapter,null,2)+')'
 const dest='data/v8/conclusion.js'

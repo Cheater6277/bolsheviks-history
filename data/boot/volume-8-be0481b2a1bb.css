@@ -2495,9 +2495,9 @@ body:has(dialog.eraDialog[open]){overflow:hidden}
 /* 全书终章 */
 .closingGuide,.closingShelf,.closeReading{scroll-margin-top:5rem}
 .closingGuide{border-bottom:0;margin-bottom:0;padding-bottom:.55em}
-.closingGuide :is(.partyPath,.commandPath){font-weight:650;padding-top:.85em;padding-bottom:.3em;min-height:44px}
-.closingGuide :is(.partyPath,.commandPath) span{font-variant-numeric:tabular-nums}
-.closingGuide :is(.partyPath,.commandPath)+p{margin:0 1em .8em 2.4em;line-height:1.65}
+.closingGuide :is(.partyPath,.commandPath,.classPath){font-weight:650;padding-top:.85em;padding-bottom:.3em;min-height:44px}
+.closingGuide :is(.partyPath,.commandPath,.classPath) span{font-variant-numeric:tabular-nums}
+.closingGuide :is(.partyPath,.commandPath,.classPath)+p{margin:0 1em .8em 2.4em;line-height:1.65}
 .closingGuide .inlineLink{font:14px/1.6 system-ui,sans-serif;color:var(--soft);padding:.8em 0;min-height:44px;gap:8px}
 .closingGuide .inlineLink:hover,.closingGuide .inlineLink:focus-visible{color:var(--light)}
 .closingShelf{border-block:1px solid var(--stroke);margin-bottom:2.2em;padding:.58em 0;font:16px/1.7 system-ui,sans-serif}
