@@ -1064,9 +1064,9 @@ function longRead(ch){
  }
  return '<div class="wrap volumeLink"><a href="data/turn/index.html">档案长篇 '+icon('open',21)+'</a><a href="data/turn/index.html#paths">专题选读 '+icon('next',16)+'</a></div>'+card(issues[0])+'<details class="olderIssues"><summary class="wrap">在本页翻阅其他各辑</summary>'+turnLater(groups)+join(issues.slice(1),card)+'</details>'
 }
-// 始终指向通过离线验收的附件，避免随在线正文更新而漂移。
+// 版本号取自正文终审提交。下载入口和静态读本一起构建，线上与 ZIP 共用同一份文件。
 function offlineEdition(){
-  const revision='92ffd51'
+  const revision='b967153'
   const releases='https://github.com/Cheater6277/bolsheviks-history/releases/'
   const tag='offline-'+revision
   const file='bolsheviks-history-'+tag+'.zip'
@@ -1075,7 +1075,7 @@ function offlineEdition(){
       <svg class="icon" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
       <strong>下载全书离线版</strong>
       <span>八卷主线、档案长篇与唱片机</span>
-      <small>ZIP · 408 MB · ${revision}</small>
+      <small>定稿 · ZIP · 408 MB · ${revision}</small>
     </a>
     <a class="bookHelp" href="${releases}tag/${tag}" target="_blank" rel="noopener noreferrer">使用说明 ${icon('open',15)}</a>
   </aside>`
