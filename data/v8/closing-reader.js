@@ -21,6 +21,8 @@ function closingGuide(c){
  <details><summary>从哪一节读起</summary>
  <div>${join(paths,([i,name])=>`<button data-hop="[data-endpart='${i}']"><span>${pad(i)}</span>${name}${icon('down',15)}</button>`)}</div>
  </details>
+ <button class="workPath" data-hop="[data-endpart='5']"><span>05</span>工人阶级怎样重新组织起来？${icon('down',15)}</button>
+ <p>从工厂点名册读起。谁教徒弟做工，谁能替师徒二人去谈计件单价？</p>
  <button class="partyPath" data-hop="[data-endpart='24']"><span>24</span>党为何培养出自己的掘墓人？${icon('down',15)}</button>
  <p>沿着矿工的罢工和基层书记的去留，追到共和国接管矿井的那一年。</p>
  <button class="commandPath" data-hop="[data-endpart='31']"><span>31</span>集中了权力，谁能把它收回？${icon('down',15)}</button>
@@ -31,16 +33,51 @@ function closingGuide(c){
  ${join(books,([name,desc,links])=>`<section><strong>${name}</strong><p>${desc}</p>${closingLinks(links)}</section>`)}
  </details>`
 }
+// 前三组按原表分列，单位由千人换算为万人。三图使用同一标尺，不把年平均与元旦在册数相连。
+function closingChart(c,part){
+ if(part!==5&&part!==40)return ''
+ const labour=part===5
+ const source=path=>c.sources.find(row=>row[1].includes(path))?.[1]
+ const paper=source('/60117/')
+ const caption=labour?'工厂里有多少工人？':'谁在地方苏维埃经常办事？'
+ const groups=labour?[
+  ['1917–22','年平均，含初级勤杂人员。只统计达到调查门槛的企业。',1917,[259.64,201.11,133.45,122.28,118.55,109.62],1,7],
+  ['1923–29','各年元旦在册人数。统计范围也有变化，不能直接用 1923 年减去 1922 年。',1923,[143.46,154.87,178.19,226.17,236.58,253.19,278.87],4,11],
+  ['1929–36','各年元旦人数，包括学徒。两表都列 1929 年。留意 1933 年初的回落。',1929,[278.87,311.62,425.64,527.13,513.97,521.50,565.83,617.30],6,13]
+ ]:[
+  ['工农','全体代表中，工人占 45.1%，集体农庄庄员占 18.5%。两项按公布数相加。',0,[63.6,48.8]],
+  ['妇女','妇女约占代表的一半，在执行委员会成员中约占四成。',0,[49.5,39.5]],
+  ['党员','含苏共预备党员。一名女车工也可以是党员，三组所占比例不能相加。',0,[42.8,68.5]]
+ ]
+ const key='endchart-'+part
+ return `<figure class="closingStat">
+ <figcaption id="${key}">${caption}</figcaption>
+ <div class="closingScale">${labour?'工业工人数 · 万人':'1987 年俄罗斯共和国 · 各组在两类人员中所占比重'}</div>
+ <div class="closingSeries" role="radiogroup" aria-labelledby="${key}">
+ ${join(groups,([label,note,start,values,table,page],idx)=>{
+  const link=labour?(paper&&paper.split('#')[0]+'#page='+page):source('/69098/')
+  const id=key+'-'+idx
+  return `<input type="radio" name="${key}" id="${id}" value="${idx}" aria-controls="${id}-data" ${idx?'':'checked'}>
+  <label for="${id}">${label}</label>
+  <div class="closingPanel" id="${id}-data">
+   ${join(values,(v,k)=>`<div class="closingBar"><span>${labour?start+k:['全体代表','执委会成员'][k]}</span><i aria-hidden="true"><i style="width:${labour?v/6.5:v}%"></i></i><b>${labour?v.toFixed(2):v.toFixed(1)+'%'}</b></div>`)}
+   <div class="closingNote">${note}</div>
+   ${link?closingLinks([[(labour?'拉申 · 表 '+table:'地方选举统计 · 综合表')+'（俄文）',link]]):''}
+  </div>`})}
+ </div>
+ </figure>`
+}
+
 function closingTexts(c,i){
  const docs=c.documents.map((d,j)=>({...d,key:c.docs[j]})).filter(d=>d.part===i+1)
  const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','英文':'en','德文':'de'}
- return docs.length?`<div class="closingTexts">${join(docs,d=>`
+ return closingChart(c,i+1)+(docs.length?`<div class="closingTexts">${join(docs,d=>`
  <details class="closeReading"><summary><b>对读</b><span>${esc(d.name)}</span>${icon('down',16)}</summary>
  <div><small>${esc(d.lang)}摘录</small><blockquote lang="${lang[d.lang]||'und'}">${esc(d.text)}</blockquote>
  <small>中文摘译</small><blockquote>${esc(d.zh)}</blockquote><p>${esc(d.note)}</p>
  ${closingLinks([[d.ref===18?'英文试读':'打开所据文本',c.sources[d.ref-1][1]],...(d.more||[])])}
  <a href="#doc/${d.key}">在文献册中对读 ${icon('book',14)}</a></div>
- </details>`)}</div>`:''
+ </details>`)}</div>`:'')
 }
 
 function closingReturn(i){

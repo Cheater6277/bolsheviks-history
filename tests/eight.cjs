@@ -29,8 +29,16 @@ for(const width of [320,390,1366]){
   assert.equal(await p.locator('.extractLink').count(),c.sections.filter(s=>s.from).length)
   if(c.id===58)assert.equal(await p.locator('.finaleBack').count(),8)
   if(c.id===59||c.id===66||c.id===58)await p.screenshot({animations:'disabled',path:'tmp/v8-'+width+'-'+c.id+'.png'})
+  if(c.id!==58)assert.equal(await p.locator('.archiveParallel').getAttribute('href'),'data/turn/'+c.parallel.i+'.html#s'+c.parallel.n)
+  const buttons=p.locator('[data-table8]')
+  assert.equal(await buttons.count(),[64,65].includes(c.id)?2:0)
+  for(const b of await buttons.all()){
+   await b.click()
+   assert.equal(await b.getAttribute('aria-pressed'),'true')
+   assert.ok(await p.locator('#'+await b.getAttribute('aria-controls')).isVisible())
+  }
   const select=p.locator('.evidence8 button').last()
-  assert.equal(await select.count(),[60,62,63,64,65,66].includes(c.id)?1:0)
+  assert.equal(await select.count(),c.id===58?0:1)
   if(await select.count()){
    await select.click()
    assert.equal(await select.getAttribute('aria-pressed'),'true')
@@ -59,6 +67,16 @@ for(const width of [320,390,1366]){
  await p.waitForFunction(()=>{const y=document.querySelector('[data-endpart="31"]').getBoundingClientRect().top;return y>=0&&y<innerHeight/2})
  assert.match(await p.locator('[data-endpart="31"] h2').innerText(),/内战/)
  assert.equal(await p.locator('[data-endpart="40"] .closeReading').count(),1)
+ await p.locator('.workPath').click()
+ await p.waitForFunction(()=>{const y=document.querySelector('[data-endpart="5"]').getBoundingClientRect().top;return y>=0&&y<innerHeight/2})
+ for(const part of [5,40]){
+  const group=p.locator('[data-endpart="'+part+'"] .closingSeries')
+  assert.equal(await group.count(),1)
+  await group.locator('label').last().click()
+  const selected=group.locator('input:checked')
+  assert.equal(await selected.getAttribute('id'),await group.locator('label').last().getAttribute('for'))
+  assert.ok(await p.locator('#'+await selected.getAttribute('aria-controls')).isVisible())
+ }
  await p.locator('.partyPath').click()
  await p.waitForFunction(()=>{const y=document.querySelector('[data-endpart="24"]').getBoundingClientRect().top;return y>=0&&y<innerHeight/2})
  assert.match(await p.locator('[data-endpart="24"] h2').innerText(),/掘墓人/)

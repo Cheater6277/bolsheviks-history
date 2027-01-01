@@ -55,7 +55,7 @@ function article(c,refs){
   const list=returns.get(String(i+1))
   const back=list?'<div class="citeReturn">返回 '+[...list.values()].join(' ')+'</div>':''
   // 将第七卷对读原文放回所据注目。离线时仍能查阅节录、译文和版本说明。
-  const extracts=c.id>=51&&c.id<=57?c.documents.filter(d=>d.ref===i+1).map(d=>
+  const extracts=c.id>=51&&c.id<=66&&c.id!==58?c.documents.filter(d=>d.ref===i+1).map(d=>
    '<details class="textExtract"><summary>原文对读 · '+esc(d.name)+'</summary><b>'+esc(d.lang)+'</b>'+
    para(d.text)+'<b>中译</b>'+para(d.zh)+(d.note?'<small>'+esc(d.note)+'</small>':'')+'</details>'
   ).join(''):''

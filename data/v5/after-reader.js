@@ -94,7 +94,7 @@ function afterReading(c){
  const card=(s,i)=>{
   const refs=[...new Set([...(i?[]:[c.lead]),...s.body].flatMap(p=>Array.from(p.matchAll(/\[(\d+)\]/g),m=>'p'+id+'n'+m[1])))]
   const records=c.documents.flatMap((d,j)=>{
-   if(d.part||!refs.includes("p"+id+"n"+d.ref)||(current.no>=5&&current.no<=7&&shownRecords.has(j)))return []
+   if(d.part||!refs.includes("p"+id+"n"+d.ref)||(current.no>=5&&current.no<=8&&shownRecords.has(j)))return []
    shownRecords.add(j)
    return [c.docs[j]]
   })

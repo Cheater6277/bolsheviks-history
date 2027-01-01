@@ -20,6 +20,12 @@
 
 终章排在第六十六章之后，沿用原书签编号 58。旧卷的终章入口会转去第八卷。阅读顺序以卷内目录为准。
 
+## 第八卷第二轮重编　1982—1991
+
+[改革与解体](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/59)　[矿工和厂长](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/62)　[加盟共和国的选择](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/64)　[第八卷文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-8.html)　[逐章校记](notes/volume-eight.md)
+
+从工资单、代表名册、换房约定和共和国之间的结算追问，一次次争取自主的行动何以让共同国家越来越难以履约。第59至66章之后仍接第58章全书终章。
+
 ## 第七卷第二轮重编　1964—1982
 
 [鼎盛与停滞](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/51)　[油田与农庄](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/52)　[干部与工人代表](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/57)　[七章文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-7.html)　[逐章校记](notes/volume-seven.md)
