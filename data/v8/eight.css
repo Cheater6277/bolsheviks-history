@@ -18,15 +18,19 @@
 @media(max-width:720px){.eightHero .art>span{display:none}.eightHero .art img{object-position:55% 73%}.eightHero .art span span{font-size:9px}.evidence8 p{min-height:5.46em}.evidence8 button{font-size:14px;padding-inline:9px}}
 
 /* 全书终章 */
-:is(factory-shares,production-plan){display:block;border-block:1px solid var(--stroke);margin:1.8em 0;font:16px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-:is(factory-shares,production-plan) summary{padding:.9em 0;cursor:pointer;font-weight:650}
-.prose :is(factory-shares,production-plan) p{font:inherit;text-indent:0;margin:0 0 1em;color:var(--soft)}
-:is(factory-shares,production-plan) label{display:block;color:var(--light)}
-:is(factory-shares,production-plan) input{display:block;box-sizing:border-box;min-height:44px;width:100%;margin:0;accent-color:var(--light);cursor:pointer}
-:is(factory-shares,production-plan) table{width:100%;text-align:right;font:inherit;border-collapse:collapse}
-:is(factory-shares,production-plan) :is(td,th){padding:.5em 0;border-bottom:1px solid var(--stroke)}
-:is(factory-shares,production-plan) :is(td,th):first-child{text-align:left}
-:is(factory-shares,production-plan) output{display:block;margin:1em 0}
+:is(factory-shares,production-plan,labour-ballot){display:block;border-block:1px solid var(--stroke);margin:1.8em 0;font:16px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:is(factory-shares,production-plan,labour-ballot) summary{padding:.9em 0;cursor:pointer;font-weight:650}
+.prose :is(factory-shares,production-plan,labour-ballot) p{font:inherit;text-indent:0;margin:0 0 1em;color:var(--soft)}
+:is(factory-shares,production-plan,labour-ballot) label{display:block;color:var(--light)}
+:is(factory-shares,production-plan,labour-ballot) input{display:block;box-sizing:border-box;min-height:44px;width:100%;margin:0;accent-color:var(--light);cursor:pointer}
+:is(factory-shares,production-plan,labour-ballot) table{width:100%;text-align:right;font:inherit;border-collapse:collapse}
+:is(factory-shares,production-plan,labour-ballot) :is(td,th){padding:.5em 0;border-bottom:1px solid var(--stroke)}
+:is(factory-shares,production-plan,labour-ballot) :is(td,th):first-child{text-align:left}
+:is(factory-shares,production-plan,labour-ballot) output{display:block;margin:1em 0}
+labour-ballot th[scope=row]{width:62%;font-weight:500}
+labour-ballot th span{display:block;background:var(--stroke);height:5px;margin:.4em 12% 0 0}
+labour-ballot th i{display:block;width:70%;height:100%;background:var(--light)}
+@media(prefers-reduced-motion:no-preference){labour-ballot th i{transition:width .13s ease-out}}
 production-plan [role=group]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}
 production-plan [role=group] button{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:7px 3px;border:1px solid var(--stroke);color:inherit;background:transparent;text-align:center;font:inherit;line-height:1.5;font-size:.94em;cursor:pointer}
 production-plan [role=group] button[aria-pressed=true]{background:#982e21;color:#fff;font-weight:700}

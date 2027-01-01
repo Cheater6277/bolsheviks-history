@@ -7,17 +7,19 @@ const closingRoutes=[
  ['workPath','工人怎样成为历史主体？',[[5,'矿上的学徒'],[2,'传单的来路'],[3,'查厂里的旧账'],[41,'八小时与阶级意识'],[49,'先锋党']]],
  ['commandPath','受托者怎样替工人作了主？',[[31,'内战中的一个团'],[4,'托洛茨基的两次回答'],[6,'工会与午休时间'],[12,'会场上的追问'],[40,'指挥权的归还']]],
  ['partyPath','苏共失去的权力到了谁手里？',[[24,'接收机关的人'],[25,'矿工的委托'],[27,'共和国与银行'],[28,'以谁的名义相信']]],
- ['legacyPath','列宁主义的哪些经验值得继承？',[[14,'战友的联署'],[17,'谈判的资格'],[37,'两厂怎样议事'],[45,'合作社的账'],[100,'留给下一班的时间']]],
+ ['legacyPath','列宁主义的哪些经验值得继承？',[[14,'战友的联署'],[17,'谈判的资格'],[37,'两厂怎样议事'],[45,'合作社的账'],[112,'留给下一班的时间']]],
  ['teachPath','谁来教育先锋党？',[[50,'女工与布尔什维克'],[51,'非党工人表决'],[52,'村里的改选'],[53,'被收走的报纸'],[54,'围城救助'],[55,'全票通过以后'],[56,'证人再度开口'],[57,'走不开的挤奶工'],[58,'书记参加罢工'],[59,'教育者也须受教育']]],
  ['statePath','国家怎样开始消亡？',[[60,'军邮局的委任状'],[61,'轮换公务'],[62,'村里的警察和法院'],[63,'斯大林的两次答辩'],[64,'军代表拒收坦克'],[65,'一百穗黑麦'],[66,'车站的同志审判会'],[67,'养蜂人的发言'],[68,'矿工的房间'],[69,'先锋党怎样使自己不再必要']]],
  ['workerPath','为什么有矿工支持叶利钦？',[[70,'矿工怎样交权'],[71,'列宁论罢工'],[72,'一班人的面包卡'],[73,'职工选厂长'],[74,'谁来签工资协定'],[75,'罢工中发煤'],[76,'反对自由派的选民'],[77,'保卫社会主义的工人'],[78,'顿巴斯的两项要求'],[79,'胜利中的自我否定']]],
  ['ownershipPath','工人会成为集体资本家吗？',[[80,'工人自己的资本'],[81,'国有化的第二天'],[82,'机床搬了两遍'],[83,'选举与任命'],[84,'向谁罢工'],[85,'第十一个人'],[86,'煤层与投资'],[87,'鞋厂的会计员'],[88,'矿井的三成'],[89,'关厂以后']]],
- ['planPath','国民经济计划由谁制定？',[[90,'七台机床'],[91,'计委的职权'],[92,'消失的田地'],[93,'两次损耗'],[94,'东迁的次序'],[95,'厂里的合同'],[96,'春播计划'],[97,'计委的日历'],[98,'分开表决'],[99,'谁能要求重算']]]
+ ['planPath','国民经济计划由谁制定？',[[90,'七台机床'],[91,'计委的职权'],[92,'消失的田地'],[93,'两次损耗'],[94,'东迁的次序'],[95,'厂里的合同'],[96,'春播计划'],[97,'计委的日历'],[98,'分开表决'],[99,'谁能要求重算']]],
+ ['marketPath','社会主义还需要市场吗？',[[100,'卖不掉的长袜'],[101,'列宁谈买卖'],[102,'托拉斯的债'],[103,'三种面包价'],[104,'价值规律'],[105,'商店退货'],[106,'利润与奖金'],[107,'自治与信贷'],[108,'挤奶工的灯'],[109,'合作社的雇员'],[110,'一股一票'],[111,'谁能走开']]]
 ]
 function closingGuide(c){
  const paths=c.sections.map((s,i)=>[i+1,s.title])
  const ref=n=>c.sources[c.bookRefs[n]-1][1],mp=n=>ref(10).split('#')[0]+'#page='+n
  const books=[
+  ['市场、自治与雇佣劳动','在合作社打工、参加社员大会、买下股份，各能决定些什么？对读条文、农场访谈和当时的争论。',[['马克思 · 商品',ref('valMarx')],['列宁谈买卖',ref('len29ru')],['国营托拉斯',ref('trustM')],['斯大林论价值规律',ref('stPrice')],['柯西金改革',ref('51.6')],['奖金分配',ref('51.13')],['南斯拉夫《实践》',ref('yuPraxis')],['银行由谁管理',ref('yuArt39')],['齐比诺访谈',ref('zyb')],['莫斯科合作社代表大会',ref('coopMsk')],['合作社法',ref('coopLaw')],['股东大会',ref('stock90')],['黑格尔 · 市民社会',ref('heMarket')],['齐泽克 · 互被动',ref('belief')]]],
   ['从一张排班表到全国计划','对读列宁的提议、计委的实际核算和南斯拉夫的供电协议。哪些分歧可以请人复算，哪些得由承担后果的人决定？',[['七台机床',ref('kanRu')],['国家计委条例',ref('gp21')],['列宁 · 复议',ref('lenRus')],['征粮电报',ref('grainWire')],['光学工业',ref('optic36')],['五年计划',ref('pl79')],['1977 · 宪法',ref('supGov')],['变更订货',ref('sovPl88')],['电业职工',ref('yuGrid')],['用户代表',ref('yuVote')],['塔姆汽车厂',ref('tamPlan')],['黑格尔 · 公开议事',ref('hePlan')],['齐泽克 · 知识',ref('ziPlan')]]],
   ['工厂归谁，谁能决定关厂','从马克思的合作工厂读到南斯拉夫的矿井、发动机厂和鞋厂。再看苏联的租赁企业，分清参加管理、分配收益和取得财产。',[['马克思 · 合作工厂',ref('ownCapital')],['共同计划',ref('marxCommon')],['南斯拉夫管理法',ref('manage50')],['煤矿罢工',ref('strikeYu')],['两座工厂',ref('tamLife')],['就业研究',ref('empYu')],['1974 · 宪法',ref('yu74')],['地区间投资',ref('yuFund')],['博罗沃',ref('boro')],['苏联租赁立法',ref('lease89')],['煤矿改组',ref(23)],['黑格尔 · 同业公会',ref('heCorp')],['齐泽克 · 向谁罢工',ref('ziYu')]]],
   ['一九九一年，矿工支持了什么','把两位罢工组织者和一位卡拉干达矿工的说法放在一起，再查谁能给钢厂发煤、谁在选举中得了票。',[['戈利科夫访谈',ref('62.16')],['谢尔盖耶夫回顾',ref('serg91')],['卡拉干达矿工',ref('karMiner')],['四月的保险协议',ref('ins91')],['六月 · 州委报告',ref('kemo')],['七月 · 代表调查',ref('pollK')],['乌拉尔工人',ref('wrk90')],['企业法',ref('factory90')],['三方协定',ref('partner')],['列宁论罢工',ref('unTrade')],['黑格尔论语言',ref('speech')],['齐泽克论剧变',ref('postWall')]]],
@@ -112,6 +114,36 @@ function productionPlan(){
  <p>前两种排班照原书表二。后两种和新订单为本书设例，假定没有期初库存，余件不折算成套。</p>
  </details></production-plan>`
 }
+// 第110节采用全员出席的普通利润分配案，比较两个组织，不能当作转制表决程序。
+if(typeof customElements!=='undefined'&&!customElements.get('labour-ballot')){
+ customElements.define('labour-ballot',class extends HTMLElement{
+  connectedCallback(){
+   const slider=this.querySelector('input')
+   if(!slider)return
+   const draw=()=>{
+    const votes=Number(slider.value)
+    this.querySelector('[data-yes]').textContent=votes
+    this.querySelector('[data-no]').textContent=100-votes
+    this.querySelector('[data-votes]').textContent=votes
+    this.querySelector('[data-bar]').style.width=votes+'%'
+    this.querySelector('output').textContent=votes===50?'股东大会平票。没有过半，提议未通过。':votes>50?'股东大会通过。七个人手里的股份也过了半数。':'股东大会未通过。反对的三人手里有 '+(100-votes)+' 票。'
+   }
+   slider.oninput=draw
+   draw()
+  }
+ })
+}
+function labourBallot(){
+ return `<labour-ballot><details><summary>试算　七个人赞成，够不够？</summary>
+ <p>少分一部分利润，留钱更新设备。十个人全到，七人同意，三人反对。试着只改七人持有的股数。</p>
+ <label>赞成的七人合持　<b data-votes>40</b> 股<input type="range" min="7" max="97" value="40" aria-label="赞成的七人合持的普通股数"></label>
+ <table aria-label="同一意见在两种组织中各有多少票"><thead><tr><th>计票办法</th><th>赞成</th><th>反对</th></tr></thead>
+ <tbody><tr><th scope="row">社员每人一票<span aria-hidden="true"><i></i></span></th><td>7</td><td>3</td></tr>
+ <tr><th scope="row">股东每股一票<span aria-hidden="true"><i data-bar></i></span></th><td data-yes>40</td><td data-no>60</td></tr></tbody></table>
+ <output aria-live="polite"></output>
+ <p>两家假设的企业。十位社员都有表决权，十位股东各持至少一股，合计一百股普通股。横线标出赞成票比例。股东会本案适用简单多数，不涉及修订章程或改组企业。</p>
+ </details></labour-ballot>`
+}
 function factoryShares(){
  return `<factory-shares>
  <details><summary>试算　多招一个人，谁能多分？</summary>
@@ -127,6 +159,7 @@ function factoryShares(){
 }
 // 前三组按原表分列，单位由千人换算为万人。三图使用同一标尺，不把年平均与元旦在册数相连。
 function closingChart(c,part){
+ if(part===110)return labourBallot()
  if(part===90)return productionPlan()
  if(part===85)return factoryShares()
  if(part!==5&&part!==40)return ''
@@ -164,7 +197,7 @@ function closingChart(c,part){
 
 function closingTexts(c,i){
  const docs=c.documents.map((d,j)=>({...d,key:c.docs[j]})).filter(d=>d.part===i+1)
- const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','英文':'en','英译本':'en','访谈英译':'en','德文':'de','乌克兰文':'uk','克罗地亚文':'hr','塞尔维亚文':'sr-Latn'}
+ const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','英文':'en','英译本':'en','访谈英译':'en','德文':'de','乌克兰文':'uk','克罗地亚文':'hr','塞尔维亚文':'sr-Latn','波斯尼亚文':'bs'}
  return closingChart(c,i+1)+(docs.length?`<div class="closingTexts">${join(docs,d=>`
  <details class="closeReading"><summary><b>对读</b><span>${esc(d.name)}</span>${icon('down',16)}</summary>
  <div><small>${esc(d.lang)}摘录</small><blockquote lang="${lang[d.lang]||'und'}">${esc(d.text)}</blockquote>
