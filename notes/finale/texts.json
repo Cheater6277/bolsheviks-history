@@ -636,7 +636,7 @@
       "part": 28
     },
     {
-      "part": 112,
+      "part": 124,
       "ref": 11,
       "name": "梅洛庞蒂《辩证法的历险》· 1955 年，尾声",
       "lang": "法文",
@@ -1496,6 +1496,114 @@
       "text": "The fetishist belief, the fetishist inversion, is displaced onto things",
       "zh": "拜物式的信念、拜物式的颠倒，被移到了物上。",
       "note": "原文在谈商品和货币。把这个问题带回牛场的结算单，是本书所作的引申。"
+    },
+    {
+      "part": 112,
+      "ref": "marxAcc",
+      "name": "马克思《资本论》第一卷 · 竞争",
+      "lang": "英译本",
+      "text": "It compels him to keep constantly extending his capital, in order to preserve it",
+      "zh": "竞争迫使他为了保存自己的资本，不断扩大它。",
+      "note": "这里的主体是单个资本家。将这种压力同国防动员比较，要另行解释它怎样传到公营企业。"
+    },
+    {
+      "part": 113,
+      "ref": "speedRu",
+      "name": "斯大林在工业工作人员会议上的讲话，1931年",
+      "lang": "俄文",
+      "text": "Мы отстали от передовых стран на 50–100 лет. Мы должны пробежать это расстояние в десять лет.",
+      "zh": "我们比先进国家落后了五十到一百年。我们得用十年跑完这段路。",
+      "note": "动词是跑。判断缓急的演说，没有逐项列出哪些工程能先交货。"
+    },
+    {
+      "part": 114,
+      "ref": "31.cc21s11",
+      "name": "克拉拉·佩切尼齐娜回忆换班",
+      "lang": "俄文",
+      "text": "Кому сдал смену от того принимал.",
+      "zh": "交班交给了谁，接班还从谁手里接。",
+      "note": "手稿回忆调换昼夜班的特殊时段，不能把十六小时当作她每天都要工作的时长。"
+    },
+    {
+      "part": 115,
+      "ref": "38.13",
+      "name": "斯大林向选民报告，1946年2月9日",
+      "lang": "俄文",
+      "text": "На это уйдет, пожалуй, три новых пятилетки, если не больше.",
+      "zh": "这恐怕要花上三个新的五年计划，也许还不止。",
+      "note": "前一句提到祖国要能应付意外。三个计划是估计，勿把远景指标抄进第一轮复兴计划。"
+    },
+    {
+      "part": 116,
+      "ref": "stHours",
+      "name": "斯大林答雅罗申科，1952年",
+      "lang": "俄文",
+      "text": "Для этого нужно прежде всего сократить рабочий день по крайней мере до 6, а потом и до 5 часов.",
+      "zh": "为此，首先得把工作日至少缩短到六小时，以后再缩短到五小时。",
+      "note": "这里谈到劳动者充分发展需要什么条件，未给出统一改班日期。"
+    },
+    {
+      "part": 117,
+      "ref": "jesAug",
+      "name": "戈雷尼地区《声音报》，1967年8月23日",
+      "lang": "斯洛文尼亚文",
+      "text": "Razen nedelje bodo delavci tri sobote v mesecu prosti, četrto pa bodo delali kot doslej.",
+      "zh": "除了星期日，工人每月还可以休三个星期六，第四个星期六照常工作。",
+      "note": "报道还说明有些车间需要连续开工。试算采用每周四十二小时，不据这句话推算个人的到岗天数。"
+    },
+    {
+      "part": 118,
+      "ref": "shipPula",
+      "name": "布伦鲍尔与霍奇斯论普拉造船厂",
+      "lang": "英文",
+      "text": "The director even managed to impose overtime and cancelled vacations for the completion of orders for the Soviets",
+      "zh": "为完成苏联的订单，经理甚至办到了强令加班、取消休假。",
+      "note": "这是研究者的归纳。下文说工会和工人委员会没有强烈抗议，未逐人调查同意与否。"
+    },
+    {
+      "part": 119,
+      "ref": "courage",
+      "name": "黑格尔《法哲学原理》第328节",
+      "lang": "英译本",
+      "text": "the most intense and comprehensive presence of mind and decision in the moment of acting",
+      "zh": "在行动的瞬间，心神最为警觉周全，最能当机立断。",
+      "note": "原句同时谈绝对服从。把军官临场决断同他们平日能否提出共同要求并读，是本节的追问。"
+    },
+    {
+      "part": 120,
+      "ref": "reyk86",
+      "name": "雷克雅未克会谈的美方记录，1986年10月12日",
+      "lang": "英文",
+      "text": "Gorbachev asked what the purpose of this was. The President replied that their people in Geneva must decide what is permitted.",
+      "zh": "戈尔巴乔夫追问这样做的用意。总统回答，得由双方在日内瓦的人决定准许做些什么。",
+      "note": "接在试验能否限于实验室的争执之后。记录用间接引语。"
+    },
+    {
+      "part": 121,
+      "ref": "wage91",
+      "name": "奇茹欣在《论据与事实》上的提案，1991年",
+      "lang": "俄文",
+      "text": "Танки могут подождать...",
+      "zh": "坦克可以等一等……",
+      "note": "读者拟的标题。作者想赶在技术队伍离散之前，把原预算的一部分改作转产期间的工资。"
+    },
+    {
+      "part": 122,
+      "ref": "badInf",
+      "name": "黑格尔《小逻辑》第94节附释",
+      "lang": "英译本",
+      "text": "But the man who flees is not yet free: in fleeing he is still conditioned by that from which he flees.",
+      "zh": "可是逃跑的人还不自由。他逃跑时，仍受那追得他逃跑的东西制约。",
+      "note": "原文批评无尽地越过界限。用战时撤厂反问这个比喻，旨在分辨立即求生和长久支配自己的生活。"
+    },
+    {
+      "part": 123,
+      "ref": "realm12",
+      "name": "马克思《资本论》第三卷第四十八章",
+      "lang": "英译本",
+      "text": "The shortening of the working-day is its basic prerequisite.",
+      "zh": "缩短工作日是它的根本前提。",
+      "note": "“它”回指自由王国。空出来的时间，还得有条件按自己的目的使用。"
     }
   ]
 }
