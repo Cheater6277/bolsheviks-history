@@ -21,7 +21,8 @@ function closingGuide(c){
  <div>${join(paths,([i,name])=>`<button data-hop="[data-endpart='${i}']"><span>${pad(i)}</span>${name}${icon('down',15)}</button>`)}</div>
  </details>
  <button class="partyPath" data-hop="[data-endpart='24']"><span>24</span>党为何培养出自己的掘墓人？${icon('down',15)}</button>
- <p>从这里读到卡拉干达煤田，再回到维堡纸厂。各节后可核对原文，或到<a class="inlineLink" href="data/turn/45.html">《联盟的最后一年》 ↗</a>查阅事件经过。</p></aside>
+ <p>沿着矿工的罢工和基层书记的去留，追到共和国接管矿井的那一年。</p>
+ <a class="inlineLink" href="data/turn/45.html">档案长篇《联盟的最后一年》 ${icon('open',15)}</a></aside>
  <details class="closingShelf"><summary>${icon('book',19)} 读原著 <span>版本与章节定位</span>${icon('down',16)}</summary>
  <p>节末的摘译与导读可以离线阅读。以下链接打开原著，部分站点可能要求验证或登录。若电子本未自动跳页，可按所列纸本页码查找。</p>
  ${join(books,([name,desc,links])=>`<section><strong>${name}</strong><p>${desc}</p>${closingLinks(links)}</section>`)}
