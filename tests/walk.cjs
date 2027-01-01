@@ -44,7 +44,11 @@ const assert=require('node:assert/strict')
   assert.ok(await mark.evaluate(el=>document.activeElement===el))
   await p.locator('.pageTurns [data-action="sections"]').tap()
   await p.locator('.jumpList button').filter({hasText:'普斯科夫'}).tap()
-  await p.waitForFunction(()=>document.querySelector('.prose h2[data-serial="04"]').getBoundingClientRect().top>=44)
+  const jumpTarget=p.locator('.prose h2').filter({hasText:'普斯科夫'})
+  await p.waitForFunction(heading=>{
+   const {top,bottom}=heading.getBoundingClientRect()
+   return top>=44&&bottom<=innerHeight
+  },await jumpTarget.elementHandle())
   await p.locator('.paperTrail summary').tap()
   await p.locator('.paperTrail [data-leaf="2"]').tap()
   assert.match(await p.locator('.paperTrail [data-sheet="2"]:visible').innerText(),/1878/)
