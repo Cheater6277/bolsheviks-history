@@ -1,12 +1,16 @@
 /* 前景使用莫斯科女工合影的原比例剪影，背景和前景分别在图录中展示。 */
-.fourthHero .art{--axis:var(--middle);--portrait:min(82.5vw,calc(1035 * var(--size)));background:linear-gradient(105deg,#151513 18%,#514e48 78%,#2d2b27)}
+.fourthHero .art{--axis:calc(50% + min(20vw,340px));--portrait:min(76%,calc(1020 * var(--size)));background:linear-gradient(105deg,#151513 18%,#514e48 78%,#2d2b27)}
 .fourthHero .sky{background:url(assets/v4/archive/march.jpg) no-repeat right 48%/69% auto;background-image:image-set(url(assets/thumbs/480/v4/archive/march.webp) type("image/webp"),url(assets/v4/archive/march.jpg));filter:grayscale(1) sepia(.27) contrast(1.15);mask-image:linear-gradient(90deg,transparent 29%,#000 67%);opacity:.48}
-.fourthHero .workers{position:absolute;top:13%;left:var(--axis);width:var(--portrait);height:auto;max-width:none;transform:translate(-65%,-13.4%);clip-path:url(#workers);filter:grayscale(1) sepia(.28) contrast(1.04) brightness(1.13);mask-image:linear-gradient(90deg,transparent 17%,#000 43%,#000 96%,transparent)}
+.fourthHero .workers{position:absolute;top:12%;left:var(--axis);width:var(--portrait);height:auto;max-width:none;transform:translate(-65%,-13.65%);clip-path:url(#workers);filter:grayscale(1) sepia(.28) contrast(1.04) brightness(1.13)}
 .fourthHero .sun{height:85%;left:var(--axis);top:6%}
-.fourthHero .fade{background:linear-gradient(90deg,#151513 7%,#151513f5 25%,#151513a8 41%,transparent 56%,transparent 89%,#15151340),linear-gradient(0deg,var(--ink),#141412b5 8%,transparent 36%)}
-.fourthHero .heroText p{max-width:29em}
+.fourthHero .fade{background:linear-gradient(90deg,#151513 7%,#151513f5 27%,#151513c4 41%,transparent 55%,transparent 89%,#15151340),linear-gradient(0deg,var(--ink),#141412b5 8%,transparent 33%)}
+.fourthHero .credit{bottom:4%;background:#141412ad;border-radius:3px}
+@media(min-width:641px){
+ .fourthHero .heroText p{max-width:min(27em,38vw)}
+ .fourthHero .heroActions{flex-wrap:wrap}
+}
 .cover img[src$="pact.jpg"],.readHead img[src$="pact.jpg"]{object-position:50% 20%}
-.fourthHero .workers{mask-image:linear-gradient(90deg,transparent 20%,#000 43%,#000 96%,transparent),linear-gradient(0deg,transparent,black 12%);mask-composite:intersect}
+.fourthHero .workers{mask-image:linear-gradient(90deg,transparent 24%,#000 42%,#000 90%,transparent 98%),linear-gradient(0deg,transparent 6%,black 22%);mask-composite:intersect}
 .readHead img[src$="factory.jpg"],.cover img[src$="factory.jpg"]{object-position:73% 20%}
 .readHead img[src$="radio.jpg"],.cover img[src$="radio.jpg"]{object-position:center 28%}
 .cover img[src$="nurse.jpg"],.readHead img[src$="nurse.jpg"]{object-position:center 32%}
@@ -40,25 +44,42 @@
 .lossTable dt{color:var(--text)}
 .lossTable dd{font:20px/1.4 var(--roman);font-variant-numeric:tabular-nums;margin:0}
 .lossTable>div:last-child>*{color:#ff826b}
-@media(min-width:1500px){.fourthHero .art{--axis:calc(50% + min(21vw,360px))}}
+@media(min-width:1051px) and (max-width:1390px){
+ #header .top nav{gap:clamp(10px,calc(5vw - 43px),24px)}
+ #header .top .tools{gap:12px}
+ #header .top .tools [data-action=saved] span{display:none}
+}
+@media(min-width:1051px) and (max-width:1119px){
+ #header .top .brand strong{font-size:19px}
+ #header .top .brand img{width:28px}
+ #header .top .volumes [data-no]{width:29px}
+}
+@media(min-width:1391px) and (max-width:1660px){
+ #header .top nav{gap:min(2vw,30px)}
+}
 @media(max-width:1080px){
- .fourthHero .art{--axis:73%;--portrait:86vw}
- .fourthHero .sun{height:75%;top:8%}
+ .fourthHero .art{--axis:71%}
+ .fourthHero .sun{height:min(36vw,72%);top:9%}
  .fourthHero .workers{top:16%}
  .fourthHero .sky{background-size:cover}
  .ruling{display:block}.ruling a{margin-top:14px}
 }
 @media(max-width:810px){
- .fourthHero .sun{height:59%;top:12%}
- .fourthHero .workers{top:21%}
+ .fourthHero .sun{top:12%}
+ .fourthHero .workers{top:20%}
+ .fourthHero .heroText p{max-width:36vw}
+ .fourthHero .credit{font-size:11px;gap:5px;white-space:nowrap}
  .readPair{grid-template-columns:1fr;gap:16px;margin:20px 0}
 }
 @media(max-width:640px){
- .fourthHero .art{--axis:52%;--portrait:min(162vw,845px)}
- .fourthHero .workers{top:9%}
- .fourthHero .sun{top:4%;height:78%}
+ .hero.fourthHero{--scene:clamp(206px,55vw,275px);padding-top:var(--scene)}
+ .fourthHero .art{height:calc(1.56 * var(--scene));--axis:50.5%;--portrait:min(144%,760px,calc(2.86 * var(--scene)))}
+ .fourthHero .workers{top:7%}
+ .fourthHero .sun{top:3%;height:72%}
+ .fourthHero .credit{font-size:0;gap:0;top:calc(5px - var(--scene));bottom:auto;right:-10px;justify-content:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#141412ad 52%,transparent 54%)}
+ .fourthHero .heroText p{max-width:100%;text-wrap:balance}
  .fourthHero .sky{mask-image:none;opacity:.38}
- .fourthHero .fade{background:linear-gradient(0deg,var(--ink) 0%,#141412f3 12%,#1414129e 32%,transparent 56%),linear-gradient(90deg,#1515135c,transparent 22%,transparent 91%,#1515134d)}
+ .fourthHero .fade{background:linear-gradient(0deg,var(--ink) 0%,#141412f3 12%,#141412b8 32%,transparent 56%),linear-gradient(90deg,#1515135c,transparent 22%,transparent 91%,#1515134d)}
  .readPair p[lang]{font-size:17px;padding-left:14px}
  .readPair p{font-size:17px}
  .dated>div,.scaleTitle{gap:7px;font-size:13px}
@@ -69,6 +90,12 @@
  .record .filters button,.debate .filters button{padding:7px 10px;font-size:13px}
  .debate .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .ruling>div{gap:16px}
+}
+/* 把底部阅读栏占用的高度留给首页按钮。 */
+@media(max-width:640px) and (max-height:740px){
+ .hero.fourthHero{--scene:clamp(128px,calc(100svh - 478px),min(55vw,256px))}
+ .fourthHero .heroActions{margin-top:13px}
+ .fourthHero .heroText p{margin-top:9px}
 }
 .ref .localText{font-size:14px;color:#ec715c;display:flex;align-items:center;gap:6px;margin-top:11px}
 .ref .localText:hover{color:var(--paper)}
