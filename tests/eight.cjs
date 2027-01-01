@@ -3,6 +3,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
 const base=process.argv[2]||pathToFileURL(process.cwd()+'/').href
 const data=require('./build-index.cjs').loadVolume('volume-8.html')
+assert.ok(data.DOCS.filter(d=>d.id.startsWith('v8-58-')).every(d=>d.date!=='回忆录'))
 ;(async()=>{
 const browser=await chromium.launch({channel:'chrome',args:['--disable-quic','--disable-http2']})
 try{
@@ -53,6 +54,12 @@ for(const width of [320,390,1366]){
  await page('volume-8.html#chapter/66','.pageTurns a[href="#chapter/58"]')
  await p.locator('.pageTurns a[href="#chapter/58"]').click()
  await p.waitForSelector('.closingGuide')
+ assert.equal(await p.locator('[data-endpart]').count(),31)
+ await p.locator('.partyPath').click()
+ await p.waitForFunction(()=>{const y=document.querySelector('[data-endpart="24"]').getBoundingClientRect().top;return y>=0&&y<innerHeight/2})
+ assert.match(await p.locator('[data-endpart="24"] h2').innerText(),/掘墓人/)
+ await p.locator('[data-endpart="26"] .closeReading summary').click()
+ assert.match(await p.locator('[data-endpart="26"] blockquote[lang="ru"]').innerText(),/с каждым/)
  assert.equal(await p.locator('.pageTurns a').first().getAttribute('href'),'#chapter/66')
  await p.goto(base+'data/text/book-7.html#chapter-58',{waitUntil:'commit'})
  await p.waitForURL('**/data/text/book-8.html#chapter-58')

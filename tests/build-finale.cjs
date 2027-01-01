@@ -23,23 +23,22 @@ function cite(s){
 const sections=blocks.map((s,i)=>{
  const [title,...lines]=s.trim().split(/\n+/)
  assert.ok(lines.length>=4,title)
- return {title,body:lines.map(cite),...(i===14?{worktime:true}:{})}
+ return {title,body:lines.map(cite),...(i===17?{worktime:true}:{})}
 })
-assert.equal(sections.length,22)
-assert.ok(sections[14].title.includes('机器'))
-assert.ok(sections[17].title.includes('矿'))
-const locations=[18,5,5,3,2,2,4,6,10,10,1,3,11,17,17,18,15,20,20,22]
-const documents=original.map((d,i)=>{
- const part=locations[i],ref=ids.get(String(d.ref))
+assert.equal(sections.length,31)
+assert.ok(sections[17].title.includes('机器'))
+assert.ok(sections[24].title.includes('舍维亚科夫矿'))
+const documents=original.map(d=>{
+ const part=d.part,ref=ids.get(String(d.ref))
  assert.ok(sections[part-1].body.some(s=>s.includes('['+ref+']')),d.name)
  return {...d,part,ref}
 })
 const chapter={
  id:58,date:'终章',range:'八卷回望 · 1914—1991',title,
  question:'让一个人有能力代表同志发言，和让他的同志有能力撤回委托，为什么成了两件难度悬殊的事？',
- lead:cite(opening),event:['1989.07','梅日杜列琴斯克','舍维亚科夫矿的工人大会',17],
+ lead:cite(opening),event:['1989.07','梅日杜列琴斯克','舍维亚科夫矿的工人大会',24],
  pair:'工人国家里的工人为什么还要自己组织起来？',
- sections,documents,sources,bookRefs:Object.fromEntries([...ids].filter(([k])=>Number(k)<38||['gotha','belief'].includes(k)))
+ sections,documents,sources,bookRefs:Object.fromEntries([...ids].filter(([k])=>Number(k)<38||['gotha','belief','manifesto','ryazanov','hegel575','suicide','commune','pr295','act'].includes(k)))
 }
 const out='// 生成来源 notes/finale，执行 npm run index\nwindow.EIGHTH.push('+JSON.stringify(chapter,null,2)+')'
 const dest='data/v8/conclusion.js'
