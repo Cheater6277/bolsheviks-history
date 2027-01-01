@@ -8,6 +8,7 @@
  const toc=menu.querySelector('details')
  const mobile=matchMedia('(max-width:940px)')
  if(mobile.matches)toc.open=false
+ mobile.addEventListener?.('change',e=>{toc.open=!e.matches})
  const show=(name,html)=>{
   $('.panelHead b').textContent=name
   inside.innerHTML=html
@@ -15,11 +16,43 @@
   inside.scrollTop=0
  }
  const type=$('#type')
+ // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
+ const options={
+  layout:['版式',[['book','书页'],['flat','简洁']]],
+  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
+  face:['字体',[['serif','宋体'],['sans','黑体']]],
+  space:['行距',[['normal','标准'],['loose','宽松']]],
+  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
+ }
+ const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
+ for(const key of Object.keys(prefs)){
+  const value=safeRead('turn-'+key)
+  if(options[key][1].some(([id])=>id===value))prefs[key]=value
+ }
  function style(){
-  const sz=Number(safeRead('turn-size'))||19
-  root.style.setProperty('--font',sz+'px')
-  root.dataset.theme=safeRead('turn-theme')||'paper'
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String([String(sz),root.dataset.theme].includes(b.value))))
+  root.style.setProperty('--font',prefs.size+'px')
+  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
+  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
+ }
+ function adjust(key,value){
+  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
+  const line=$('header').getBoundingClientRect().bottom+12
+  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
+   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
+   if(el.checkVisibility?.()===false)return false
+   const box=el.getBoundingClientRect()
+   return box.height&&box.bottom>line&&box.top<innerHeight
+  })
+  const before=node?.getBoundingClientRect()
+  prefs[key]=value
+  save('turn-'+key,value)
+  style()
+  if(before){
+   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
+   const after=node.getBoundingClientRect()
+   window.scrollBy(0,after.top+ratio*after.height-at)
+  }
+  refresh()
  }
  style()
  if(d.showModal){
@@ -37,14 +70,17 @@
    run.slice(1).forEach(s=>s.remove())
   }
   type.hidden=false
+  type.setAttribute('aria-label','阅读设置')
   type.onclick=()=>{
-   const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
-   show('阅读设置','<h3>正文字号</h3>'+choices('size',[[17,'小'],[19,'标准'],[21,'大'],[24,'特大']])+'<h3>纸色</h3>'+choices('theme',[['paper','纸白'],['dark','夜读']])+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
+   const rows=Object.entries(options).map(([k,[label,choices]])=>
+    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
+   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
+   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
    style()
   }
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref){save('turn-'+e.target.dataset.pref,e.target.value);style()}
+   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -105,16 +141,26 @@
   const length=$('#bibliography').offsetTop-$('#start').offsetTop
   bar.style.width=Math.min(100,Math.max(0,(scrollY-$('#start').offsetTop+100)*100/length))+'%'
   let sec=null
-  for(const s of posts)if(s.getBoundingClientRect().top<135)sec=s
-  if(sec&&sec!==active){
+  const limit=Math.min(200,Math.max(135,innerHeight*.2))
+  for(const s of posts)if(s.getBoundingClientRect().top<limit)sec=s
+  if(sec!==active){
    if(active)menu.querySelector('[href="#'+active.id+'"]').removeAttribute('aria-current')
-   menu.querySelector('[href="#'+sec.id+'"]').setAttribute('aria-current','location')
+   const link=$('.tocLink')
+   if(sec){
+    const entry=menu.querySelector('[href="#'+sec.id+'"]')
+    entry.setAttribute('aria-current','location')
+    link.dataset.place=(posts.indexOf(sec)+1)+'/'+posts.length
+    if(!mobile.matches&&toc.open&&!menu.matches(':hover,:focus-within')){
+     const box=entry.getBoundingClientRect(),view=menu.getBoundingClientRect()
+     if(box.bottom>view.bottom||box.top<view.top)menu.scrollTop+=box.top-view.top-view.height*.35
+    }
+   }else delete link.dataset.place
    active=sec
   }
   if(!sec||$('#bibliography').getBoundingClientRect().top<120)return
   const ps=sec.querySelectorAll(':scope > p')
   let p=ps[0]
-  for(const node of ps)if(node.getBoundingClientRect().top<135)p=node
+  for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})

@@ -170,7 +170,7 @@ module.exports=function build(generate){
   ...require('./photos9.cjs')(volumes.flatMap(v=>v.PHOTOS)),
   ...volumes[3].PHOTOS.slice(0,3).map((p,j)=>({...p,id:['t36a','t38a','t40a'][j],note:p.note+' '+p.credit.replace(/ \/ CC-BY-SA 3\.0$/,'')+' · '+p.rights}))]
  const resume=volumes.at(-1).CHAPTERS.find(c=>c.id===links[44])
- const css=read('tests/turn.css'),js=read('tests/turn.js')
+ const css=read('tests/turn.css'),js=read('tests/turn.js'),bookCss=read('tests/turn-book.css')
  require('./turn-archive.cjs')(generate,stories,css,h,{sets,periods,issue,voices,group,partLabel,firstIn})
  const path=n=>'../../volume-'+(n<17?2:n<27?3:n<37?4:n<44?5:n<51?6:n<58?7:8)+'.html#chapter/'+n
  const storyLinks=current=>stories.filter(b=>group(current)===group(b.i)).map(b=>'<a href="'+b.i+'.html"'+(current===b.i?' aria-current="page"':'')+'><i>'+(ordinal(b.i)?pad(ordinal(b.i)):'通读')+'</i><span>'+h(b.title)+'</span></a>').join('')
@@ -216,7 +216,7 @@ module.exports=function build(generate){
   generate('data/turn/'+i+'.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${h(title)} · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
-<style>${css}${guided?read('tests/turn-path.css'):''}</style></head><body id="top" data-story="${i}">
+<style>${css}${bookCss}${guided?read('tests/turn-path.css'):''}</style></head><body id="top" data-story="${i}">
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="${path(back)}">主线 · ${back===58?'全书终章':`第${back}章`}</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue${part+1}">档案长篇 · ${issue(part)} ↖</a>　/　${name}</small><h1>${heading}</h1><p>${summary}</p>

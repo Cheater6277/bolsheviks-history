@@ -1215,6 +1215,77 @@ body.inArticle :is(.original,.clue,.pairGrid) blockquote[lang=ru]{font-size:calc
 @media(max-width:332px){.top .brand strong{font-size:13px}}
 @media(min-width:721px){.volumeArguments>a:last-child:nth-child(odd){grid-column:1/-1}}
 
+/* 主线书页。装订阴影只占外侧空白，保持图表和浮动工具栏的定位基准。 */
+.inArticle main .reading .readHead small{color:#f9f3e8;text-shadow:0 1px 4px #17120e}
+.inArticle main .reading .readHead small b{color:#ffd0aa}
+.inArticle main .reading .readHead h1{line-break:strict;text-wrap:balance}
+.inArticle main .reading .readCredit{line-height:1.65;text-wrap:pretty}
+.inArticle main .reading .readCredit svg{flex:none}
+.bookReader{
+ --desk:#111210;--leaf:#1d1e1c;--leaf-ink:#dedbd2;--leaf-dim:#bfbab0;
+ --fold:#0005;--edge:#33332f;--sheet-rule:#f2e9d329;--fiber:#ffffff03
+}
+.bookReader.paperReader{
+ --desk:#ddd7ca;--leaf:#f8f4e9;--leaf-ink:#30291f;--leaf-dim:#685d4f;
+ --fold:#63452622;--edge:#eae3d3;--sheet-rule:#62462e38;--fiber:#754e1a04
+}
+.bookReader .inArticle main{background:var(--desk);padding-block:24px 56px}
+.bookReader .reading.wrap{
+ width:min(948px,94%);max-width:none;padding:0 clamp(20px,3vw,38px) 3em;
+ background:linear-gradient(to right,var(--fold),transparent 2.8%,transparent 98%,var(--fiber)),repeating-linear-gradient(171deg,transparent 0 3px,var(--fiber) 4px,transparent 5px),var(--leaf);
+ box-shadow:0 0 0 1px var(--sheet-rule),3px 2px 0 var(--edge),4px 2px 0 var(--sheet-rule),6px 4px 0 var(--edge),7px 4px 0 var(--sheet-rule),0 10px 30px #2015091c
+}
+.bookReader .reading>.actions{padding:12px 0}
+.bookReader .reading .readHead{height:clamp(310px,29vw,380px)}
+.bookReader .reading .readHead h1{font-size:clamp(31px,3.55vw,48px)}
+.bookReader .reading .readHead>div{padding:4.5%;background:linear-gradient(0deg,#070605ed 0%,#0c0b09a8 43%,#09080708 92%)}
+.bookReader .reading .readHead p{font-size:clamp(16px,1.4vw,19px);line-height:1.7}
+.bookReader .inArticle main .reading .readCredit{margin-block:0 14px;min-height:44px;color:var(--leaf-dim)}
+.bookReader .inArticle .reading .measure{max-width:min(730px,calc(38 * var(--body-size)))}
+.bookReader .reading .pageTurns{color:var(--leaf-dim);background:var(--leaf);border-color:var(--sheet-rule)}
+.bookReader .reading .pageTurns .pagePercent{font-variant-numeric:tabular-nums}
+.bookReader .inArticle main .reading .measure>:is(.prose,.analysis)>p{
+ color:var(--leaf-ink);font-weight:450;letter-spacing:.018em;text-align:justify;
+ text-align-last:start;line-break:strict;overflow-wrap:anywhere;hanging-punctuation:allow-end
+}
+.bookReader .inArticle .reading .measure>:is(.prose,.analysis)>p+p{margin-top:.6em;text-indent:2em}
+.bookReader .reading .measure>.prose h2[data-serial]{letter-spacing:.02em;line-height:1.48;text-wrap:balance;margin-block:1.45em .78em}
+.bookReader .reading .measure>.prose h2[data-serial]:before{font-style:normal;color:var(--note-flare);font-size:.8em;line-height:1.85}
+.bookReader .reading .measure>.lead{font-weight:520;line-height:var(--leading);margin-block:1.15em 1.45em}
+.bookReader .reading .measure>.lead:first-letter{color:var(--note-flare);font-weight:750}
+.bookReader .reading .measure>figure figcaption{line-height:1.75;text-wrap:pretty}
+.bookReader .reading .sectionEvidence{border-color:var(--sheet-rule)}
+.bookReader .inArticle #readDock.readerTools{background:var(--leaf);box-shadow:0 -1px 0 var(--sheet-rule),0 2px 14px #18130813;color:var(--leaf-dim);border-color:var(--sheet-rule)}
+.bookReader .inArticle #readDock.readerTools>*{color:inherit;border-color:var(--sheet-rule)}
+.bookReader .inArticle #readDock.readerTools>:is(:hover,:focus-visible,[aria-pressed=true],.playing){color:var(--note-flare)}
+.paperReader .inArticle dialog.typeset,.paperReader .inArticle .typeset .panelTop{background:#f8f4e9;color:#30291f;color-scheme:light;--line:#62462e38}
+.paperReader .inArticle .typeset :is(.adjust,.dataControls) button:not([data-cache-link]){color:#554d42;background:transparent;border-color:var(--line)}
+.paperReader .inArticle .typeset :is(.adjust,.dataControls) button[aria-pressed=true]{color:#982d21;background:#eee5d4;border-color:#a53828}
+.typeset .adjust b{font-size:15px}
+.typeset .adjust button{font-variant-numeric:tabular-nums}
+.inArticle dialog.typeset .typeDemo{height:auto;padding:13px 16px;line-break:strict}
+.typeset .typeDemo p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(min-height:920px){.typeset .typeDemo p{-webkit-line-clamp:3}}
+.bookReader .typeDemo{background:linear-gradient(90deg,var(--fold),transparent 12px),var(--leaf);color:var(--leaf-ink)}
+@media(max-width:940px){
+ .bookReader .inArticle main{padding:0 0 32px;background:var(--leaf)}
+ .bookReader .reading.wrap{width:calc(100% - 2 * var(--gutter));padding:0;box-shadow:none;background:none}
+}
+@media(max-width:640px){
+ .bookReader .reading.wrap>.actions{padding:0 var(--gutter) 13px}
+ .bookReader .reading .readHead{height:auto}
+ .bookReader .reading .readHead>div{padding:64px var(--gutter) 21px;background:linear-gradient(0deg,#090908f7,#080808bc 53%,#08080829)}
+ .bookReader .reading .readHead h1{font-size:clamp(26px,7.1vw,34px)}
+ .bookReader .inArticle main .reading .readCredit{margin:0}
+ .bookReader .inArticle main .reading .measure>:is(.prose,.analysis)>p{letter-spacing:.008em}
+ .bookReader .inArticle .reading .measure>:is(.prose,.analysis)>p+p{margin-top:.72em}
+ .bookReader .inArticle .reading .measure>.prose h2[data-serial]{margin-block:1.25em .66em}
+}
+@media print{
+ .bookReader .inArticle main,.bookReader .reading.wrap{width:auto;max-width:none;padding:0;background:none;box-shadow:none}
+ .reading .pageTurns,#readDock.readerTools,.reading>.actions{display:none}
+}
+
 /* 唱片与曲目札记。播放器独立于每一章的内容区。 */
 .gram,.gramMini{--gram-accent:#f28168;--gram-dim:#bfbab1;--gram-rule:#ffffff22;--gram-bg:#1c1b18;color:#f2eee5}
 dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px #0007;background:var(--gram-bg);scrollbar-color:#615b52 transparent;overflow:auto}
