@@ -712,6 +712,16 @@ window.HISTORY_DIRECTORY=[
 {"vol":8,"type":"doc","id":"v8-58-23","title":"齐泽克《当党自杀时》· 1999 年，恐怖与指挥的失灵","date":"1999","author":"英文 · 全书终章"},
 {"vol":8,"type":"doc","id":"v8-58-24","title":"《曙光报》区委全会报道 · 1990 年 3 月","date":"1990","author":"俄文 · 全书终章"},
 {"vol":8,"type":"doc","id":"v8-58-25","title":"加尔库沙谈矿区党务 · 1991 年","date":"1991","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-26","title":"列宁论党内纪律 · 1920 年","date":"1920","author":"英文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-27","title":"运输工会的过渡安排 · 1920 年 12 月","date":"1920","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-28","title":"政治保卫总局记下的认购条件 · 1928 年","date":"1928","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-29","title":"机械车间主任布兰特的为难 · 1936 年","date":"1936","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-30","title":"菲利彭科回忆 1942 年 11 月的转向","date":"1942","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-31","title":"谢罗夫厂的集体合同 · 1947 年","date":"1947","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-32","title":"常设生产会议条例第七条 · 1973 年","date":"1973","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-33","title":"没有停工的单位派来的人 · 1989 年","date":"1989","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-34","title":"黑格尔《逻辑学》里的犁 · 1816 年","date":"1816","author":"英文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-35","title":"俄国苏维埃宪法第七十八条 · 1918 年","date":"1918","author":"俄文 · 全书终章"},
 {"vol":8,"type":"photo","id":"v8-plate-59","title":"塔斯社的安德罗波夫肖像","date":"1982","src":"assets/v8/59.jpg"},
 {"vol":8,"type":"photo","id":"v8-plate-60","title":"出访美国的戈尔巴乔夫","date":"1987","src":"assets/v5/gorbachev.jpg"},
 {"vol":8,"type":"photo","id":"v8-plate-61","title":"雷克雅未克会晤，霍夫迪楼外的里根与戈尔巴乔夫","date":"1986.10.12","src":"assets/v8/61.jpg"},
@@ -1721,132 +1731,90 @@ window.READING_NOTES.push(
 })()
 
 ;
-// data/borders.js
-// 战后边界与同盟 · 国际史别册的档案对读
-window.BORDER_TEXT={
-  "east-europe": {
-    "title": "1947 年的波兰选票与次年芬兰的组阁",
-    "paragraphs": [
-      "1947 年 1 月 19 日，在波兰一些投票站，最容易拿到的是印着数字 3 的票。那是政府支持的民主联盟的号码。美国驻波兰大使莱恩两天后发回的报告里，有人结队前去投票，有人在票站内外只看得见三号票，想找反对党波兰人民党的票却很费事。旁边还有人劝选民把三号票装进信封。",
-      "这份报告来自同苏联争执不休的美国使馆。观察员能记录十来个地区的投票情形，无法凭此算出全国本来会有多少人投给反对党。但它至少说明，在计票以前，选举结果已经可以怎样受到干预。一个农民要先当着周围人的面另找一张票，才谈得上秘密投票。选票进了信封，旁人也可能早已知道他要怎样选。",
-      "再看芬兰。1948 年 4 月，巴锡基维总统接受了同苏联缔结互助条约的安排，依约，德国或其盟国若借道芬兰进攻苏联，芬兰须在本国境内加以抵抗。7 月议会改选，共产党人及其盟友丢掉一批席位。月底，社会民主党人法格霍尔姆组成新内阁，共产党人一个职位也没有拿到。莫斯科对此很不满意，条约却仍能维持下去。",
-      "两国的起点相差很远。战争结束时，芬兰原有的议会和行政体系仍能运转。波兰在两次占领和大规模屠杀后，连哪个政府有权代表国家，都已由盟国插手决定。比较这两次选举，可以给外交文件里的“友好邻邦”划一条界线。一个邻国即便承担了保卫边境的义务，它的选民是否还能让莫斯科中意的部长离开办公室？"
-    ],
-    "source": [
-      "莱恩自华沙发出的选举观察电报，1947 年 1 月 21 日",
-      "https://history.state.gov/historicaldocuments/frus1947v04/d280"
-    ],
-    "moreSources": [
-      [
-        "《芬苏友好合作互助条约》第一、二条",
-        "https://treaties.un.org/doc/Publication/UNTS/Volume%2048/v48.pdf#page=164"
-      ],
-      [
-        "美国驻苏使馆对芬兰议会选举的初步观察",
-        "https://history.state.gov/historicaldocuments/frus1948v04/d516"
-      ],
-      [
-        "法格霍尔姆内阁组成后苏联报刊的反应",
-        "https://history.state.gov/historicaldocuments/frus1948v04/d518"
-      ]
-    ]
+// data/party-debate.js
+// 只比较历史上实际提出的主张。引号内是篇名，人物主张均为编者转述。
+;(()=>{
+ 'use strict'
+ const entries=[
+  {
+   year:'1903',label:'党员资格',place:'伦敦 · 俄国社会民主工党二大',
+   title:'替党送报的人算不算党员？',
+   prompt:'设想一位铁路工人，认同党纲，出钱支持党，还按指示长期运送地下报刊，唯独没加入支部。',
+   sides:[
+    ['martov','马尔托夫','算。他一直在为党做事。','在秘密工作中，一个人可以长期受组织指导，却不便正式加入。党章得给这样的同志留个位置。','党章第一条通过稿','https://www.marxists.org/history/international/social-democracy/rsdlp/1903/rules.htm'],
+    ['lenin','列宁','还差一步。他须加入一个党组织。','协助者可以有很多，党员的责任却必须有人核实。只有本人在一个组织内工作，组织才有明确的权力约束他，他也能在内部参与决定。','列宁的党章草案','https://www.marxists.org/archive/lenin/works/1903/2ndcong/7.htm']
+   ],
+   result:'表决记录 · 谁是多数派？',
+   note:'列宁的措辞被否决，马尔托夫的措辞获通过。普列汉诺夫支持列宁，托洛茨基支持马尔托夫。后来部分代表离席，到选举领导机关时多数已经换边。布尔什维克（多数派）和孟什维克（少数派）的叫法来自后一阶段。',
+   tally:[['列宁',23,28,0],['马尔托夫',28,22,1]],
+   source:['二大第 23 次会议记名表决','https://www.marxists.org/history/international/social-democracy/rsdlp/1903/ch23.htm'],
+   more:['plekhanov','普列汉诺夫']
   },
-  "united-states": {
-    "title": "德国投降后，美国工厂里还有苏联的订单",
-    "paragraphs": [
-      "1941 年 10 月底，罗斯福提出先按租借法为苏联安排价值至多十亿美元的供应。五个多星期后，日军袭击珍珠港，美国正式参战。此后两国军人盼着共同的敌人早日投降，负责签发货单的人却得提前考虑另一个问题。德国一投降，那些专为打败德国才获准赊供的货物，还能照原样装船吗？",
-      "1945 年 5 月，战事在欧洲结束。美国突然收紧对苏供货。苏联对外贸易人民委员米高扬向美国驻苏大使哈里曼追问，早已订妥、尚未交付的工业设备会不会转拨给别国。到 6 月 11 日再见面时，哈里曼答复，对于已经发过一部分设备的工厂，美方正单独研究怎样把余下的部件送去。至于其他项目，按现有授权就得拿现款来买。",
-      "读这次会谈的记录，两人说得最细的是谁在什么时候通知过谁。哈里曼拿出自己上年 8 月的信，说明他早已提醒苏方，战时授权到期之前必须谈妥新的信贷办法。米高扬承认讨论过付款条件，却提醒大使，直到今年 4 月，美方还在询问苏联下一期需要的物资。苏方原以为，双方会在停运前谈妥过渡办法。",
-      "一家工厂已经收到了前一批机器，缺了最后几件配套设备，投入的钱和工时就可能全部闲置。正因为战时的协作做得如此深入，改变付款办法才会让对方感到格外突然。此时苏军仍在准备对日参战。谈判桌上的新分歧，已经从怎样一同打完战争，延伸到由谁负担恢复生产的费用。"
-    ],
-    "source": [
-      "哈里曼与米高扬会谈纪要，莫斯科，1945 年 6 月 11 日",
-      "https://history.state.gov/historicaldocuments/frus1945v05/d769"
-    ],
-    "moreSources": [
-      [
-        "罗斯福致斯大林，1941 年 10 月 30 日",
-        "https://history.state.gov/historicaldocuments/frus1941v01/d799"
-      ],
-      [
-        "诺维科夫转交的苏方照会，1945 年 5 月 16 日",
-        "https://history.state.gov/historicaldocuments/frus1945v05/d754"
-      ],
-      [
-        "哈里曼关于未交付设备的电报，1945 年 5 月 30 日",
-        "https://history.state.gov/historicaldocuments/frus1945v05/d761"
-      ]
-    ]
+  {
+   year:'1914',label:'战争拨款',place:'柏林 · 德意志帝国议会',
+   title:'救济伤兵和继续打仗，能否分开？',
+   prompt:'8 月，德国社民党团支持政府为战争筹款。到 12 月，政府再次要钱，党团里有人决定公开反对。',
+   sides:[
+    ['ebert','艾伯特','支持拨款，保卫国家。','艾伯特支持 8 月党团的决定。党团声明把俄国沙皇专制视为威胁，主张保卫德国的独立，同时反对征服战争。替党团宣读声明的哈阿兹本人却反对拨款。','8 月 4 日党团声明','https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/die-sozialisten-unterstuetzen-den-krieg-4-august-1914'],
+    ['liebknecht','李卜克内西','救济太少，军费却不能再给。','8 月他还在遵守党团纪律。到 12 月，他在书面解释中把两笔钱分开。救济金可以再加，政府却不能以反对沙皇为由，把德国工人送去征服别国。','12 月 2 日表决说明','https://www.marxists.org/deutsch/archiv/liebknechtk/1914/12/reichstag.htm']
+   ],
+   result:'从一张反对票到党组织分裂',
+   note:'1914 年 12 月 2 日，李卜克内西是全院唯一投反对票的人。1915 年反对继续拨款的议员越来越多，其中还有素来主张渐进改革的伯恩施坦。1917 年，反战派另组德国独立社会民主党。战前的理论派别和战时的投票阵线没有重合。',
+   source:['德国历史博物馆 · 战时党争','https://www.dhm.de/lemo/kapitel/kaiserreich/innenpolitik/spd2'],
+   more:['bernstein','伯恩施坦']
   },
-  "collective-security": {
-    "title": "从敦刻尔克到布鲁塞尔，英法改写互助条款",
-    "paragraphs": [
-      "1947 年 3 月 4 日，英法代表来到敦刻尔克签署同盟互助条约。不到七年前，英军和大批法军正是从这里撤过海峡。条约第一条仍把威胁说得十分具体。德国若再采取侵略政策，或为此准备行动，两国就要磋商对策。德国此时还在盟国的分区占领下。一个连中央政府都没有的国家，仍是法国要求英国作出安全保证的对象。",
-      "次年初，英国外交大臣贝文想把比利时、荷兰和卢森堡也纳入这类保障。英国人的办法是沿用敦刻尔克的条款。三国代表却不愿把新同盟的义务继续系在德国身上。战后的工厂需要鲁尔的煤和钢，欧洲西部恢复生产的打算里，德国迟早要有一个位置。对法国人，邻国工业能够恢复到什么规模，又恰好是最不愿放手的问题。",
-      "3 月 8 日，美国驻比利时使馆报告，英方正想把德国问题留给各国另行磋商。九天后，《布鲁塞尔条约》签字。序言还提到德国，规定军事援助义务的第四条却换了一种写法。任何缔约方在欧洲遭到武装进攻，其他各方都要尽力提供军事及其他援助。条文没有写下进攻者的名字。",
-      "这几个字的差别给英法留下了新的选择。倘若下一次危机发生在苏军和西方军队分区驻守的德国境内，伦敦与巴黎已不必先证明进攻者是德国，才能为共同防御作准备。三年前，双方还在同莫斯科商量怎样分管战败的德国。如今，同一批驻军之间发生冲突的可能，也进入了西欧国家互保的范围。"
-    ],
-    "source": [
-      "《布鲁塞尔条约》原文，1948 年 3 月 17 日，参看第四条",
-      "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1948/03/17/the-brussels-treaty"
-    ],
-    "moreSources": [
-      [
-        "英法《敦刻尔克条约》原文，1947 年 3 月 4 日",
-        "https://www.cvce.eu/content/publication/1997/10/13/1fb9f4b5-64e2-4337-bc78-db7e1978de09/publishable_en.pdf#page=4"
-      ],
-      [
-        "贝文在英国下院提出西欧联合，1948 年 1 月",
-        "https://history.state.gov/historicaldocuments/frus1948v03/d8"
-      ],
-      [
-        "布鲁塞尔来电，1948 年 3 月 8 日，关于德国条款的争执",
-        "https://history.state.gov/historicaldocuments/frus1948v03/d30"
-      ]
-    ]
+  {
+   year:'1918',label:'政权归属',place:'柏林 · 十一月革命之后',
+   title:'工兵代表会能否投票把权力交给议会？',
+   prompt:'德皇下台，各地工人和士兵选出代表。全国代表大会要决定，是由代表会执政，还是选举制宪的国民议会。',
+   sides:[
+    ['luxemburg','卢森堡','争取由工兵代表会执政。','她希望工人把决定工厂和国家事务的权力握在自己手里。但在选举已成定局以后，她又主张共产党参选，去争取信任议会的工人。','卢森堡的两次表态','https://www.dhm.de/lemo/biografie/rosa-luxemburg'],
+    ['ebert','艾伯特','请全国选民决定政体。','来自工厂和军营的代表已经帮助组成临时政府。艾伯特希望及早举行全国选举，让没有在工厂和军营里选出代表的人也能决定德国的政体。','艾伯特年表','https://www.dhm.de/lemo/biografie/friedrich-ebert']
+   ],
+   result:'代表大会和建党大会作出了什么决定？',
+   note:'12 月，全国工兵代表大会支持在次年 1 月 19 日选举国民议会。到德国共产党成立大会上，主张参选的卢森堡又输给了要求抵制选举的党内多数。工兵代表会与议会能否并存的争论，同年也在列宁和考茨基之间展开。',
+   source:['全国工兵代表大会记录综述','https://www.dhm.de/lemo/kapitel/weimarer-republik/revolution-191819/reichsraetekongress-1918'],
+   more:['kautsky','考茨基']
   }
-}
-
-;
-// data/empires.js
-window.EMPIRE_TEXT = {
-  "rapallo": {
-    "title": "1918 年 11 月的电话与德国军官团的留任",
-    "paragraphs": [
-      "重看利佩茨克的飞行员，有一道比飞机如何运到苏联更早的难题。德国革命推翻了皇帝，为什么帝国军官仍能代表共和国谈判？把时间拨回工兵代表大会开会前一个月。1918 年 11 月 10 日，威廉二世从比利时的德军总部逃往荷兰。忠于皇帝的军队有几百万人在国外，接班的政府还没有自己的军队。",
-      "当天，接替鲁登道夫的格勒纳将军同社会民主党人艾伯特通了电话。艾伯特刚进入主持政务的人民全权代表委员会。格勒纳保证最高统帅部听命于新政府，并愿出兵应付激进左翼的挑战。艾伯特答应把对部队的指挥权留给军官团。兴登堡仍任最高统帅部首脑，负责组织前线部队撤回德国。皇帝离开了，谁可以向士兵下令这件事却先有了答案。",
-      "这笔交易有它迫在眉睫的理由。战争结束，士兵想回家，政府得让一支战败的大军按次序离开战区，还要避免回国的士兵卷入内战。当天能调得动部队的人，也就能为事后的政治地位开出条件。到柏林的圣诞节冲突和次年一月的街战，社民党领导人用来对付革命左翼的力量，有一部分正出自这项约定。",
-      "后来赴苏联合作的德国军官各有自己的经历，不能把十几年的军事往来全归于一次电话。但这次交接至少解释了一个矛盾。一批军官为防止德国发生俄国式革命，得以保住手中的指挥权。靠着这份权力，他们后来又能同俄国革命建立的政府商量怎样训练部队。"
-    ],
-    "source": [
-      "德国历史博物馆｜1918 年的艾伯特与格勒纳协议",
-      "https://www.dhm.de/lemo/kapitel/weimarer-republik/revolution-191819/ebert-groener-pakt"
-    ]
-  },
-  "fascism-spain": {
-    "title": "从取缔工人政党到德日交换政治情报",
-    "paragraphs": [
-      "巴塞罗那的工人争夺电话交换台时，一份远在柏林签订的文件已经开始规定，德国和日本的政府机关应该怎样互通有关革命者的消息。1936 年 11 月 25 日，在《反共产国际协定》上签名的德方代表是里宾特洛甫。那时他还没有当上外交部长。日方签字人是驻德国大使武者小路公共。",
-      "协定针对共产国际。这个设在莫斯科的组织联系各国共产党，既传达路线，也能影响各党领导层的任免。德日协定所附的公开补充议定书，前三项恰好可以逐项对照这种跨国组织。两国主管机关交换报告，在本国法律范围内严厉对付直接或间接为共产国际工作及协助其活动的人，再设常设委员会商议下一步办法。",
-      "这里尤其值得停下来读的是“间接”一词。何种来往算协助，谁有机会反驳指控，取决于执行这项规定的机关。在德国，纳粹上台三年多，独立工会和反对党早已被取缔。如今一名流亡者到了国外，关于他的报告仍可能顺着政府之间的联系越过国境。议定书证明两国预备怎样协作，不能单凭条文就认定某一名志愿者已被两国共同监视。",
-      "意大利在 1937 年加入这项协定。三个政权都把反共当成结盟的理由，各自愿为盟友打哪场仗却是另一回事。1939 年日军还在诺门罕同苏蒙军交战，里宾特洛甫已经飞抵莫斯科，同莫洛托夫商量波兰的边界。镇压国内反对派时便利的共同称谓，到了必须决定由谁同红军作战时，便显得过于宽泛了。"
-    ],
-    "source": [
-      "德日《反共产国际协定》补充议定书，1936 年 11 月 25 日",
-      "https://avalon.law.yale.edu/wwii/tri2.asp"
-    ]
-  },
-  "china-japan": {
-    "title": "日本宣布投降后，关东军的俘虏去了哪里",
-    "paragraphs": [
-      "1945 年 8 月 15 日，日本广播天皇接受投降条件的诏书。九天后，日本大本营向盟军报告各地战况。本州、四国、九州的战斗行动已经停止，中国东北、朝鲜北部、库页岛和千岛群岛等地却仍有局部战斗。至于南方，有些部队连通信都已中断。东京可以规定广播的时刻，不能使散布在整个亚洲的军队同时缴械。",
-      "日本国内的陆军从 8 月下旬起，按各自编成地的安排解散。到了 10 月中旬，约有二百零九万人办完复员。在海外，放下武器以后还有一道手续。日军向所在地区指定的盟国军队投降，交出武器，再到指定地点集中。接受投降的军队是哪一国，往往决定了他们下一程要去哪里。",
-      "在苏军控制的地区，大批缴械的日军官兵被重新编为劳动队，押往西伯利亚等地。日本档案机构回顾“西伯利亚扣留”时，统计的总数接近六十万，其中包括随军雇员以及少数官吏和平民，范围并不限于关东军作战部队。直到 1946 年 12 月盟军总部同苏方代表达成协议，成批遣返才开始，大体持续到 1956 年。",
-      "对中国东北的民众，日本战败意味着关东军支撑的殖民统治瓦解。对远在日本等待家信的家庭，投降后数年仍可能不知道亲人在何处服劳役。侵略军必须解除武装，战俘在解除武装后受到怎样的处置，又须由实施扣留的一方回答。前一项历史责任，无法替后一项决定提供现成的辩护。"
-    ],
-    "source": [
-      "亚洲历史资料中心｜战败、复员与遣返，见“复员的进展”及所附日方战况报告",
-      "https://www.jacar.go.jp/exhibition/shusen80/prologue/"
-    ]
-  }
-}
+ ]
+ const source=(label,url)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
+ const bio=(id,name)=>`<a href="people.html#${id}">读${name}传 →</a>`
+ function statement(entry,index){
+  const [id,name,title,description,label,url]=entry.sides[index]
+  return `<div class="pdText"><strong>${title}</strong><p>${description}</p><div class="pdLinks">${bio(id,name)}${source(label,url)}</div></div>`
+ }
+ function tally(rows){
+  if(!rows)return ''
+  return `<div class="pdVotes">${rows.map(([name,yes,no,abs])=>`<div><b>${name}案</b><span>赞成 ${yes}　反对 ${no}　弃权 ${abs}</span>
+    <i aria-hidden="true" style="grid-template-columns:${yes}fr ${no}fr ${abs}fr"><i></i><i></i><i></i></i></div>`).join('')}</div>`
+ }
+ function debate(entry){
+  return `<div class="pdSpread">
+   <div class="pdTopic"><small>${entry.place}</small><h3>${entry.title}</h3><p>${entry.prompt}</p></div>
+   <div class="pdChoices"><div role="group" aria-label="切换人物立场">${entry.sides.map(([id,name],i)=>{
+    const photo=window.CROSS_PEOPLE.find(p=>p.id===id)?.src
+    return `<button type="button" data-debate-side="${i}" aria-pressed="${i===0}">${photo?`<img ${bookImage(photo)} alt="">`:''}${name}</button>`
+   }).join('')}</div>
+   <div class="pdStatement" aria-live="polite">${statement(entry,0)}</div></div>
+  </div><details class="pdOutcome"><summary>${entry.result}</summary>${tally(entry.tally)}<p>${entry.note}</p>
+  <div class="pdLinks">${source(...entry.source)}${bio(...entry.more)}</div></details>`
+ }
+ function render(){
+  return `<section class="partyDebate" aria-label="俄德社会主义者的三场争论">
+   <div class="pdDates" role="group" aria-label="选择争论">${entries.map((entry,i)=>`<button type="button" aria-pressed="${i===0}" data-debate-year="${entry.year}"><b>${entry.year}</b><span>${entry.label}</span></button>`).join('')}</div>
+   <div class="pdPage" aria-live="polite">${debate(entries[0])}</div>
+  </section>`
+ }
+ document.addEventListener('click',ev=>{
+  const btn=ev.target.closest('[data-debate-year],[data-debate-side]')
+  if(!btn||btn.getAttribute('aria-pressed')==='true')return
+  const root=btn.closest('.partyDebate')
+  if(!root)return
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+  const year=root.querySelector('[data-debate-year][aria-pressed="true"]').dataset.debateYear
+  const entry=entries.find(d=>d.year===year)
+  if(btn.dataset.debateYear)root.querySelector('.pdPage').innerHTML=debate(entry)
+  else root.querySelector('.pdStatement').innerHTML=statement(entry,Number(btn.dataset.debateSide))
+ })
+ window.partyDebate={render}
+})()
