@@ -20,6 +20,12 @@
 
 终章排在第六十六章之后，沿用原书签编号 58。旧卷的终章入口会转去第八卷。阅读顺序以卷内目录为准。
 
+## 第六卷第二轮重编　1954—1964，卷末专论至 1982 年
+
+[解冻与权力](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/44)　[新切尔卡斯克](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/47)　[第 50 章与卷末专论](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/50)　[逐章校记](notes/volume-six.md)
+
+七章从平反者的工龄和住所、农庄的现金预支、车间的工资争议写到莫斯科的权力交接。第 50 章导语下设专论入口。谢基诺的顶班工、油田工长与工会代表的经历，分别说明工资保证、技术判断和集体提案怎样进入计划。统计对读可切换城镇家庭的冰箱、洗衣机存量与国民收入年均增幅。
+
 ## 第五卷第二轮重编　1945—1954
 
 [从复员列车读起](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/37) · [连续文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-5.html) · [逐章校记和俄文材料](notes/volume-five.md)

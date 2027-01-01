@@ -1641,7 +1641,10 @@ window.POSTWAR.push({
         "一九五〇年十一月六日，美国参谋长联席会议给远东美军司令麦克阿瑟发了两封急电。第一封记华盛顿上午十一点四十七分。政府正在紧急研究，涉及中国东北的行动还要顾到对英国作过的磋商承诺。在接到新命令以前，离边界五英里以内的目标通通缓炸。电报要他赶快说明，为什么决定轰炸鸭绿江的桥。司令官争辩说，人员和物资正在大量过江，眼前受威胁的就是他的部队。[47]",
         "第二封记晚上十一点五十七分。接到时若仍认为事关本军安全，可以按计划轰炸朝鲜境内靠近国境的目标，包括新义州以及各桥朝鲜一端。电文专门声明，这项许可不包括江上的水坝和发电厂。把两份电报读完，美国政府在这半天里画出的、给苏联和中国留下的余地，仿佛窄到可以从一条江的两边量出来。[48]",
         "对岸安东铁路分局的人有自己的办法来记战争。按宋群基等人给新华社记者的讲述，安东两座桥近在一处，一座走汽车，一座铺着双股铁道。公路桥给炸断，另一座也挨炸，桥板和枕木着火。灭火是一件事，熄了火以后把扭弯的钢轨换下来，检查通车，又是另一件事。到一九五一年一月，铁路桥拆去一股铁轨，把地方腾出来给汽车。四月七日又挨了一回大炸，军人、铁路员工一千六百多人抢修，十一日开始通车。[49]",
-        "在上游的上河口还遇到过另一种困难。据铁路抗美援朝博物馆馆长解本胜向记者介绍，一座铁路桥受损后用木料抢修，车厢可以过去，重的蒸汽机车过不了。工人把车厢连起来，编得比整座桥还长，从这一头往前顶，等另一头朝鲜的机车接住，牵引过去。列车总算过了江，牵引它的两台机车各自留在本国。[49]"
+        "在上游的上河口还遇到过另一种困难。据铁路抗美援朝博物馆馆长解本胜向记者介绍，一座铁路桥受损后用木料抢修，车厢可以过去，重的蒸汽机车过不了。工人把车厢连起来，编得比整座桥还长，从这一头往前顶，等另一头朝鲜的机车接住，牵引过去。列车总算过了江，牵引它的两台机车各自留在本国。[49]",
+        "还有一种交接，机车乘务表上找不到。六〇八号机车副司机关云庆晚年告诉记者，他报名时，单位有两类人不肯放行，独生子和刚结婚的职工。他正是新婚，觉得共青团员应当争取第一批去，终于获得批准。临行前还有一桩事得办。他花了半宿劝妻子，又打电话给远在吉林的妹妹，托她把嫂子接过去照顾。报道留下了哥哥的嘱托，没有录下两个女人的答话。[51]",
+        "在东北铁路沿线的另一处，牡丹江机务段的职工家属同工会订了合同。按一九五一年六月《人民日报》的报道，家属答应料理好家务，使工人能按时出勤。报道还特意写出一位连创纪录的司机的姓名和车号。轮到解释家属怎样腾出时间去识字、开会，通讯员记了一件更费安排的事。分区工会在工人俱乐部里辟出地方，每逢开会或上课，便找几个人轮流照看孩子。[52]",
+        "这两处记载说的是不同人家。沿着它们往回看，出勤表上的一个名字，常常要靠好几个人同时守约。工会可以把家务办得好列为支援运输的一份功劳。等到做家务的人也要出门，工会就得自己接下一部分照看的责任。一个母亲能不能赶上那一堂课，同一趟车能不能准时开出，也有这层关系。[51][52]"
       ],
       "from": [
         902,
@@ -1993,6 +1996,16 @@ window.POSTWAR.push({
       "黑格尔《小逻辑》第 148 节 · 现实性",
       "https://www.marxists.org/reference/archive/hegel/works/sl/slactual.htm",
       "此处以历史材料解释条件与活动的关系。"
+    ],
+    [
+      "《新华每日电讯》走访铁路抗美援朝博物馆与关云庆，2020 年 10 月 23 日",
+      "https://www.xinhuanet.com/politics/2020-10/23/c_1126645747.htm",
+      "关云庆口述，六〇八号机车副司机。报名限制按他所在单位的回忆叙述，材料没有说明他曾驾驶上河口接运列车。"
+    ],
+    [
+      "《人民日报》1951 年 6 月 13 日第三版，铁路职工家属与工会",
+      "https://cn.govopendata.com/renminribao/1951/06/13/3/",
+      "历史报纸转录。检索牡丹江机务段和儿童俱乐部。报道出于动员目的，能说明工会公开推广的做法，不能推出每户都自愿参加或每天都有托儿服务。"
     ]
   ]
 })
@@ -3094,7 +3107,7 @@ function postCalc(){
 function postText(c,s){
  const buttons=value=>value.replace(/\[(\d+)\]/g,(_,n)=>`<button type="button" class="postCite" aria-label="查阅第 ${n} 条出处" data-source="p${c.id}n${n}"><sup>[${n}]</sup></button>`)
  const safe=esc(s)
- if(current.no!==5&&current.no!==8)return buttons(safe)
+ if(![5,6,8].includes(current.no))return buttons(safe)
  // 让句尾与第一条引注同排，下一条引注仍可单独换行。
  const end=safe.match(/([\u3400-\u9fff]{1,3}[。！？][”」]?)(\[\d+\])((?:\[\d+\])*)$/)
  if(!end)return buttons(safe)
@@ -3102,7 +3115,7 @@ function postText(c,s){
 }
 function postEvidence(s,refs){
  const notes=sources(refs.join(" "))
- if(current.no!==5&&current.no!==8)return notes
+ if(![5,6,8].includes(current.no))return notes
  const [n,part]=s.from||[]
  const article=n>=900?turnLabel({i:n})+"第"+(n%100)+"篇":"第"+n+"篇"
  const original=n&&part?`<a class="extractLink" href="${turnRoot}${n}.html#s${part}" aria-label="选编自《档案长篇》${article}第${part}节">档案长篇 · ${article}第${part}节 ↗</a>`:""
@@ -3119,7 +3132,7 @@ function afterReading(c){
  const card=(s,i)=>{
   const refs=[...new Set([...(i?[]:[c.lead]),...s.body].flatMap(p=>Array.from(p.matchAll(/\[(\d+)\]/g),m=>'p'+id+'n'+m[1])))]
   const records=c.documents.flatMap((d,j)=>{
-   if(d.part||!refs.includes("p"+id+"n"+d.ref)||(current.no===5&&shownRecords.has(j)))return []
+   if(d.part||!refs.includes("p"+id+"n"+d.ref)||((current.no===5||current.no===6)&&shownRecords.has(j)))return []
    shownRecords.add(j)
    return [c.docs[j]]
   })
@@ -3134,7 +3147,7 @@ function afterReading(c){
  <div class="measure"><nav class="pageTurns" aria-label="翻章"><a href="${prev}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="本章小节目录"><span>${id===58?'终章':'第 '+id+' 章'} · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextURL}">${nextLabel}${icon('next',16)}</a></nav>
  ${longRead(c.id)}
  <p class="lead">${postText(c,c.lead)}</p>
- ${id===58?closingGuide(c):''}
+ ${id===58?closingGuide(c):id===50&&current.no===6?sixthGuide(c):''}
  ${join(c.sections,card)}
  ${c.parallel&&typeof archiveParallel==='function'?archiveParallel(c):''}
  <nav class="endNav" aria-label="接续主线"><a href="${prev}">${icon('prev',18)}${prevLabel}</a><a href="${nextURL}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'从革命到联盟解体'}</span>${icon('next',22)}</a></nav>

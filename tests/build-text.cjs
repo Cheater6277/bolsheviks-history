@@ -6,7 +6,7 @@ const sheet=n=>'book-'+n+'.html'
 const anchor=id=>'#chapter-'+id
 const para=s=>s.split('\n').map(p=>'<p>'+esc(p)+'</p>').join('')
 // 在文字版中回读各卷时，保留无脚本、相对路径和章内定位。
-const textRef=url=>url.replace(/^(?:index|volume-(\d+))\.html#chapter\/(\d+)$/,(_,n,id)=>sheet(n||1)+anchor(id))
+const textRef=url=>url.startsWith("data/turn/")?"../"+url.slice(5):url.replace(/^(?:index|volume-(\d+))\.html#chapter\/(\d+)$/,(_,n,id)=>sheet(n||1)+anchor(id))
 const row=([label,url,note])=>'<li>'+link(textRef(url),label)+(note?'<p>'+esc(note)+'</p>':'')+'</li>'
 function article(c,refs){
  const old=new Map()

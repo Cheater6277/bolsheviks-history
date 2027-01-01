@@ -154,7 +154,11 @@ for(const c of postwar.CHAPTERS){
  for(const [name,url] of c.sources){
   assert.ok(name&&url)
   if(/^https?:/.test(url))new URL(url)
-  else {
+  else if(/^data\/turn\/\d+\.html(?:#s\d+)?$/.test(url)){
+   const [file,part]=url.split('#')
+   assert.ok(fs.existsSync(file),url)
+   if(part)assert.ok(fs.readFileSync(file,'utf8').includes('<section id="'+part+'">'),url)
+  }else {
    const [file,chapter]=url.split('#chapter/')
    assert.ok(fs.existsSync(file)&&pages[item('chapter',chapter).vol-1]===file,url)
   }

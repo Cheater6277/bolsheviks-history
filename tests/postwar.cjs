@@ -75,11 +75,23 @@ async function check(browser,width,{no,first,last,title,person}){
    await hit('#panel [data-action=close]')
    await p.waitForSelector('#panel[open]',{state:'hidden'})
    if(no===6&&id<51){
-    const box=p.locator('.sixDesk')
+    const box=p.locator(id===50?'.voteDesk':'.sixDesk[data-desk]')
     const prior=await box.locator('.deskResult').innerText()
     await hit(id===50?'[data-vote="3"]':'[data-stepdesk="2"]')
     assert.notEqual(await box.locator('.deskResult').innerText(),prior)
-    if(id===50)assert.match(await box.locator('.deskResult').innerText(),/20 人/)
+    if(id===50){
+     assert.match(await box.locator('.deskResult').innerText(),/20 人/)
+     await hit('.sixGuide')
+     await p.waitForFunction(()=>{
+      const top=Array.from(document.querySelectorAll('h2[data-serial]')).find(el=>el.textContent.startsWith('卷末专论'))?.getBoundingClientRect().top
+      return top>=0&&top<innerHeight
+     })
+     for(const [tab,values] of [[1,['29','64','76','78']],[2,['6.5','7.8','5.7','4.3','3.6']],[0,['17','43','77','82']]]){
+      await hit('[data-six-series="'+tab+'"]')
+      assert.deepEqual(await p.locator('.sixChart em').allTextContents(),values)
+      await layout(label+' 统计对读 '+tab)
+     }
+    }
     else {
      await hit('.sixDesk .postCite')
      await p.waitForSelector('#panel[open] a[href]')
