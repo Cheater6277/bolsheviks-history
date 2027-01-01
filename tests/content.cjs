@@ -13,7 +13,7 @@ const page=volume===1?'index.html':'volume-'+volume+'.html'
 const html=fs.readFileSync(page,'utf8')
 for(const [,file] of html.matchAll(/<script\s+src=["'](data\/(?:v\d+\/)?[a-z]+\.js)["']/g))require('../'+file)
 assert.equal(CHAPTERS[0].id,first,page+' 卷次不符')
-if(volume>=1&&volume<=3){
+if(volume>=1&&volume<=4){
  const text=fs.readFileSync('data/text/book-'+volume+'.html','utf8')
  for(const c of CHAPTERS){
   const {i,n,title}=c.parallel

@@ -4,6 +4,14 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
+## 第四卷第二轮重编　1939—1945
+
+[从第 27 章读起](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/27)　[完整文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-4.html)　[逐章校记](notes/volume-four.md)
+
+一个军人能不能临时改变路线，一群工人能不能追究疏散时的失职，一名复员者能不能召集昔日的战友讨论共同的处境？第四卷从华沙父女的约定、莫斯科工人的联署和前线的命令写到柏林战后，追问苏联各族人民在保卫家园时赢得了哪些共同决定的机会，又有哪些权利没能随着胜利留下来。
+
+十章共 142 节，正文、导语和章末阐释共 67,655 个汉字，含 82 节附原节链接的《档案长篇》选编。逐章校记列出两座文献库的出处、材料异文和史实修订。
+
 ## 第三卷第二轮重编　1928—1939
 
 [从第 17 章读起](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/17)　[完整文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-3.html)　[逐章校记](notes/volume-three.md)

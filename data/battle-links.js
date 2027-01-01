@@ -25,13 +25,13 @@ window.battleLinks=(()=>{
  // Reading links follow the actual section order of each chapter.
  const related={
   1:{9:['retreat']},4:{5:['brest']},5:{2:['east'],13:['east','south','petrograd'],18:['warsaw','crimea']},
-  8:{2:['warsaw'],4:['primorye']},28:{4:['winter-war']},
-  29:{4:['barbarossa'],5:['barbarossa']},30:{4:['moscow'],5:['moscow']},31:{1:['barbarossa','moscow']},
-  32:{1:['leningrad'],4:['leningrad'],5:['leningrad']},33:{1:['barbarossa']},34:{2:['stalingrad'],4:['stalingrad'],5:['kursk'],6:['kursk']},36:{1:['bagration'],2:['bagration'],3:['berlin'],4:['berlin'],5:['berlin']}
+  8:{2:['warsaw'],4:['primorye']},28:{7:['winter-war']},
+  29:{9:['barbarossa'],13:['barbarossa']},30:{5:['moscow'],14:['moscow']},31:{1:['barbarossa','moscow']},
+  32:{1:['leningrad'],5:['leningrad'],13:['leningrad']},33:{1:['barbarossa']},34:{2:['stalingrad'],9:['stalingrad'],11:['kursk'],14:['kursk']},36:{1:['bagration'],4:['bagration'],6:['berlin'],9:['berlin'],12:['berlin']}
  }
- const phaseAt={'5/3/east':3,'5/5/warsaw':4,'8/1/warsaw':4,'8/3/primorye':3,'29/4/barbarossa':2,'29/5/barbarossa':3,
-  '30/4/moscow':2,'30/5/moscow':4,'31/1/barbarossa':3,'32/1/leningrad':2,'32/4/leningrad':3,'32/5/leningrad':5,
-  '33/1/barbarossa':5,'34/2/stalingrad':2,'34/4/stalingrad':3,'34/6/kursk':3,'36/2/bagration':5,'36/4/berlin':4,'36/5/berlin':5}
+ const phaseAt={'5/3/east':3,'5/5/warsaw':4,'8/1/warsaw':4,'8/3/primorye':3,'29/9/barbarossa':2,'29/13/barbarossa':3,
+  '30/5/moscow':2,'30/14/moscow':4,'31/1/barbarossa':3,'32/1/leningrad':2,'32/5/leningrad':3,'32/13/leningrad':5,
+  '33/1/barbarossa':5,'34/2/stalingrad':2,'34/9/stalingrad':3,'34/14/kursk':3,'36/4/bagration':5,'36/9/berlin':4,'36/12/berlin':5}
  const passage=(chapter,n)=>{
   const list=(related[chapter]?.[n]||[]).map(find).filter(Boolean)
   return list.length?`<nav class="battleHere" aria-label="相关战役">${list.map(c=>`<a href="${url(chapter,c,(phaseAt[chapter+'/'+n+'/'+c.id]||1)-1)}" data-battle-link>${mapSymbol} ${clean(c.name)}　↗</a>`).join('')}</nav>`:''

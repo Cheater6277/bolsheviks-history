@@ -339,3 +339,29 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
 
 .reading .extractLink{display:block;width:fit-content;max-width:100%;padding:10px 0;color:var(--note-flare);font:500 14px/1.75 system-ui,sans-serif;text-underline-offset:4px}
 .reading .extractLink:hover,.reading .extractLink:focus-visible{text-decoration:underline}
+
+/* 主线章节的版心、节号和随文出处 */
+.reading .measure>.prose h2[data-serial]{display:flex;align-items:flex-start;line-break:strict;text-wrap:balance}
+.reading .measure>.prose h2[data-serial]::before{flex:none;line-height:1.65;font-variant-numeric:tabular-nums}
+.reading .measure>.prose>p,.reading .measure>.analysis>p{line-break:strict;text-align:justify;text-align-last:start;hanging-punctuation:allow-end}
+.reading .sectionEvidence{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1em;border-top:1px solid var(--note-line);margin-top:1.1em;padding-top:.25em}
+.reading .prose .sectionEvidence>.sources{margin:0 auto 0 0;min-width:0;max-width:100%}
+.reading .sectionEvidence>.sources[open]{flex:1 0 100%}
+.reading .sectionEvidence summary,.reading .sectionEvidence .extractLink{display:inline-flex;align-items:center;min-height:44px;padding-block:7px;font:500 14px/1.55 system-ui,sans-serif}
+.reading .sectionEvidence summary{cursor:pointer;font-variant-numeric:tabular-nums}
+.reading .sectionEvidence .extractLink{text-decoration:none}
+.reading .sectionEvidence .extractLink:is(:hover,:focus-visible){text-decoration:underline}
+.reading .sectionEvidence .ref>div{min-width:0}
+.reading .sectionEvidence .ref p{font:400 15px/1.85 var(--song);text-align:start;letter-spacing:.01em}
+@media(min-width:1050px){
+ .reading .measure>.prose h2[data-serial]{position:relative}
+ .reading .measure>.prose h2[data-serial]::before{position:absolute;right:100%;text-align:right}
+}
+@media(max-width:600px){
+ .reading .sectionEvidence{column-gap:10px}
+ .reading .sectionEvidence summary,.reading .sectionEvidence .extractLink{font-size:13px}
+ .reading .measure>.prose>p+p,.reading .measure>.analysis>p+p{margin-top:.88em}
+ .reading .measure>.prose+.prose h2[data-serial]{margin-top:1.06em}
+ .reading .sectionEvidence .ref{display:block}
+ .reading .sectionEvidence .ref p{margin-top:.4em}
+}

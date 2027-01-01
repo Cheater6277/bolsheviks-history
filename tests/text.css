@@ -15,3 +15,12 @@ details{font:15px/1.8 system-ui;margin-top:2em}
 ol{padding-left:1.6em}li{margin-bottom:1em}li p{margin:0}
 :target{scroll-margin-top:10px}li:target{border-left:3px solid #c84a32;padding-left:.7em}
 @media(prefers-color-scheme:dark){body{background:#191816;color:#ebe5d8}small,b{color:#f18874}}
+article>p{line-break:strict;text-align:justify;text-align-last:start}
+.parts{margin:1em 0 1.7em;border-top:1px solid #a4937a}
+.parts summary{font-weight:600}
+.parts a{display:block;border-bottom:1px solid #a4937a80;text-decoration:none;padding:.7em 0 .7em 2.2em;text-indent:-2.2em}
+.parts a:hover,.parts a:focus-visible{text-decoration:underline}
+article h3[data-serial]{display:flex;align-items:baseline;margin-top:1.65em}
+article h3[data-serial]::before{content:attr(data-serial);font:italic .88em Georgia,serif;margin-right:.64em;opacity:.78}
+article h3:target{border-bottom:2px solid #bd4831;padding-bottom:.4em}
+article small a[href^="#note-"]{min-width:2em;text-align:center;padding:.7em .14em}

@@ -151,10 +151,11 @@
    </div></article><div id="progress"></div>`
  }
  // 每个主线段落最多接一份展开的材料，其他材料可按需展开。
- const after=[0,9,11,13,7,6,3,7,4,5,8,7,10,7,5,3,6,5,8,7,10,9,9,7,7,5,6,4,1,3,3,3,3,3,3,5]
+ const after=[0,9,11,13,7,6,3,7,4,5,8,5,10,5,10,3,8,7,8,5,10,9,9,7,7,5,"afterword",12,12,5,7,7,8,10,4,11,10]
  function insert(c,i){
   const items=forChapter(c.id)
-  if(!items.length||i!==Math.min(c.sections.length,after[c.id])-1)return ''
+  const at=after[c.id]
+  if(!items.length||i!==(at==='afterword'?at:Math.min(c.sections.length,at)-1))return ''
   return `<section class="streetNote"><span>民间记录　/　${items.length} 则</span>${items.map((t,j)=>{
    const story=`<p>${esc(t.body)}</p><a href="${url(t.book,t.book.sections[t.section-1].anchor||t.section)}">${esc(t.book.name)}　·　阅读全文与出处 ↗</a>`
    return j?`<details data-street-id="${t.book.id}"><summary>${esc(t.title)}</summary>${story}</details>`:`<div data-street-id="${t.book.id}"><h2>${esc(t.title)}</h2>${story}</div>`
@@ -1134,12 +1135,16 @@ function topActions(type,t){
 const fig=(id,label='')=>`<figure><a href="#photo/${id}">${poster(id,'figure')}${icon('expand')}</a><figcaption>${label}${pic(id).title}　·　${pic(id).date}</figcaption>${id==='kalganov'?'<p class="imageProof">馆藏的俄文题名特意注明，右边两位是老卡尔加诺夫的儿子和孙女，都在工厂的车间工作。大战爆发前，乌拉尔的兵工厂已经可以见到几代人接续做工。<a href="#photo/kalganov">查阅原图与题记 ↗</a></p>':''}</figure>`
 const sources=refs=>`<details class="sources"><summary>资料与注释　${refs.split(' ').length} ${icon('down',16)}</summary>${join(refs.split(' '),refLine)}</details>`
 const proseParagraphs=text=>join(text.split('\n'),p=>'<p>'+p+'</p>')
-const figureAfter={1:2,2:6,3:8,4:7,5:13,6:5,8:9,9:8,10:5,11:4,12:2,13:4,14:1,15:5,16:8,17:8,18:5,19:4,20:6,21:4,22:2,23:3,24:5,25:10,26:10}
+const figureAfter={1:2,2:6,3:8,4:7,5:13,6:5,8:9,9:8,10:5,11:4,12:2,13:4,14:1,15:5,16:8,17:8,18:5,19:4,20:6,21:4,22:2,23:3,24:5,25:10,26:10,27:7,28:6,29:9,30:9,31:6,32:6,33:7,34:8,35:7,36:9}
 function archiveParallel({parallel:t}){
  if(!t)return ''
  return `<a class="archiveParallel" href="${turnRoot}${t.i}.html#s${t.n}"><small>档案对读　/　${t.i>=900?`${turnLabel(t)}第${numeral[t.i%100]}篇`:`第${t.i}篇`} · 第${t.n}节</small><strong>${esc(t.title)}</strong><span>${esc(t.question)}</span>${icon('next',21)}</a>`
 }
-const textSections=([title,a,b,refs],i,origins=[])=>`<section class="prose"><h2 data-serial="${pad(i+1)}">${title}</h2>${proseParagraphs(a)}${proseParagraphs(b)}${origins.map(([n,s])=>`<a class="extractLink" href="${turnRoot}${n}.html#s${s}">选编自《档案长篇》第${n}篇第${s}节　↗</a>`).join("")}${sources(refs)}</section>`
+function sectionEvidence(refs,origins){
+ const links=origins.map(([n,s])=>`<a class="extractLink" href="${turnRoot}${n}.html#s${s}" aria-label="选编自《档案长篇》第${n}篇第${s}节">档案长篇 · 第${n}篇第${s}节 ↗</a>`).join("")
+ return `<div class="sectionEvidence">${sources(refs)}${links}</div>`
+}
+const textSections=([title,a,b,refs],i,origins=[])=>`<section class="prose"><h2 data-serial="${pad(i+1)}">${title}</h2>${proseParagraphs(a)}${proseParagraphs(b)}${sectionEvidence(refs,origins)}</section>`
 function lens(c){
  return `<section class="lens" aria-label="切换视角"><small>不同立场</small><h2>${c.lens[0]}</h2><div class="filters">${join(c.lens.slice(1),([label],i)=>`<button aria-pressed="${!i}" data-lens="${i+1}">${label}</button>`)}</div><p aria-live="polite" id="lensText">${c.lens[1][1]}</p></section>`
 }
@@ -1178,7 +1183,7 @@ function reading(c,isCh){
  ${isCh?window.historyScenes.render('chapter',c.id):''}
  ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2>${proseParagraphs(words)}${sources(refs)}</section>`:''}
  ${turn}
- ${isCh?`<div class="afterword"><b>延伸阅读</b><span>第 ${pad(c.id)} 章</span></div>`+archiveParallel(c)+lens(c)+(extended?join(sections,(_,i)=>chapterTool(c.id,i)):''):c.id==='class'?docExcerpt(c.docs[0]):''}
+ ${isCh?`<div class="afterword"><b>延伸阅读</b><span>第 ${pad(c.id)} 章</span></div>`+archiveParallel(c)+streetBook.insert(c,'afterword')+lens(c)+(extended?join(sections,(_,i)=>chapterTool(c.id,i)):''):c.id==='class'?docExcerpt(c.docs[0]):''}
  ${isCh?window.historyVoices.render('chapter',c.id,window.historyCases.audioIds(c.id)):''}
  <section class="related">${headLine('文献对读', '<a class="moreLink" href="#archive/compare/'+(isCh?PAIRS[c.id-1-offset]:c.docs).slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}${join(c.docs.map(id=>get('doc',id)),docRow)}${join(bridges.filter(b=>b[4]===c.id),([a,b,q])=>`<a class="inlineLink across" href="#archive/compare/${a}/${b}"><span>跨卷对读</span>${q}${icon('next',17)}</a>`)}</section>
  ${isCh?`<section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(id=>get('person',id)),p=>`<a href="#person/${p.id}"><img ${bookImage(p.src)} alt="">${p.name}</a>`)}</div></section>

@@ -16,15 +16,20 @@ function article(c,refs){
    return link('#note-'+c.id+'-'+n,'['+n+']')
   }).join(' ')
  }
+ const partId=i=>'part-'+c.id+'-'+(i+1)
+ const serial=i=>String(i+1).padStart(2,'0')
+ const toc=c.sections.length<4?'':'<details class="parts"><summary>本章目录　'+c.sections.length+' 节</summary>'+
+  c.sections.map((s,i)=>link('#'+partId(i),serial(i)+'　'+(s.title||s[0]))).join('')+'</details>'
  const sections=c.sections.map((s,i)=>{
+  const heading='<h3 id="'+partId(i)+'" data-serial="'+serial(i)+'">'+esc(s.title||s[0])+'</h3>'
   const from=(c.extracts?.[i]||[]).map(([n,j])=>link('../turn/'+n+'.html#s'+j,'选编自《档案长篇》第'+n+'篇第'+j+'节 ↗')+' · ').join('')
-  if(s.body)return '<h3>'+esc(s.title)+'</h3>'+s.body.map(para).join('')
-  return '<h3>'+esc(s[0])+'</h3>'+para(s[1])+para(s[2])+'<small>'+from+citations(s[3])+'</small>'
+  if(s.body)return heading+s.body.map(para).join('')
+  return heading+para(s[1])+para(s[2])+'<small>'+from+citations(s[3])+'</small>'
  }).join('\n')
  const lens=c.reading?'<h3>'+esc(c.reading[1])+'</h3>'+para(c.reading[2])+'<small>'+citations(c.reading[3])+'</small>':''
  const parallel=c.parallel?link('../turn/'+c.parallel.i+'.html#s'+c.parallel.n,'档案长篇对读 · '+c.parallel.title+' →'):''
  const sources=(c.sources||[...old.values()]).map((r,i)=>row(r).replace('<li>','<li id="note-'+c.id+'-'+(i+1)+'">')).join('')
- return '<p class="question">'+esc(c.question)+'</p>'+para(c.lead)+sections+lens+parallel+
+ return '<p class="question">'+esc(c.question)+'</p>'+para(c.lead)+toc+sections+lens+parallel+
   '<details open><summary>本章资料与注释</summary><ol>'+sources+'</ol></details>'
 }
 module.exports=function generateText(titles,generate){
