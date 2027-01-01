@@ -16,10 +16,10 @@ function volumeIntro(){
  if(current.no===7)return seventhIntro()
  if(current.no===6)return sixthIntro()
  showPanel('卷首导言',`<div class="prose"><small>第五卷　1945 — 1954</small><h2>今天可以回家了吗</h2>
- <p>上一卷结束在柏林。这一卷从一张开往家乡的车票开始。打仗时服从同一道命令的两个人，回来以后，一个坐到了办公室的桌子后面，另一个拿着证明到桌前排队。两个人还在为同一个目标工作吗？</p>
- <p>前三章读复员、饥荒和欧洲的战后分裂。接着把视线移到东北和朝鲜半岛。沿着莫斯科发出的电报，看看它在盟友那里能换到多少服从。最后回来读一次党代会、一场罢工和实验室里的夜班。</p>
+ <p>一九四六年，莫斯科一个复员军官的女儿带回一张庆祝红军生日的戏票。她没有裙子穿。父亲托工会求购，领到一张买胶套鞋的凭证。他给莫洛托夫写了一封信，问当初为什么去打仗。</p>
+ <p>沿着这些信往下读，庄员能请上级撤换一个主席，工人能把菜地旁的路带进合同谈判。可等他们想再开一次会，看上回的决定到底办了没有，谁有权把人召回来？这个问题在波兰的计票站、朝鲜战场和基辅的实验室，还会有很不同的答案。</p>
  <p>第 43 章的两项工程把正文收在 1954 年。下一卷从苏联复查旧案写到赫鲁晓夫下台。读到不同意的地方，可以点正文的红色注号查出处，再读原件摘译。</p>
- <a class="inlineLink" href="#chapter/37">从复员法读起 ${icon('next',17)}</a>
+ <a class="inlineLink" href="#chapter/37">从那张戏票读起 ${icon('next',17)}</a>
  <a class="inlineLink" href="volume-7.html#chapter/58">直接读全书终章 ${icon('next',17)}</a></div>`)
 }
 function volumeNotes(){
@@ -63,7 +63,21 @@ function postCalc(){
  <details><summary>若复核交给了另一班人</summary><p>假定十个人各省下两小时，外包的五个人却得各多干四小时去复核。全厂一天也没有少用一分钟。等两班人坐在一起，刚才的决议还算数吗？</p></details></aside>`
 }
 function postText(c,s){
- return esc(s).replace(/\[(\d+)\]/g,(_,n)=>`<button type="button" class="postCite" aria-label="查阅第 ${n} 条出处" data-source="p${c.id}n${n}"><sup>[${n}]</sup></button>`)
+ const buttons=value=>value.replace(/\[(\d+)\]/g,(_,n)=>`<button type="button" class="postCite" aria-label="查阅第 ${n} 条出处" data-source="p${c.id}n${n}"><sup>[${n}]</sup></button>`)
+ const safe=esc(s)
+ if(current.no!==5)return buttons(safe)
+ // 让句尾与第一条引注同排，下一条引注仍可单独换行。
+ const end=safe.match(/([\u3400-\u9fff]{1,3}[。！？][”」]?)(\[\d+\])((?:\[\d+\])*)$/)
+ if(!end)return buttons(safe)
+ return buttons(safe.slice(0,end.index))+'<span class="citeTail">'+end[1]+buttons(end[2])+'</span>'+buttons(end[3])
+}
+function postEvidence(s,refs){
+ const notes=sources(refs.join(" "))
+ if(current.no!==5)return notes
+ const [n,part]=s.from||[]
+ const article=n>=900?turnLabel({i:n})+"第"+(n%100)+"篇":"第"+n+"篇"
+ const original=n&&part?`<a class="extractLink" href="${turnRoot}${n}.html#s${part}" aria-label="选编自《档案长篇》${article}第${part}节">档案长篇 · ${article}第${part}节 ↗</a>`:""
+ return `<div class="sectionEvidence">${notes}${original}</div>`
 }
 function afterReading(c){
  const id=c.id,next=get('chapter',id+1),first=id===current.first
@@ -72,14 +86,19 @@ function afterReading(c){
  const nextURL=next?'#chapter/'+next.id:followingVol?followingVol.file+'#chapter/'+followingVol.first:'#guide'
  const minutes=Math.ceil([c.lead,...c.sections.flatMap(s=>s.body)].join('').length/300)
  const topics=ESSAYS.filter(e=>e.chapters.includes(id))
+ const shownRecords=new Set()
  const card=(s,i)=>{
   const refs=[...new Set([...(i?[]:[c.lead]),...s.body].flatMap(p=>Array.from(p.matchAll(/\[(\d+)\]/g),m=>'p'+id+'n'+m[1])))]
-  const records=c.documents.flatMap((d,j)=>!d.part&&refs.includes('p'+id+'n'+d.ref)?[c.docs[j]]:[])
+  const records=c.documents.flatMap((d,j)=>{
+   if(d.part||!refs.includes("p"+id+"n"+d.ref)||(current.no===5&&shownRecords.has(j)))return []
+   shownRecords.add(j)
+   return [c.docs[j]]
+  })
   return `<section class="prose" data-endpart="${i+1}"><h2 data-serial="${pad(i+1)}">${esc(s.title)}</h2>${join(s.body,p=>'<p>'+postText(c,p)+'</p>')}
-  ${id===58?closingTexts(c,i):''}${sources(refs.join(' '))}</section>${records.length?'<div class="postRecords">'+join(records,k=>'<a href="#doc/'+k+'">'+icon('book',17)+'<span>'+esc(get('doc',k).title)+'</span>'+icon('open',15)+'</a>')+'</div>':''}
+  ${id===58?closingTexts(c,i):''}${postEvidence(s,refs)}</section>${records.length?'<div class="postRecords">'+join(records,k=>'<a href="#doc/'+k+'">'+icon('book',17)+'<span>'+esc(get('doc',k).title)+'</span>'+icon('open',15)+'</a>')+'</div>':''}
   ${s.worktime?postCalc():current.no===7?seventhExercise(c,i):current.no===6?sixthExercise(c,i):''}`
  }
- return `<article class="reading wrap postRead">
+ return `<article class="reading wrap postRead" data-volume="${current.no}">
  ${topActions('chapter',c)}
  <div class="readHead">${poster(c.photo,'hero')}<div><small><b>第${id}章</b><i>${c.range}</i><span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question}</p></div></div>
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
@@ -88,6 +107,7 @@ function afterReading(c){
  <p class="lead">${postText(c,c.lead)}</p>
  ${id===58?closingGuide(c):''}
  ${join(c.sections,card)}
+ ${c.parallel&&typeof archiveParallel==='function'?archiveParallel(c):''}
  <nav class="endNav" aria-label="接续主线"><a href="${prev}">${icon('prev',18)}${prevLabel}</a><a href="${nextURL}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'从革命到鼎盛与停滞'}</span>${icon('next',22)}</a></nav>
  ${window.historyScenes.render('chapter',id)}
  <section class="related">${headLine('本章文献','<a class="moreLink" href="#archive/compare/'+c.docs.slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}
