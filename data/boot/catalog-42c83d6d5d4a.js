@@ -585,7 +585,6 @@ window.HISTORY_DIRECTORY=[
 {"vol":7,"type":"chapter","id":55,"title":"美苏缓和与没有停下的军备竞赛","date":"1972.05","src":"assets/v7/55.jpg","question":"莫斯科同意让美国核查苏联遵守条约的情况。轮到本国公民拿着另一份协议来核查，为什么有人会因此入狱？"},
 {"vol":7,"type":"chapter","id":56,"title":"从赫拉特起义到苏军占领喀布尔","date":"1979.12","src":"assets/v7/56.jpg","question":"1979 年春，安德罗波夫认为靠苏联的刺刀保住一场革命是不可接受的。到冬天，他为什么亲自提议出兵？"},
 {"vol":7,"type":"chapter","id":57,"title":"干部的任期与工人的代表","date":"1982.11","src":"assets/v7/57.jpg","question":"当一个职位能替下一代打开大学和机关的大门，谁还有权决定坐在这个位置上的人该不该走？"},
-{"vol":7,"type":"chapter","id":58,"title":"谁有权代表劳动者","date":"终章","src":"assets/v5/44.jpg","question":"从战时疏散到煤矿罢工，一群人能在危急关头救下一座工厂。等到秩序恢复，他们还能共同决定什么？"},
 {"vol":7,"type":"event","id":"v7-event-51","title":"化工厂试行保留工资基金的办法","date":"1967.08.16","place":"图拉州谢基诺","chapter":51},
 {"vol":7,"type":"event","id":"v7-event-53","title":"电台播发华约部队入境的消息","date":"1968.08.21","place":"布拉格","chapter":53},
 {"vol":7,"type":"event","id":"v7-event-54","title":"中苏边防部队在珍宝岛交火","date":"1969.03.02","place":"乌苏里江","chapter":54},
@@ -593,13 +592,10 @@ window.HISTORY_DIRECTORY=[
 {"vol":7,"type":"event","id":"v7-event-52","title":"美苏签署长期粮食协定","date":"1975.10.20","place":"美苏两国","chapter":52},
 {"vol":7,"type":"event","id":"v7-event-57","title":"二十五名工人签署的公开信","date":"1977.11.25","place":"莫斯科","chapter":57},
 {"vol":7,"type":"event","id":"v7-event-56","title":"苏军攻入塔日别克宫，阿明被杀","date":"1979.12.27","place":"喀布尔","chapter":56},
-{"vol":7,"type":"event","id":"v7-event-58","title":"舍维亚科夫矿的工人大会","date":"1989.07","place":"梅日杜列琴斯克","chapter":58},
 {"vol":7,"type":"person","id":"v7-brezhnev","title":"勃列日涅夫","date":"1906–1982","full":"列昂尼德·伊里奇·勃列日涅夫","intro":"勃列日涅夫生在乌克兰的卡缅斯科耶，父亲是工人。他学过冶金，在当地冶金厂做过工程师。德国入侵苏联之前，他已经进了第聂伯罗彼得罗夫斯克州委书记班子。论起怎样让一个工业地区交货，他同后来坐在他对面听报告的州委书记们有许多共同语言。","src":"assets/v5/brezhnev.jpg","ru":"Леонид Ильич Брежнев","question":"谁需要一个愿意让同事久留原职的领导人？","role":"苏共中央第一书记，1966 年起任总书记"},
 {"vol":7,"type":"person","id":"v7-kosygin","title":"柯西金","date":"1904—1980","full":"阿列克谢·尼古拉耶维奇·柯西金","intro":"柯西金早年在合作社系统工作，回列宁格勒后进了纺织印染厂。在车间里，原料和产品在同一条生产线上。到了莫斯科，二者可能分别记在两个部的账里。1943 年，他已任俄罗斯共和国人民委员会主席。1964 年接替赫鲁晓夫掌管联盟政府时，他熟悉从企业到中央的好几层账目。","src":"assets/v7/51.jpg","ru":"Алексей Николаевич Косыгин","question":"从纺织厂走出的总理，为什么既要恢复工业部，又要给厂长放权？","role":"苏联部长会议主席"},
 {"vol":7,"type":"person","id":"v7-khrushchev","title":"赫鲁晓夫","date":"1894–1971","full":"尼基塔·谢尔盖耶维奇·赫鲁晓夫","intro":"赫鲁晓夫拆散工业部，想让相邻企业的经理少跑莫斯科。跨区供货的困难又把他的继任者推向另一头。工业部有了恢复的理由，买东西的人仍有理由抱怨送上门来的货物。","src":"assets/v5/khrushchev.jpg","ru":"Никита Сергеевич Хрущёв","question":"继任者恢复了什么，又接受了他的哪些看法？","role":"1964 年离任的苏联领导人"},
 {"vol":7,"type":"person","id":"v7-mao","title":"毛泽东","date":"1893–1976","full":"毛泽东","intro":"两党论战把革命的方向摆在两国面前，边境冲突又把危险放到了具体的岛屿上。1969 年三月，能不能打通一通电话，本身已经是一件要让两国领导人斟酌后果的政治行动。","src":"assets/v2/people/mao.jpg","ru":"Мао Цзэдун","question":"反对莫斯科的支配，怎样改变了中国可选择的外交伙伴？","role":"中共中央主席"},
-{"vol":7,"type":"person","id":"v7-lenin","title":"列宁","date":"1870–1924","full":"弗拉基米尔·伊里奇·列宁","intro":"1923 年一月，列宁拟了一份交给下届党代会的建议。增选七十五至一百名工人和农民进入党的中央监察委员会，其中一些人要经常列席政治局会议。到场以后，他们可以看全套文件、提出问题、核实材料。列宁特意写明，谁的威望都不得妨碍他们行使这些职权，包括总书记的威望。","src":"assets/people/lenin.jpg","ru":"Владимир Ильич Ленин","question":"国营工厂的工人为什么仍需要自己的组织？","role":"从工会争论重读工人国家"},
-{"vol":7,"type":"person","id":"v7-gorbachev","title":"戈尔巴乔夫","date":"1931–2022","full":"米哈伊尔·谢尔盖耶维奇·戈尔巴乔夫","intro":"戈尔巴乔夫从共青团和地方党委起步。他接手的机构已经有组织申诉、提拔干部、代表群众作决定的长久经验。改革的难题在于，若要借助公开讨论推动这个机构改变，讨论的参加者就得有质疑组织自己的权利。","src":"assets/v5/gorbachev.jpg","ru":"Михаил Сергеевич Горбачёв","question":"公开性如何改变了改革者自己能支配的政治力量？","role":"苏共最后一位总书记"},
 {"vol":7,"type":"essay","id":"v7-candidates","title":"能在选票上添一个名字吗"},
 {"vol":7,"type":"essay","id":"v7-accounts","title":"二十八台机器和一张肉票"},
 {"vol":7,"type":"doc","id":"v7-51-1","title":"乌克兰方面拒收机器的电报 · 1965 年十月刊出","date":"1965","author":"俄文转引 · 第 51 章"},
@@ -630,26 +626,6 @@ window.HISTORY_DIRECTORY=[
 {"vol":7,"type":"doc","id":"v7-57-2","title":"苏联宪法第八条 · 1977 年","date":"1977","author":"俄文 · 第 57 章"},
 {"vol":7,"type":"doc","id":"v7-57-3","title":"克列巴诺夫说明自己的目的 · 1977 年前后","date":"1977","author":"俄文转引 · 第 57 章"},
 {"vol":7,"type":"doc","id":"v7-57-4","title":"中央机关的指导员待遇 · 勃列日涅夫时期回述","date":"回忆录","author":"俄文 · 第 57 章"},
-{"vol":7,"type":"doc","id":"v7-58-1","title":"舍维亚科夫矿工致电视台的信 · 1988 年 12 月","date":"1988","author":"俄文转引 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-2","title":"列宁在工会争论中的发言 · 1920 年 12 月 30 日","date":"1920","author":"俄文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-3","title":"列宁的工会提纲草案 · 1921 年底至 1922 年初","date":"1921","author":"俄文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-4","title":"黑格尔《逻辑学》本质论 · 1813 年，设定的反思","date":"1813","author":"俄文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-5","title":"梅洛庞蒂《知觉现象学》· 1945 年，〈自由〉","date":"1945","author":"法文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-6","title":"列宁《怎么办？》· 1902 年，第三章第五节","date":"1902","author":"俄文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-7","title":"梅洛庞蒂《辩证法的历险》· 1955 年，序言","date":"1955","author":"法文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-8","title":"梅洛庞蒂《辩证法的历险》· 1955 年，第四章","date":"1955","author":"法文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-9","title":"黑格尔《精神现象学》· 1807 年，绝对自由与恐怖","date":"1807","author":"俄文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-10","title":"拉康第十六研讨班 · 1969 年 2 月 12 日","date":"1969","author":"法文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-11","title":"齐泽克《意识形态的崇高客体》· 1989 年，第四章","date":"1989","author":"英文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-12","title":"齐泽克《绝对反冲》· 2014 年，导论","date":"2014","author":"英文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-13","title":"齐泽克《剩余享乐》· 2022 年，序曲","date":"2022","author":"英文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-14","title":"苏联宪法原第六条 · 1977 年 10 月 7 日","date":"1977","author":"俄文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-15","title":"苏联宪法修订后的第六条 · 1990 年 3 月 14 日","date":"1990","author":"俄文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-16","title":"俄罗斯共和国部长会议第 246 号决议 · 1991 年 5 月 7 日","date":"1991","author":"俄文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-17","title":"齐泽克〈雅克·拉康的四种话语〉· 论斯大林主义","date":"回忆录","author":"英文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-18","title":"齐泽克评哈特与奈格里 · 2001 年","date":"2001","author":"英文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-19","title":"拉康〈第三次〉· 1974 年 11 月 1 日，罗马","date":"1974","author":"法文 · 第 58 章"},
-{"vol":7,"type":"doc","id":"v7-58-20","title":"梅洛庞蒂《辩证法的历险》· 1955 年，尾声","date":"1955","author":"法文 · 第 58 章"},
 {"vol":7,"type":"photo","id":"v7-plate-51","title":"格拉斯伯勒会晤期间的柯西金","date":"1967.06","src":"assets/v7/51.jpg"},
 {"vol":7,"type":"photo","id":"v7-plate-52","title":"奥伦堡至苏联西部边界输气管线工地","date":"1976.08.29","src":"assets/v7/52.jpg"},
 {"vol":7,"type":"photo","id":"v7-plate-53","title":"布拉格街头燃烧的坦克与人群","date":"1968.08","src":"assets/v7/53.jpg"},
@@ -657,7 +633,6 @@ window.HISTORY_DIRECTORY=[
 {"vol":7,"type":"photo","id":"v7-plate-55","title":"从阿波罗飞船拍摄对接前的联盟号","date":"1975.07.17","src":"assets/v7/55.jpg"},
 {"vol":7,"type":"photo","id":"v7-plate-56","title":"喀布尔的苏军士兵","date":"1986.10.01","src":"assets/v7/56.jpg"},
 {"vol":7,"type":"photo","id":"v7-plate-57","title":"访美期间的勃列日涅夫","date":"1973.06.19","src":"assets/v7/57.jpg"},
-{"vol":7,"type":"photo","id":"v7-plate-58","title":"莫斯科普希金广场的“民主联盟”集会","date":"1989.10.20","src":"assets/v5/44.jpg"},
 {"vol":8,"type":"chapter","id":59,"title":"莫斯科机床厂的调试工","date":"1982—1985","src":"assets/v8/59.jpg","question":"一个工人离开岗位几小时要受处分，厂里让他在机器旁空等几小时，这笔账该记在谁名下？"},
 {"vol":8,"type":"chapter","id":60,"title":"戈尔巴乔夫和柜台上的价签","date":"1985—1988","src":"assets/v5/gorbachev.jpg","question":"请大家开口批评，和让大家挑选听取批评、负责办事的人，中间要走多远？"},
 {"vol":8,"type":"chapter","id":61,"title":"切尔诺贝利之后，谁有权知道危险","date":"1986—1989","src":"assets/v8/61.jpg","question":"为什么一个长期靠保密维持安全的国家，开始把邻国知道了什么、相信什么，算进自己的安全条件？"},
@@ -666,14 +641,17 @@ window.HISTORY_DIRECTORY=[
 {"vol":8,"type":"chapter","id":64,"title":"同一天投下的两种赞成票","date":"1989—1991","src":"assets/v8/64.jpg","question":"在维尔纽斯争的是谁有权决定加入联盟，在基辅争的是留下要依什么条件，在库兹巴斯争的是哪一级政府肯替矿工兑现工资。三月的公民投票能裁决哪一桩？"},
 {"vol":8,"type":"chapter","id":65,"title":"八月政变，中央的密电到了托木斯克","date":"1991.08","src":"assets/turn9/t45a.jpg","question":"政变者能切断总统的电话，能调装甲部队进城。为什么连省委机关里那些惯于接收中央密电的人，也没有照同一个办法行动？"},
 {"vol":8,"type":"chapter","id":66,"title":"工龄比国家长","date":"1991.12","src":"assets/v8/66.jpg","question":"党失去了发号施令的权力，为什么联盟没能换一套机关继续存在？已经在一个国家工作了三十年的人，怎样让两个国家承认那三十年？"},
+{"vol":8,"type":"chapter","id":58,"title":"谁能以劳动者的名义作决定","date":"终章","src":"assets/v5/44.jpg","question":"让一个人有能力代表同志发言，和让他的同志有能力撤回委托，为什么成了两件难度悬殊的事？","label":"全书终章"},
 {"vol":8,"type":"event","id":"v8-event-59","title":"安德罗波夫到机床厂","date":"1983.01","place":"莫斯科","chapter":59},
 {"vol":8,"type":"event","id":"v8-event-61","title":"切尔诺贝利核电站事故","date":"1986.04.26","place":"乌克兰苏维埃社会主义共和国","chapter":61},
 {"vol":8,"type":"event","id":"v8-event-60","title":"一月全会讨论干部和选举","date":"1987.01.27","place":"莫斯科","chapter":60},
+{"vol":8,"type":"event","id":"v8-event-58","title":"舍维亚科夫矿的工人大会","date":"1989.07","place":"梅日杜列琴斯克","chapter":58},
 {"vol":8,"type":"event","id":"v8-event-62","title":"矿工协议进入政府决定","date":"1989.08.03","place":"库兹巴斯与莫斯科","chapter":62},
 {"vol":8,"type":"event","id":"v8-event-63","title":"建筑学院党员大会未能作出决定","date":"1990.10.17","place":"莫斯科","chapter":63},
 {"vol":8,"type":"event","id":"v8-event-64","title":"保留联盟公投与共和国问卷","date":"1991.03.17","place":"基辅","chapter":64},
 {"vol":8,"type":"event","id":"v8-event-65","title":"苏共州委收到中央密电","date":"1991.08.19","place":"托木斯克","chapter":65},
 {"vol":8,"type":"event","id":"v8-event-66","title":"十一国签署独联体议定书","date":"1991.12.21","place":"阿拉木图","chapter":66},
+{"vol":8,"type":"person","id":"v8-lenin","title":"列宁","date":"1870–1924","full":"弗拉基米尔·伊里奇·列宁","intro":"在彼得堡，乌里扬诺夫同工人巴布什金合作，写给一家工厂的传单只有手抄的几份。后来在国外办报，他希望每一处参与递送的人都能成为长期联系的起点。","src":"assets/people/lenin.jpg","ru":"Владимир Ильич Ленин","question":"要把一个工人培养成职业革命家，得从谁手里替他争取时间？","role":"布尔什维克组织者，苏维埃政府首任主席"},
 {"vol":8,"type":"person","id":"v8-andropov","title":"安德罗波夫","date":"1914—1984","full":"尤里·弗拉基米罗维奇·安德罗波夫","intro":"在共青团和地方党组织工作后，他当过驻匈牙利大使，1967 年接掌国家安全委员会。观察社会不满，在他那里既是治理的需要，也是安全工作的对象。两者会给同一句牢骚带来很不一样的后果。","src":"assets/v8/59.jpg","ru":"Юрий Владимирович Андропов","question":"整顿纪律的人，为什么还要给厂长增加权限？","role":"苏共中央总书记，曾任苏联国家安全委员会主席"},
 {"vol":8,"type":"person","id":"v8-gorbachev","title":"戈尔巴乔夫","date":"1931–2022","full":"米哈伊尔·谢尔盖耶维奇·戈尔巴乔夫","intro":"他受过莫斯科大学法律教育，回乡后在共青团工作，再到州委处理争抢农机和收成的事。把相互等候的几支队伍叫到一起重新排班，是他很早学会的一种政治。","src":"assets/v5/gorbachev.jpg","ru":"Михаил Сергеевич Горбачёв","question":"要让人民重新信任党，他为什么要给人民拒绝党的机会？","role":"从斯塔夫罗波尔州委到苏联总统"},
 {"vol":8,"type":"person","id":"v8-yeltsin","title":"叶利钦","date":"1931—2007","full":"鲍里斯·尼古拉耶维奇·叶利钦","intro":"建筑行业和州委的经历使他熟悉在部门间争取资源的办法。被调进莫斯科后，他很快发现，当年的提拔者也能够叫他退出首都的领导层。","src":"assets/v8/yeltsin.jpg","ru":"Борис Николаевич Ельцин","question":"失去首都市委职务的人，从哪里重新取得发令的资格？","role":"斯维尔德洛夫斯克州委第一书记、俄罗斯总统"},
@@ -695,6 +673,26 @@ window.HISTORY_DIRECTORY=[
 {"vol":8,"type":"doc","id":"v8-65-2","title":"1991 · 戈尔巴乔夫的辞职声明","date":"1991","author":"俄文 · 第 65 章"},
 {"vol":8,"type":"doc","id":"v8-66-1","title":"1991 · 建立独联体的协定","date":"1991","author":"俄文 · 第 66 章"},
 {"vol":8,"type":"doc","id":"v8-66-2","title":"1992 · 养老金协定第六条","date":"1992","author":"俄文 · 第 66 章"},
+{"vol":8,"type":"doc","id":"v8-58-1","title":"舍维亚科夫矿工致电视台的信 · 1988 年 12 月","date":"1988","author":"俄文转引 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-2","title":"列宁在工会争论中的发言 · 1920 年 12 月 30 日","date":"1920","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-3","title":"列宁的工会提纲草案 · 1921 年底至 1922 年初","date":"1921","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-4","title":"黑格尔《逻辑学》本质论 · 1813 年，设定的反思","date":"1813","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-5","title":"梅洛庞蒂《知觉现象学》· 1945 年，〈自由〉","date":"1945","author":"法文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-6","title":"列宁《怎么办？》· 1902 年，第三章第五节","date":"1902","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-7","title":"梅洛庞蒂《辩证法的历险》· 1955 年，序言","date":"1955","author":"法文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-8","title":"梅洛庞蒂《辩证法的历险》· 1955 年，第四章","date":"1955","author":"法文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-9","title":"黑格尔《精神现象学》· 1807 年，绝对自由与恐怖","date":"1807","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-10","title":"拉康第十六研讨班 · 1969 年 2 月 12 日","date":"1969","author":"法文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-11","title":"齐泽克《意识形态的崇高客体》· 1989 年，第四章","date":"1989","author":"英文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-12","title":"齐泽克《绝对反冲》· 2014 年，导论","date":"2014","author":"英文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-13","title":"齐泽克《剩余享乐》· 2022 年，序曲","date":"2022","author":"英文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-14","title":"苏联宪法原第六条 · 1977 年 10 月 7 日","date":"1977","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-15","title":"苏联宪法修订后的第六条 · 1990 年 3 月 14 日","date":"1990","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-16","title":"俄罗斯共和国部长会议第 246 号决议 · 1991 年 5 月 7 日","date":"1991","author":"俄文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-17","title":"齐泽克〈雅克·拉康的四种话语〉· 论斯大林主义","date":"回忆录","author":"英文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-18","title":"齐泽克评哈特与奈格里 · 2001 年","date":"2001","author":"英文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-19","title":"拉康〈第三次〉· 1974 年 11 月 1 日，罗马","date":"1974","author":"法文 · 全书终章"},
+{"vol":8,"type":"doc","id":"v8-58-20","title":"梅洛庞蒂《辩证法的历险》· 1955 年，尾声","date":"1955","author":"法文 · 全书终章"},
 {"vol":8,"type":"photo","id":"v8-plate-59","title":"塔斯社的安德罗波夫肖像","date":"1982","src":"assets/v8/59.jpg"},
 {"vol":8,"type":"photo","id":"v8-plate-60","title":"出访美国的戈尔巴乔夫","date":"1987","src":"assets/v5/gorbachev.jpg"},
 {"vol":8,"type":"photo","id":"v8-plate-61","title":"雷克雅未克会晤，霍夫迪楼外的里根与戈尔巴乔夫","date":"1986.10.12","src":"assets/v8/61.jpg"},
@@ -702,7 +700,8 @@ window.HISTORY_DIRECTORY=[
 {"vol":8,"type":"photo","id":"v8-plate-63","title":"莫斯科普希金广场的“民主联盟”集会","date":"1989.10.20","src":"assets/v5/44.jpg"},
 {"vol":8,"type":"photo","id":"v8-plate-64","title":"波罗的海之路，维尔纽斯绿桥附近","date":"1989.08.23","src":"assets/v8/64.jpg"},
 {"vol":8,"type":"photo","id":"v8-plate-65","title":"莫斯科白宫入口附近的坦克","date":"1991.08.20","src":"assets/turn9/t45a.jpg"},
-{"vol":8,"type":"photo","id":"v8-plate-66","title":"纳扎尔巴耶夫与阿拉木图议定书","date":"1991.12.21","src":"assets/v8/66.jpg"}
+{"vol":8,"type":"photo","id":"v8-plate-66","title":"纳扎尔巴耶夫与阿拉木图议定书","date":"1991.12.21","src":"assets/v8/66.jpg"},
+{"vol":8,"type":"photo","id":"v8-plate-58","title":"莫斯科普希金广场的“民主联盟”集会","date":"1989.10.20","src":"assets/v5/44.jpg"}
 ]
 window.WORLD_DOSSIERS=[
 {"id":"rapallo","title":"魏玛德国与苏俄的军事合作","region":"魏玛德国","date":"1918—1933","chapters":[4,8,12,13,17,26],"question":"布尔什维克盼望德国工人夺取政权，为什么最后同德国军官办起了学校？","order":1,"topic":"魏玛德国","headings":["德国十一月革命与国民议会选举","《拉巴洛条约》与两国债权的清理","1923 年萨克森危机与德国革命的失败","德国信贷与利佩茨克秘密航空学校","纳粹上台与苏德军事合作的终止"]},
@@ -1704,4 +1703,93 @@ window.READING_NOTES.push(
   panel.querySelector('p').textContent=(stored?'设置已保存。':'仅本页生效。')+'下一篇使用新的图片设置，重新打开页面后切换字体。'
  })
  window.readerLayout={keepPlace,markMenu,mastProgress,networkOptions}
+})()
+
+;
+// data/party-debate.js
+// 只比较历史上实际提出的主张。引号内是篇名，人物主张均为编者转述。
+;(()=>{
+ 'use strict'
+ const entries=[
+  {
+   year:'1903',label:'党员资格',place:'伦敦 · 俄国社会民主工党二大',
+   title:'替党送报的人算不算党员？',
+   prompt:'设想一位铁路工人，认同党纲，出钱支持党，还按指示长期运送地下报刊，唯独没加入支部。',
+   sides:[
+    ['martov','马尔托夫','算。他一直在为党做事。','在秘密工作中，一个人可以长期受组织指导，却不便正式加入。党章得给这样的同志留个位置。','党章第一条通过稿','https://www.marxists.org/history/international/social-democracy/rsdlp/1903/rules.htm'],
+    ['lenin','列宁','还差一步。他须加入一个党组织。','协助者可以有很多，党员的责任却必须有人核实。只有本人在一个组织内工作，组织才有明确的权力约束他，他也能在内部参与决定。','列宁的党章草案','https://www.marxists.org/archive/lenin/works/1903/2ndcong/7.htm']
+   ],
+   result:'表决记录 · 谁是多数派？',
+   note:'列宁的措辞被否决，马尔托夫的措辞获通过。普列汉诺夫支持列宁，托洛茨基支持马尔托夫。后来部分代表离席，到选举领导机关时多数已经换边。布尔什维克（多数派）和孟什维克（少数派）的叫法来自后一阶段。',
+   tally:[['列宁',23,28,0],['马尔托夫',28,22,1]],
+   source:['二大第 23 次会议记名表决','https://www.marxists.org/history/international/social-democracy/rsdlp/1903/ch23.htm'],
+   more:['plekhanov','普列汉诺夫']
+  },
+  {
+   year:'1914',label:'战争拨款',place:'柏林 · 德意志帝国议会',
+   title:'救济伤兵和继续打仗，能否分开？',
+   prompt:'8 月，德国社民党团支持政府为战争筹款。到 12 月，政府再次要钱，党团里有人决定公开反对。',
+   sides:[
+    ['ebert','艾伯特','支持拨款，保卫国家。','艾伯特支持 8 月党团的决定。党团声明把俄国沙皇专制视为威胁，主张保卫德国的独立，同时反对征服战争。替党团宣读声明的哈阿兹本人却反对拨款。','8 月 4 日党团声明','https://germanhistorydocs.org/de/das-wilhelminische-kaiserreich-und-der-erste-weltkrieg-1890-1918/die-sozialisten-unterstuetzen-den-krieg-4-august-1914'],
+    ['liebknecht','李卜克内西','救济太少，军费却不能再给。','8 月他还在遵守党团纪律。到 12 月，他在书面解释中把两笔钱分开。救济金可以再加，政府却不能以反对沙皇为由，把德国工人送去征服别国。','12 月 2 日表决说明','https://www.marxists.org/deutsch/archiv/liebknechtk/1914/12/reichstag.htm']
+   ],
+   result:'从一张反对票到党组织分裂',
+   note:'1914 年 12 月 2 日，李卜克内西是全院唯一投反对票的人。1915 年反对继续拨款的议员越来越多，其中还有素来主张渐进改革的伯恩施坦。1917 年，反战派另组德国独立社会民主党。战前的理论派别和战时的投票阵线没有重合。',
+   source:['德国历史博物馆 · 战时党争','https://www.dhm.de/lemo/kapitel/kaiserreich/innenpolitik/spd2'],
+   more:['bernstein','伯恩施坦']
+  },
+  {
+   year:'1918',label:'政权归属',place:'柏林 · 十一月革命之后',
+   title:'工兵代表会能否投票把权力交给议会？',
+   prompt:'德皇下台，各地工人和士兵选出代表。全国代表大会要决定，是由代表会执政，还是选举制宪的国民议会。',
+   sides:[
+    ['luxemburg','卢森堡','争取由工兵代表会执政。','她希望工人把决定工厂和国家事务的权力握在自己手里。但在选举已成定局以后，她又主张共产党参选，去争取信任议会的工人。','卢森堡的两次表态','https://www.dhm.de/lemo/biografie/rosa-luxemburg'],
+    ['ebert','艾伯特','请全国选民决定政体。','来自工厂和军营的代表已经帮助组成临时政府。艾伯特希望及早举行全国选举，让没有在工厂和军营里选出代表的人也能决定德国的政体。','艾伯特年表','https://www.dhm.de/lemo/biografie/friedrich-ebert']
+   ],
+   result:'代表大会和建党大会作出了什么决定？',
+   note:'12 月，全国工兵代表大会支持在次年 1 月 19 日选举国民议会。到德国共产党成立大会上，主张参选的卢森堡又输给了要求抵制选举的党内多数。工兵代表会与议会能否并存的争论，同年也在列宁和考茨基之间展开。',
+   source:['全国工兵代表大会记录综述','https://www.dhm.de/lemo/kapitel/weimarer-republik/revolution-191819/reichsraetekongress-1918'],
+   more:['kautsky','考茨基']
+  }
+ ]
+ const source=(label,url)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
+ const bio=(id,name)=>`<a href="people.html#${id}">读${name}传 →</a>`
+ function statement(entry,index){
+  const [id,name,title,description,label,url]=entry.sides[index]
+  return `<div class="pdText"><strong>${title}</strong><p>${description}</p><div class="pdLinks">${bio(id,name)}${source(label,url)}</div></div>`
+ }
+ function tally(rows){
+  if(!rows)return ''
+  return `<div class="pdVotes">${rows.map(([name,yes,no,abs])=>`<div><b>${name}案</b><span>赞成 ${yes}　反对 ${no}　弃权 ${abs}</span>
+    <i aria-hidden="true" style="grid-template-columns:${yes}fr ${no}fr ${abs}fr"><i></i><i></i><i></i></i></div>`).join('')}</div>`
+ }
+ function debate(entry){
+  return `<div class="pdSpread">
+   <div class="pdTopic"><small>${entry.place}</small><h3>${entry.title}</h3><p>${entry.prompt}</p></div>
+   <div class="pdChoices"><div role="group" aria-label="切换人物立场">${entry.sides.map(([id,name],i)=>{
+    const photo=window.CROSS_PEOPLE.find(p=>p.id===id)?.src
+    return `<button type="button" data-debate-side="${i}" aria-pressed="${i===0}">${photo?`<img ${bookImage(photo)} alt="">`:''}${name}</button>`
+   }).join('')}</div>
+   <div class="pdStatement" aria-live="polite">${statement(entry,0)}</div></div>
+  </div><details class="pdOutcome"><summary>${entry.result}</summary>${tally(entry.tally)}<p>${entry.note}</p>
+  <div class="pdLinks">${source(...entry.source)}${bio(...entry.more)}</div></details>`
+ }
+ function render(){
+  return `<section class="partyDebate" aria-label="俄德社会主义者的三场争论">
+   <div class="pdDates" role="group" aria-label="选择争论">${entries.map((entry,i)=>`<button type="button" aria-pressed="${i===0}" data-debate-year="${entry.year}"><b>${entry.year}</b><span>${entry.label}</span></button>`).join('')}</div>
+   <div class="pdPage" aria-live="polite">${debate(entries[0])}</div>
+  </section>`
+ }
+ document.addEventListener('click',ev=>{
+  const btn=ev.target.closest('[data-debate-year],[data-debate-side]')
+  if(!btn||btn.getAttribute('aria-pressed')==='true')return
+  const root=btn.closest('.partyDebate')
+  if(!root)return
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+  const year=root.querySelector('[data-debate-year][aria-pressed="true"]').dataset.debateYear
+  const entry=entries.find(d=>d.year===year)
+  if(btn.dataset.debateYear)root.querySelector('.pdPage').innerHTML=debate(entry)
+  else root.querySelector('.pdStatement').innerHTML=statement(entry,Number(btn.dataset.debateSide))
+ })
+ window.partyDebate={render}
 })()

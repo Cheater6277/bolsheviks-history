@@ -1,0 +1,658 @@
+{
+  "sources": [
+    [
+      "库兹巴斯地方史教材 §36 · 两封矿工来信与 1989 年 7 月的会议",
+      "https://secondtextbook.kuz-edu.ru/oebps/contents/page032.html",
+      "俄文地方史整理和转引，保留具体矿名。不能据此排定整个煤田的罢工先后。"
+    ],
+    [
+      "列宁〈论工会、目前局势及托洛茨基同志的错误〉，1920 年 12 月 30 日",
+      "https://leninism.su/works/81-tom-42/1159-o-professionalnyx-soyuzax-o-tekushhem-momente-i-ob-oshibkax-t-troczkogo.html",
+      "俄文全集第 42 卷，工会争论中的发言。注意布哈林的插话以及列宁次月对用词的修正。"
+    ],
+    [
+      "列宁《关于工会在新经济政策条件下的作用和任务的提纲草案》，1921 年底至 1922 年初",
+      "https://leninism.su/works/83-tom-44/992-proekt-tezisov-o-roli-i-zadachax-profsoyuzov-v-usloviyax-novoj-ekonomicheskoj-politiki.html",
+      "俄文全集第 44 卷，342—350 页。第三、四条承认和解释冲突，六、七条划分职权，第九条讨论工会职责之间的矛盾及最终裁决。"
+    ],
+    [
+      "梅洛庞蒂《知觉现象学》第三部第三章〈自由〉，1945 年",
+      "https://classiques.uqam.ca/classiques/merleau_ponty_maurice/phonomenologie_de_la_perception/phonomenologie_de_la_perception.pdf#page=521",
+      "法文原书 506—511 页。工资、雇农和佃农是书中的例子。雇农当面要求加薪是本文续写的场景。"
+    ],
+    [
+      "黑格尔《逻辑学》第二卷《本质论》，第一篇第一章 C.1",
+      "https://djvu.online/file/Rwrh8fTGB87le",
+      "俄译本，莫斯科思想出版社 1971 年版第 21 页。可检索 абсолютное самоотталкивание。原文在规定反思的逻辑。罢工史是这里引入的例子。"
+    ],
+    [
+      "齐泽克《绝对反冲》导论，2014 年",
+      "https://www.academia.edu/10108153/Zizek_Absolute_Recoil_introduction_1_",
+      "英文导论开头由黑格尔的反思进入失而后生的问题。网页可能需要验证。"
+    ],
+    [
+      "列宁《怎么办？》第二章，1902 年",
+      "https://www.marxists.org/chinese/lenin/1901-1902/02.htm",
+      "中文本，连同列宁关于工人也能作为社会主义理论家参与的原注一起读。"
+    ],
+    [
+      "列宁《怎么办？》第三章第五节，1902 年",
+      "https://leninism.su/works/44-tom-6/749-chto-delat-iii-tred-yunionistskaya-i-soczial-demokraticheskaya-politika.html",
+      "俄文全集第 6 卷，第 79 页起。政治意识的范围包括所有阶级相互之间及它们与国家的关系。"
+    ],
+    [
+      "列宁《国家与革命》第五章第四节，1917 年",
+      "https://www.marxists.org/chinese/lenin/191708-09/06.htm",
+      "中文本末尾相接的两个论证。使多数人有能力管理的工厂纪律，能否成为新社会的最终目的？"
+    ],
+    [
+      "梅洛庞蒂《辩证法的历险》第四章〈行动中的辩证法〉，1955 年",
+      "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique.pdf#page=83",
+      "法文原书 116—126 页。看作者如何先为行动上的统一作最强的辩护，再把服从的难题放回反对者自己的处境。"
+    ],
+    [
+      "梅洛庞蒂《辩证法的历险》尾声，1955 年",
+      "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique.pdf#page=234",
+      "法文原书 337—341 页。回看 301—303 页对官方批评的讨论，330—332 页对罢工与反对派的保留。第五章的反例另见 167—168 页。"
+    ],
+    [
+      "梅洛庞蒂《辩证法的历险》第二章与第四章，1955 年",
+      "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique.pdf#page=56",
+      "法文原书 77—80 页写演说者也鼓掌的习惯，134—135 页讨论行动和休息。第二次集会是本文设想。"
+    ],
+    [
+      "齐泽克《意识形态的崇高客体》第四、五章，1989 年",
+      "https://xenopraxis.net/readings/zizek_sublimeobject.pdf#page=195",
+      "英文版 164—165 页谈人民的循环定义，196—197 页讨论审判中的言说。作者拟写的要求属于理论重构。"
+    ],
+    [
+      "拉康《从一个他者到另一个他者》研讨班第十六卷，1969 年 2 月 12 日",
+      "https://ecole-lacanienne.net/wp-content/uploads/2016/04/1969.02.12.pdf#page=13",
+      "法文课堂记录第 13 页。说出无产者的处境和成为关于这处境的知识持有者，有何不同？"
+    ],
+    [
+      "黑格尔《精神现象学》VI.B.III〈绝对自由与恐怖〉，1807 年",
+      "https://djvu.online/file/YHRUw56yfuaoA",
+      "俄译《著作》第四卷，1959 年。查找 Только побеждающая партия。原论述指法国革命。将派别问题引向苏联党内审查与清洗，属于本章的引申。"
+    ],
+    [
+      "齐泽克〈斯大林主义〉",
+      "https://www.lacan.com/zizstalin.htm",
+      "开头讨论行为的“客观意义”如何被重新归给行为者，紧接着写列宁的另一种立场。"
+    ],
+    [
+      "拉康第十六研讨班，1968 年 11 月 13 日",
+      "https://ecole-lacanienne.net/wp-content/uploads/2016/04/1968.11.13.pdf#page=17",
+      "法文课堂记录第 17 页。在话语作用下放弃享乐，同剩余享乐的产生有何关系？"
+    ],
+    [
+      "齐泽克《剩余享乐》序曲，2022 年",
+      "https://api.pageplace.de/preview/DT0400.9781350226265_A43614353/preview-9781350226265_A43614353.pdf#page=12",
+      "英文试读第 5—6 页。An Unexpected Lustgewinn 一节谈达成目的所必经的迂回。本章将这个问题引向战时组织者与同伴的关系。"
+    ],
+    [
+      "列宁《我们怎样改组工农检查院》，1923 年 1 月 23 日",
+      "https://www.marxists.org/chinese/lenin-cworks/43/102.htm",
+      "中文全集第 43 卷。留意文件送达时限的适用对象、急件例外及中央监察委员面对总书记的权利。"
+    ],
+    [
+      "列宁《俄共（布）中央委员会政治报告》，1922 年 3 月 27 日",
+      "https://www.marxists.org/chinese/lenin-cworks/43/019.htm",
+      "十一大报告的第三个教训。汽车的譬喻原指国家资本主义和商业力量。"
+    ],
+    [
+      "苏联宪法 1977 年 10 月 7 日文本，第 6 条",
+      "https://constitution.garant.ru/history/ussr-rsfsr/1977/red_1977/5478732/",
+      "加兰特法规库俄文。留意主语“苏联共产党”和动词“确定”。"
+    ],
+    [
+      "苏联 1990 年 3 月 14 日第 1360-I 号法律",
+      "https://constitution.garant.ru/history/ussr-rsfsr/1977/zakony/185465/",
+      "设立苏联总统职位的同一部法律改写了宪法第 6 条。对照主语增加了谁、动词变成了什么。"
+    ],
+    [
+      "俄罗斯苏维埃联邦社会主义共和国部长会议 1991 年 5 月 7 日第 246 号决议",
+      "https://meganorm.ru/mega_doc/dop1/51/postanovlenie_pravitelstva_rf_ot_13_01_2020_N_7_o_priznanii/1/postanovlenie_sovmina_rsfsr_ot_07_05_1991_N_246_s_izm_ot_18.html",
+      "俄文，含 5 月 18 日修订。第一条关乎改隶，第十一条同意所列企业劳动集体的股份制建议。两者皆有特定范围。"
+    ],
+    [
+      "列宁《关于民族或“自治化”问题》，1922 年 12 月 30—31 日",
+      "https://www.marxists.org/chinese/lenin-cworks/43/098.htm",
+      "中文全集第 43 卷，格鲁吉亚事件、退出联盟的权利和压迫民族负有的特殊义务。后文对联盟解体的推想属于本章。"
+    ],
+    [
+      "苏联公民投票中央委员会关于三月十七日表决结果的通报",
+      "https://www.doc20vek.ru/node/4241",
+      "《二十世纪文献》俄文转录，题录署1991年3月26日。问题原文、哈萨克措辞、未设共和国委员会各地的部分投票、全联盟及分共和国表。"
+    ],
+    [
+      "齐泽克〈雅克·拉康的四种话语〉",
+      "https://www.lacan.com/zizfour.htm",
+      "开头几段对照资本的自我增殖与行政权的越界，提出斯大林主义是资本主义的症状。"
+    ],
+    [
+      "齐泽克〈哈特与奈格里为二十一世纪重写了《共产党宣言》吗？〉",
+      "https://www.lacan.com/zizek-empire.htm",
+      "文末从列宁的银行转到万维网，反问数字生产为何必须以私人垄断为归宿。"
+    ],
+    [
+      "拉康〈第三次〉，罗马，1974 年 11 月 1 日",
+      "https://ecole-lacanienne.net/wp-content/uploads/2016/04/1974-11-01.pdf#page=6",
+      "法文记录第 6 页。这里把“无产者”用于谈论社会纽带。不能据此断言人人都有相同的经济地位。"
+    ],
+    [
+      "梅洛庞蒂《辩证法的历险》序言，1955 年",
+      "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique_preface.html",
+      "法文版第 13—15 页。从布列斯特的抉择读到党内生活和自我批判。"
+    ],
+    [
+      "列宁《宁肯少些，但要好些》，1923 年 3 月 2 日",
+      "https://www.marxists.org/chinese/lenin-cworks/43/103.htm",
+      "中文版开篇讨论习惯、文化和革命的实际成就。"
+    ],
+    [
+      "戈尔巴乔夫在苏共第十九次代表会议上的报告，1988 年 6 月 28 日",
+      "https://djvu.online/file/bjUHkOy5qQYy1",
+      "检索 самоуправление。把自筹资金和自治放在一起看，重读他所谓权利与责任。"
+    ],
+    [
+      "塔斯社俄文资料 · 赫鲁晓夫 1959 年访美",
+      "https://tass.ru/mezhdunarodnaya-panorama/5396137",
+      "仅据此确认他未能成行的乐园之游。两座乐园的竞赛是思想实验。"
+    ],
+    [
+      "苏共二十三大关于部分修改党章的决议，1966 年，第 3 项",
+      "https://opentextnn.ru/old/history/rushist/sovigu/libraries/ustavkpss/index.html%40id%3D7228",
+      "俄文文本，涉及干部更新规则。设想中的地方书记用以讨论人情与依附。"
+    ],
+    [
+      "塔斯社俄文人物档案 · 戈尔巴乔夫",
+      "https://tass.ru/encyclopedia/person/gorbachev-mihail-sergeevich",
+      "仅用于核对共青团、地方党委、苏共中央和苏联总统的履历与年份。"
+    ],
+    [
+      "列宁《怎么办？》第四章，1902 年",
+      "https://www.marxists.org/chinese/lenin/1901-1902/04.htm",
+      "职业革命家的组织。文中的纺织女工是设例。"
+    ],
+    [
+      "列宁《党内危机》，1921 年 1 月",
+      "https://www.marxists.org/chinese/lenin-cworks/40/034.htm",
+      "列宁重提工会争论并订正自己对工人国家的说法，涉及农民人口和官僚主义弊病。"
+    ],
+    [
+      "梅洛庞蒂《辩证法的历险》第五章，1955 年",
+      "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique.pdf#page=119",
+      "法文原书 167—168 页。作者在辩难中追问工人没有行动时，谁还能确知他们在党的行动里认出了自己。"
+    ],
+    [
+      "第468厂职工联署材料，原文节录",
+      "https://moscow1941.ru/1941/10/17/17-oktyabrya-1941-goda/",
+      "莫斯科市师范大学专题，ЦАОДМ，ф. 3，оп. 52，д. 175，л. 244–245。核对清单、姓名和签名，属于指控。"
+    ],
+    [
+      "司法人民委员部和苏联检察长1942年1月14日联名函",
+      "https://www.sorgesu.com/library.html?id=ISTMAT-24393",
+      "第6А/112/52号函节录。只为交代12月26日法令的移送办法，区别有无上诉渠道。"
+    ],
+    [
+      "白俄罗斯军区政治部致红军政治部关于鲍里索夫事件后情绪的报告，1932年4月19日",
+      "https://istmat.org/node/25222",
+      "《苏联的饥荒》第一卷下册第146—149页。俄罗斯国家军事档案馆第9全宗第36目录第409卷第2—6叶。所用材料在“寄到军营里的信”一节。巴拉绍夫兄弟等来信为政治部门摘抄，现场人数和伤亡消息未经核对。库库什金答话为指导员谈话转录。"
+    ],
+    [
+      "克拉斯诺斯塔夫斯基《换班伙伴》，《接班人》杂志第275期，1935年11月",
+      "https://smena-online.ru/node/35126/print",
+      "当月记者对换班、巡回和老织工疑虑的报道，无法代替疲劳测定。"
+    ],
+    [
+      "维丘加博物馆，维诺格拉多娃们照看284台自动织机的路线图",
+      "https://ar.culture.ru/ru/subject/marshrut-obsluzhivaniya-284-stankov-vinogradovyh",
+      "馆藏说明列出换班者、竞赛及隔墙拆除经过。藏品标年1937，解说把实际照管284台置于1938年夏，两者有别。"
+    ],
+    [
+      "全会关于布哈林、李可夫的决议，二月二十七日",
+      "https://www.sorgesu.com/library.html?id=ISTMAT-30150",
+      "《历史问题》1993年第7期。分别查读知情、鼓励、毁谤三款及政治履历段。移送有别于刑事判决。"
+    ],
+    [
+      "苏联科学院卫国战争史委员会，第二坦克军在库尔斯克突出部",
+      "https://komiswow.ru/node/50",
+      "一九四四年春访谈摘录。对读布尔缅科、克利诺夫两份谈话和编者注103至105，分清受访者讲述、旅的文告与后来校注。"
+    ],
+    [
+      "马丁·布莱克韦尔《作为政权中心的基辅》导言",
+      "https://uplopen.com/books/9129/files/6f75797e-bf9c-4493-af29-6cdca27004f6.pdf#page=17",
+      "Kyiv as Regime City，2016年。1944年10月28日科斯坚科致乌克兰领导人的信，据作者所引英文转述，未见原信。"
+    ],
+    [
+      "叶莲娜·祖布科娃《战地共同体》",
+      "https://journals.rcsi.science/2949-124X/article/download/333301/308081#page=10",
+      "《俄罗斯史》2025年第3期，第107—108页及注51—52。洛佐夫斯基提案据俄联邦国家档案馆材料，巴雷金和亚历山德罗夫往来据作者引马克·埃德勒的研究转述。未见双方信件原件。"
+    ],
+    [
+      "巴什基尔和鞑靼地区幸存者口述，俄文访谈整理",
+      "https://meduza.io/feature/2017/11/08/mama-hodila-v-pravlenie-prosit-hotya-by-lozhku-muki-dlya-supa-ne-dali",
+      "Meduza，2017年11月8日。分人名查Закия Ишарина、Лябиб Ишмухаметов、Галия Габбасова、Фина Исмагилова，未给笼统的战后回忆另加月份。"
+    ],
+    [
+      "米罗诺夫致斯大林，1952年11月11日",
+      "https://www.sorgesu.com/library.html?id=ISTMAT-69069",
+      "苏俄历史原始文献库俄文全文。检索Ростов、сбруи。住房、未收获面积均据来信，自估劳动力没有单独核计。"
+    ],
+    [
+      "鲁坚科、谢罗夫关于两位将军死后平反的建议",
+      "https://istmat.org/node/57969",
+      "同件后段暨编者注14，1956年2月15日中央主席团决议。"
+    ],
+    [
+      "同馆，尼·阿·伊斯兰古洛夫口述往事",
+      "https://www.nkmus.ru/samotlor",
+      "署一九七七年一月十五日。检索Исламгулова，六月十日抵秋明、三月六日取经及转场均据本人记忆。"
+    ],
+    [
+      "乌克兰通讯社，三月投票的三个问题",
+      "https://www.ukrinform.ua/amp/rubric-society/4100714-berezen-1991-roku-istoricno-vazlivij-krok-do-nezaleznosti-ukraini.html",
+      "乌克兰文回顾。利沃夫等三州议会会议、三色票、共和国问卷和地区性投票。联盟票据中央委员会原表。"
+    ],
+    [
+      "乌克兰国家记忆研究所，十二月一日独立公投",
+      "https://uinp.gov.ua/index.php/istorychnyy-kalendar/gruden/1/1991-vseukrayinskyy-referendum-ta-vybory-prezydenta-ukrayiny",
+      "乌克兰文，原问题、27个统计区域、总数及各地赞成比例。这里的地区数字是各自的投票结果。"
+    ],
+    [
+      "八月亲历者访谈，伊利切夫斯基、巴克施泰因和克里切夫斯卡娅",
+      "https://os.colta.ru/society/russia/details/24229/",
+      "俄文《开放空间》回访。分别取霍罗绍沃车站与卢比扬卡、拍摄受阻、列宁格勒《Смена》编辑部。对军官心理的猜测属于拍摄者，学员身份据回忆辨认。"
+    ],
+    [
+      "亚历山大·索林的八月口述展",
+      "https://yeltsin.ru/news/avgust-1991-go-v-lichnyh-istoriyah/",
+      "叶利钦中心展览报道，策展人对记忆混年的提醒及受访者片段。伊利亚母亲与担心将来儿子追问的说话人分别叙述。"
+    ],
+    [
+      "黑格尔《法哲学原理》国家",
+      "https://www.marxists.org/reference/archive/hegel/works/pr/prstate.htm",
+      "第260节，具体自由的两个方面。对一九九一年报社和农民的推论由本文承担。"
+    ],
+    [
+      "叶利钦致联合国秘书长，第Пр-2338号",
+      "https://ru.wikisource.org/wiki/%D0%9F%D0%B8%D1%81%D1%8C%D0%BC%D0%BE_%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B0_%D0%A0%D0%A1%D0%A4%D0%A1%D0%A0_%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%D1%83_%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D0%B0%D1%80%D1%8E_%D0%9E%D0%9E%D0%9D_%D0%BE%D1%82_24.12.1991",
+      "1991年12月24日，俄文信件转录，联合国成员资格、财政义务、代表证件。只论该信所及机构。"
+    ],
+    [
+      "苏联最高苏维埃共和国院第142-Н号宣言",
+      "https://ru.wikisource.org/wiki/%D0%94%D0%B5%D0%BA%D0%BB%D0%B0%D1%80%D0%B0%D1%86%D0%B8%D1%8F_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D0%B0_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA_%D0%92%D0%A1_%D0%A1%D0%A1%D0%A1%D0%A0_%D0%BE%D1%82_26.12.1991_%E2%84%96_142-%D0%9D",
+      "1991年12月26日，俄文转录。注意第一段确认及其后向各国提议的区别。"
+    ],
+    [
+      "1991年8月15日《消息报》第194期",
+      "https://yeltsin.ru/day-by-day/1991/08/15/",
+      "叶利钦中心报刊辑录。第1、2版联盟条约，第二版《挣得太多了》，第三版扎波罗热农民的信。农庄纠纷与欠交饲料均按报道转述。"
+    ],
+    [
+      "苏联内阁第2号决议，1991年1月22日",
+      "https://ru.wikisource.org/wiki/%D0%9F%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9A%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%D0%B0_%D0%9C%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%BE%D0%B2_%D0%A1%D0%A1%D0%A1%D0%A0_%D0%BE%D1%82_22.01.1991_%D0%B3._%E2%84%96_2",
+      "俄文全文，第3、4项。区分单位兑换、超额报送、疗养地点、交钞期限和审查期限。三百卢布一例是按原条文演算。"
+    ],
+    [
+      "黑格尔《法哲学原理》市民社会，同业团体",
+      "https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm",
+      "第252至253节及说明。借生计、认可、救助的关系讨论长期组织的必要条件。"
+    ],
+    [
+      "建立独立国家联合体的协定，1991年12月8日",
+      "https://www.lex.uz/en/acts/2656688",
+      "乌兹别克斯坦国家法律数据库俄文，序言及第1、5、6条。页首生效日期专指乌兹别克斯坦。"
+    ],
+    [
+      "八月十九日苏联领导人声明及紧急状态委员会第一号决定",
+      "https://www.interfax.ru/30years/782362",
+      "国际文传电讯社汇录。先读亚纳耶夫代行职权的法令及八人名单，再读第一号决定第7、11、12项。后附的回忆另有署名。"
+    ],
+    [
+      "乌克兰最高苏维埃关于宣布独立的决议与宣言",
+      "https://zakon.cc/law/document/read/1427-12",
+      "乌克兰文，1991年8月24日，第1427-XII号，宣言首行点明八月十九日危险，另见交付十二月投票的决定。"
+    ],
+    [
+      "戈尔巴乔夫在中央电视台的讲话",
+      "https://www.interfax.ru/30years/800608",
+      "国际文传电讯社刊录，1991年12月25日，开头的辞职说明和对改革成果的总结。"
+    ],
+    [
+      "叶夫多基娅·维诺格拉多娃《维丘加来信》，《真理报》1937年8月2日第3版",
+      "https://oldgazette.org/pravda/02081937/text3.html",
+      "本人返厂观察和同事委托写的意见，工资为她所列几组女工。转写本一处机台总数多一位，取前后数次一致的216台。"
+    ],
+    [
+      "Н. 伊林《年轻的选民》，阿斯特拉罕《海上锚地》",
+      "https://aonb.astranet.ru/kk/pdf/pn000001041.pdf#page=7",
+      "Морской рейд，1946年1月30日第10期，合订件第7页《Молодые избиратели》及致莫斯科选民的信。两院提名见同件第1页《Предвыборные собрания в нашем бассейне》。据馆藏检索文本，未复核影印页。报道记的是投票前的表态。"
+    ],
+    [
+      "《环球》杂志重访新切尔卡斯克事件",
+      "https://www.vokrugsveta.ru/vs/article/7740/",
+      "厂长言论、铁轨标语、休达与化名图林的口述材料。区分口头传述与公文。"
+    ],
+    [
+      "谢米恰斯内报告新切尔卡斯克局势，1962年6月12日",
+      "https://imwerden.de/pdf/istorichesky_arkhiv_1993_1__ocr.pdf#page=132",
+      "《历史档案》1993年第1期，第1455-С号。从工作恢复到无线电防范、死伤数。"
+    ],
+    [
+      "国家安全委员会致赫鲁晓夫，1962年6月14日",
+      "https://imwerden.de/pdf/istorichesky_arkhiv_1993_1__ocr.pdf#page=133",
+      "同刊第1475-С号，死者名单、阅签、莫克罗乌索夫及车间会议。两份阶段性报告均不作最终死亡数。"
+    ],
+    [
+      "下瓦尔托夫斯克地方博物馆，格·伊·诺尔金回忆",
+      "https://www.nkmus.ru/samotlor",
+      "1974年。打井、试井为两班，压力及谈话是作者回忆从电台听见的报告。"
+    ],
+    [
+      "马卡罗娃《诺里尔斯克起义》与科斯京斯基回忆",
+      "https://istprof.cc/1331.html",
+      "查Б.С.Костинского及26 мая。第二营区及女营关门出自不同叙述。"
+    ],
+    [
+      "别利亚耶夫《在诺里尔斯克决定命运的两年》",
+      "https://www.memorial.krsk.ru/memuar/B/Belyaev/1/Blok.pdf#page=121",
+      "回忆录印页119起，第3/6矿附近的两区。"
+    ],
+    [
+      "俄罗斯矿冶工会谢罗夫组织，战后第一份集体合同",
+      "https://www.prof-serovmet.ru/pervyj-poslevoennyj-koldogovor-interesnye-fakty-iz-105-letnej-istorii-profsojuza-zavoda/",
+      "工会回顾所摘1947年4月14日合同与16日《钢》报。按原刊保留车间缩写。列出提议、协议与未决事项，未见竣工记录。"
+    ],
+    [
+      "齐马论南方铁路系统的营养不良及救助",
+      "https://iriran.ru/sites/default/files/2024-03/Golod1946_Zima_1996.pdf#page=75",
+      "俄科学院俄国史研究所，1996年，印本第75页注29前。地名照书中俄文音译，申请及改列经过依作者转述。"
+    ],
+    [
+      "伊·维·巴甫洛夫给《劳动报》的信，1945年10月1日",
+      "https://sg.istmat.org/node/18437",
+      "署名者自称受居民所托，工业品券舞弊属来信指控。"
+    ],
+    [
+      "联共（布）中央书记处关于巴甫洛夫来信的决议",
+      "https://istmat.org/node/30643",
+      "1945年12月7日，第242号记录第312项。对州委的责成、派员及要求汇报的期限。"
+    ],
+    [
+      "中央委员会调查组对巴甫洛夫来信的结论",
+      "https://sg.istmat.org/node/30644",
+      "1946年1月9日。宿舍与州医院见闻。不据此推算缺床人数或判定全部指控属实。"
+    ],
+    [
+      "苏联部长会议与全苏工会中央理事会第740号决议所附常设生产会议条例",
+      "https://e-ecolog.ru/docs/J1tEbE_LDNa3uqMCrOIZP",
+      "1958年7月9日。成员的撤换、议事范围及执行报告。详情与劳动争议处理程序参看档案长篇第十辑通读篇。"
+    ]
+  ],
+  "documents": [
+    {
+      "name": "舍维亚科夫矿工致电视台的信 · 1988 年 12 月",
+      "lang": "俄文转引",
+      "text": "полотенец нет, мыла нет, парной нет",
+      "zh": "毛巾没有，肥皂没有，蒸汽浴室也没有。",
+      "note": "这是 1988 年 12 月向中央电视台求助的信。半年以后，另一封信有了签名、期限和罢工的约定。把两封信都看成消费品短缺的记录，会漏掉写信人和收信人之间已经变化的关系。俄文地方史教材还记述了两次会议，正文据此叙述。",
+      "ref": 1,
+      "part": 12
+    },
+    {
+      "part": 1,
+      "ref": 2,
+      "name": "列宁在工会争论中的发言 · 1920 年 12 月 30 日",
+      "lang": "俄文",
+      "text": "для защиты рабочих от своего государства и для защиты рабочими нашего государства",
+      "zh": "为保护工人免受自己国家的侵犯，也为了由工人来保卫我们的国家。",
+      "note": "两个介词短语共用一个动词。前半工人是受保护的人，后半变成保护者，国家与工人的位置对调。托洛茨基要从生产组织入手，列宁追问把生产机关称作工人自己的机关，究竟省略了哪些过渡条件。布哈林的插话使列宁一度把国家称作工农国家。次月《党内危机》订正用语，又保留农民占多数和官僚主义弊病这两项实际限定。",
+      "more": [
+        [
+          "中文全文",
+          "https://www.marxists.org/chinese/lenin-cworks/40/030.htm"
+        ],
+        [
+          "读次月的订正",
+          "https://www.marxists.org/chinese/lenin-cworks/40/034.htm"
+        ]
+      ]
+    },
+    {
+      "part": 1,
+      "ref": 3,
+      "name": "列宁的工会提纲草案 · 1921 年底至 1922 年初",
+      "lang": "俄文",
+      "text": "в данный момент мы никоим образом не можем отказаться от стачечной борьбы",
+      "zh": "在目前，我们无论如何也不能放弃罢工斗争。",
+      "note": "第四条针对以强制调解取代罢工的提议。列宁随即把罢工的最后目的限定为巩固无产阶级国家。第六条划出经营指挥的权限，第七条又让工会参加提名、培训和编制计划。第九条才出现上级裁决。将这些条款连读，才看得出为使工人学会管理而设的机构，在哪一步要把决定权交出去。",
+      "more": [
+        [
+          "中文全文",
+          "https://www.marxists.org/chinese/lenin-cworks/42/100.htm"
+        ]
+      ]
+    },
+    {
+      "part": 3,
+      "ref": 5,
+      "name": "黑格尔《逻辑学》本质论 · 1813 年，设定的反思",
+      "lang": "俄文",
+      "text": "абсолютное самоотталкивание (Gegenstoss) внутри самого себя",
+      "zh": "在自身内部的绝对自我排斥。",
+      "note": "循俄译本第 21 页往下读。设定与预设互相越过。一件东西在返回中才取得那个仿佛自在地等在原处的起点的地位。本文由此区别早已存在的每一个工人和后来才被当作起点的集体主体。史实不会因为后来发生的事情而改写，改变的是何者得以成为这段历史的开端。"
+    },
+    {
+      "part": 2,
+      "ref": 4,
+      "name": "梅洛庞蒂《知觉现象学》· 1945 年，〈自由〉",
+      "lang": "法文",
+      "text": "un obstacle commun à l'existence de chacun",
+      "zh": "一道妨碍各自生存的共同障碍。",
+      "note": "原版 506—511 页从两个相反答案中间走过去。客观条件推不出人将怎样行动，一次自由选择也不能凭空发明一个阶级。接下来写到俄国农民。人先向着眼前可做的事情行动，在行动中才接触到更远的目标。倘若开头便把最后走到的地方一一宣布，反而可能吓退他。把这段接到篇末，就能读出自由怎样继承一个人自己也未曾选择的过去。"
+    },
+    {
+      "part": 4,
+      "ref": 8,
+      "name": "列宁《怎么办？》· 1902 年，第三章第五节",
+      "lang": "俄文",
+      "text": "извне экономической борьбы, извне сферы отношений рабочих к хозяевам",
+      "zh": "从经济斗争之外，从工人与厂主的关系范围之外。",
+      "note": "先读第二章关于社会主义知识的产生及列宁的脚注，再回到这句话的后半。这里谈的是政治知识的对象。工人若不能认识其他阶级的处境，又怎样认识自己同国家的关系？第四章随即遇到现实问题，谁有条件持续做这种工作。把“外面”只当成某种人的出生地，三个层次便塌成了一个。",
+      "more": [
+        [
+          "第二章中文",
+          "https://www.marxists.org/chinese/lenin/1901-1902/02.htm"
+        ],
+        [
+          "第三章中文",
+          "https://www.marxists.org/chinese/lenin/1901-1902/03.htm"
+        ],
+        [
+          "第四章中文",
+          "https://www.marxists.org/chinese/lenin/1901-1902/04.htm"
+        ]
+      ]
+    },
+    {
+      "name": "梅洛庞蒂《辩证法的历险》· 1955 年，序言",
+      "lang": "法文",
+      "text": "leur accord sur les fins dernières laissait entière la question du chemin",
+      "zh": "他们对最终目标的一致意见，让走哪一条路的问题原封不动地留了下来。",
+      "note": "原版 13—15 页。请从谈判三条路线读到先锋队的内部生活。倘使最后目标能保证眼前的选择，三个革命者理应立刻意见一致。他们的争执恰是革命在认识自己。于是党内生活要预演那个能够批判自己的社会。到尾声，作者会把这份信任重新置于疑问之中。",
+      "ref": 29,
+      "part": 5,
+      "more": [
+        [
+          "接读第二章",
+          "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique.pdf#page=56"
+        ],
+        [
+          "对照尾声",
+          "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique.pdf#page=234"
+        ]
+      ]
+    },
+    {
+      "part": 6,
+      "ref": 10,
+      "name": "梅洛庞蒂《辩证法的历险》· 1955 年，第四章",
+      "lang": "法文",
+      "text": "obéir en jugeant à voix haute, est-ce obéir ?",
+      "zh": "一面公开评判，一面服从，还算服从吗？",
+      "note": "从原书 116—117 页起，党提出一条路线，工人能否从中认出自己的行动？到 122 页，反对者试图在服从多数的同时继续公开判断。接着在 125—126 页，连判断的依据也不再稳固。生产资料的所有制尚在，工人阶级本身却有待工业化来造就。可以向一个将来的阶级上诉吗？到 134—135 页，作者把革命者的持续投入同普通人的劳动、休息并置，追问日常生活中谁能接手批判。",
+      "more": [
+        [
+          "第 122 页",
+          "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique.pdf#page=87"
+        ],
+        [
+          "第 134 页",
+          "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique.pdf#page=95"
+        ]
+      ]
+    },
+    {
+      "part": 8,
+      "ref": 15,
+      "name": "黑格尔《精神现象学》· 1807 年，绝对自由与恐怖",
+      "lang": "俄文",
+      "text": "Только побеждающая партия называется правительством",
+      "zh": "唯有获胜的派别才称作政府。",
+      "note": "这里的派别指从整体中分出来的一派。读这句话前后的次序很重要。先是每个意志都要直接成为普遍的意志，随即一项现实的行动只能是特定的行动。结果政府和仍然要求普遍性的其他人相对立。到怀疑与罪责等效，恐怖已生长于普遍性采取的形式之中。本文借这个结构解读认罪。"
+    },
+    {
+      "name": "拉康第十六研讨班 · 1969 年 2 月 12 日",
+      "lang": "法文",
+      "text": "Et il peut même du même coup devenir la conscience de classe du parti où on ne dit plus jamais la vérité.",
+      "zh": "而且他甚至可能就此成为党的阶级意识，在那里，人们再也不说真话。",
+      "note": "法文课堂记录第 13 页。先读前面区分知识与真理的段落。一个人可以熟悉关于无产者处境的学说，甚至成为组织中这门知识的权威。这样一来，从他所处的位置显露出来的真相，还能不能打断这套知识？原句带有“甚至可能”的口气。把这一区分用于布哈林与党的关系，属于本章的引申。",
+      "ref": 14,
+      "part": 7
+    },
+    {
+      "part": 7,
+      "ref": 13,
+      "name": "齐泽克《意识形态的崇高客体》· 1989 年，第四章",
+      "lang": "英文",
+      "text": "we have a circular definition of the People",
+      "zh": "我们得到了一个关于“人民”的循环定义。",
+      "note": "第 164—165 页讨论一项判断怎样自己规定它的主语。第五章第 196—197 页又把问题放进说话的人身上。声称自己背叛的人，可以通过说出这句话完成一次忠诚行为。到第六章 225—226 页，批判官僚本身也可能成为权力维持解释权的方式。三处连起来，便能追问，连反对官僚都被安排好以后，谁还能说出一句使这个安排失灵的话？",
+      "more": [
+        [
+          "第五章的审判",
+          "https://xenopraxis.net/readings/zizek_sublimeobject.pdf#page=227"
+        ],
+        [
+          "第六章的自治",
+          "https://xenopraxis.net/readings/zizek_sublimeobject.pdf#page=256"
+        ]
+      ]
+    },
+    {
+      "part": 3,
+      "ref": 6,
+      "name": "齐泽克《绝对反冲》· 2014 年，导论",
+      "lang": "英文",
+      "text": "a thing emerges out of its own loss",
+      "zh": "一个事物从它自身的丧失中产生。",
+      "note": "开头从黑格尔的反思逻辑进入一篇维护等级秩序的演说。秩序居然要依靠破坏秩序的手段来保卫。由此再去想丧失的统一，问题就不止是一次行动得到始料未及的后果。那个被追认的原点究竟在什么时候才出现？导论页可能要求浏览器验证。",
+      "more": [
+        [
+          "英文版书目与预览",
+          "https://books.google.co.uk/books?id=i8xNBAAAQBAJ&pg=PA1"
+        ]
+      ]
+    },
+    {
+      "part": 9,
+      "ref": 18,
+      "name": "齐泽克《剩余享乐》· 2022 年，序曲",
+      "lang": "英文",
+      "text": "a gain in loss itself",
+      "zh": "在丧失本身之中有所获得。",
+      "note": "英文试读的纸页 5—6。先看危机中的补救如何延续危机，再看克制的例子。服从者从克制本身取得了回报。把它放回拉康讨论的话语关系，就能追问，一个人何以在物资最匮乏的几年里，感到自己的劳动最受同伴珍视。这一延伸属于本章，不能拿来给历史人物诊断。",
+      "more": [
+        [
+          "拉康 1968 年 11 月 13 日全讲",
+          "https://ecole-lacanienne.net/wp-content/uploads/2016/04/1968.11.13.pdf#page=17"
+        ]
+      ]
+    },
+    {
+      "name": "苏联宪法原第六条 · 1977 年 10 月 7 日",
+      "lang": "俄文",
+      "text": "Коммунистическая партия определяет генеральную перспективу развития общества",
+      "zh": "共产党确定社会发展的总方向。",
+      "note": "原条文接着谈国内外政策。试对照 1990 年版，读出动词和动词前面主语的变化。",
+      "ref": 21,
+      "part": 13
+    },
+    {
+      "name": "苏联宪法修订后的第六条 · 1990 年 3 月 14 日",
+      "lang": "俄文",
+      "text": "Коммунистическая партия Советского Союза, другие политические партии … участвуют в выработке политики Советского государства",
+      "zh": "苏联共产党、其他政党……参与制定苏维埃国家的政策。",
+      "note": "节略处还列有工会、青年组织、其他社会组织和群众运动，以及参与途径。第 1360-I 号法律同时设立了苏联总统职位。",
+      "ref": 22,
+      "part": 13
+    },
+    {
+      "part": 12,
+      "ref": 23,
+      "name": "俄罗斯共和国部长会议第 246 号决议 · 1991 年 5 月 7 日",
+      "lang": "俄文",
+      "text": "о преобразовании этих предприятий в акционерные общества",
+      "zh": "关于把这些企业改组为股份公司。",
+      "note": "据含 5 月 18 日修改的文本第十一条，回看第一条。两处都说同意劳动集体的建议。工人以何种资格提出建议，改组后又将以何种资格参与决定？本文件不能说明每一个人的意愿、后来的持股分配或所有煤矿的去向。"
+    },
+    {
+      "name": "齐泽克〈雅克·拉康的四种话语〉· 论斯大林主义",
+      "lang": "英文",
+      "text": "Stalinism was the symptom of capitalism.",
+      "zh": "斯大林主义是资本主义的症状。",
+      "note": "前一句讨论的是把生产力自行扩张的逻辑从资本形式中剥离。这里的症状指向双方共有却难以承认的矛盾，并不抹去两者在财产制度和政治强制上的差异。",
+      "ref": 26,
+      "part": 14
+    },
+    {
+      "name": "齐泽克评哈特与奈格里 · 2001 年",
+      "lang": "英文",
+      "text": "However, does capitalism really provide the \"natural\" frame of the relations of production for the digital universe?",
+      "zh": "然而，对数字世界的生产关系来说，资本主义真的提供了那个“天然的”框架吗？",
+      "note": "上一段先复述生产关系的辩证法埋葬现实社会主义这一流行解释。这里的“然而”把同一项批判转向了胜利者。",
+      "ref": 27,
+      "part": 14
+    },
+    {
+      "name": "拉康〈第三次〉· 1974 年 11 月 1 日，罗马",
+      "lang": "法文",
+      "text": "chaque individu est réellement un prolétaire, c’est-à-dire n’a nul discours de quoi faire lien social",
+      "zh": "每个人实际上都是无产者，也就是说，手头没有一种话语可用来结成社会纽带。",
+      "note": "拉康在回答精神分析是否是一种社会症状。这一用法超出政治经济学的阶级分类。报纸靠谁出钱，写稿与印刷的人能以什么关系彼此说话，是需要分别查证的两件事。",
+      "ref": 28,
+      "part": 15
+    },
+    {
+      "part": 17,
+      "ref": 11,
+      "name": "梅洛庞蒂《辩证法的历险》· 1955 年，尾声",
+      "lang": "法文",
+      "text": "la révolution est la critique au pouvoir",
+      "zh": "革命就是执掌权力的批判。",
+      "note": "在 301—303 页，官方接受批评甚至确实改进工作，恰好更有能力把批评限制在不涉及权力归属的范围内。读到 330—332 页，作者仍给罢工与阶级斗争保留位置。末页回望他自己早先的政治写作，追究批判为何会把某个具体的行动者当成历史本身。至此再读序言的先锋队，才会感到两者之间的距离。正文最后回到彼得格勒工人的联署。那次大会是否开成，所引材料没有交代。",
+      "more": [
+        [
+          "从尾声较早处读",
+          "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique.pdf#page=210"
+        ],
+        [
+          "回读序言",
+          "https://www.classiques.uqam.ca/classiques/merleau_ponty_maurice/aventures_de_la_dialectique/aventures_de_la_dialectique_preface.html"
+        ]
+      ]
+    }
+  ]
+}

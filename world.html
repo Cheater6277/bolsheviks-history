@@ -184,18 +184,21 @@ html{background:#f7f2e8}
 <template id="readingBundles">
 <i data-file="data/boot/world-2c6546783782.css" data-integrity="sha256-LGVGeDeCr86kt+mMtfYe0649jZd2BN3krW53yIhoNoU="></i>
 <i data-file="data/boot/opening-aa3f15917f17.js" data-integrity="sha256-qj8VkX8XA1lxObMFI9IM4dy3zejhEiDd0EAnX42UmkM="></i>
-<i data-file="data/boot/catalog-d2c92a0a5354.js" data-integrity="sha256-0skqClNUumJCiu3OrNLJKDm/ptSWjwowgB1VJ2vJ4To="></i>
-<i data-file="data/boot/reading-fc9f904ca799.js" data-integrity="sha256-/J+QTKeZNfnYWdLi3VOEemMw6p+M8KIu7fKIw/m8DxA="></i>
+<i data-file="data/boot/catalog-d5bb3fbdafee.js" data-integrity="sha256-1bs/va/ubVEujT837VKKN0d0G79IH9sJzLSKwnjb12c="></i>
+<i data-file="data/boot/reading-e4351a68cf69.js" data-integrity="sha256-5DUaaM9plfSLmu60SMN8CeFMaod9G35prPAGpOIzst4="></i>
 <i data-file="data/boot/geography-993bc5990892.js" data-integrity="sha256-mTvFmQiSBp36DsnZspNkTu7S3vbRJwqDqBeXo7NeYE8="></i>
 </template>
 <script>// 显示所选章节的导语。即使网络半途断开也保留可操作的入口。
 ;(function(){
  var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
  var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(match&&match[1]==='58'&&!intro&&/volume-7\.html$/.test(location.pathname)){
+  document.getElementById('readerText').href='data/text/book-8.html#chapter-58'
+ }
  if(intro){
   document.getElementById('readerText').href+='#chapter-'+match[1]
   var cover=document.querySelector('#readerOpening div')
-  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('small').textContent='★　布尔什维克　 /　'+(match[1]==='58'?'全书终章':'第 '+match[1]+' 章')
   cover.querySelector('b').remove()
   cover.querySelector('p').remove()
   cover.appendChild(intro.content.cloneNode(true))

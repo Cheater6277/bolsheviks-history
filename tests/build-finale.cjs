@@ -1,0 +1,49 @@
+// 终章沿用旧书签 58，始终排在第八卷最后。正文中的旧文献号与其他章的来源键不随显示编号变化。
+const fs=require('node:fs'), assert=require('node:assert/strict')
+const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r','').trim()
+const {sources:base,documents:original}=JSON.parse(read('notes/finale/texts.json'))
+const links=JSON.parse(read('notes/finale/links.json'))
+const [head,...blocks]=read('notes/finale/epilogue.md').split(/\n## /)
+const [title,opening]=head.slice(2).trim().split('\n\n')
+const cited=new Set([...read('notes/finale/epilogue.md').matchAll(/\[([\w.@]+)\]/g)].map(m=>m[1]))
+const ids=new Map(),sources=[]
+// 保持读原著入口和史料图解的文献键。不同版本或语种各保留一条。
+for(const key of [...base.keys()].map(i=>String(i+1)).concat(Object.keys(links))){
+ if(!cited.has(key))continue
+ const row=base[Number(key)-1]||links[key]
+ assert.ok(row[0]&&row[1],key)
+ ids.set(key,sources.push(row))
+}
+function cite(s){
+ return s.replace(/\[([^\]]+)\]/g,(_,k)=>{
+  assert.ok(ids.has(k),'漏注 '+k)
+  return '['+ids.get(k)+']'
+ })
+}
+const sections=blocks.map((s,i)=>{
+ const [title,...lines]=s.trim().split(/\n+/)
+ assert.ok(lines.length>=4,title)
+ return {title,body:lines.map(cite),...(i===14?{worktime:true}:{})}
+})
+assert.equal(sections.length,22)
+assert.ok(sections[14].title.includes('机器'))
+assert.ok(sections[17].title.includes('矿'))
+const locations=[18,5,5,3,2,2,4,6,10,10,1,3,11,17,17,18,15,20,20,22]
+const documents=original.map((d,i)=>{
+ const part=locations[i],ref=ids.get(String(d.ref))
+ assert.ok(sections[part-1].body.some(s=>s.includes('['+ref+']')),d.name)
+ return {...d,part,ref}
+})
+const chapter={
+ id:58,date:'终章',range:'八卷回望 · 1914—1991',title,
+ question:'让一个人有能力代表同志发言，和让他的同志有能力撤回委托，为什么成了两件难度悬殊的事？',
+ lead:cite(opening),event:['1989.07','梅日杜列琴斯克','舍维亚科夫矿的工人大会',17],
+ pair:'工人国家里的工人为什么还要自己组织起来？',
+ sections,documents,sources,bookRefs:Object.fromEntries([...ids].filter(([k])=>Number(k)<38||['gotha','belief'].includes(k)))
+}
+const out='// 生成来源 notes/finale，执行 npm run index\nwindow.EIGHTH.push('+JSON.stringify(chapter,null,2)+')'
+const dest='data/v8/conclusion.js'
+if(process.argv.includes('--check'))assert.equal(read(dest),out,'请重新生成终章')
+else fs.writeFileSync(dest,out+'\n')
+const size=[chapter.lead,...sections.flatMap(s=>s.body)].join('').match(/\p{Script=Han}/gu).length
+console.log('全书终章',size,'汉字',sections.length,'节',sources.length,'条引注来源',documents.length,'份原文对读')

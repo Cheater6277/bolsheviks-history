@@ -1,10 +1,10 @@
 # 八卷主线的两站引注核查
 
-八卷共 66 章，55 章的正文直接引用过 IstMat 或 Sorgesu 资料，涉及 343/800 节。全书合计 433 个不同网址，其中 IstMat 292 个，Sorgesu 141 个。
+八卷共 66 章，55 章的正文直接引用过 IstMat 或 Sorgesu 资料，涉及 351/805 节。全书合计 433 个不同网址，其中 IstMat 292 个，Sorgesu 141 个。
 
 ## 逐卷对照
 
-箭头左侧为 `c40f847`，右侧为当前工作区。第八卷为新编，旧版无对应章节。末两栏单列当前各站网址数，跨卷重引只在全书合计时去重。
+箭头左侧为 `c40f847`，右侧为当前工作区。旧版第七卷第 58 章已重写为第八卷末的全书终章，沿用原编号。第八卷第 59 至 66 章为新编。末两栏单列当前各站网址数，跨卷重引只在全书合计时去重。
 
 | 卷 | 有引注的章 / 总章 | 有引注的节 / 总节 | 不同网址 | IstMat | Sorgesu |
 |---|---:|---:|---:|---:|---:|
@@ -14,9 +14,9 @@
 | 四 | 1/10 → 10/10 | 2/52 → 34/142 | 3 → 50 | 30 | 20 |
 | 五 | 4/7 → 7/7 | 11/42 → 47/121 | 9 → 70 | 49 | 21 |
 | 六 | 1/7 → 3/7 | 5/42 → 7/42 | 11 → 15 | 14 | 1 |
-| 七 | 4/8 → 4/8 | 9/60 → 11/60 | 11 → 13 | 10 | 3 |
-| 八 | 0/— → 5/8 | 0/— → 12/90 | 0 → 10 | 4 | 6 |
-| 合计 | 26/58 → 55/66 | 76/322 → 343/800 | 92 → 433 | 292 | 141 |
+| 七 | 4/8 → 3/7 | 9/60 → 6/43 | 11 → 5 | 5 | 0 |
+| 八 | 0/— → 6/9 | 0/— → 25/112 | 0 → 36 | 22 | 14 |
+| 合计 | 26/58 → 55/66 | 76/322 → 351/805 | 92 → 433 | 292 | 141 |
 
 | 复查范围 | 章节 |
 |---|---|
@@ -158,20 +158,20 @@
 | 55 | [美苏缓和与没有停下的军备竞赛](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/55) | 0/6 | — | — |
 | 56 | [从赫拉特起义到苏军占领喀布尔](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/56) | 0/6 | — | — |
 | 57 | [干部的任期与工人的代表](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/57) | 1/7 | [勃列日涅夫在苏共二十三大所作的中央报告 · 1966 年 3 月 29 日][src-420]（2） | — |
-| 58 | [谁有权代表劳动者](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58) | 5/17 | [25222][src-127]（5） · [57969][src-421]（11） · [18437][src-422]（16） · [30643][src-345]（16） · [30644][src-423]（16） | [ISTMAT-24393][src-305]（1） · [ISTMAT-30150][src-20]（8） · [ISTMAT-69069][src-381]（11） |
 
 ### 第八卷
 
 | 章 | 章题 | 节覆盖 | IstMat | Sorgesu |
 |---:|---|---:|---|---|
 | 59 | [莫斯科机床厂的调试工](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/59) | 0/10 | — | — |
-| 60 | [戈尔巴乔夫和柜台上的价签](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/60) | 1/12 | [69080][src-424]（12） | — |
+| 60 | [戈尔巴乔夫和柜台上的价签](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/60) | 1/12 | [69080][src-421]（12） | — |
 | 61 | [切尔诺贝利之后，谁有权知道危险](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/61) | 0/11 | — | — |
-| 62 | [厂长的选票和矿井的交班](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/62) | 2/12 | [IstMat，苏联1989年国民经济统计年鉴，工业合同供货表][src-426]（5） | [ISTMAT-69080][src-425]（1） |
-| 63 | [苏共的三种多数](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/63) | 3/11 | — | [ISTMAT-69082][src-427]（5） · [ISTMAT-69090][src-428]（6、7） · [ISTMAT-69091][src-429]（7） |
+| 62 | [厂长的选票和矿井的交班](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/62) | 2/12 | [IstMat，苏联1989年国民经济统计年鉴，工业合同供货表][src-423]（5） | [ISTMAT-69080][src-422]（1） |
+| 63 | [苏共的三种多数](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/63) | 3/11 | — | [ISTMAT-69082][src-424]（5） · [ISTMAT-69090][src-425]（6、7） · [ISTMAT-69091][src-426]（7） |
 | 64 | [同一天投下的两种赞成票](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/64) | 0/9 | — | — |
-| 65 | [八月政变，中央的密电到了托木斯克](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/65) | 3/12 | [66978][src-430]（1、2） | [ISTMAT-67135][src-431]（1、2） · [ISTMAT-21692][src-432]（6） |
-| 66 | [工龄比国家长](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/66) | 3/13 | [IstMat，俄央行档案文书集第12辑，苏联国家银行1991年12月9日备忘录][src-433]（1、4、7） | — |
+| 65 | [八月政变，中央的密电到了托木斯克](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/65) | 3/12 | [66978][src-427]（1、2） | [ISTMAT-67135][src-428]（1、2） · [ISTMAT-21692][src-429]（6） |
+| 66 | [工龄比国家长](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/66) | 3/13 | [IstMat，俄央行档案文书集第12辑，苏联国家银行1991年12月9日备忘录][src-430]（1、4、7） | — |
+| 全书终章 | [谁能以劳动者的名义作决定](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/58) | 13/22 | [27653][src-13]（3） · [52427][src-25]（4） · [苏联工业劳动力的变动，1917—1958 · 印页 9，表 1][src-34]（5） · [24510][src-57]（6） · [25222][src-127]（8） · [25113][src-128]（8） · [38686][src-169]（9） · [30863][src-112]（9） · [38629][src-163]（9） · [50311][src-164]（9） · [38006][src-139]（9） · [32469][src-210]（10） · [35329][src-214]（10） · [18440][src-325]（11） · [18437][src-431]（13） · [30643][src-345]（13） · [30644][src-432]（13） · [57969][src-433]（14） | [ISTMAT-29880][src-3]（2） · [ISTMAT-27653][src-14]（3） · [ISTMAT-28843][src-28]（6） · [ISTMAT-29298][src-89]（6） · [ISTMAT-38686][src-170]（9） · [ISTMAT-30150][src-20]（10） · [ISTMAT-24393][src-305]（12） · [ISTMAT-69069][src-381]（20） |
 
 ## 基线前的改稿记录
 
@@ -605,16 +605,16 @@
 [src-418]: <https://istmat.org/files/uploads/51225/vypusk_7_denezhnoe_obrashchenie_v_sssr_v_dokumentah_1965-1975_gody.pdf#page=100> "俄罗斯银行档案文献集第七辑《1965—1975 年苏联货币流通》· 1972 年苏联国家银行材料"
 [src-419]: <https://istmat.org/files/uploads/30999/torgovlya_sssr_1988.pdf#page=12> "苏联贸易统计集 · 1988 年卷，食品消费表"
 [src-420]: <https://istmat.org/files/uploads/52748/23_sezd._chast_1._1966.pdf#page=99> "勃列日涅夫在苏共二十三大所作的中央报告 · 1966 年 3 月 29 日"
-[src-421]: <https://istmat.org/node/57969> "鲁坚科、谢罗夫关于两位将军死后平反的建议"
-[src-422]: <https://sg.istmat.org/node/18437> "伊·维·巴甫洛夫给《劳动报》的信，1945年10月1日"
-[src-423]: <https://sg.istmat.org/node/30644> "中央委员会调查组对巴甫洛夫来信的结论"
-[src-424]: <https://istmat.org/node/69080> "《共产党人》一九八八年，苏共第十九次代表会议决议目录"
-[src-425]: <https://www.sorgesu.com/library.html?id=ISTMAT-69080> "《共产党人》1988年目录"
-[src-426]: <https://istmat.org/files/uploads/17055/narhoz_sssr_1989_promyshlennost.pdf#page=4> "IstMat，苏联1989年国民经济统计年鉴，工业合同供货表"
-[src-427]: <https://www.sorgesu.com/library.html?id=ISTMAT-69082> "Sorgesu，《共产党人》1989年编目，ISTMAT-69082"
-[src-428]: <https://www.sorgesu.com/library.html?id=ISTMAT-69090> "《共产党人》1990年第1期目录"
-[src-429]: <https://www.sorgesu.com/library.html?id=ISTMAT-69091> "Sorgesu，《共产党人》与《自由思想》1991年合订目录"
-[src-430]: <https://istmat.org/node/66978> "苏共中央政治局第П47/97号决定及部长会议草案"
-[src-431]: <https://www.sorgesu.com/library.html?id=ISTMAT-67135> "克留奇科夫致苏共中央关于设保卫苏维埃宪法制度局的报告"
-[src-432]: <https://www.sorgesu.com/library.html?id=ISTMAT-21692> "米·伊·舒卡耶夫游击队日记"
-[src-433]: <https://istmat.org/files/uploads/51230/vypusk_12_denezhnoe_obrashchenie_v_sssr_v_1986-1991_godah_vedomstvennye_materialy.pdf#page=118> "IstMat，俄央行档案文书集第12辑，苏联国家银行1991年12月9日备忘录"
+[src-421]: <https://istmat.org/node/69080> "《共产党人》一九八八年，苏共第十九次代表会议决议目录"
+[src-422]: <https://www.sorgesu.com/library.html?id=ISTMAT-69080> "《共产党人》1988年目录"
+[src-423]: <https://istmat.org/files/uploads/17055/narhoz_sssr_1989_promyshlennost.pdf#page=4> "IstMat，苏联1989年国民经济统计年鉴，工业合同供货表"
+[src-424]: <https://www.sorgesu.com/library.html?id=ISTMAT-69082> "Sorgesu，《共产党人》1989年编目，ISTMAT-69082"
+[src-425]: <https://www.sorgesu.com/library.html?id=ISTMAT-69090> "《共产党人》1990年第1期目录"
+[src-426]: <https://www.sorgesu.com/library.html?id=ISTMAT-69091> "Sorgesu，《共产党人》与《自由思想》1991年合订目录"
+[src-427]: <https://istmat.org/node/66978> "苏共中央政治局第П47/97号决定及部长会议草案"
+[src-428]: <https://www.sorgesu.com/library.html?id=ISTMAT-67135> "克留奇科夫致苏共中央关于设保卫苏维埃宪法制度局的报告"
+[src-429]: <https://www.sorgesu.com/library.html?id=ISTMAT-21692> "米·伊·舒卡耶夫游击队日记"
+[src-430]: <https://istmat.org/files/uploads/51230/vypusk_12_denezhnoe_obrashchenie_v_sssr_v_1986-1991_godah_vedomstvennye_materialy.pdf#page=118> "IstMat，俄央行档案文书集第12辑，苏联国家银行1991年12月9日备忘录"
+[src-431]: <https://sg.istmat.org/node/18437> "伊·维·巴甫洛夫给《劳动报》的信，1945年10月1日"
+[src-432]: <https://sg.istmat.org/node/30644> "中央委员会调查组对巴甫洛夫来信的结论"
+[src-433]: <https://istmat.org/node/57969> "鲁坚科、谢罗夫关于两位将军死后平反的建议"

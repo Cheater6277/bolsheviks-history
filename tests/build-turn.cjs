@@ -165,14 +165,14 @@ module.exports=function build(generate){
  const stories=[...dates.slice(0,40).map((_,i)=>parse(i+1)),...lateIds.map(parse),...dates.slice(40).map((_,j)=>parse(j+41))]
  const order=stories.filter(b=>b.i!==41).map(b=>b.i)
  const firstIn=sets.map((_,k)=>stories.find(b=>group(b.i)===k).i)
- const volumes=[2,3,4,5,6,7].map(n=>loadVolume('volume-'+n+'.html'))
+ const volumes=[2,3,4,5,6,7,8].map(n=>loadVolume('volume-'+n+'.html'))
  const photos=[...volumes.flatMap(v=>v.PHOTOS),...require('./turn-photos.cjs'),...require('./photos8a.cjs'),...require('./photos8b.cjs'),
   ...require('./photos9.cjs')(volumes.flatMap(v=>v.PHOTOS)),
   ...volumes[3].PHOTOS.slice(0,3).map((p,j)=>({...p,id:['t36a','t38a','t40a'][j],note:p.note+' '+p.credit.replace(/ \/ CC-BY-SA 3\.0$/,'')+' · '+p.rights}))]
  const resume=volumes.at(-1).CHAPTERS.find(c=>c.id===links[44])
  const css=read('tests/turn.css'),js=read('tests/turn.js')
  require('./turn-archive.cjs')(generate,stories,css,h,{sets,periods,issue,voices,group,partLabel,firstIn})
- const path=n=>'../../volume-'+(n<17?2:n<27?3:n<37?4:n<44?5:n<51?6:7)+'.html#chapter/'+n
+ const path=n=>'../../volume-'+(n<17?2:n<27?3:n<37?4:n<44?5:n<51?6:n<58?7:8)+'.html#chapter/'+n
  const storyLinks=current=>stories.filter(b=>group(current)===group(b.i)).map(b=>'<a href="'+b.i+'.html"'+(current===b.i?' aria-current="page"':'')+'><i>'+(ordinal(b.i)?pad(ordinal(b.i)):'通读')+'</i><span>'+h(b.title)+'</span></a>').join('')
  const photo=(id,inline=false)=>{
   const p=photos.find(img=>img.id===id)
@@ -210,23 +210,23 @@ module.exports=function build(generate){
   const prose=sections.map((s,j)=>'<section id="s'+(j+1)+'"><small>'+pad(j+1)+'　/　'+pad(sections.length)+'　　 约 '+Math.ceil(s.size/300)+' 分钟</small><h2>'+h(s.name)+'</h2>'+s.body+(graphs.get(j)||'')+(j+1===plateSection?photo(image[1],true):'')+(passages.get(i+'.html#s'+(j+1))||'')+'</section>').join('\n')
   const forward=next?next.i+'.html':path(resume.id)
   const forwardText=next?h(next.title):h(resume.title)
-  const nav='<nav class="turn"><a href="'+(i===1?path(14):prev+'.html')+'">← '+(i===1?'第14章':'上一篇')+'</a><a href="#bibliography">资料与注释</a><a href="'+forward+'">'+(next?'下一篇':'第'+resume.id+'章')+' →</a></nav>'
+  const nav='<nav class="turn"><a href="'+(i===1?path(14):prev+'.html')+'">← '+(i===1?'第14章':'上一篇')+'</a><a href="#bibliography">资料与注释</a><a href="'+forward+'">'+(next?'下一篇':'全书终章')+' →</a></nav>'
   const book=storyLinks(i)
   const summary='<strong>'+partLabel(i)+'</strong><span>'+date+'</span><span>'+words.toLocaleString('en-US')+' 字</span><span>约 '+Math.ceil(words/300)+' 分钟</span>'
   generate('data/turn/'+i+'.html',`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${h(title)} · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>${css}${guided?read('tests/turn-path.css'):''}</style></head><body id="top" data-story="${i}">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="${path(back)}">主线 · 第${back}章</a>
+<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="${path(back)}">主线 · ${back===58?'全书终章':`第${back}章`}</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue${part+1}">档案长篇 · ${issue(part)} ↖</a>　/　${name}</small><h1>${heading}</h1><p>${summary}</p>
 <a href="#start" id="continue">开始阅读 ↓</a>${guided?'<a href="guide'+(part+1)+'.html">导读与选篇 ↗</a>':'<a href="#series">浏览五篇</a>'}</div>${photo(image[0])}</div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue${part+1}">档案卷 · 全卷目录 ↗</a>${guideLink}${menu}<a href="#bibliography">资料与注释　${Object.keys(notes).length}</a><a href="#series">${collection}</a>${witnessLink(part)}<a href="archive.html#set${part+1}">史料索引 ↗</a></details></aside>
 <article id="start">${nav}<div class="lead">${lead}</div>${prose}
-<a class="next" href="${forward}"><small>${next?(group(next.i)!==part?'进入'+issue(group(next.i)):'下一篇')+'　/　'+next.date:'接读　/　第七卷第'+resume.id+'章'} →</small><b>${forwardText}</b></a>
+<a class="next" href="${forward}"><small>${next?(group(next.i)!==part?'进入'+issue(group(next.i)):'下一篇')+'　/　'+next.date:'接读　/　全书终章'} →</small><b>${forwardText}</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set${part+1}">按人物、机构或文献检索全辑 →</a><ol>${refs}</ol></section>
 <section id="series"><small>${issue(part)}　/　${periods[part]}</small><h2>${name}</h2>${book}${sets.map((s,k)=>k===part?'':'<a href="'+firstIn[k]+'.html#series">'+issue(k)+'　'+h(s)+' →</a>').join('')}</section>${nav}</article></div></main>
-<footer><a href="${path(back)}">回到第${back}章</a><a href="index.html#issue${part+1}">档案卷目录</a><a href="#top">页首 ↑</a></footer>
+<footer><a href="${path(back)}">回到${back===58?'全书终章':`第${back}章`}</a><a href="index.html#issue${part+1}">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>${js}</script></body></html>\n`)
  }

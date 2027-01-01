@@ -1,7 +1,7 @@
 // 在任意目录执行 node <项目路径>/tests/main-sources.cjs。仅读取页面数据，写出审计报告。
 const fs = require('node:fs')
 const path = require('node:path')
-const { pages, loadVolume } = require('./build-index.cjs')
+const { pages, loadVolume, chapterLabel } = require('./build-index.cjs')
 process.chdir(path.resolve(__dirname, '..'))
 
 // c40f847 的实测值，依次为有直接引注的章号、总章数、覆盖节数、总节数、卷内去重网址数。
@@ -62,7 +62,11 @@ const chapters = volumes.flat()
 const total = stats(chapters)
 const before = baseline.flatMap(([ids]) => ids)
 const names = ['一', '二', '三', '四', '五', '六', '七', '八']
-const list = ids => ids.length ? '第 ' + ids.join('、') + ' 章' : '无'
+function list(ids) {
+  const numbered = ids.filter(id => id !== 58)
+  const chapterList = numbered.length ? '第 ' + numbered.join('、') + ' 章' : ''
+  return [chapterList, ids.includes(58) && chapterLabel(58)].filter(Boolean).join('、') || '无'
+}
 const marked = condition => list(chapters.filter(condition).map(c => c.id))
 const lines = [
   '# 八卷主线的两站引注核查',
@@ -71,7 +75,7 @@ const lines = [
   '',
   '## 逐卷对照',
   '',
-  '箭头左侧为 `c40f847`，右侧为当前工作区。第八卷为新编，旧版无对应章节。末两栏单列当前各站网址数，跨卷重引只在全书合计时去重。',
+  '箭头左侧为 `c40f847`，右侧为当前工作区。旧版第七卷第 58 章已重写为第八卷末的全书终章，沿用原编号。第八卷第 59 至 66 章为新编。末两栏单列当前各站网址数，跨卷重引只在全书合计时去重。',
   '',
   '| 卷 | 有引注的章 / 总章 | 有引注的节 / 总节 | 不同网址 | IstMat | Sorgesu |',
   '|---|---:|---:|---:|---:|---:|'
@@ -145,7 +149,7 @@ volumes.forEach((volume, i) => {
   for (const c of volume) {
     const cells = sites.map(site => [...c.sources].filter(([u]) => siteOf(u) === site)
       .map(([url, sections]) => link(url, sections)).join(' · ') || '—')
-    lines.push(`| ${c.id} | [${escapeCell(c.title)}](https://cheater6277.github.io/bolsheviks-history/${pages[i]}#chapter/${c.id}) | ${c.hits}/${c.count} | ${cells.join(' | ')} |`)
+    lines.push(`| ${c.id === 58 ? chapterLabel(c.id) : c.id} | [${escapeCell(c.title)}](https://cheater6277.github.io/bolsheviks-history/${pages[i]}#chapter/${c.id}) | ${c.hits}/${c.count} | ${cells.join(' | ')} |`)
   }
 })
 lines.push(

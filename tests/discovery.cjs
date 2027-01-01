@@ -118,7 +118,7 @@ for(const path of HISTORY_PATHS){
  })
 }
 for(const [n,postwar] of [[5,books[4]],[6,books[5]],[7,books[6]],[8,books[7]]]){
-assert.deepEqual(Array.from(postwar.CHAPTERS,c=>c.id),n===5?[37,38,39,40,41,42,43]:n===6?[44,45,46,47,48,49,50]:n===7?[51,52,53,54,55,56,57,58]:[59,60,61,62,63,64,65,66])
+assert.deepEqual(Array.from(postwar.CHAPTERS,c=>c.id),n===5?[37,38,39,40,41,42,43]:n===6?[44,45,46,47,48,49,50]:n===7?[51,52,53,54,55,56,57]:[59,60,61,62,63,64,65,66,58])
 for(const c of postwar.CHAPTERS){
  if(n===5){
   const {i,n:part,title}=c.parallel

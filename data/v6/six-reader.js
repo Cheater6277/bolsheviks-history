@@ -7,7 +7,7 @@ function sixthCover(last){
  <h1>解冻与权力</h1><h2>赫鲁晓夫的十年</h2>
  <p>在莫斯科，代表们听到一份揭露大清洗的报告。在布达佩斯，工人选出自己的委员会。承认过去错了以后，谁能决定明天怎么办？</p>
  <div class="heroActions"><a class="primary" href="#chapter/${last||44}">${last?'继续阅读':'开始阅读'}${icon('next',21)}</a><button class="outline" data-action="intro">${icon('book',19)}卷首导言</button></div>
- <a class="postLast" href="volume-7.html#chapter/58">全书终章　谁有权代表劳动者 ${icon('next',17)}</a>
+ <a class="postLast" href="volume-8.html#chapter/58">全书终章　谁能以劳动者的名义作决定 ${icon('next',17)}</a>
  </div><a class="credit" href="#photo/v6-plate-50">${icon('photo',16)}莫斯科 · 赫鲁晓夫与航天员，1963 年 ${icon('open',13)}</a></div></section>`
 }
 function sixthIntro(){

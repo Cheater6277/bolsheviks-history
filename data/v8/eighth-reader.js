@@ -6,7 +6,7 @@ function eighthCover(last){
  <h1>改革与解体</h1><h2>最后一代苏共干部</h2>
  <p>一九八七年，党可以让叶利钦交出莫斯科市委的办公室。两年后，同一座城的选民又把他送回了大会堂。谁给了他第二次机会？</p>
  <div class="heroActions"><a class="primary" href="#chapter/${last||59}">${last?'继续阅读':'开始阅读'}${icon('next',21)}</a><button class="outline" data-action="intro">${icon('book',19)}卷首导言</button></div>
- <a class="postLast" href="volume-7.html#chapter/58">对读第 58 章　谁有权代表劳动者 ${icon('next',17)}</a>
+ <a class="postLast" href="#chapter/58">全书终章　谁能以劳动者的名义作决定 ${icon('next',17)}</a>
  </div><a class="credit" href="#photo/v8-plate-65">${icon('photo',16)}莫斯科白宫附近，1991.08.20 ${icon('open',13)}</a></div></section>`
 }
 function eighthIntro(){
@@ -25,7 +25,7 @@ function eighthNotes(){
  <a class="inlineLink" href="data/turn/44.html">第十二辑通读　矿工的代表走进了会场 ↗</a><a class="inlineLink" href="data/turn/45.html">第十三辑通读　联盟的最后一年 ↗</a></div>`)
 }
 function eighthClosing(){
- return `<section class="wrap postTail"><div><small>1991 — 1993　/　尾声</small><h2>工龄比国家长</h2><p>一个人始终住在同一条街上，去过的两家工厂却分属两个国家。谁承认劳动手册上那行已经褪色的字？</p><a href="#chapter/66">读独联体的建立 ${icon('next',20)}</a></div>${poster('v8-plate-66')}</section>`
+ return `<section class="wrap postTail"><div><small>1914 — 1991　/　全书终章</small><h2>谁能以劳动者的名义作决定</h2><p>五十二个签名想要开成一次会，八十个留下表决的人没能作出决定。两场会议之间，隔着一个国家的生与死。</p><a href="#chapter/58">从两次会议读起 ${icon('next',20)}</a></div>${poster('v8-plate-58')}</section>`
 }
 const eighthPairs={
  60:[9,'提名与当选','一名书记可以由几个人竞争？',[['提名','提议允许列出多名候选人。上级机关还可以推荐人选。'],['当选','一张名单上能写几个人，和投票时是否真有几个人可选，需要分别查证。']]],

@@ -1,6 +1,8 @@
 // 从各卷实际加载的数据生成小型检索目录。正文、译文和注释仍各自只有一个底本。
 const fs=require('node:fs'), vm=require('node:vm')
 const pages=['index.html','volume-2.html','volume-3.html','volume-4.html','volume-5.html','volume-6.html','volume-7.html','volume-8.html']
+// 章号也是旧书签的永久编号。卷内先后以 CHAPTERS 数组为准。
+const chapterLabel=id=>id===58?'全书终章':'第 '+id+' 章'
 function loadVolume(page){
  const ctx=vm.createContext({})
  ctx.window=ctx
@@ -22,6 +24,7 @@ function directory(){
     if(type==='photo')item.src=t.src
     if(type==='person')Object.assign(item,{full:t.full,intro:t.body[0],src:t.src,ru:t.ru,question:t.question,role:t.role})
     if(type==='chapter')Object.assign(item,{src:data.PHOTOS.find(p=>p.id===t.photo).src,question:t.question})
+    if(type==='chapter'&&id===58)item.label=chapterLabel(id)
     if(type==='event')Object.assign(item,{place:t.place,chapter:t.chapter})
     if(type==='doc')Object.assign(item,{author:t.author})
     items.push(item)
@@ -87,7 +90,7 @@ function portraits(){
  for(const p of people.values())if(p.record)p.record.keywords=keys.filter(([ids])=>ids.split(' ').includes(p.id)).map(t=>t[1]).join(' ')
  return [...people.values()]
 }
-module.exports={loadVolume,pages,directory,atlas,worldDirectory,portraits}
+module.exports={loadVolume,pages,directory,atlas,worldDirectory,portraits,chapterLabel}
 if(require.main===module){
  const items=directory(),people=portraits()
  const links=people.map(({id,name,full,ru,years,src,imageLabel,record,profiles})=>({id,name,full,ru,years,src,imageLabel,role:record?.role||profiles[0].role,...(record?{intro:record.intro,keywords:record.keywords,chapters:record.chapters,world:record.world,group:record.group,headings:record.sections.map(s=>s.title)}:{})}))

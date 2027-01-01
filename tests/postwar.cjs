@@ -10,7 +10,7 @@ if(!base.pathname.endsWith('/'))base.pathname+='/'
 const volumes=[
  {no:5,first:37,last:43,title:'胜利以后',person:'v5-stalin'},
  {no:6,first:44,last:50,title:'解冻与权力',person:'v6-khrushchev'},
- {no:7,first:51,last:58,title:'鼎盛与停滞',person:'v7-kosygin'}
+ {no:7,first:51,last:57,title:'鼎盛与停滞',person:'v7-kosygin'}
 ]
 const bookUrl=no=>new URL('volume-'+no+'.html',base).href
 const compact=s=>s.replace(/\s+/g,'')
@@ -103,11 +103,14 @@ async function check(browser,width,{no,first,last,title,person}){
   }
 
   if(no===7){
-   assert.equal(await p.innerText('main h1'),'谁有权代表劳动者')
+   await p.goto(home+'#chapter/58',{waitUntil:'commit'})
+   await p.waitForURL('**/volume-8.html#chapter/58')
+   await p.waitForSelector('.closingGuide')
+   assert.equal(await p.innerText('main h1'),'谁能以劳动者的名义作决定')
    assert.equal(await p.locator('.closeReading').count(),20)
    await hit('.closingShelf summary')
    const shelf=p.locator('.closingShelf[open]')
-   assert.equal(await shelf.locator('section').count(),6)
+   assert.equal(await shelf.locator('section').count(),7)
    assert.match(await shelf.innerText(),/辩证法的历险[\s\S]*绝对反冲[\s\S]*剩余享乐/)
    for(const url of await shelf.locator('a').evaluateAll(xs=>xs.map(a=>a.href)))assert.equal(new URL(url).protocol,'https:')
    await layout('终章原著目录')
@@ -115,8 +118,8 @@ async function check(browser,width,{no,first,last,title,person}){
    await hit('.closingGuide summary')
    await hit('.closingGuide button:nth-child(2)')
    await p.waitForFunction(()=>{const y=document.querySelector('[data-endpart="5"]').getBoundingClientRect().top;return y>=0&&y<innerHeight/2})
-   await hit('[data-endpart="7"] .closeReading summary')
-   const lacan=p.locator('[data-endpart="7"] .closeReading[open]')
+   await hit('[data-endpart="10"] .closeReading:nth-child(2) summary')
+   const lacan=p.locator('[data-endpart="10"] .closeReading[open]')
    assert.match(await lacan.innerText(),/conscience de classe/)
    await layout('拉康原文与摘译')
    const hours=p.locator('input[type=range][data-hours]')
@@ -132,6 +135,8 @@ async function check(browser,width,{no,first,last,title,person}){
     assert.ok((await p.innerText('.postCalc .calcDetail')).includes(time))
    }
    await layout('终章工时')
+   await p.goto(home+'#chapter/57')
+   await p.waitForSelector('main [data-key="chapter/57"]')
   }else{
    assert.equal(await p.locator('.pageTurns a[href="volume-'+(no+1)+'.html#chapter/'+(last+1)+'"]').count(),1)
    assert.equal(await p.locator('[data-hours]').count(),0)
@@ -195,14 +200,14 @@ async function check(browser,width,{no,first,last,title,person}){
    await hit('.pageTurns a[href="volume-'+(no+1)+'.html#chapter/'+(last+1)+'"]')
    await p.waitForSelector('main [data-key="chapter/'+(last+1)+'"]')
    assert.equal(p.url(),bookUrl(no+1)+'#chapter/'+(last+1))
-   assert.notEqual(await p.innerText('main h1'),'谁有权代表劳动者')
+   assert.notEqual(await p.innerText('main h1'),'谁能以劳动者的名义作决定')
    await hit('.pageTurns a[href="volume-'+no+'.html#chapter/'+last+'"]')
    await p.waitForSelector('main [data-key="chapter/'+last+'"]')
    assert.equal(p.url(),bookUrl(no)+'#chapter/'+last)
    await p.goto(home+'#chapter/'+(last+1),{waitUntil:'commit'})
    await p.waitForSelector('main [data-key="chapter/58"]')
-   assert.equal(p.url(),bookUrl(7)+'#chapter/58')
-   assert.equal(await p.innerText('main h1'),'谁有权代表劳动者')
+   assert.equal(p.url(),bookUrl(8)+'#chapter/58')
+   assert.equal(await p.innerText('main h1'),'谁能以劳动者的名义作决定')
    await layout('旧终章链接')
   }
   assert.deepEqual(errors,[])

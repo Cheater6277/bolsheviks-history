@@ -6,6 +6,16 @@ const digests=window.HISTORY_GUIDE
 const stories=window.HISTORY_TRAILS||[]
 const findEntry=(type,id)=>catalogue.find(t=>t.type===type&&t.id==id)
 const chapterEntry=n=>findEntry('chapter',n)
+// 主目录按各卷源稿排好。永久编号只用于定位，不能拿来推算前后章。
+const chapterOrder=catalogue.filter(t=>t.type==='chapter')
+const chapterNeighbor=(id,step)=>{
+ const at=chapterOrder.findIndex(t=>t.id===Number(id))
+ return at<0?undefined:chapterOrder[at+step]
+}
+const chapterLabel=id=>chapterEntry(id)?.label||'第 '+pad(id)+' 章'
+const chapterMarker=id=>chapterEntry(id)?.label||pad(id)
+const chapterKeywords=id=>['第'+id+'章','第'+numeral[id]+'章','第 '+id+' 章',
+ id===58?'全书终章 哲学终章 谁有权代表劳动者':''].join(' ')
 const dest=(v,hash='home')=>(current.no===v?'':volumes[v-1].file)+'#'+hash
 const shortVol=n=>'卷'+numeral[n]
 const storyUrl=t=>dest(t.vol,'trail/'+t.id)
@@ -15,7 +25,7 @@ const listUnique=a=>[...new Set(a)]
 const openEntry=(item,label='',thumb='')=>`<a class="nodeLink" href="${nodeUrl(item)}">${thumb?`<img ${bookImage(thumb)} alt="">`:''}<span><small>${label||labels[item.type]}${item.date?'　'+item.date:''}</small><b>${esc(item.title)}</b>${item.role?`<em>${esc(item.role)}</em>`:''}</span>${icon('forward',16)}</a>`
 function sceneLink(no){
  const item=chapterEntry(no)
- return openEntry(item,'第 '+pad(no)+' 章',item.src)
+ return openEntry(item,chapterLabel(no),item.src)
 }
 const signatures={
  grain:'<path d="M16 62Q31 47 50 13M25 48Q11 42 18 27Q30 33 25 48ZM33 36Q22 27 29 17Q39 24 33 36ZM41 25Q35 12 45 6Q50 15 41 25ZM49 15Q49 5 61 3Q60 14 49 15ZM43 25Q51 13 64 18Q58 29 43 25ZM35 38Q44 25 59 30Q50 42 35 38ZM26 50Q35 38 48 45Q41 54 26 50Z"/>',
@@ -55,15 +65,16 @@ function coreGuide(){
  return `<article class="wrap coreGuide">${introTop('八卷总论')}
  <h1>${a.title}</h1><p class="coreDek">${a.dek}</p><p class="coreLead">${a.lead}</p>
  <a href="#research" class="studyLink">史学与文献　·　八组对读 ${icon("next",18)}</a>
- <a href="${dest(7,'chapter/58')}" class="studyLink">哲学回望　谁有权代表劳动者？ ${icon("next",18)}</a>
  <a href="${dest(8,'chapter/59')}" class="studyLink">第八卷　改革与解体 ${icon("next",18)}</a>
+ <a href="${nodeUrl(chapterEntry(58))}" class="studyLink">${chapterLabel(58)}　${esc(chapterEntry(58).title)} ${icon("next",18)}</a>
  <div class="propositionList">${join(a.propositions,([title,text],i)=>`<section><span>${pad(i+1)}</span><div><h2>${title}</h2><p>${text}</p>${sceneLink(cases[i])}</div></section>`)}</div>
  <section class="prose reckoning"><h2>革命留下了哪些可以继承的经验</h2>
  <p>早年《火星报》要求一家工厂的通讯员向别处的工人解释本地的斗争。到了 1937 年，织工维诺格拉多娃还能在《真理报》上追究纱线和机修的问题，却抱怨厂里不肯把熟悉故障的工人召集起来。两张报纸之间隔着一次革命。把知识从车间送到全国的能力有了长足进步，组织一次本厂讨论竟成了更困难的事。</p>
  <p>从列宁的实践里，可以分别继承两件事。平时要给处境不同的人留下彼此联络、把争论带到本地以外的办法。到了危急时刻，还要敢于承认自己预期的援军没有来，改变原定的纲领和部署。布列斯特的争论之所以值得反复读，也因为主张革命战争、拒签和约和立即签字的三种意见，都曾经有机会争取多数。</p>
  <p>困难在于，临时放弃一项政策，与夺走别人要求改变政策的能力，后果很不一样。1928 年已有地方干部写信反对把不肯卖粮的农户当作投机犯。1933 年也有人把饥饿和外逃的情形报告中央。批评这些政策，无须要求当事人预知几十年后的结局。只要承认同时代的异议也属于当时已经具备的知识，便得追究谁读到了警告、谁有权改变决定、谁被迫承受等待的代价。</p>
  <p>战后，这个问题从车间跟到了复员站、食堂和矿区。一家工厂有责任给退伍军人安排工作，工人却未必有权离开这家工厂。第五卷追究这种不对称怎样影响人们度过饥荒、参与重建和要求改变劳动条件的机会。</p>
- ${sceneLink(22)}${sceneLink(37)}<p>1956 年的秘密报告承认领导人可能滥权，1964 年的中央全会又让在任第一书记离开了职位。可是，如果一座工厂的工资规定不合理，工人能循着哪一条路去换掉替他们作决定的人？第六卷从这个反差进入解冻年代。</p>${sceneLink(47)}${sceneLink(50)}<p>1966 年，干部轮换不再规定最低比例。此后十多年，苏联与美国坐到一张谈判桌前，也为让商店里有肉卖而在海外筹粮。追踪一个部长能改变什么，再看一名矿工要找谁才能改变自己的处境。</p>${sceneLink(51)}${sceneLink(55)}${sceneLink(57)}${sceneLink(58)}</section>
+ ${sceneLink(22)}${sceneLink(37)}<p>1956 年的秘密报告承认领导人可能滥权，1964 年的中央全会又让在任第一书记离开了职位。可是，如果一座工厂的工资规定不合理，工人能循着哪一条路去换掉替他们作决定的人？第六卷从这个反差进入解冻年代。</p>${sceneLink(47)}${sceneLink(50)}<p>1966 年，干部轮换不再规定最低比例。此后十多年，苏联与美国坐到一张谈判桌前，也为让商店里有肉卖而在海外筹粮。追踪一个部长能改变什么，再看一名矿工要找谁才能改变自己的处境。</p>${sceneLink(51)}${sceneLink(55)}${sceneLink(57)}
+ <p>到了第八卷，矿工自己挑选了代表。代表可以谈下井路上花的时间算不算工时，也得追问谁来兑现谈妥的条件。等到苏联解体，连从前的工龄该由哪个国家承认，都要重新商量。</p>${sceneLink(62)}${sceneLink(66)}${sceneLink(58)}</section>
  <a class="studyLink" href="data/turn/index.html">独立卷　档案长篇 ${icon('next',18)}</a><aside class="methodNote"><small>阅读方法</small><p>${a.method}</p></aside>
  <div class="volumeArguments">${join(volumes,v=>{const x=window.VOLUME_ARGUMENTS[v.no];return `<a href="${dest(v.no)}"><small>第${numeral[v.no]}卷 · ${v.period}</small><h2>${x.title}</h2><p>${x.thesis}</p><strong>进入本卷 ${icon('open',16)}</strong></a>`})}</div></article><div id="progress"></div>`
 }
@@ -125,7 +136,7 @@ function introTop(word){
 }
 function guide(){
  return `<article class="wrap atlasPage">${introTop('八卷导读')}<h1>革命以后，谁做了主人？</h1>
- <p class="atlasSub">从彼得格勒的工厂读到别洛韦日森林。第八卷写到联盟解体，尾声追到独联体各国怎样承认彼此的工龄。</p>
+ <p class="atlasSub">从彼得格勒的工厂读到别洛韦日森林。第八卷写到联盟解体和工龄的跨国承认，全书终章回到工人怎样挑选自己的代表。</p>
  <div class="stages" role="group" aria-label="选择时期">${join(volumes,(v,i)=>`<button data-era="${i}" aria-pressed="${!i}"><span>${v.period.slice(0,4)}</span><i></i>${v.title}</button>`)}</div>
  <div id="panorama">${eraBody(0)}</div>
  <section class="more">${headLine('换一条线读')}<div class="pathGrid">${join(trips,pathCard)}</div></section></article>`
@@ -148,7 +159,7 @@ function explore(){
  return `<article class="wrap atlasPage">${introTop('跨卷探索')}<h1>从一件小事读起</h1>
  <p class="atlasSub">选一件东西，沿着它走过八卷。也可以往下翻，从一场谈判、一段见闻进入历史。</p>
  <div class="pathGrid">${join(trips,pathCard)}</div>
- <div class="twoShelves"><a href="#people">${icon('people')} 本卷人物 ${icon('next',17)}</a><a href="#events">${icon('calendar')} 本卷事件 ${icon('next',17)}</a><button data-action="searchAll">${icon('search')} 搜索四卷</button></div>
+ <div class="twoShelves"><a href="#people">${icon('people')} 本卷人物 ${icon('next',17)}</a><a href="#events">${icon('calendar')} 本卷事件 ${icon('next',17)}</a><button data-action="searchAll">${icon('search')} 搜索八卷</button></div>
  <section class="more">${headLine('时代侧面')}<div class="filters" role="group" aria-label="按兴趣选择">${join(['全部',...new Set(stories.map(t=>t.tag))],(label,i)=>`<button data-genre="${label}" aria-pressed="${!i}">${label}</button>`)}</div>
  <div class="trailGrid" id="allTrails">${join(stories,storyCard)}</div></section>
  </article>`
@@ -432,7 +443,7 @@ function searchOutside(){
  const terms=searchTerm.trim().toLowerCase().split(/\s+/)
  if(!crossVolumeRows)crossVolumeRows=[...catalogue,...stories.map(t=>({...t,type:'trail'}))]
  const items=terms[0]?crossVolumeRows.filter(t=>{
-  if(!crossVolumeText.has(t))crossVolumeText.set(t,[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag].join(' ').toLowerCase())
+  if(!crossVolumeText.has(t))crossVolumeText.set(t,[t.title,t.role,t.question,t.author,t.place,t.date,t.ru,t.lead,t.tag,t.type==='chapter'?chapterKeywords(t.id):''].join(' ').toLowerCase())
   const text=crossVolumeText.get(t)
   return terms.every(w=>text.includes(w))
  }):crossVolumeRows
@@ -444,7 +455,7 @@ function searchOutside(){
   return terms.every(t=>text.includes(t))
  }).sort(turnCompare)
  const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+' · '+turnNumber(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>八卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第九辑”“第43篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>八卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${item.label||labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第九辑”“第43篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')

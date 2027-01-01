@@ -2471,3 +2471,26 @@ body:has(dialog.eraDialog[open]){overflow:hidden}
 .evidence8 p{font:inherit;line-height:1.82;margin:.75em 0 1.2em;min-height:3.65em}
 @media(prefers-reduced-motion:no-preference){.eightHero .art img{animation:eight-print 1.15s ease-out both}@keyframes eight-print{from{transform:scale(1.035);opacity:.55}to{transform:none;opacity:1}}}
 @media(max-width:720px){.eightHero .art>span{display:none}.eightHero .art img{object-position:55% 73%}.eightHero .art span span{font-size:9px}.evidence8 p{min-height:5.46em}.evidence8 button{font-size:14px;padding-inline:9px}}
+
+/* 全书终章 */
+.closingGuide,.closingShelf,.closeReading{scroll-margin-top:5rem}
+.closingGuide{border-bottom:0;margin-bottom:0;padding-bottom:.55em}
+.closingShelf{border-block:1px solid var(--stroke);margin-bottom:2.2em;padding:.58em 0;font:16px/1.7 system-ui,sans-serif}
+.closingShelf summary{display:flex;align-items:center;gap:.6em;cursor:pointer;min-height:44px;color:var(--paper)}
+.closingShelf summary::-webkit-details-marker{display:none}
+.closingShelf summary span{font-size:14px;color:var(--soft);margin-left:auto}
+.closingShelf[open] summary svg:last-child{transform:rotate(180deg)}
+.closingShelf section{border-top:1px solid var(--stroke);padding:1em 0 .7em}
+.closingShelf strong{font:700 1.12em/1.6 var(--song)}
+.closingShelf p{font:15px/1.85 system-ui,sans-serif;margin:.55em 0;color:var(--soft)}
+.closingLinks{display:flex;flex-wrap:wrap;gap:0 1.1em}
+.closingLinks a{display:inline-flex;align-items:center;min-height:44px;gap:.4em;font:15px/1.5 system-ui,sans-serif;color:var(--light);text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+.closingLinks a:hover,.closingShelf summary:hover{color:var(--paper)}
+.closingLinks a:focus-visible,.closingShelf summary:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+@media(max-width:420px){.closingShelf strong{font-size:1em}.closingShelf summary{gap:.4em}.closingShelf summary span{font-size:13px}}
+
+.finaleBack{display:grid;gap:.24em;border-inline-start:3px solid var(--light);padding:4px 16px;margin:1.2em 0 2.6em;font:16px/1.65 var(--song)}
+.finaleBack span{font:14px/1.6 system-ui;color:var(--soft)}
+.finaleBack b{color:var(--light);text-wrap:pretty}
+.finaleBack b svg{vertical-align:middle}
+.finaleBack:hover b{text-decoration:underline;text-underline-offset:.25em}

@@ -12,9 +12,8 @@ for(const n of [44,45]){
  archive[n]={refs:notes(parts.pop().replace(/^史料/,''))
  ,parts:parts.map(t=>t.trim().split('\n').filter(Boolean))}
 }
-const conclusion={}
-require('node:vm').runInNewContext(read('data/v7/conclusion.js'),{window:{SEVENTH:{push:c=>conclusion.refs=Object.fromEntries(c.sources.map((s,i)=>[i+1,s]))}}})
-archive[58]=conclusion
+// 引注键 58.n 对应前版文献库的固定编号，独立于新版终章的实际脚注次序。
+archive[58]={refs:Object.fromEntries(JSON.parse(read('notes/finale/texts.json')).sources.map((s,i)=>[i+1,s]))}
 const desc=JSON.parse(read('notes/eight/records.json'))
 const party=JSON.parse(read('notes/eight/party.json'))
 const titleCheck={44:'1 2 四号 在本 普里 两个 四月 工厂 分掉 撤军 一九 三种 一份 寄给 第七 煤矿 部长 工资 保护 党刊',45:'通勤 一九 《共 换钞 宪法 白票 一座 八月 紧急 儿子 明斯 基辅 十月 沙波 十二 别洛 十二 报社'}

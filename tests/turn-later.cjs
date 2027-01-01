@@ -85,7 +85,7 @@ module.exports=[
   ]
  },
  {
-  number:13,series:'第十三辑',first:45,volume:7,volumeName:'第七卷',chapter:58,
+  number:13,series:'第十三辑',first:45,volume:8,volumeName:'第八卷',chapter:58,
   title:'苏联解体',years:'1990 — 1991',cover:'t45b',
   intro:[
    '八月十九日，列宁格勒一名十六岁的记者在车站听说莫斯科出了事，临时改道往出版社跑。报社楼上还有人能排字。',

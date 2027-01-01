@@ -20,13 +20,14 @@ for(const width of [320,390,1366]){
  }
  await page('volume-8.html','.eightHero')
  await p.screenshot({animations:'disabled',path:'tmp/v8-'+width+'.png'})
- assert.equal(await p.locator('.chapterTile').count(),8)
+ assert.equal(await p.locator('.chapterTile').count(),9)
  for(const c of data.CHAPTERS){
   const url='volume-8.html#chapter/'+c.id
   await page(url,'main [data-key="chapter/'+c.id+'"]')
   assert.equal(await p.locator('section.prose[data-endpart]').count(),c.sections.length)
   assert.equal(await p.locator('.extractLink').count(),c.sections.filter(s=>s.from).length)
-  if(c.id===59||c.id===66)await p.screenshot({animations:'disabled',path:'tmp/v8-'+width+'-'+c.id+'.png'})
+  if(c.id===58)assert.equal(await p.locator('.finaleBack').count(),8)
+  if(c.id===59||c.id===66||c.id===58)await p.screenshot({animations:'disabled',path:'tmp/v8-'+width+'-'+c.id+'.png'})
   const select=p.locator('.evidence8 button').last()
   assert.equal(await select.count(),[60,62,63,64,65,66].includes(c.id)?1:0)
   if(await select.count()){
@@ -44,13 +45,22 @@ for(const width of [320,390,1366]){
   await page('volume-8.html#'+hash,sel)
  }
  await page('data/text/book-8.html#chapter-66','#chapter-66')
- assert.equal(await p.locator('article').count(),8)
- await page('volume-7.html#chapter/58','.pageTurns a[href="volume-8.html#chapter/59"]')
+ assert.equal(await p.locator('article').count(),9)
+ await page('volume-7.html#chapter/57','.pageTurns a[href="volume-8.html#chapter/59"]')
  await p.locator('.pageTurns a').last().click()
  await p.waitForSelector('[data-key="chapter/59"]')
- assert.equal(await p.locator('.pageTurns a').first().getAttribute('href'),'volume-7.html#chapter/58')
+ assert.equal(await p.locator('.pageTurns a').first().getAttribute('href'),'volume-7.html#chapter/57')
+ await page('volume-8.html#chapter/66','.pageTurns a[href="#chapter/58"]')
+ await p.locator('.pageTurns a[href="#chapter/58"]').click()
+ await p.waitForSelector('.closingGuide')
+ assert.equal(await p.locator('.pageTurns a').first().getAttribute('href'),'#chapter/66')
+ await p.goto(base+'data/text/book-7.html#chapter-58',{waitUntil:'commit'})
+ await p.waitForURL('**/data/text/book-8.html#chapter-58')
+ await p.waitForSelector('#chapter-58')
+ const localRefs=await p.locator('li[id^="note-58-"] a').evaluateAll(as=>as.map(a=>a.getAttribute('href')).filter(h=>!h.startsWith('#')&&!h.startsWith('https://')))
+ assert.ok(localRefs.length>=8&&localRefs.every(h=>/^book-[1-8]\.html#chapter-\d+$/.test(h)))
  assert.deepEqual(issues,[])
- console.log(width+'px · 封面、59—66 章、引注、原节、图解、人物、对读、文字版和 58→59 通过')
+ console.log(width+'px · 封面、59—66 章、引注、原节、图解、人物、对读、文字版和 57→59、66→终章及旧书签 通过')
  await p.close()
 }
 }finally{await browser.close()}

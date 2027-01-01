@@ -2,15 +2,23 @@
 
 **[在线阅读](https://cheater6277.github.io/bolsheviks-history/)　·　[八卷导读](https://cheater6277.github.io/bolsheviks-history/#guide)　·　[按兴趣探索](https://cheater6277.github.io/bolsheviks-history/#explore)**
 
-[第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[第八卷](https://cheater6277.github.io/bolsheviks-history/volume-8.html)　[哲学终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
+[第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[第八卷](https://cheater6277.github.io/bolsheviks-history/volume-8.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
 ## 第八卷《改革与解体》　1982—1991
 
 [卷首](volume-8.html)　[从调试工读起](volume-8.html#chapter/59)　[苏共的三种多数](volume-8.html#chapter/63)　[工龄比国家长](volume-8.html#chapter/66)　[文字版](data/text/book-8.html)
 
-全卷八章九十节。勃列日涅夫死后，安德罗波夫要求干部深入工厂。到戈尔巴乔夫执政，党开始让干部走出机关，接受选民的评判。倘若选民和党给出相反的答复，干部应当向谁负责？最后一章追到 1992 年的养老保障协议和 1993 年的独联体宪章。
+第八卷正篇八章九十节，卷末另附全书终章。勃列日涅夫死后，安德罗波夫要求干部深入工厂。到戈尔巴乔夫执政，党开始让干部走出机关，接受选民的评判。倘若选民和党给出相反的答复，干部应当向谁负责？最后一章追到 1992 年的养老保障协议和 1993 年的独联体宪章。
 
-[源稿](notes/eight)含两章结构化稿、六章带引注的正文、文献对读和图解。34 节从《档案长篇》第 44、45 篇选编，保留原节链接。沿用第 58 章的书签，正文与档案选段合计约 5.17 万汉字。运行 `npm run index` 生成章节、文字版和离线索引，`npm run test:eight` 检查跨卷、图解和原节入口。
+[源稿](notes/eight)含两章结构化稿、六章带引注的正文、文献对读和图解。34 节从《档案长篇》第 44、45 篇选编，保留原节链接。前八章正文与档案选段合计约 5.17 万汉字。运行 `npm run index` 生成章节、文字版和离线索引，`npm run test:eight` 检查跨卷、图解和原节入口。
+
+## 全书终章《谁能以劳动者的名义作决定》
+
+[交互版](volume-8.html#chapter/58)　[纯文字](data/text/book-8.html#chapter-58)　[源稿与注释](notes/finale)
+
+彼得格勒一家汽车修理所的五十二个签名与莫斯科建筑学院的八十张选票，串起八卷中的工厂、村庄和会议。二十二节正文配有八处回读入口、工时推演和二十组原文对读。章首「读原著」列出版本及章节定位。编辑正文和引注请改 `notes/finale` 下的 Markdown 与 JSON，执行 `npm run index` 后运行 `npm test`。
+
+终章排在第六十六章之后，沿用原书签编号 58。旧卷的终章入口会转去第八卷。阅读顺序以卷内目录为准。
 
 ## 第五卷第二轮重编　1945—1954
 
@@ -118,7 +126,7 @@
 
 [布拉格之春](volume-7.html#chapter/53)写到比尔森职工委员会选人，[珍宝岛](volume-7.html#chapter/54)一章对照两国的声明、交涉和首脑会谈。[美苏缓和](volume-7.html#chapter/55)把谈判代表争论的计算办法交给读者，[阿富汗战争](volume-7.html#chapter/56)追踪一座省城和一个村庄之间的距离。
 
-[干部的任期与工人的代表](volume-7.html#chapter/57)追问工资之外的待遇、教育机会与候选名单。再从[第八卷](https://cheater6277.github.io/bolsheviks-history/volume-8.html)　[哲学终章](volume-7.html#chapter/58)回到第四六八厂的两张名单，沿着工会争论、矿工大会、最后一年的投票读到苏联解体。章首「读原著」按版本定位原书，节末「对读」附可离线翻阅的短引和上下文。第五、六卷的旧终章链接会自动转入第 58 章。
+[干部的任期与工人的代表](volume-7.html#chapter/57)追问工资之外的待遇、教育机会与候选名单。接读[第八卷](volume-8.html#chapter/59)的莫斯科机床厂之行。
 
 ## 第六卷《解冻与权力》
 
@@ -229,7 +237,7 @@
 
 建议先读[八卷总论](index.html#guide)，从沙皇退位读到勃列日涅夫去世。六个历史问题各有主线章节入口，文后讨论工人组织、政策退却和纠错的经验。[史学与文献](index.html#research)收有工厂与统计、斯大林的任命权、两地饥荒、基辅战役、战后复员、解冻年代和地方选举七组对读。文献入口注明可见的版本和材料类型。
 
-- 八卷主线共 66 章、800 节。打开[二月革命与双重政权](index.html#chapter/2)，点人名或术语下的虚线查看说明。翻章条里的「本章注解」可以回查。人物库与另编的 364 条随文注共用弹窗，部分词有别名，已辨明的同名人物分别处理。正文后可直接翻章，人物和文献留在延伸阅读区。
+- 八卷主线共 66 章、805 节。打开[二月革命与双重政权](index.html#chapter/2)，点人名或术语下的虚线查看说明。翻章条里的「本章注解」可以回查。人物库与另编的 364 条随文注共用弹窗，部分词有别名，已辨明的同名人物分别处理。正文后可直接翻章，人物和文献留在延伸阅读区。
 - 第 2、15、24、29 章另有按日、月切换的文件，分别追踪退位、收粮、秘密镇压和对德战争。文件说明以中文转述，点击可查资料来源。
 
 - 在[探索支线](index.html#explore)里按国际、外交、日常、文化筛选 29 篇短文，也可以选一条跨卷路线。[一块面包](index.html#path/loaf)、[谁能召集下一次大会](index.html#path/voice)、[边界两边的家](index.html#path/border)和[纸上的名字](index.html#path/paper)各有四个停靠点。
@@ -259,13 +267,13 @@
 - [第四卷《人民与祖国》](volume-4.html)　1939—1945 年，第二十七至三十六章。
 - [第五卷《胜利以后》](volume-5.html)　1945—1954 年，第三十七至四十三章。
 - [第六卷《解冻与权力》](volume-6.html)　1954—1964 年，第四十四至五十章。
-- [第七卷《鼎盛与停滞》](volume-7.html)　1964—1982 年，第五十一至五十七章。第五十八章为哲学终章，可顺读第八卷。
-- [第八卷《改革与解体》](volume-8.html) 第五十九至六十六章。
+- [第七卷《鼎盛与停滞》](volume-7.html)　1964—1982 年，第五十一至五十七章。卷末接第八卷开篇。
+- [第八卷《改革与解体》](volume-8.html) 第五十九至六十六章，接[全书终章](volume-8.html#chapter/58)。
 - 顶栏可切换卷次。章末可直接跨卷前进或返回。每卷有独立的检索、收藏和续读记录。
 
 在 Chrome 或 Edge 中直接打开 `index.html`、`volume-2.html`、`volume-3.html`、`volume-4.html`、`volume-5.html`、`volume-6.html` 或 `volume-7.html`。无需启动服务器、安装软件或注册。若拿到的是压缩包，请先完整解压，保留各级目录。正文、俄文节选、自译、照片和字体均为本地资源。查看原始档案网页需要联网。
 
-第一卷从一战开始，加入理解列宁战前组织实践所需的序曲。军事叙事以 1922 年秋远东战事收束，尾声至 12 月成立苏联。第二卷由 1922 年 12 月 30 日接续，止于 1928 年 10 月 1 日第一个五年计划起算。正式批准日期是次年 5 月 28 日。第三卷从计划起算写到 1939 年 9 月 1 日德国入侵波兰。第四卷主线短章从这一天回看八月的谈判，写到莫斯科的 1945 年 5 月 9 日胜利日。这里以欧洲战场为界。中国抗战在本卷开篇前已经开始，收卷时亚洲战事还在继续。第五卷以 1945—1954 年为主，第六卷写到 1964 年 10 月，第七卷止于 1982 年 11 月，哲学终章追到后苏联与当代劳动。第八卷回到 1982 年，写到苏联解体，并追索其后的工龄承认与独联体宪章。
+第一卷从一战开始，加入理解列宁战前组织实践所需的序曲。军事叙事以 1922 年秋远东战事收束，尾声至 12 月成立苏联。第二卷由 1922 年 12 月 30 日接续，止于 1928 年 10 月 1 日第一个五年计划起算。正式批准日期是次年 5 月 28 日。第三卷从计划起算写到 1939 年 9 月 1 日德国入侵波兰。第四卷主线短章从这一天回看八月的谈判，写到莫斯科的 1945 年 5 月 9 日胜利日。这里以欧洲战场为界。中国抗战在本卷开篇前已经开始，收卷时亚洲战事还在继续。第五卷以 1945—1954 年为主，第六卷写到 1964 年 10 月，第七卷止于 1982 年 11 月。第八卷从勃列日涅夫去世起，写到苏联解体，并追索其后的工龄承认与独联体宪章。
 
 ## 第四卷的读法
 
@@ -327,7 +335,7 @@
 | data/v4/ | 10 章主线、7 篇专题、18 位人物、42 个事件、30 则俄文摘译、30 件图像、184 条参考资料 |
 | notes/turn/、data/turn/ | 十三辑档案文章的 Markdown 原稿及生成的独立阅读页和史料索引，详见[编写说明](notes/turn/README.md) |
 | assets/v4/ | 历史图像与 13 幅新增人物影像，另有 5 人沿用前三卷肖像 |
-| volume-5.html、volume-6.html、volume-7.html、data/v5/、data/v6/、data/v7/ | 战后三卷、全书终章、逐段引注与交互史料 |
+| volume-5.html、volume-6.html、volume-7.html、data/v5/、data/v6/、data/v7/、data/v8/ | 战后四卷、全书终章、逐段引注与交互史料 |
 | experience.js、experience.css | 八卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
 | data/guide.js、data/trails.js | 导读、4 条路线、17 篇支线和补充图像的题录及标记 |
 | data/directory.js | 由八卷生成的跨卷目录，正文仍以原卷数据为准 |

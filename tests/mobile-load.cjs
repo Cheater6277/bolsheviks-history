@@ -7,7 +7,7 @@ const root=resolve(__dirname,'..')
 const url='https://history.test/book/'
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
 const cases=['index.html','volume-2.html#chapter/9','volume-3.html#chapter/18','volume-4.html#chapter/30',
- 'volume-5.html#chapter/37','volume-6.html#chapter/44','volume-7.html#chapter/58','volume-8.html#chapter/66','people.html','world.html']
+ 'volume-5.html#chapter/37','volume-6.html#chapter/44','volume-7.html#chapter/57','volume-8.html#chapter/66','people.html','world.html']
 async function test(browser){
  const p=await browser.newPage({viewport:{width:365,height:768},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'})
  p.setDefaultTimeout(9000)
@@ -106,9 +106,9 @@ async function test(browser){
  assert.equal(faults,2)
  assert.equal(await p.evaluate(()=>window.contaminated),undefined)
  issue='missing'
- await p.goto(url+'volume-7.html#chapter/58')
+ await p.goto(url+'volume-7.html#chapter/57')
  await ready('files')
- assert.match(await p.innerText('main h1'),/谁有权代表劳动者/)
+ assert.match(await p.innerText('main h1'),/干部的任期与工人的代表/)
  issue='loader'
  await p.goto(url+'index.html')
  await ready()

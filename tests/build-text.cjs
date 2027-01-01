@@ -1,11 +1,13 @@
 // 纯 HTML 备用读本与交互版共用正文、节标题和注释。每卷只请求一个文件。
-const {pages,loadVolume}=require('./build-index.cjs')
+const {pages,loadVolume,chapterLabel}=require('./build-index.cjs')
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const link=(href,label)=>'<a href="'+esc(href)+'">'+esc(label)+'</a>'
 const sheet=n=>'book-'+n+'.html'
 const anchor=id=>'#chapter-'+id
 const para=s=>s.split('\n').map(p=>'<p>'+esc(p)+'</p>').join('')
-const row=([label,url,note])=>'<li>'+link(url,label)+(note?'<p>'+esc(note)+'</p>':'')+'</li>'
+// 在文字版中回读各卷时，保留无脚本、相对路径和章内定位。
+const textRef=url=>url.replace(/^(?:index|volume-(\d+))\.html#chapter\/(\d+)$/,(_,n,id)=>sheet(n||1)+anchor(id))
+const row=([label,url,note])=>'<li>'+link(textRef(url),label)+(note?'<p>'+esc(note)+'</p>':'')+'</li>'
 function article(c,refs){
  const old=new Map()
  // 第五卷以后的方括号是章内引注。记录每节第一次引用的位置，长注表可以回到原处。
@@ -59,20 +61,34 @@ function article(c,refs){
 }
 module.exports=function generateText(titles,generate){
  const all=pages.map(page=>loadVolume(page))
- const parts=all.flatMap(({CHAPTERS},i)=>CHAPTERS.map(c=>({id:c.id,url:sheet(i+1)+anchor(c.id)})))
- const go=(id,word)=>parts[id-1]?link(parts[id-1].url,word):link('#top','本卷目录')
+ const parts=all.flatMap(({CHAPTERS},i)=>CHAPTERS.map(c=>({id:c.id,title:c.title,url:sheet(i+1)+anchor(c.id)})))
+ const order=new Map(parts.map((p,i)=>[p.id,i]))
+ const finale=parts[order.get(58)]
+ const go=(index,word)=>{
+  const p=parts[index]
+  return p?link(p.url,p===finale?'全书终章 →':word):link('#top','本卷目录')
+ }
  const css=require('node:fs').readFileSync('tests/text.css','utf8').replaceAll('\r','')
  for(const [i,{CHAPTERS,REFS}] of all.entries()){
   const [title,period]=titles[i]
   const name=title+' · 布尔什维克文字版'
   const nav=pages.map((p,j)=>link(sheet(j+1),'一二三四五六七八'[j])).join('')
-  const toc=CHAPTERS.map(c=>link(anchor(c.id),c.id+'　'+c.title)).join('\n')
+  const toc=CHAPTERS.map(c=>link(anchor(c.id),(c.id===58?chapterLabel(c.id):c.id)+'　'+c.title)).join('\n')
+  // 旧收藏可从第七卷直接抵达终章。旧注号和节次在重写后不再一一对应。
+  const moved=i===6&&!CHAPTERS.some(c=>c.id===58)
+  const redirect=moved?`<script>(function(){
+ function follow(){if(/^#(?:chapter-58$|(?:note|part|cite)-58-)/.test(location.hash))location.replace('${finale.url}')}
+ addEventListener('hashchange',follow)
+ follow()
+})()</script>`:''
+  const notice=moved?'<p id="chapter-58">全书终章已移至第八卷。'+link(finale.url,'阅读《'+finale.title+'》 →')+'</p>':''
   const articles=CHAPTERS.map(c=>{
-   const turn='<nav>'+go(c.id-1,'← 上一章')+link('#top','目录')+go(c.id+1,'下一章 →')+'</nav>'
-   return '<article id="chapter-'+c.id+'"><small>第 '+c.id+' 章　 /　'+esc(c.range||c.date)+'</small><h2>'+esc(c.title)+'</h2>'+turn+
+   const at=order.get(c.id)
+   const turn='<nav>'+go(at-1,'← 上一章')+link('#top','目录')+go(at+1,'下一章 →')+'</nav>'
+   return '<article id="chapter-'+c.id+'"><small>'+chapterLabel(c.id)+'　 /　'+esc(c.range||c.date)+'</small><h2>'+esc(c.title)+'</h2>'+turn+
     (require('./turn-parts.cjs')[c.id]||[]).map(i=>link('../turn/'+i+'.html','档案长篇 · 第'+i+'篇 →')).join('　')+
     article(c,REFS)+turn+link('../../'+pages[i]+'#chapter/'+c.id,'打开本章交互版 ↗')+'</article>'
   })
-  generate('data/text/'+sheet(i+1),'<!doctype html>\n<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title>\n<style>'+css+'</style>\n<body id="top"><main><small>★　布尔什维克　 /　文字版</small><nav aria-label="切换卷次">'+nav+'</nav><h1>'+title+'</h1><b>'+period+'</b><div class="contents">'+toc+'</div>'+link('../../'+pages[i],'打开交互版 ↗')+'\n'+articles.join('\n')+'</main></body></html>\n')
+  generate('data/text/'+sheet(i+1),'<!doctype html>\n<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+name+'</title>\n'+redirect+'<style>'+css+'</style>\n<body id="top"><main><small>★　布尔什维克　 /　文字版</small><nav aria-label="切换卷次">'+nav+'</nav><h1>'+title+'</h1><b>'+period+'</b><div class="contents">'+toc+'</div>'+notice+link('../../'+pages[i],'打开交互版 ↗')+'\n'+articles.join('\n')+'</main></body></html>\n')
  }
 }

@@ -2,15 +2,16 @@
 function installChapters(vol,chapters,pairs,events,citations){
  window.CHAPTERS=chapters.map((c,i)=>{
   const photo='v'+vol+'-plate-'+c.id
+  const label=c.id===58?'全书终章':'第 '+c.id+' 章'
   const people=PEOPLE.filter(t=>t.chapters.includes(c.id)).map(t=>t.id)
   c.sources.forEach(([title,url,note],j)=>{
-   citations['p'+c.id+'n'+(j+1)]=['第 '+c.id+' 章　/　注 '+(j+1),title,url,note||'按资料题名查看所据文本，正文方括号内序号与本条对应。']
+   citations['p'+c.id+'n'+(j+1)]=[label+'　/　注 '+(j+1),title,url,note||'按资料题名查看所据文本，正文方括号内序号与本条对应。']
   })
   const docs=c.documents.map((d,j)=>{
    const id='v'+vol+'-'+c.id+'-'+(j+1)
    const [source,url]=c.sources[d.ref-1]
    const date=d.name.match(/\d{4}/)?.[0]||(c.id===43&&j===2?'1954':'回忆录')
-   DOCS.push({id,date,author:d.lang+' · 第 '+c.id+' 章',language:d.lang,title:d.name,ruTitle:source,ru:d.text,zh:d.zh,note:d.note,chapters:[c.id],url,source})
+   DOCS.push({id,date,author:d.lang+' · '+label,language:d.lang,title:d.name,ruTitle:source,ru:d.text,zh:d.zh,note:d.note,chapters:[c.id],url,source})
    return id
   })
   PAIRS.push([docs[0],docs[1],pairs[i],c.question])

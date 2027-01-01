@@ -2,10 +2,13 @@
 ;(function(){
  var match=location.hash.match(/^#chapter\/(\d+)(?:[/?]|$)/)
  var intro=match&&document.querySelector('template[data-intro="'+match[1]+'"]')
+ if(match&&match[1]==='58'&&!intro&&/volume-7\.html$/.test(location.pathname)){
+  document.getElementById('readerText').href='data/text/book-8.html#chapter-58'
+ }
  if(intro){
   document.getElementById('readerText').href+='#chapter-'+match[1]
   var cover=document.querySelector('#readerOpening div')
-  cover.querySelector('small').textContent='★　布尔什维克　 /　第 '+match[1]+' 章'
+  cover.querySelector('small').textContent='★　布尔什维克　 /　'+(match[1]==='58'?'全书终章':'第 '+match[1]+' 章')
   cover.querySelector('b').remove()
   cover.querySelector('p').remove()
   cover.appendChild(intro.content.cloneNode(true))

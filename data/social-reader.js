@@ -1,4 +1,4 @@
-// 四卷共用同一组专题。章节插页的 section 指向母文章的证据段。
+// 八卷共用同一组专题。章节插页的 section 指向母文章的证据段。
 ;(()=>{
  const shelves=[
   ['家与街坊','housing women school food civil refugees'],
@@ -145,7 +145,7 @@
     ${['army','navy','air','mobilization'].includes(b.id)?atlas(({navy:'detail-ladoga',air:'daily-stalingrad',mobilization:'barbarossa'})[b.id]):''}
     <nav class="streetContents" aria-label="本册目录"><b>本册目录</b>${toc}</nav>
     ${streetPlates.land(b)}${b.sections.map(chapter).join('')}
-    <section class="streetBack"><h2>回到主线</h2>${b.traces.slice().sort((x,y)=>x.chapter-y.chapter).map(t=>{const c=chapterEntry(t.chapter);return `<a href="${nodeUrl(c)}/street-${id}">第 ${pad(c.id)} 章　${esc(c.title)}　↗</a>`}).join('')}</section>
+    <section class="streetBack"><h2>回到主线</h2>${chapterOrder.filter(c=>b.traces.some(t=>t.chapter===c.id)).map(c=>`<a href="${nodeUrl(c)}/street-${id}">${chapterLabel(c.id)}　${esc(c.title)}　↗</a>`).join('')}</section>
     <section class="streetBack"><h2>接着读</h2>${[...new Set([other,next])].filter(Boolean).map(j=>`<a href="${url(j)}"><span>${j===other?'对读':'下一册'}　/　${j.name}</span>${esc(j.title)} →</a>`).join('')}<a href="#society">全部专题 →</a></section>
    </div></article><div id="progress"></div>`
  }
