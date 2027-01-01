@@ -151,11 +151,6 @@ function focusList(){
 }
 addEventListener('hashchange',()=>{selectReadingPath();focusList()})
 addEventListener('load',focusList)
-if('serviceWorker' in navigator&&location.protocol!=='file:'){
- navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-  r.active.postMessage({type:'reader-seed',urls:[location.href.split('#')[0],document.querySelector('img').src]})
- }).catch(()=>{})
-}
 </script></body></html>\n`)
 }
 

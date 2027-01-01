@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>斯大林的西伯利亚之行与刑法第107条 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,14 +204,25 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}</style></head><body id="top" data-story="3">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-2.html#chapter/15">主线 · 第15章</a>
+}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="15" data-story="3">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-2.html#chapter/15">主线 · 第15章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue1">档案长篇 · 第一辑 ↖</a>　/　新经济政策的终局</small><h1>斯大林的西伯利亚之行与刑法第107条</h1><p><strong>第 03 篇</strong><span>1928</span><span>16,092 字</span><span>约 54 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v2/archive/full-rub.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v2/archive/rub.webp" alt="西伯利亚，斯大林在鲁布佐夫斯克"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:И.В.Сталин_в_Рубцовске._1928.jpg">西伯利亚，斯大林在鲁布佐夫斯克　<span class="plateDate">1928.01.22 ↗</span></a></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue1">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>一封送进赦免委员会的信</a><a href="#s2"><i>02</i>从监督商业调拨到逮捕私人粮商</a><a href="#s3"><i>03</i>奥廖尔的三十八名粮商</a><a href="#s4"><i>04</i>斯大林给西伯利亚干部出的难题</a><a href="#s5"><i>05</i>农业银行董事长在会后的异议</a><a href="#s6"><i>06</i>一个卖了粮的人和一个没有收上粮的人</a><a href="#s7"><i>07</i>粮仓清点与农户的生计</a><a href="#s8"><i>08</i>两名现役军人的申诉</a><a href="#s9"><i>09</i>报纸上的两千普特</a><a href="#s10"><i>10</i>五月的粮食已经改用肩背</a><a href="#s11"><i>11</i>顿河两名妇女的上诉</a><a href="#s12"><i>12</i>赶不上拍卖的撤判</a><a href="#s13"><i>13</i>八月的释放令与下一季收购</a><a href="#bibliography">资料与注释　16</a><a href="#series">本辑五篇</a><a href="archive.html#set1">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="2.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="4.html">下一篇 →</a></nav><div class="lead"><p>沃罗涅日省有个十六岁的少年，叫伊·德·韦利奇科夫。革命纪念日，他曾经站出来给人作报告，讲苏维埃政权十年来怎样对待老百姓。到了一九二八年春天，邻人拿他讲过的话取笑他。和他一起过日子的叔父被判监禁两个月，家里被判没收六百普特粮食和牲畜。少年写信申诉，信里有一处很难译。他用同一个俄语动词说政权从没有把谁剥得精光，又转述旁人怎样把这个词原样奉还给他。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p></div><section id="s1"><small>01　/　13　　 约 4 分钟</small><h2>一封送进赦免委员会的信</h2><p>关于这位少年，留给后人的材料很少。在全俄中央执行委员会负责个别赦免的工作人员手里，他的来信只剩几行摘录。父母在哪里，他究竟读过哪些书，那些在节日听过他讲话的人有没有帮助过这一家，摘要都没有交代。连叔父的农户算不算完全靠自家劳动维持，编写者也特地标明，那是据当事人所说。可以确定的是他很在意听众。他在申诉里记下了别人怎样挖苦他。信末的赌气话已经把他的将来也算了进去，往后休想再指望他们做个好庄稼人。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<article id="start"><nav class="turn"><a href="2.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="4.html">下一篇 →</a></nav><div class="lead"><p>沃罗涅日省有个十六岁的少年，叫伊·德·韦利奇科夫。革命纪念日，他曾经站出来给人作报告，讲苏维埃政权十年来怎样对待老百姓。到了一九二八年春天，邻人拿他讲过的话取笑他。和他一起过日子的叔父被判监禁两个月，家里被判没收六百普特粮食和牲畜。少年写信申诉，信里有一处很难译。他用同一个俄语动词说政权从没有把谁剥得精光，又转述旁人怎样把这个词原样奉还给他。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p></div><section id="s1"><small>01　/　13　　 约 4 分钟</small><h2>一封送进赦免委员会的信</h2><p>关于这位少年，留给后人的材料很少。在全俄中央执行委员会负责个别赦免的工作人员手里，他的来信只剩几行摘录。父母在哪里，他究竟读过哪些书，那些在节日听过他讲话的人有没有帮助过这一家，摘要都没有交代。连叔父的农户算不算完全靠自家劳动维持，编写者也特地标明，那是据当事人所说。可以确定的是他很在意听众。他在申诉里记下了别人怎样挖苦他。信末的赌气话已经把他的将来也算了进去，往后休想再指望他们做个好庄稼人。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>在莫斯科，负责把这封信编入呈报的委员们，正试图弄清近来许多类似信件的缘由。到三月十五日，因粮食收购案件向全俄中央执行委员会请求个别赦免的有一百五十四人。来自西伯利亚的有六十六人，北高加索三十三人。两地相加已占近三分之二。韦利奇科夫所在的沃罗涅日省只有九人。那时离斯大林从西伯利亚回到莫斯科，过去约一个多月。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>全俄中央执行委员会是俄罗斯联邦的苏维埃权力机关，在全俄苏维埃代表大会闭会期间行使职权。它同联盟一级的中央执行委员会有区别。向它求赦，走的也不是向上级法院请求撤判的同一条路。赦免机关有可能同意缩短刑期，又让既有的没收继续有效。申请人则经常把几种要求写在一起。他们要家里的人赶上春耕，要回已经牵走的马，还要弄清楚一个最切身的法律问题，为什么储存自己种出来的粮食也会犯法。</p>
 <p>这些请求从一开始就遇到了文书上的困难。委员会收到的材料中，一百零四份缺判决书或其他正式文件，须向地方追询。能够按案情具体审议的只有五十份，涉及三十四件案子。写信的人、遭到追诉的人、被判处刑罚的人和一个院落里受影响的人，分属不同的统计口径。案卷按被告立，申诉却可能由儿子、侄儿、同在一个村里受罚的几户人家提出。法院处理了一个男人的刑事责任，委员会收到的却往往是一张全家财产的清单。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
@@ -343,12 +344,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="4.html"><small>下一篇　/　1928—1929 →</small><b>布哈林的失败与工业化道路的选择</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set1">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28843">全俄中央执行委员会个别赦免事务委员会呈报，1928年3月15日以后 ↗</a><p>俄文第77号文件。第一部分统计截至3月15日，末附十一例，当事人自述、判决书摘要与委员会意见分别对待。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/stalin/works/1928/01/x01.htm">斯大林《粮食收购和农业发展的前途》，1928年1月 ↗</a><p>《斯大林全集》第十一卷英译本，西伯利亚多地谈话简记，出差日期见编注。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28581">国家政治保卫总局第8033号电报，1927年12月29日 ↗</a><p>俄文第28号文件。收报地区、工业品调拨和半月汇报制度。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28728">亚戈达关于逮捕私人收购商的指令，1928年1月4日 ↗</a><p>第31号文件，特别会议沿革见编者注42。附注涉及的后来制度与正文日期有别。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28733">国家政治保卫总局第6743号电报，1928年1月10日 ↗</a><p>第34号文件，末段要求三日一报。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-53975">奥廖尔省分局关于私人收购商的急电，1928年1月18日 ↗</a><p>《契卡、国家政治保卫总局和内务人民委员部眼中的苏联农村》第二卷第661页。第107条据编者注140，所附法典为1929年版。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://istmat.org/node/29226">俄罗斯联邦司法人民委员部关于制止收购违法的通令，1928年6月5日 ↗</a><p>第107号文件。说明封闭集市对区内交易和国家供应的影响。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/28748">扎古缅内致斯大林和瑟尔佐夫的信，1928年1月19日 ↗</a><p>《苏联农村的悲剧》第一卷。所述1月18日会议见开头，地方反对意见据来信。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-29298">赦免委员会关于4月20日至6月30日来信的综述，1928年7月1日 ↗</a><p>俄文第115号文件。来信1029份、社会成分资料650人、审议549份是不同口径。附注97、98追溯公开报告。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28982">国家政治保卫总局秘密行动管理部门第93号通令，1928年3月31日 ↗</a><p>第83号文件。末段涉及红军家属，并非个别申诉的处理结果。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28812">米罗诺夫要求报告市场行动统计的电报，1928年2月4日 ↗</a><p>第62号文件。包括多种市场，不应用其指标推算粮食案件总数。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_01.htm">马克思《资本论》第二卷第二十章，简单再生产 ↗</a><p>对生产资料补偿的分析。文中把问题引入农户层面，不把家庭经济等同于整个社会。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/29331">俄罗斯联邦司法人民委员部第26号通令，1928年8月7日 ↗</a><p>俄联邦国家档案馆全宗353，目录16，卷6，页53—54。《苏联农村的悲剧》第一卷第362—363页。释放指令不能代替个案执行记录。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔《法哲学原理》市民社会，第211—215节 ↗</a><p>关于法律的规定性和公布，本文据此讨论农民能否事先知道自己的义务。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/lacan/">斯坦福哲学百科《雅克·拉康》 ↗</a><p>参考象征秩序与大他者的阐释。分析的是信件的诉求结构，不推测写信者的精神状况。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:И.В.Сталин_в_Рубцовске._1928.jpg">鲁布佐夫斯克集体照，1928年1月22日 ↗</a><p>新西伯利亚州国家档案馆，全宗П-11796，目录1，卷19。仅作行程与人物参照。</p></li></ol></section>
-<section id="series"><small>第一辑　/　1927—1930</small><h2>新经济政策的终局</h2><a href="1.html"><i>01</i><span>1927年的战争恐慌与社会主义建设的时间压力</span></a><a href="2.html"><i>02</i><span>粮食危机与新经济政策的政治边界</span></a><a href="3.html" aria-current="page"><i>03</i><span>斯大林的西伯利亚之行与刑法第107条</span></a><a href="4.html"><i>04</i><span>布哈林的失败与工业化道路的选择</span></a><a href="5.html"><i>05</i><span>村庄里的阶级斗争，1929—1930</span></a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="2.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="4.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第一辑　/　1927—1930</small><h2>新经济政策的终局</h2><a href="1.html"><i>01</i><span>1927年的战争恐慌与社会主义建设的时间压力</span></a><a href="2.html"><i>02</i><span>粮食危机与新经济政策的政治边界</span></a><a href="3.html" aria-current="page"><i>03</i><span>斯大林的西伯利亚之行与刑法第107条</span></a><a href="4.html"><i>04</i><span>布哈林的失败与工业化道路的选择</span></a><a href="5.html"><i>05</i><span>村庄里的阶级斗争，1929—1930</span></a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="2.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="4.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-2.html#chapter/15">回到第15章</a><a href="index.html#issue1">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -363,46 +364,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -417,18 +378,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -440,7 +392,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -511,14 +463,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

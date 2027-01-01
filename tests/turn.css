@@ -3,7 +3,8 @@
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -95,9 +96,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}

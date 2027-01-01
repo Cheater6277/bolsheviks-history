@@ -192,12 +192,4 @@
   if(!$('#marks').hidden)renderMarks()
  })
  navigate()
- if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>{
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete&&i.naturalWidth).map(i=>i.currentSrc||i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  })
- }
 })()

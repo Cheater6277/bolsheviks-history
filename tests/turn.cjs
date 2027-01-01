@@ -49,7 +49,7 @@ async function run(browser,width){
   assert.equal(await p.getAttribute('html','data-theme'),'dark')
   await p.tap('#type')
   await p.tap('[value="paper"]')
-  await p.tap('[value="19"]')
+  await p.tap('[value="18"]')
   await p.tap('#close')
   // 41.html is still a working entry point but outside the forward reading order.
   for(const i of [41,...readingOrder]){
@@ -59,6 +59,8 @@ async function run(browser,width){
    // The HTML header can arrive before the archival passages on a slow connection.
    await p.waitForLoadState('domcontentloaded')
    await check()
+   assert.equal(await p.locator('[data-book-tool=music]').count(),1)
+   assert.equal(await p.evaluate(()=>historyMusic.state.chapter),Number((await p.getAttribute('header a[href*="#chapter/"]','href')).split('/').pop()))
    assert.ok(await p.locator('.parallel').count()>0)
    // A freshly published index must not hide stale individual essays.
    if(i===20||i===25){

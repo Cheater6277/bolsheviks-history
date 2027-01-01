@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>给斯大林写信的人 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,17 +204,28 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
+}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
 .pathway summary{padding:14px 0;color:var(--red);font-weight:600}
 .pathway a{display:block;padding:11px 0;border-top:1px solid var(--rule)}
-@media print{.pathway{display:none}}</style></head><body id="top" data-story="41">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-5.html#chapter/41">主线 · 第41章</a>
+@media print{.pathway{display:none}}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="41" data-story="41">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-5.html#chapter/41">主线 · 第41章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue9">档案长篇 · 第九辑 ↖</a>　/　斯大林的最后几年</small><h1>给斯大林写信的人</h1><p><strong>通读篇</strong><span>1949—1953</span><span>14,834 字</span><span>约 50 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="guide9.html">导读与选篇 ↗</a></div><figure class="hero"><a href="../../assets/v5/41.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v5/41.webp" alt="从美国使馆一侧拍摄的斯大林葬礼"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Stalin%27s_funeral.jpg">从美国使馆一侧拍摄的斯大林葬礼　<span class="plateDate">1953.03.09 ↗</span></a><p>远处排开的人群与封闭的街道同属这场仪式。相机在楼上，无法替在街上等候的人说明，他们因何而来。 Martin Manhoff / U.S. Army · Manhoff Archive · 美国公有领域</p></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue9">档案卷 · 全卷目录 ↗</a><a href="guide9.html">第九辑导读 ↗</a><a href="#s1"><i>01</i>罗斯托夫的新房子从哪里来</a><a href="#s2"><i>02</i>一公斤粮食的保证</a><a href="#s3"><i>03</i>留在未完工品里的汽车</a><a href="#s4"><i>04</i>拆掉的铅字和没有出庭的证人</a><a href="#s5"><i>05</i>列宁格勒的干部怎样在口供中重新相聚</a><a href="#s6"><i>06</i>从儿童院去母亲的流放地</a><a href="#s7"><i>07</i>同在克里姆林宫受讯的人</a><a href="#s8"><i>08</i>关于朝鲜，要问几次莫斯科</a><a href="#s9"><i>09</i>库宾卡飞行员的朝鲜语小抄</a><a href="#s10"><i>10</i>战俘要去哪里</a><a href="#s11"><i>11</i>坦克军法庭庭长回忆一九四三年</a><a href="#s12"><i>12</i>一个犯人的工资单上该扣哪些钱</a><a href="#s13"><i>13</i>一封封存过的医疗报告</a><a href="#s14"><i>14</i>拉波波尔特夫人怎样准备丈夫入狱</a><a href="#s15"><i>15</i>哈巴罗夫斯克一张没有公章的照片</a><a href="#s16"><i>16</i>两次莫斯科的十月十六日</a><a href="#s17"><i>17</i>大赦名单的边界</a><a href="#s18"><i>18</i>两种离开监狱的办法</a><a href="#bibliography">资料与注释　43</a><a href="#series">五篇长文与通读篇</a><a href="archive.html#voices9">农户、医生、囚犯与工人的证言</a><a href="archive.html#set9">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="40.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="42.html">下一篇 →</a></nav><div class="lead"><p>一九五二年十一月十一日，雅罗斯拉夫尔州罗斯托夫城，苏维埃广场八号。维·伊·米罗诺夫给斯大林写了一封信。他说有一个集体农庄，马大约有八十匹，挽具只够五匹马用。没有说农庄叫什么名字，倒把自己的住址、入党年份和党证号码写得很齐全。他是一九三九年入的党。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">В колхозе насчитывается примерно 80 лошадей, а сбруи на 5 лошадей.</blockquote>农庄里算下来约有八十匹马，挽具只够五匹马。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>若从寄信人的家门口派一个人出去调查，有几件事须分头办。先去看看那八十匹马里有多少是役马，再去查庄上的皮革、修理用具和管马的人手。还有一件事，得问问为什么一个农庄连缰绳和套具都配不齐，当地能拿主意的人又那么多，竟值得寄信去找六个星期以前还在给经济学家们指教怎样处置全国机器拖拉机站的那个人。</p></div><section id="s1"><small>01　/　18　　 约 3 分钟</small><h2>罗斯托夫的新房子从哪里来</h2><p>胜利以后运往乡下的东西中，有住宅贷款，有修房可用的林木。第八辑的开头曾经讲到国家如何打算叫从部队回来的农民重新安家。七年过去，米罗诺夫站在城里，看见房子正朝相反方向搬。他说一九五一年当地私人新盖住宅一百六十幢，都是从乡下搬来的，有房主自己运来的，也有卖给别人的。他着急的是房子里原先住的人跟着走了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<article id="start"><nav class="turn"><a href="40.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="42.html">下一篇 →</a></nav><div class="lead"><p>一九五二年十一月十一日，雅罗斯拉夫尔州罗斯托夫城，苏维埃广场八号。维·伊·米罗诺夫给斯大林写了一封信。他说有一个集体农庄，马大约有八十匹，挽具只够五匹马用。没有说农庄叫什么名字，倒把自己的住址、入党年份和党证号码写得很齐全。他是一九三九年入的党。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">В колхозе насчитывается примерно 80 лошадей, а сбруи на 5 лошадей.</blockquote>农庄里算下来约有八十匹马，挽具只够五匹马。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>若从寄信人的家门口派一个人出去调查，有几件事须分头办。先去看看那八十匹马里有多少是役马，再去查庄上的皮革、修理用具和管马的人手。还有一件事，得问问为什么一个农庄连缰绳和套具都配不齐，当地能拿主意的人又那么多，竟值得寄信去找六个星期以前还在给经济学家们指教怎样处置全国机器拖拉机站的那个人。</p></div><section id="s1"><small>01　/　18　　 约 3 分钟</small><h2>罗斯托夫的新房子从哪里来</h2><p>胜利以后运往乡下的东西中，有住宅贷款，有修房可用的林木。第八辑的开头曾经讲到国家如何打算叫从部队回来的农民重新安家。七年过去，米罗诺夫站在城里，看见房子正朝相反方向搬。他说一九五一年当地私人新盖住宅一百六十幢，都是从乡下搬来的，有房主自己运来的，也有卖给别人的。他着急的是房子里原先住的人跟着走了。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>罗斯托夫在莫斯科东北，靠着涅罗湖，同南方顿河岸边那座同名大城相隔很远。在这座小城里，他认为至少能找出两三千双闲着的手。男子在城里找一份雇工的差事，家里还在集体农庄的名册上，留一位老太太去干活，好保住庄员一家能享有的那点好处。一个家庭若把两处的收入列出来，做这项安排的理由大概很清楚。米罗诺夫知道，许多庄子近几年用劳动日结算，一天所挣从年头往年尾等，到分手时才知道究竟有多薄。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>信里并排摆着两个农业年度。上年饲料不足，牲畜大批死亡。今年到十月三十日，他说全州还有七万公顷谷物、一万七千公顷马铃薯没有收。眼下雪已盖住地了。州里的干部打算拿天气作解释。他坚决不同意，认为八九月天气是许收割的，应该更早些从城里动员人手。这些面积和房屋数目都出自一个要求追究责任的人的笔下，未见州里逐项对账。就连他自己对城里闲人的估计，也经不住他接下来讲的一件事。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>人往乡下派过。有的农庄没有给派下去的人安排活，有的连住处、饭食也不管。要报出动过多少人，大家都在册。要在降雪之前把马铃薯刨出来，那些到了地头还要先解决一天三顿饭的人，在这一天里对农庄也有可能是个负担。他们在城里有住处、有买饭的地方，才显得可以随时抽出来使用。</p>
@@ -334,12 +335,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="42.html"><small>进入第十辑　/　1953—1964 →</small><b>平反以后，谁能改变厂里的决定</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set9">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69069">米罗诺夫致斯大林，1952年11月11日 ↗</a><p>苏俄历史原始文献库俄文全文。检索Ростов、сбруи。住房、未收获面积均据来信，自估劳动力没有单独核计。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/446254-postanovlenie-tsk-vkp-b-ob-ukrupnenii-melkih-kolhozov-i-zadachah-partiynyh-organizatsiy-v-etom-dele-30-maya-1950-g">联共（布）中央关于合并小农庄的决议 ↗</a><p>俄国历史文献电子图书馆，1950年5月30日，题录。当地执行情况据注1。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://istmat.org/node/69069">米罗诺夫提出的四项办法 ↗</a><p>同信，第三、四项。俄文保留原转录的计量缩写。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://istmat.org/node/2222">农业劳动组合示范章程 ↗</a><p>1935年文本，参第六、十一条及劳动组织、劳动报酬部分。有关分配的制度起点。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.marxists.org/russkij/stalin/t16/t16_33.htm">斯大林《苏联社会主义经济问题》 ↗</a><p>1952年。对萨宁娜、温热尔的答复第218—221页及年初意见第164页，机器更新年限为斯大林所估。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-57924">鲁坚科与谢罗夫谈莫斯科汽车厂案件 ↗</a><p>文献库俄文第30件。索科洛夫所供、复查所列管理问题见报告中段。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://istmat.org/node/57924">汽车厂的采访与指控 ↗</a><p>同件开头至复查证词。人数按原判汇总，文中未将判处死刑人数当成已执行人数。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://eleven.co.il/jews-of-russia/state-and-anti-semitism/10244/">俄文《犹太百科全书》犹太反法西斯委员会条 ↗</a><p>按1948年11月分日叙述。关于出版社停业的物质影响是本文推论。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://istmat.org/node/26465">贝利亚报告米霍埃尔斯遇害经过，1953年4月2日 ↗</a><p>据报告所引阿巴库莫夫与察纳瓦等人口供。报告正文月份有误，参编者注。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://eleven.co.il/jews-of-russia/state-and-anti-semitism/10244/">犹太反法西斯委员会的审讯与判决 ↗</a><p>同条，参1952年5月至7月部分。审判长交涉据编者叙述，不采用有关各人动机的推测。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/425614">列宁格勒州委、市委联席全会材料 ↗</a><p>1949年2月，题录。党纪与刑事指控的区分对读注13。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://istmat.org/node/57850">鲁坚科在列宁格勒党的积极分子会议上的发言 ↗</a><p>1954年5月6日，校订速记稿。索罗金证词及卡普斯京讯问经过。鲁坚科事后追责有其政治背景。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-57848">苏共中央主席团关于列宁格勒案件的决定 ↗</a><p>1954年5月3日，第9件。九人原判及撤判日期见决定和编注。内务部按身份与处分统计的总数见注41。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://istmat.org/node/57850">图尔科向鲁坚科所作的陈述 ↗</a><p>同注12，搜Турко。由检察长在会上宣读的摘录。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://istmat.org/node/57924">赫鲁晓夫《回忆录》论利哈乔夫 ↗</a><p>编者注35录1997年莫斯科版第222—223页。位置、神态和送回家均据回忆。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-57924">汽车厂复查方案及传阅记录 ↗</a><p>见报告末尾三款及编者注，不以建议代替每个人的司法结论。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prstate1.htm">黑格尔《法哲学原理》君主权 ↗</a><p>第275、279节。这里借其区分理解苏联的决策，并非将两种国家形态等同。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://www.archives.gov/research/foreign-policy/cold-war/conference/stueck.html">威廉·斯图克论朝鲜战争研究的进展 ↗</a><p>参阅南部内战、美国撤军及北方进攻的讨论。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.wilsoncenter.org/blog-post/china-north-korea-and-origins-korean-war">威尔逊中心所编毛泽东、金日成和斯大林的往来 ↗</a><p>1949年苏中通信至1950年5月14日复电，沿用编者对中方同意过程的保留意见。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://www.unc.mil/History/1950-1953-Korean-War-Active-Conflict/">联合国军司令部的朝鲜战争年表 ↗</a><p>用于核日期、安理会第82及83号决议。对各方意图的解释与注19分开。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://airaces.narod.ru/korea/kramar2.htm">谢尔盖·克拉马连科访谈 ↗</a><p>库宾卡、航行图板及通信细节据当事人追忆。回忆所用丹东当时称安东，不采用双方击落统计。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/20c2/02.html">《二十世纪下半叶诸战争中的俄国与苏联》朝鲜篇 ↗</a><p>查64-й истребительный авиационный корпус及1952年11月1日。非单日出勤数。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state">朝鲜停战协定，1953年7月27日 ↗</a><p>美国国家档案馆英文文本，第三条第五十一款甲、乙项。意愿的判别是本文提出的问题。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69069">米罗诺夫回忆任军事法庭庭长的经历 ↗</a><p>同注1末段。军事法庭数字、枪战、逃兵案据本人叙述，未获军法机构独立复核。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/Указ_Президиума_ВС_СССР_от_12.01.1950_о_применении_смертной_казни_к_изменникам_Родины,_шпионам,_подрывникам-диверсантам">苏联最高苏维埃主席团恢复部分罪名死刑的法令 ↗</a><p>1950年1月12日。对照1947年5月26日的废止令。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://history.bgu.ru/dl.ashx?id=1451#page=1">古萨罗娃等《五十年代初劳改营和教养机构的财务计划与预算》 ↗</a><p>《伊尔库茨克历史经济年鉴》，参第264—265页及伙食预算。部长会议第1065-376号决定和1951年11月指示经作者转引。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://istmat.org/node/26458">贝利亚就大赦向中央主席团所作说明 ↗</a><p>1953年3月26日，查часто разрушает семью。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.lib.ru/MEMUARY/1953/rapoport.txt_with-big-pictures.html">雅·拉波波尔特《两个时代之交》 ↗</a><p>检索13 января、Зеленина、лифтерши。高尔基旧案是作者回忆的历史背景。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://istmat.org/node/26459">贝利亚关于医生案的呈文 ↗</a><p>1953年4月1日，第17/Б号，俄总统档案馆第3全宗目录58卷423页5—7。责任归属取呈文说法，须留意改组后的政治责任分配。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://fakty.ua/ru/24987-13-yanvarya-1953-goda-v-gazete-quot-pravda-quot-bylo-opublikovano-soobcshenie-tass-ob-areste-gruppy-vrachej-vreditelej">沃夫西的口供及塔斯社报道 ↗</a><p>参沃夫西与米霍埃尔斯关系、维诺格拉多夫的遭遇。通信指控不能当作事实。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://www.lib.ru/MEMUARY/1953/rapoport.txt_with-big-pictures.html">拉波波尔特狱中作息与关于高校的问答 ↗</a><p>同一回忆录，查21 час 30 минут和социальный отбор。对读为作者概述当时答话中的一句。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://istmat.org/node/172">斯大林去世前后的领导机关调整 ↗</a><p>《历史资料》刊本导言，另参3月5日第13号会议记录摘录。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://pmem.ru/index.php?id=1028">亚·瓦·朱可夫口述及营中合照 ↗</a><p>彼尔姆纪念协会整理，参克拉夫琴科职业、照片站位及末尾小传。“坐”在俄语也可指服刑。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://newtimes.ru/articles/detail/150471/">玛丽娅·波格列博娃谈莫斯科的夜间队列 ↗</a><p>《新时代》采访集，搜Погребова。婚礼一句据受访者转述。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54272">毛泽东致什维尔尼克的唁电，1953年3月6日 ↗</a><p>据文献库俄文转录第39件概述，不据外交辞令推定私下看法。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://istmat.org/node/26458">内务部在押人口与刑法改革估计，1953年3月26日 ↗</a><p>同注27开头及末尾。按刊本复加，四项合计2567000人，与总数不符。估计未作实绩引用。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://nkvd.tomsk.ru/content/editor/DOCUMENTS/ArhiwnDokuments/SSSR/SSSR_1918_1988/220-27-03-53-Ob-amnistii-Ukaz-Prezidiuma-Verhovnogo-Soveta-SSSR.pdf#page=1">苏联最高苏维埃主席团大赦令，1953年3月27日 ↗</a><p>第一至四、七条。年长者为超过55岁的男子及超过50岁的女子。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/57750">苏共中央主席团就医生案平反的决定 ↗</a><p>1953年4月3日，第一、二款、编者注11。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://imwerden.de/pdf/rapoport_avtograf_2018__izd.pdf#page=98">娜塔莉娅·拉波波尔特《亲笔签名》 ↗</a><p>2018年本，阿姆斯特丹一段。查Ришард、Это мой папа。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://nkvd.tomsk.ru/content/editor/DOCUMENTS/Statyi/Makarova-A-Norilskoe-vosstanie-1953g.pdf#page=5">阿·马卡罗娃论诺里尔斯克特别营罢工 ↗</a><p>见早期罢工委员会部分，详下篇。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://istmat.org/node/57796">克鲁格洛夫、谢罗夫关于列宁格勒案亲属平反问题给赫鲁晓夫的报告 ↗</a><p>1953年12月，ГАРФ，Ф. 8131，Оп. 32，Д. 3289，Л. 63–64。按内务部所掌握资料统计，另有审前死于狱中的两人，未计入两列合计。</p></li><li value="42" id="n42"><a target="_blank" rel="noopener" href="https://modernhistory.ru/d/mikheev.pdf#page=2">瓦·菲·米赫耶夫、格·菲·米赫耶夫记列宁格勒案与家庭离散 ↗</a><p>《俄国当代史》第215页。两兄弟合著，文中以弟弟为叙述者。原文节译通信一语，未列收信人或机关名称。</p></li><li value="43" id="n43"><a target="_blank" rel="noopener" href="https://modernhistory.ru/d/mikheev_0.pdf#page=13">米赫耶夫兄弟据案卷追述父母受审经过 ↗</a><p>《俄国当代史》2013年第1期，第190—192页。俄联邦安全局中央档案馆第10号档案第4118卷，讯问、侦查结论与特别会议处分的摘引。</p></li></ol></section>
-<section id="series"><small>第九辑　/　1949—1953</small><h2>斯大林的最后几年</h2><a href="901.html"><i>41</i><span>留在农庄的人，进了城的人</span></a><a href="902.html"><i>42</i><span>保密工厂和鸭绿江上空</span></a><a href="903.html"><i>43</i><span>收据上的活人</span></a><a href="904.html"><i>44</i><span>大赦之后，北极圈内的罢工</span></a><a href="905.html"><i>45</i><span>斯大林死后的六个月</span></a><a href="41.html" aria-current="page"><i>通读</i><span>给斯大林写信的人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="40.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="42.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第九辑　/　1949—1953</small><h2>斯大林的最后几年</h2><a href="901.html"><i>41</i><span>留在农庄的人，进了城的人</span></a><a href="902.html"><i>42</i><span>保密工厂和鸭绿江上空</span></a><a href="903.html"><i>43</i><span>收据上的活人</span></a><a href="904.html"><i>44</i><span>大赦之后，北极圈内的罢工</span></a><a href="905.html"><i>45</i><span>斯大林死后的六个月</span></a><a href="41.html" aria-current="page"><i>通读</i><span>给斯大林写信的人</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="40.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="42.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-5.html#chapter/41">回到第41章</a><a href="index.html#issue9">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -354,46 +355,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -408,18 +369,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -431,7 +383,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -502,14 +454,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>列宁格勒，冰上的生命线 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,14 +204,25 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}</style></head><body id="top" data-story="22">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/32">主线 · 第32章</a>
+}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="32" data-story="22">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/32">主线 · 第32章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue5">档案长篇 · 第五辑 ↖</a>　/　工厂、围城与斯大林格勒</small><h1><span class="line">列宁格勒<span>，</span></span>冰上的生命线</h1><p><strong>第 22 篇</strong><span>1941—1942</span><span>17,236 字</span><span>约 58 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v4/archive/water.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v4/archive/water.webp" alt="列宁格勒，到破裂的水管旁取水"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_35_Leningradians_taking_water.jpg">列宁格勒，到破裂的水管旁取水　<span class="plateDate">1942.01 · 据图录 ↗</span></a></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue5">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>尤拉打算去念海军中学</a><a href="#s2"><i>02</i>德国军队走到湖边以后</a><a href="#s3"><i>03</i>伊若拉工厂和它的防线</a><a href="#s4"><i>04</i>一把火烧掉了几天的粮食</a><a href="#s5"><i>05</i>一张工人卡能养几口人</a><a href="#s6"><i>06</i>季赫温失守，电站要不要炸</a><a href="#s7"><i>07</i>拉多加湖，第一趟运粮车</a><a href="#s8"><i>08</i>尤拉把一件过失写进日记</a><a href="#s9"><i>09</i>到湖边以前就已走不动了</a><a href="#s10"><i>10</i>胡泽家谁去涅瓦河提水</a><a href="#s11"><i>11</i>死亡登记的两种日期</a><a href="#s12"><i>12</i>柳班方向，谁来拓宽缺口</a><a href="#s13"><i>13</i>第二突击集团军也断了粮</a><a href="#s14"><i>14</i>四月十五日的电车铃</a><a href="#s15"><i>15</i>从一本日记里找回一个人</a><a href="#bibliography">资料与注释　43</a><a href="#series">本辑五篇</a><a href="archive.html#voices5">工人、居民与前线官兵</a><a href="archive.html#set5">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="21.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="23.html">下一篇 →</a></nav><div class="lead"><p>一九四一年九月八日早晨，母亲从单位跑回来，说要派她去奥拉宁鲍姆的一家国营农场干活。两个孩子留在列宁格勒，没人管。她到区苏维埃交涉，获准缓一天动身。儿子尤拉·里亚宾金在日记里把这件事列在当天头一条。傍晚，空袭过去，朝基洛夫工厂那边望去，天上半边是烟。日记里没有写到，城东另一边，德国军队刚刚走到拉多加湖岸。往后，要从陆路把两个孩子送到苏联腹地去，先得有一支军队把这条路打通。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p></div><section id="s1"><small>01　/　15　　 约 4 分钟</small><h2>尤拉打算去念海军中学</h2><p>区苏维埃给家里争来的这一天，母子还有一件事要办。尤拉想进一所特殊学校。母亲打听了一趟，说也许能进去，儿子觉得悬。空袭警报刚响，他没放在心上。院子里嚷起来，他探身先往下看，再往上看，数出十二架容克飞机。兄妹俩往楼下跑，他中途又回去了一趟。母亲方才还在外面跑事情，警报解除前也穿过街道赶回来了。日记里还留着他判断炸弹落在哪里的一条根据。听去威力很大，家里玻璃却没响，应当还离着一段距离。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
+<article id="start"><nav class="turn"><a href="21.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="23.html">下一篇 →</a></nav><div class="lead"><p>一九四一年九月八日早晨，母亲从单位跑回来，说要派她去奥拉宁鲍姆的一家国营农场干活。两个孩子留在列宁格勒，没人管。她到区苏维埃交涉，获准缓一天动身。儿子尤拉·里亚宾金在日记里把这件事列在当天头一条。傍晚，空袭过去，朝基洛夫工厂那边望去，天上半边是烟。日记里没有写到，城东另一边，德国军队刚刚走到拉多加湖岸。往后，要从陆路把两个孩子送到苏联腹地去，先得有一支军队把这条路打通。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p></div><section id="s1"><small>01　/　15　　 约 4 分钟</small><h2>尤拉打算去念海军中学</h2><p>区苏维埃给家里争来的这一天，母子还有一件事要办。尤拉想进一所特殊学校。母亲打听了一趟，说也许能进去，儿子觉得悬。空袭警报刚响，他没放在心上。院子里嚷起来，他探身先往下看，再往上看，数出十二架容克飞机。兄妹俩往楼下跑，他中途又回去了一趟。母亲方才还在外面跑事情，警报解除前也穿过街道赶回来了。日记里还留着他判断炸弹落在哪里的一条根据。听去威力很大，家里玻璃却没响，应当还离着一段距离。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
 <p>苏联政府给他想念的学校订过一份很细的章程。前一年七月二十二日，人民委员会决定在全苏办七所海军专门中学，莫斯科和列宁格勒各一所，往南在基辅、敖德萨、巴库，往东到高尔基和符拉迪沃斯托克。都由教育部门办，每所五百人，只设八、九、十年级。开头一年把三届学生同时招齐，低年级二百人，往上各一百五十人。这样办，第一批毕业生过一年就能交给海军院校，海军不用再等三年。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>有几样功课得按将来上军校的需要来教，数学、物理、化学、地理，还有绘图和图画。升班和毕业考试有海军院校派人参加。孩子们一年中最自由的暑假，章程也给他们排了课，去营地和上舰。在营地吃住由教育部门负担，上了舰改由海军人民委员部付账。毕业成绩优秀的学生有优先免试进伏龙芝和捷尔任斯基两所高等海军学校的机会。进中学时先过两道关，成绩得好，还要有专门的体检委员会点头。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>列宁格勒的第二海军专门中学就在瓦西里岛，隔着街有日后可以去念的军校。一个少年说要当海员，在这里甚至能一路看见从十六岁到二十几岁会穿哪种衣服、走进哪幢楼房。前几篇里，为了造起一支舰队，人民委员们曾经争论哪里的厂先交钢板，哪里的船坞要扩。舰队还要用成千上万个少年的将来。国家能把一所学校的教室安放在另一所学校附近，使海军要补充几名军官这件事，在一个孩子那里变成对自己前程的确信。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
@@ -333,12 +334,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="23.html"><small>下一篇　/　1941.12—1942.07 →</small><b>从冬季反攻到顿河大撤退</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set5">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://arzamas.academy/materials/1464">尤拉·里亚宾金日记选，一九四一年九月八日至十月二十五日 ↗</a><p>索科洛夫斯卡娅、邦特曼编，逐日选文及海军学校编注，九月八日和二十五日、十月一至二日、十四日和二十五日。行动按作者目击叙述，不能从学校意向推出录取结论。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-18768">苏联人民委员会第1316号决定及海军专门中学章程，一九四〇年七月二十二日 ↗</a><p>文库俄文，《苏联政府决定与命令汇编》一九四〇年第21期第720至722页，决定第1至4项及章程第3至13条，入学办法与战时实际须分别考察。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/kovalchuk_vm/01.html">科瓦利丘克《列宁格勒和大陆》第一章，铁路切断和粮食储备 ↗</a><p>苏联交通史专著，注74、108至114。面包按普通卡每日准购克数，军队及特殊工种另计。库存天数取各次核算当日的口径。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-58218">国防委员会第17сс号决定，列宁格勒工厂特别任务，一九四〇年一月七日 ↗</a><p>文库俄文，《卫国战争前夕的苏联国防工业》文献115，第436至437页，第1至3款。只列交办事项和限期。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-67042">斯大林在红军指挥员会议上的讲话，一九四〇年四月十七日 ↗</a><p>文库俄文，开头关于对芬动武理由的部分。全国国防工业占比为发言者估量，未附统计表。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://finland.fi/ru/zhizn-i-obshhestvo/vojna-prodolzhenie-1941-44-gg/">芬兰《继续战争，一九四一至四四年》俄文版 ↗</a><p>芬兰国家介绍网站回顾卡累利阿地峡及斯维里河的进军与止步，着眼芬方决策自主性，同苏联第七集团军的作战叙述对读。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://avalon.law.yale.edu/imt/count3.asp">纽伦堡起诉书第三项所引德国海军作战部门文件，一九四一年九月二十九日 ↗</a><p>耶鲁阿瓦隆计划所收起诉书英译，摘载彼得堡前途及港口船坞的处理意见，不是当地军队实际占领后的报告。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://avalon.law.yale.edu/imt/judjodl.asp">纽伦堡国际军事法庭对约德尔的判决 ↗</a><p>战争罪部分列十月七日拒绝接收投降的命令、被告关于基辅的辩护及城市未实际请降的限定。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-25279">《督战拦截队的组建与使用，西北战区一九四一年》 ↗</a><p>文库俄文，二〇一二年《社会、环境、发展》第2期第46至51页，表一及第00274号决定第5款。文章有明确论辩立场，编制与供餐均不能独证处决频率。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/leningrad/03.html">《不屈的列宁格勒》第三章，科尔皮诺防御 ↗</a><p>苏联集体军史，八月二十九日伊若拉工厂工人参战一段。与科瓦利丘克的叙述有重合，不能算两组独立口述。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.encspb.ru/object/2855719781?dv=2856785120&amp;lc=ru">《圣彼得堡百科全书》巴达耶夫仓库条 ↗</a><p>市史工具书，九月八日和十日两次火灾涉及库房、存货与回收量。库存受损与全部毁弃有别。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/kovalchuk_vm/02.html">科瓦利丘克《列宁格勒和大陆》第二章，第一年水运 ↗</a><p>注147、153至155、182，奥西诺韦茨水深、工程时限和九月十二日抵岸驳船。两船启程时尚未实施封锁后的新航线。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/leningrad/05.html">《不屈的列宁格勒》第五章，饥饿、家庭和工厂 ↗</a><p>第149至162页，注214至249及基洛夫厂材料。注215将510吨简述成市民用粉，正文改依决定原件区分成分及去向，详注32。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://militera.lib.ru/db/huze_of01/huze_of01.html">奥尔加·胡泽《围城日记》，一九四一年秋至一九四二年四月 ↗</a><p>《彼得堡史》二〇〇九年第4至5期节刊，库兹明导言、家属注7与12至13。重点读二月十四、十六、十八日和三月九日至二十三日。死亡按所刊日记题日，病因系家属判断。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔《法哲学原理》市民社会，第一八三、一九八至一九九节 ↗</a><p>英译对照。取分工、需要与彼此依赖的论述，应用到围城配给和家务的部分属于本文解释。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/meretskov/20.html">梅列茨科夫《为人民服务》第二十章，季赫温 ↗</a><p>当事将领战后回忆，十一月五日至八日友军失联、十二月五日至九日调整突击方向及未能合围。回忆与作战当日的命令有别。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/fedyuninsky/03.html">费久宁斯基《警报响起》第三章，炸还是不炸 ↗</a><p>第五十四集团军司令员回忆，十一月十二日电报及同工兵、步兵师长的联系。关于切金等电话的片段原书即为推想。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://militera.lib.ru/h/kovalchuk_vm/03.html">科瓦利丘克《列宁格勒和大陆》第三章，第一冬冰路 ↗</a><p>注260至271、280至286、319至327、350至358及555至558。十一月二十五至二十九日取注325面粉单项。十二月上旬逐日数与书中合计不一致，未据此作图。雅库博夫斯基回忆见注320。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://navalmuseum.ru/main_exposition/ice_road">俄罗斯中央海军博物馆，冰路的开设和运转，一九四一至四二年冬季 ↗</a><p>藏品说明，首批马车、卡车、冰上医疗点和首冬总运量。四月二十一日与二十四日分别涉及道路运行及各类运输全部停止。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://daily.afisha.ru/culture/26956-toska-ot-odinochestva-k-ostalnomu-uzhe-privyk-kak-zhili-leningradcy-v-gody-blokady/amp/">《围困时期列宁格勒居民日记选》 ↗</a><p>据“亲历”日记库节录，尤拉十二月二日、扎哈里耶娃三月二十日。一次菜单和个人步行范围均不能推作全市常态。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://otr-online.ru/programmy/bolshaya-strana-territoriya-tayn/blokadnoe-detstvo-74909.html">俄罗斯公共电视台《围城中的童年》，里亚宾金日记片段 ↗</a><p>俄文节目文字，半颗糖一段未标日，最后一段标作一月六日。家庭冲突取日记者叙述，不据节目推测母亲动机。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://b1.culture.ru/c/96005/%D0%B1%D0%BB%D0%BE%D0%BA%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0.pdf#page=375">阿达莫维奇、格拉宁《围困纪事》，寻找里亚宾金一家 ↗</a><p>俄文电子版第375至380页，伊琳娜访问、特里福诺夫一家所存日记与作者的追索。作者列举的可能去向不可当作确证。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://spbdnevnik.ru/news/2021-02-15/issledovateli-ustanovili-mesto-smerti-avtora-blokadnogo-dnevnika-yuriya-ryabinkina">《彼得堡日记报》访拉祖莫夫，二〇二一年二月十五日 ↗</a><p>俄罗斯国家图书馆研究者说明向内务档案部门查证地址与迁出单的经过。文中动身日期按后来的报道，正文只取月份。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://78.ru/news/2021-02-20/istoriki-uznali-sudba-9klassnika-glavnogo-geroya-blokadnoi-knigi-adamovicha-i-granina">里亚宾金一家的档案答复，二〇二一年二月二十日 ↗</a><p>彼得堡78台转引塔斯社，记母亲一月二十六日在沃洛格达死亡及移交副本。与注23主要依据同一位研究者。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://visz.nlr.ru/blockade/show/1973022">俄罗斯国家图书馆“找回姓名”中心，尤里·伊万诺维奇·里亚宾金 ↗</a><p>个人纪念页与《围困纪事》节文，查补登记与生前日记分属不同年代。注销单没有提供具体墓地。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://spbiiran.ru/wp-content/uploads/2023/03/kantor_do_dorogi_zhizni_sb_belarus_i_germaniya_vip_21_mglu_2022.pdf">坎托尔《生命之路以前，列宁格勒人到拉多加湖的路》 ↗</a><p>二〇二二年论文第4至7页，交叉引铁路军事检察官十二月十一日函与鲍里索瓦格里瓦站十二月二日至一月二十一日报告。两件对首批到达日期记述有别。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/357549-postanovlenie-voennogo-soveta-leningradskogo-fronta-ob-evakuatsii-naseleniya-iz-leningrada-21-yanvarya-1942-g">列宁格勒方面军军事委员会关于疏散人口的决定，一九四二年一月二十一日 ↗</a><p>俄罗斯历史文献电子图书馆目录，圣彼得堡中央国家档案馆全宗7384，目录36，卷77，叶67至72，核证副本。执行路线和人数另见注26。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.vstnews.ru/ru/archives-all/2010/2010-05/415-blokada">《围城、列宁格勒、自来水系统》，二〇一〇年五月 ↗</a><p>《供水与卫生工程》行业史，供电中断、入户管冻结与春季解冻各段。泵站断电多久，与逐户停水多久不是同一指标。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://stathistory.rosstat.gov.ru/history/leningrad">俄罗斯统计部门《围城与统计》 ↗</a><p>统计机构回顾，一九四二年编制、实际到岗人数与三月处理登记处材料的情况。全市和全州统计人员另计。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://export.militera.org/books/pdf/research/blocmed.pdf#page=40">围城期间死亡登记及战后补登的统计考察 ↗</a><p>电子版第40至41页，十五区民事登记、墓地报告与一九四五年补登说明。无名者已有初次登记，须留意重复计算。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://modernhistory.ru/f/sobolev_khodjakov_2.pdf#page=14">索博列夫、霍佳科夫《生死的较量》，列宁格勒死亡统计 ↗</a><p>论文电子版第13至14页，按月对照市统计局与苏联中央统计局资料。采用一月两份表的死亡人数，非单一死因人数。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://archives.gov.ru/sites/default/files/2025_katalog-pobeda-80_en.pdf#page=66">俄罗斯联邦档案署《不容遗忘》展览目录，十一月的面包限额 ↗</a><p>目录俄文档案图版，十一月二十日起面粉及掺料合计510吨，其中市民310吨。限额不等于实际消耗，不能同面包成品吨数互换。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://leningradpobeda.ru/blog/torgovlya-v-gody-velikoy-otechestvennoy-voyny">《列宁格勒胜利》卫国战争期间的商业 ↗</a><p>供应史所引军委决定及疏散餐标准，核总限额、市民份额及转运点。未以单一食谱还原每位乘客领到的食物。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/meretskov/21.html">梅列茨科夫《为人民服务》第二十一章，组建沃尔霍夫方面军 ↗</a><p>十二月十二日会议、一月七日初攻与十日电报。另需十五至二十天系战后判断，不当作当日向最高统帅部提出的正式请求。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/meretskov/22.html">梅列茨科夫《为人民服务》第二十二章，柳班攻势 ↗</a><p>一月十三日再攻、第三二七师突破、三月十九日缺口截断及四月统属变化。距离为苏方回顾中的约数。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/sb_inzhvoyska_goroda_fronta/03.html">切卡林《沃尔霍夫河以东》 ↗</a><p>方面军工兵参谋长回忆，第57页前后。记录缺口、工兵营和窄轨线，地点宽度与三月后反复突围时不同。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/sb_tragedia_myasnogo_bora/01.html">格罗德尼克《以死者和生者的名义》 ↗</a><p>《米亚斯诺伊博尔的悲剧》首篇，原第四十三独立滑雪营军士长回忆背负给养、战后老兵重访与污名。评论最高指挥机关的意图时并非在场证人。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/fedyuninsky/04.html">费久宁斯基《警报响起》第四章，波戈斯季耶 ↗</a><p>第五十四集团军一侧的步炮衔接、近卫步兵第四军增援和转向柳班。团之间的推诿按上级所见。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/sb_tragedia_myasnogo_bora/pre.html">伊万诺娃编《米亚斯诺伊博尔的悲剧》编者序，二〇〇五年 ↗</a><p>三月至六月战事纪要，含德方记载、军人回忆及沙巴洛娃等村民口述。关于撤离的强迫与烧屋据受访者，不推及所有村庄。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://militera.lib.ru/memo/russian/meretskov/23.html">梅列茨科夫《为人民服务》第二十三章，第二突击集团军突围 ↗</a><p>五月二十一日许可、六月十九至二十五日接应。作者四月下旬调离、六月才回任。五月过程非其全程亲见，末期指挥责任亦有自辩成分。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://leningradpobeda.ru/chronicle/khronika-sobytiy-za-11021942">《列宁格勒胜利》一九四二年二月十一日纪事 ↗</a><p>分列普通工人、工程技术人员、高温车间、职员、儿童和受扶养者面包新定量，宣布加量与身体恢复有时间差。</p></li><li value="42" id="n42"><a target="_blank" rel="noopener" href="https://xn--c1a4a6a.xn--p1acf/novosti/2022/2433_k_80letiu_puska_blokadnogo_tramvaya">圣彼得堡市电车运营部门，客运电车复驶八十周年 ↗</a><p>三月八日货运、四月十五日五条客运线，转引索罗卡书中巴甫洛娃证言，亲见车次未确证。</p></li><li value="43" id="n43"><a target="_blank" rel="noopener" href="https://www.prlib.ru/history/618956">俄罗斯总统图书馆《列宁格勒封锁被突破》 ↗</a><p>一九四三年一月十八日会合地点和湖岸通道，区别恢复陆路与一九四四年一月完全解围。</p></li></ol></section>
-<section id="series"><small>第五辑　/　1941—1943</small><h2>工厂、围城与斯大林格勒</h2><a href="21.html"><i>21</i><span>东迁的坦克厂与下塔吉尔的孩子</span></a><a href="22.html" aria-current="page"><i>22</i><span>列宁格勒，冰上的生命线</span></a><a href="23.html"><i>23</i><span>从冬季反攻到顿河大撤退</span></a><a href="24.html"><i>24</i><span>斯大林格勒的渡口与巷战</span></a><a href="25.html"><i>25</i><span>第六集团军的覆灭与红军的反攻</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="21.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="23.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第五辑　/　1941—1943</small><h2>工厂、围城与斯大林格勒</h2><a href="21.html"><i>21</i><span>东迁的坦克厂与下塔吉尔的孩子</span></a><a href="22.html" aria-current="page"><i>22</i><span>列宁格勒，冰上的生命线</span></a><a href="23.html"><i>23</i><span>从冬季反攻到顿河大撤退</span></a><a href="24.html"><i>24</i><span>斯大林格勒的渡口与巷战</span></a><a href="25.html"><i>25</i><span>第六集团军的覆灭与红军的反攻</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="21.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="23.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-4.html#chapter/32">回到第32章</a><a href="index.html#issue5">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -353,46 +354,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -407,18 +368,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -430,7 +382,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -501,14 +453,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

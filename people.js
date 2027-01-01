@@ -27,12 +27,8 @@
  const photo=(p,role)=>`<img ${bookImage(p.src,role)} alt="">`
  const prefs=(name,init)=>{try{return JSON.parse(localStorage.getItem('lives-'+name))??init}catch{return init}}
  const save=(name,value)=>{try{localStorage.setItem('lives-'+name,JSON.stringify(value))}catch{}}
- let size=prefs('size',19),night=prefs('night',false),active,filter=0
+ let active,filter=0
  const root=$('#main'),panel=$('#panel')
- function apply(){
-  document.documentElement.classList.toggle('night',night)
-  document.documentElement.style.setProperty('--body-size',size+'px')
- }
  const essay=window.SECOND_INTERNATIONAL
  const isFive=p=>essay.five.includes(p?.id)
  const figureName=id=>id==='liebknecht'?'李卜克内西':people.get(id).name
@@ -273,8 +269,7 @@
   $('#results').innerHTML=list(results,s=>`<a class="resultChapter" href="#international/${s.n}"><small>第二国际的分裂　/　${s.date}</small><b>${esc(s.title)} ↗</b></a>`)+list(matches,tile)
  }
  function options(){
-  const choice=(key,val,label,selected)=>`<button data-${key}="${val}" aria-pressed="${selected}">${label}</button>`
-  modal('阅读设置',`<div class="option"><h3>正文字号</h3>${list([16,17,19,21,24],n=>choice('size',n,n,size===n))}<h3>纸张</h3>${choice('night',0,'浅色',!night)+choice('night',1,'夜读',night)}</div><p class="sample">沿着书信与回忆，走进他们还不知道自己将成为谁的年代。</p>${readerLayout.networkOptions()}`)
+  modal('阅读设置',window.companionReader.settings())
  }
  function contents(){
   modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#international">第二国际的分裂 · 德俄革命比较史</a><a href="#meetings">同时代的人　·　事件对读</a><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">八卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`)
@@ -298,14 +293,6 @@
   }
   if(d.shelf){filter=Number(d.shelf);showFaces()}
   if(d.filter){filter=Number(d.filter);showFaces()}
-  if(d.size||d.night){
-   if(d.size)save('size',size=Number(d.size))
-   else save('night',night=d.night==='1')
-   window.readerLayout.keepPlace(apply)
-   options()
-   progress()
-   panel.querySelector(d.size?'[data-size][aria-pressed=true]':'[data-night][aria-pressed=true]').focus({preventScroll:true})
-  }
   switch(d.action){
    case 'portrait':modal(active.name,`<figure>${photo(active,'original')}<figcaption>${caption(active)}</figcaption></figure>`);break
    case 'contents':contents();break
@@ -386,6 +373,6 @@
  addEventListener('hashchange',render)
  addEventListener('resize',progress)
  addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;progress()})},{passive:true})
- apply()
+ addEventListener('booklayout',progress)
  render()
 })()

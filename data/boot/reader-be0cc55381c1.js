@@ -483,6 +483,15 @@ function setType(){
  document.documentElement.classList.toggle('bookReader',!s.plain&&!!document.querySelector('main>.reading'))
  document.documentElement.classList.toggle('sansReader',s.sans)
 }
+function syncBookType(){
+ let other
+ try{other=JSON.parse(localStorage.getItem('history-typesetting'))}catch{return}
+ if(!other||!Object.keys(uiPreferences).some(k=>k in other&&uiPreferences[k]!==other[k]))return
+ Object.assign(uiPreferences,other)
+ window.readerLayout.keepPlace(setType)
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)syncBookType()})
+window.addEventListener('storage',e=>{if(e.key==='history-typesetting')syncBookType()})
 function typePanel(){
  const s={...uiPreferences,paper:paperTone()}
  const switches=[['sans','字体','宋体','黑体'],['space','行距','标准','宽松'],['paper','底色','夜读','暖纸']]
@@ -1523,6 +1532,8 @@ document.addEventListener('change',e=>{
 ;(() => {
   'use strict'
   // 唱片随站点发布。用户自行导入的文件留在浏览器的 IndexedDB。
+  const bookRoot=document.body.dataset.bookRoot||''
+  const mediaPath=file=>file.startsWith('assets/')?bookRoot+file:file
   const fileOf=name=>'assets/records/'+name.slice(name.lastIndexOf('/')+1)
   const songs = [
     {id:'birch', title:'田野里有一棵白桦树', ru:'Во поле берёза стояла',
@@ -1948,6 +1959,11 @@ document.addEventListener('change',e=>{
   themesById.set('本章',{label:'本章配乐',ids:[]})
   const context=()=>{
     const path=location.pathname,hash=location.hash.slice(1).split(/[/?]/)
+    if(bookRoot){
+      // 段落、注释和导读线索只改变锚点，不打断同一篇的播放进度。
+      const program=chapterProgram(Number(document.body.dataset.chapter))
+      return program?.cuts.length?['archive/'+path,'本章',program.cuts[0].id,program]:['archive','','internationale']
+    }
     if(path.endsWith('world.html')){
       const chapter=window.ATLAS?.find(c=>c.id===hash[0])
       const which=chapter?.id||({'country-china':'china-japan','country-germany':'rapallo','country-usa':'united-states','country-turkey':'iran-middle-east'})[hash[0]]||'book'
@@ -2151,7 +2167,7 @@ document.addEventListener('change',e=>{
   function setupOffline(){
     const saveLocal=el('[data-offline=save]'),clear=el('[data-offline=clear]')
     const label=el('.gramOffline summary'),msg=el('.gramOffline [role=status]')
-    const base=new URL('./',location.href).href
+    const base=new URL(bookRoot||'./',location.href).href
     const bucket='reader:'+base, browse='reader-browse:'+base
     const clearBrowse=el('[data-offline=browse]'),pause=el('[data-offline=pause]')
     const metadata=base+'data/edition.json'
@@ -2161,7 +2177,7 @@ document.addEventListener('change',e=>{
       return
     }
     // 注册由页面开头发起。第一次安装的空档中，SW 没有收到 HTML 与首批样式请求。
-    const worker=()=>navigator.serviceWorker.register('sw.js',{scope:'./'})
+    const worker=()=>navigator.serviceWorker.register(base+'sw.js',{scope:base})
     function seed(reg){
       if(!reg)throw Error('worker')
       navigator.serviceWorker.addEventListener('message',e=>{
@@ -2294,7 +2310,7 @@ document.addEventListener('change',e=>{
     }
   }
   const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’()‑–\-]/g,'').replaceAll('œ','oe').replaceAll('ё','е').replace(/[\s·，,、—！!？?《》]/g,'').replaceAll('的前进','地前进').replaceAll('人们的军队','人民的军队')
-  const songFile=s=>s.file||'assets/'+(s.vocal&&studio.has(s.id)?'vocals':instruments[edition]?edition:'music')+'/'+s.id+'.mp3'
+  const songFile=s=>s.file?mediaPath(s.file):bookRoot+'assets/'+(s.vocal&&studio.has(s.id)?'vocals':instruments[edition]?edition:'music')+'/'+s.id+'.mp3'
   const links=s=>s.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${label} ${icon('arrow',15)}</a>`).join('')
   function updateMode(){
     el('.gramStation span').textContent=queueCuts&&!follow?(themesById.get(station)?.label||'曲库')+' · '+queueCuts.length+' 首':themesById.get(station)?.label||'全曲库'
@@ -2630,7 +2646,7 @@ document.addEventListener('change',e=>{
     ch.hidden=!chapterNow||special||!!search.value
     if(chapterNow&&!ch.hidden){
       ch.setAttribute('aria-pressed',String(scope==='本章'))
-      ch.innerHTML='<b>'+(chapterNow.n===58?'终章':'第 '+chapterNow.n+' 章')+'配乐</b><span>'+chapterNow.label+'</span>'
+      ch.innerHTML='<b>'+(bookRoot?'对应主线 · ':'')+(chapterNow.n===58?'终章':'第 '+chapterNow.n+' 章')+'配乐</b><span>'+chapterNow.label+'</span>'
     }
     const groups=workIndex()
     el('#gramTitle span').textContent='· '+groups.size+' 首'
@@ -2794,7 +2810,7 @@ document.addEventListener('change',e=>{
       return `<button type="button" data-seconds="${sec}" aria-label="从 ${clock(sec)} 播放，${caption}">${icon('play',13)} ${clock(sec)}　${caption}</button>`
     }).join('')
     el('.gramLinks').innerHTML=links(s)
-    if(s.id==='minka')el('.gramLinks').insertAdjacentHTML('beforeend','<a download="哥萨克与姑娘.mid" href="assets/music/minka.mid">下载单旋律 MIDI ↓</a>')
+    if(s.id==='minka')el('.gramLinks').insertAdjacentHTML('beforeend','<a download="哥萨克与姑娘.mid" href="'+bookRoot+'assets/music/minka.mid">下载单旋律 MIDI ↓</a>')
     if(s.accordion)el('.gramLinks').insertAdjacentHTML('beforeend','<small>手风琴采样取自 <a href="https://freepats.zenvoid.org/Organ/accordion.html" target="_blank" rel="noreferrer noopener">FreePats · Button Accordion HN</a>。Jeff Stauffer 录制 Hohner 按钮手风琴，michael02022 制作音色库（CC0）。</small>')
     else if(!s.vocal&&hasPiano(s))el('.gramLinks').insertAdjacentHTML('beforeend','<small>钢琴采样由 Alexander Holm 录制，取自 <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noreferrer noopener">Salamander Grand Piano V3</a>。本站重新调音和编配，采样采用 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer noopener">CC BY 3.0</a> 许可。</small>')
     updateMode()
@@ -2816,7 +2832,7 @@ document.addEventListener('change',e=>{
   }
   function headers(){
     const playing=isOn()&&!audio.paused&&!audio.ended
-    for(const b of document.querySelectorAll('[data-action="music"]')){
+    for(const b of document.querySelectorAll('[data-action="music"],[data-book-tool="music"]')){
       b.classList.toggle('playing',playing)
       b.classList.toggle('played',playing)
       b.setAttribute('aria-label',playing?'正在播放，'+now().title+'，打开音乐':'打开唱片机')

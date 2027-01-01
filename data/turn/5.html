@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>村庄里的阶级斗争，1929—1930 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,14 +204,25 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}</style></head><body id="top" data-story="5">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-3.html#chapter/18">主线 · 第18章</a>
+}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="18" data-story="5">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-3.html#chapter/18">主线 · 第18章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue1">档案长篇 · 第一辑 ↖</a>　/　新经济政策的终局</small><h1>村庄里的阶级斗争，1929—1930</h1><p><strong>第 05 篇</strong><span>1929—1930</span><span>19,131 字</span><span>约 64 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="#series">浏览五篇</a></div><figure class="hero"><a href="../../assets/v3/archive/exile.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/v3/archive/exile.webp" alt="“消灭富农阶级”的游行队伍"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Dekulakisation_in_the_USSR_V_3.jpg">“消灭富农阶级”的游行队伍　<span class="plateDate">1929—1934 · 据题录 ↗</span></a></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue1">档案卷 · 全卷目录 ↗</a><a href="#s1"><i>01</i>九月五日的三份指令</a><a href="#s2"><i>02</i>扎维亚洛沃村怎样分担一年的收购任务</a><a href="#s3"><i>03</i>从敖德萨市场到全盘集体化试验区</a><a href="#s4"><i>04</i>一家人的身份由谁来定</a><a href="#s5"><i>05</i>一月三十日的三类处置与农庄的第一笔家当</a><a href="#s6"><i>06</i>北上的列车和从车厢里扔出的纸条</a><a href="#s7"><i>07</i>三月的报纸和库班的马厩</a><a href="#s8"><i>08</i>菲利亚科夫为什么拒绝签字</a><a href="#s9"><i>09</i>一支走错方向的武装队伍</a><a href="#s10"><i>10</i>得以复查的人为什么仍留在北方</a><a href="#s11"><i>11</i>写给驻莫斯科红军的家书</a><a href="#bibliography">资料与注释　41</a><a href="#series">本辑五篇</a><a href="archive.html#set1">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="4.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="6.html">下一篇 →</a></nav><div class="lead"><p>一九二九年九月五日，莫斯科向乌克兰和西伯利亚发出了两份措辞不同的催粮信。西伯利亚没能完成八月份的收购任务。乌克兰完成了。两地的党委却都得加快速度。乌克兰收上来的粮食里，小麦和黑麦所占的比重太低，城市烤面包最需要的恰好是这两样东西。两份文件都由联共（布）中央书记莫洛托夫署名，在政治局同一次会议的记录中，紧挨着编为第三和第四号附件。半年以后，在苏联中央执行委员会主席团秘书阿韦尔·叶努基泽的案头，需要向斯大林解释的已经有另一种名单。地方机关依照阶级出身决定谁有资格参加选举。一个已经独立谋生的成年子女，有时只因为同父母住在一处，也会失去选举权。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p></div><section id="s1"><small>01　/　11　　 约 4 分钟</small><h2>九月五日的三份指令</h2><p>这两种名单之间究竟隔着多少道手续，可以从同一天发出的第三份文件查起。它在政治局会议记录中排在那两份催粮信的前面，收件人是全部粮食收购地区的党组织。中央对八月份全国收购工作的总评价还算满意。接下去列举的毛病却占了文件的大半。收购单位互相竞争，有人到该交粮的时候压着不交，有人把粮卖给了别处。名单里点出的卖主就有国营农场和集体农庄。还有一些地方的工作人员仍在休假。到了夏末，连干部有没有回来上班，也要由中央过问了。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
+<article id="start"><nav class="turn"><a href="4.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="6.html">下一篇 →</a></nav><div class="lead"><p>一九二九年九月五日，莫斯科向乌克兰和西伯利亚发出了两份措辞不同的催粮信。西伯利亚没能完成八月份的收购任务。乌克兰完成了。两地的党委却都得加快速度。乌克兰收上来的粮食里，小麦和黑麦所占的比重太低，城市烤面包最需要的恰好是这两样东西。两份文件都由联共（布）中央书记莫洛托夫署名，在政治局同一次会议的记录中，紧挨着编为第三和第四号附件。半年以后，在苏联中央执行委员会主席团秘书阿韦尔·叶努基泽的案头，需要向斯大林解释的已经有另一种名单。地方机关依照阶级出身决定谁有资格参加选举。一个已经独立谋生的成年子女，有时只因为同父母住在一处，也会失去选举权。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup><sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup><sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p></div><section id="s1"><small>01　/　11　　 约 4 分钟</small><h2>九月五日的三份指令</h2><p>这两种名单之间究竟隔着多少道手续，可以从同一天发出的第三份文件查起。它在政治局会议记录中排在那两份催粮信的前面，收件人是全部粮食收购地区的党组织。中央对八月份全国收购工作的总评价还算满意。接下去列举的毛病却占了文件的大半。收购单位互相竞争，有人到该交粮的时候压着不交，有人把粮卖给了别处。名单里点出的卖主就有国营农场和集体农庄。还有一些地方的工作人员仍在休假。到了夏末，连干部有没有回来上班，也要由中央过问了。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
 <p>国营农场由国家直接经营，雇用领取工资的劳动者。集体农庄则有社员，按章程共同经营的范围有宽有窄，收成分给各户之前还得扣除共同的开销。两种农场在所有制上颇有分别，却都有一笔本单位的账要算。粮食留在仓里，能预备种子和口粮，卖给愿意多出些钱的买主，又能应付眼下的支出。政治局把它们一并列在延误交售的单位之中，给农业改造留下了一条重要的旁证。即便土地上的经营单位已经换了名称，按本地的需要安排一季收成的理由仍然存在。将来庄员同国家之间的许多交涉，还得经过农庄这道新的关口。</p>
 <p>对莫洛托夫来说，哪一笔账先结，却没有多少疑问。中央指令把粮食收购计划的成败同整个经济计划的成败连在一起。手里有订购机器的合同、有工地的用工名额，还得保证头一批工人来到工地，第二天有面包可买。新厂开工要占用粮食，工地本身并不出产一粒小麦。供给这些人的劳动，发生在远离建设工地的地方，通常还发生在工地招工以前。计划机关能把一个厂投产的日期往后改，已经离开村庄的工人却不能等厂里出了产品才吃饭。<sup><a href="#n4" data-note="4" aria-label="注 4">4</a></sup></p>
 <p>乌克兰的情形足以说明问题。卢甘斯克、克列缅丘格、波尔塔瓦几个专区受到点名批评。就在一个共和国完成当月任务的时候，境内的一些地方仍然落在后面。把收上来的各种谷物加总，既抹平了地方的差异，也抹平了磨坊对粮食品种的要求。要调出更多适合制粉的谷物，原已交过一部分杂粮的地区就有可能再受催促。中央能据此说明为什么还得加紧收购。单凭这份指令，尚无从断定波尔塔瓦的哪户农家真有可以再卖的小麦。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p>
@@ -347,12 +348,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="6.html"><small>进入第二辑　/　1931—1933 →</small><b>农户入庄以后，1931—1933</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set1">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-60237">1929年9月5日中央致乌克兰共产党中央的粮食收购指示 ↗</a><p>政治局第96号会议记录第40项附件3，注意八月总额与品种的区别。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-60238">同日致西伯利亚等地党组织的特别指示 ↗</a><p>同一会议记录附件4。属督促工作的指令，未逐地说明收购困难的原因。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-44977">1930年3月1日叶努基泽致斯大林关于被剥夺选举权者的报告 ↗</a><p>《政治局与农民》第一册125—132页。区分法律规定和报告列举的地方做法。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-60236">1929年9月5日致全部粮食收购地区党组织的指示 ↗</a><p>政治局第96号会议记录第40项附件2，注意国营和集体经营者的位置。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://archportal.nso.ru/upload/iblock/9a6/9a687bc37ab940aecf8cc25ad75726b3.pdf#page=69">新西伯利亚地方大事记，1929年3月22日条 ↗</a><p>摘述《苏维埃西伯利亚报》对扎维亚洛沃村的报道。报刊示范材料未附逐户意见。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://prometeus.nsc.ru/science/schools/goryush/about/sibind.pdf#page=90">西伯利亚工业化史研究，1929年收购办法 ↗</a><p>见第92页前后对二月地方建议、三月二十日政治局决定的考察。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://sg.istmat.org/node/31625">1930年7月12日俄罗斯联邦司法人民委员扬松关于收购的指示 ↗</a><p>参见编者注143所述1929年6月28日扩大地方苏维埃权限的决议及行政罚金。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54090">1929年10月国家政治保卫总局情报部门粮食收购简报 ↗</a><p>《保卫机关眼中的苏联农村》第二卷975—976页。编目23日，内文数据至24日。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-30808">1929年12月31日苏联财政人民委员部计划经济部门收购表 ↗</a><p>《苏联农村的悲剧》第二卷93—94页。注意累计数、五日数及是否含油料。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54082">1929年10月2日国家政治保卫总局第225号通令 ↗</a><p>《保卫机关眼中的苏联农村》第二卷959页。附件所列大型农庄名单未刊。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/stalin/works/1929/11/03.htm">斯大林《大转变的一年》，1929年11月 ↗</a><p>《真理报》纪念文章，展示领导层对中农入庄的解释。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-30786">1929年12月25日斯大林致莫洛托夫信件摘录 ↗</a><p>《苏联农村的悲剧》第二卷75页。节录只说明对草案不满。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-30787">莫洛托夫关于集体化速度草案的复电，不晚于1930年1月1日 ↗</a><p>同卷76页。注意他对全国统一进度和重点地区的区分。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/30797">1930年1月5日中央关于集体化速度与国家援助的决议 ↗</a><p>原定期限按地区分别开列，与入庄实绩相区别。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-30822">1930年1月12—13日俄罗斯联邦财政与农业银行催贷通告 ↗</a><p>《苏联农村的悲剧》第二卷105—106页。文件署名为俄罗斯联邦机关，题录有出入。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://sg.istmat.org/node/25854">1929年12月北方边疆区木材采伐情况报告所附编注 ↗</a><p>编注列举5月21日关于劳动法典适用对象的规定，不应直接当作流放标准。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://istmat.org/node/30863">1930年1月30日政治局关于全盘集体化地区消灭富农经营的决议 ↗</a><p>分三类处置，行动条款中的估计不能代替实际拘押与遣送统计。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-30916">1930年2月1日禁止富农户擅自迁移、变卖财产的决议 ↗</a><p>《苏联农村的悲剧》第二卷161页。注有不供发表字样。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-30917">1930年2月1日保卫机关关于乌克兰农民离村与处置财产的说明 ↗</a><p>同卷161—163页。破坏等判定出自报告机关。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-30963">1930年2月8日北高加索代表处第570号报告 ↗</a><p>同卷194—195页。各专区所用类别及准备阶段人数需分别核对。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-31020">1930年3月6日财政人民委员部财产登记通告 ↗</a><p>同卷286—288页。分别规定保管、没收、代偿及入庄。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-31505">1930年7月4日国家收入管理局关于没收价值的报告 ↗</a><p>同卷523—525页。资料截止六月二十五日，分已报与全苏估计两表。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-51455">1930年2月28日基什金关于押运途中信件的电令 ↗</a><p>《政治局与农民》第二册453页，列有三种处理方式。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-45321">1930年3月18日别尔加维诺夫致莫洛托夫密电 ↗</a><p>《政治局与农民》第一册165页，兼记接运与儿童麻疹死亡。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-51985">1930年3月31日沃洛格达流放者致叶努基泽电报 ↗</a><p>《政治局与农民》第二册903页。人数由发报人自述。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-31176">1930年4月19日巴卡里察营房流放者请愿电报 ↗</a><p>《苏联农村的悲剧》第二卷393页。三位代表受托发电。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-51464">1930年4月21日关于接出儿童年龄上限的更正电 ↗</a><p>《政治局与农民》第二册458页，另见编注115引政治红十字会通信。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/stalin/works/1930/03/02.htm">斯大林《胜利冲昏头脑》，1930年3月2日 ↗</a><p>公开文章，据英译本核对劳动组合与公社的区分。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://istmat.org/node/54895">1930年4月9日维博尔诺耶村事件特别报告 ↗</a><p>编注68引3月14日中央纠偏决定，正文另述关闭教堂争端。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://sg.istmat.org/node/27092">1930年3月18日北高加索代表处关于哥萨克村抗议的直通电报 ↗</a><p>行动中的人数为地方机关估数，两次聚集可能有重合。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://academic.oup.com/book/47736">林恩·维奥拉《斯大林治下的反叛农民》 ↗</a><p>牛津大学出版社，尤其参见第六章关于妇女抗争的研究。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://istmat.org/node/32110">1931年3月15日国家政治保卫总局回顾1930年村庄阶级斗争的报告 ↗</a><p>统计的是登记的群众行动次数，分类反映编报机关的判断。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://istmat.org/node/31102">1930年3月26日菲利亚科夫致中央和斯大林的申诉 ↗</a><p>当事人陈述，申诉及所称收费均不能作为行政机关已作出终审结论的证据。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/31682">1930年苏联农业人民委员部播种局集体化进度表 ↗</a><p>《苏联农村的悲剧》第二卷570—575页。按1929年春的农户数作基数。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-54916">1930年4月16日中央黑土州关于卡缅区武装行动的报告 ↗</a><p>《保卫机关眼中的苏联农村》第三卷第一册300—301页，含初报、复查与批注。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-31254">1930年5月12日国家政治保卫总局致北方代表处关于流放复查的指令 ↗</a><p>《苏联农村的悲剧》第二卷449—450页。仅涉及已审查的案件。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-51474">1930年6月4日奥斯特林关于北方流放者逃离的报告 ↗</a><p>《政治局与农民》第二册471—473页。回家探亲与逃回原籍分别讨论。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-31777">1930年9月26日梅辛等关于第二类流放者安置的报告 ↗</a><p>《苏联农村的悲剧》第二卷649—653页，取北方边疆区一节及结论。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-26707">1930年10月6日国家政治保卫总局关于九月来信的第27号综述 ↗</a><p>《绝密，卢比扬卡报斯大林》第八卷第一册829—832页。私人通信经筛选摘编。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-26652">1930年7月20日关于七月上半月寄往莫斯科部队的信件综述 ↗</a><p>同卷781—783页。箱子估价与买主身份为寄信人说法。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/merleau-ponty/">斯坦福哲学百科《莫里斯·梅洛－庞蒂》 ↗</a><p>参看《知觉现象学》有关身体与运动意向性的讨论。退庄的分析是本文的历史解释。</p></li></ol></section>
-<section id="series"><small>第一辑　/　1927—1930</small><h2>新经济政策的终局</h2><a href="1.html"><i>01</i><span>1927年的战争恐慌与社会主义建设的时间压力</span></a><a href="2.html"><i>02</i><span>粮食危机与新经济政策的政治边界</span></a><a href="3.html"><i>03</i><span>斯大林的西伯利亚之行与刑法第107条</span></a><a href="4.html"><i>04</i><span>布哈林的失败与工业化道路的选择</span></a><a href="5.html" aria-current="page"><i>05</i><span>村庄里的阶级斗争，1929—1930</span></a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="4.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="6.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第一辑　/　1927—1930</small><h2>新经济政策的终局</h2><a href="1.html"><i>01</i><span>1927年的战争恐慌与社会主义建设的时间压力</span></a><a href="2.html"><i>02</i><span>粮食危机与新经济政策的政治边界</span></a><a href="3.html"><i>03</i><span>斯大林的西伯利亚之行与刑法第107条</span></a><a href="4.html"><i>04</i><span>布哈林的失败与工业化道路的选择</span></a><a href="5.html" aria-current="page"><i>05</i><span>村庄里的阶级斗争，1929—1930</span></a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="4.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="6.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-3.html#chapter/18">回到第18章</a><a href="index.html#issue1">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -367,46 +368,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -421,18 +382,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -444,7 +396,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -515,14 +467,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

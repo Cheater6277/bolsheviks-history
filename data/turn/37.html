@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>斯大林格勒的第二次建设 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -167,15 +166,6 @@ header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
 .tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
 aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
 aside a[aria-current=location] i{color:inherit}
-#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
-#panelBody .typeRow div{display:flex;gap:6px;flex:1}
-#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
-#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
-#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
-#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
-[data-space=loose] #panelBody .sample{line-height:2.2}
 #type{padding-inline:4px}
 #type[hidden]{display:none}
 [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
@@ -214,17 +204,28 @@ aside a[aria-current=location] i{color:inherit}
 @media(max-width:359px){
  .tocLink[data-place]:after{display:none}
  header div{gap:6px}
-}
-@media(max-height:630px){#panelBody .sample{display:none}}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
+}.pathway{margin-top:1.6em;border-block:1px solid var(--rule);font:15px/1.65 var(--sans);text-align:left}
 .pathway summary{padding:14px 0;color:var(--red);font-weight:600}
 .pathway a{display:block;padding:11px 0;border-top:1px solid var(--rule)}
-@media print{.pathway{display:none}}</style></head><body id="top" data-story="37">
-<header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-5.html#chapter/38">主线 · 第38章</a>
+@media print{.pathway{display:none}}</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="story" data-book-root="../../" data-chapter="38" data-story="37">
+<header id="header"><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-5.html#chapter/38">主线 · 第38章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue8">档案长篇 · 第八辑 ↖</a>　/　胜利以后的生活</small><h1>斯大林格勒的第二次建设</h1><p><strong>第 37 篇</strong><span>1945—1949</span><span>18,808 字</span><span>约 63 分钟</span></p>
 <a href="#start" id="continue">开始阅读 ↓</a><a href="guide8.html">导读与选篇 ↗</a></div><figure class="hero"><a href="../../assets/turn8/t37a.jpg" target="_blank" rel="noopener"><img src="../../assets/turn8/t37a.jpg" alt="斯大林格勒拖拉机厂复工后的机械车间"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Работницы_Сталинградского_тракторного_завода_за_работой_у_станков.jpg">斯大林格勒拖拉机厂复工后的机械车间　<span class="plateDate">1944 ↗</span></a><p>女工在机床旁加工零件。拍摄时战争尚未结束。尼古拉·西特尼科夫摄，塔斯社 10547718，公有领域（PD-Russia）。</p></figcaption></figure></div>
 <div class="layout"><aside id="contents"><details open><summary>篇内目录</summary><a href="index.html#issue8">档案卷 · 全卷目录 ↗</a><a href="guide8.html">第八辑导读 ↗</a><a href="#s1"><i>01</i>一九四五年五月的居住面积</a><a href="#s2"><i>02</i>为巴甫洛夫楼清砖的人</a><a href="#s3"><i>03</i>从德国运来的设备，回到工厂的工人</a><a href="#s4"><i>04</i>国防委员会撤销以后</a><a href="#s5"><i>05</i>从六千万吨的远景到五年计划法</a><a href="#s6"><i>06</i>西蒙诺夫要十套房</a><a href="#s7"><i>07</i>给斯大林格勒盖房子的人往哪里去</a><a href="#s8"><i>08</i>州委查到的百分之五点三六</a><a href="#s9"><i>09</i>谢罗夫冶金厂的那一条分歧</a><a href="#s10"><i>10</i>谁先在集体合同上填好了数目</a><a href="#s11"><i>11</i>离开工地的五千一百六十一人</a><a href="#s12"><i>12</i>庄员大会上最后举手的人</a><a href="#s13"><i>13</i>清洁工的九十卢布</a><a href="#s14"><i>14</i>列宁格勒邮局的一张汇款单</a><a href="#s15"><i>15</i>废止配给的两种自由</a><a href="#s16"><i>16</i>从存折到地基，一九四八年的私人住宅</a><a href="#s17"><i>17</i>拖拉机厂和市苏维埃，谁手里的房子多</a><a href="#s18"><i>18</i>工会代表能够带回来的答复</a><a href="#s19"><i>19</i>桌子底下的一所住宅</a><a href="#bibliography">资料与注释　36</a><a href="#series">本辑五篇</a><a href="archive.html#voices8">归乡者、建设者与平民的证言</a><a href="archive.html#set8">史料索引 ↗</a></details></aside>
-<article id="start"><nav class="turn"><a href="36.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="38.html">下一篇 →</a></nav><div class="lead"><p>斯大林格勒有一种孩子的游戏，胜负看谁盖的房子好。墙用小砖块垒，顶上铺一层稻草，再把布娃娃安顿进去。许多年后，有个参加过游戏的人还觉得奇怪，孩子们怎么都想要一所小房子，偏偏没有谁肯给布娃娃盖一套公寓。说着说着，自己倒讲出了一个缘故。小时候大家都住在几家合用一套房子的公共住宅里。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">все дети мечтали иметь домики, не квартиры</blockquote>孩子们都想有小房子，不想要公寓。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>这个记忆出自伏尔加格勒学者玛丽亚·雷布洛娃主持整理的战后童年访谈。它没有给这项游戏标上年份，连顶上那把稻草有什么讲究，讲述的人也想不起来了。可是要从上一章那列复员列车上下来，在这座城过日子，大人和孩子就有一个共同的问题。名册上写得下一个完整的家，城里哪儿找一扇门，关上以后，全家人能单独待一会儿？</p></div><section id="s1"><small>01　/　19　　 约 4 分钟</small><h2>一九四五年五月的居住面积</h2><p>德国投降前八天，市里结过一次账。五月一日，城里大约有二十四万八千人，摊到每人头上的居住面积是二点八平方米。还得把城里所有的住处打通重新分一遍，才会有这样一个平均数。在拖拉机厂、街垒厂和红十月厂周围的几个区，这一数字只有二至二点四。还有约四万人住在掩蔽部、地下室、夏天做饭用的厨房以及毁坏了的楼房的楼梯平台上。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
+<article id="start"><nav class="turn"><a href="36.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="38.html">下一篇 →</a></nav><div class="lead"><p>斯大林格勒有一种孩子的游戏，胜负看谁盖的房子好。墙用小砖块垒，顶上铺一层稻草，再把布娃娃安顿进去。许多年后，有个参加过游戏的人还觉得奇怪，孩子们怎么都想要一所小房子，偏偏没有谁肯给布娃娃盖一套公寓。说着说着，自己倒讲出了一个缘故。小时候大家都住在几家合用一套房子的公共住宅里。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></p><details class="parallel"><summary>俄文对读</summary><blockquote lang="ru">все дети мечтали иметь домики, не квартиры</blockquote>孩子们都想有小房子，不想要公寓。<sup><a href="#n1" data-note="1" aria-label="注 1">1</a></sup></details><p>这个记忆出自伏尔加格勒学者玛丽亚·雷布洛娃主持整理的战后童年访谈。它没有给这项游戏标上年份，连顶上那把稻草有什么讲究，讲述的人也想不起来了。可是要从上一章那列复员列车上下来，在这座城过日子，大人和孩子就有一个共同的问题。名册上写得下一个完整的家，城里哪儿找一扇门，关上以后，全家人能单独待一会儿？</p></div><section id="s1"><small>01　/　19　　 约 4 分钟</small><h2>一九四五年五月的居住面积</h2><p>德国投降前八天，市里结过一次账。五月一日，城里大约有二十四万八千人，摊到每人头上的居住面积是二点八平方米。还得把城里所有的住处打通重新分一遍，才会有这样一个平均数。在拖拉机厂、街垒厂和红十月厂周围的几个区，这一数字只有二至二点四。还有约四万人住在掩蔽部、地下室、夏天做饭用的厨房以及毁坏了的楼房的楼梯平台上。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>最后这一项最容易在读数的时候滑过去。楼梯平台原来是让人从一家走到另一家的地方。平台上铺了床铺，睡觉的人就得跟过路的人商量。一个复员军人倘在信里问家里可还有自己的位置，同住的人即使都乐意让出一点地方，也未必有权叫经过这一级台阶的人绕道走。战后苏联许多生活上的争执，起因在于一处地方得同时担负几项原来互不相干的用途。</p>
 <p>能搬进有房号的楼也还得分等。当地苏维埃和各部门管理的房屋里，通电的占九成以上，接上自来水的只占百分之十三点五，接通下水道的略少些。一九四五年全市住宅有一半以上归私人，这一边的情形又差得多。有的是用黏土和木料下脚搭起来的。若没有人肯住进这些在验收表上很难称得上好房子的住处，很难想象这座城市在两年里容下这么多回来的人。<sup><a href="#n2" data-note="2" aria-label="注 2">2</a></sup></p>
 <p>斯大林格勒战役结束时，活着的人已经开始为这一刻备料。有人专门到伏尔加河上去捞漂失的木材。拆开只剩四壁的楼可以得砖，拆到哪一层为止，关系到这一幢楼还有没有修复的希望。工厂从自己支配的材料里拨出铁和木头。一九四三年，市总建筑师管理局已经给私人准备了十种平房图样，从一间屋带厨房到三间屋带厨房都有，区党委安排人教居民怎样动手。<sup><a href="#n3" data-note="3" aria-label="注 3">3</a></sup></p>
@@ -370,12 +371,12 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="38.html"><small>下一篇　/　1946—1947 →</small><b>面包和种粮，1946—1947年的饥荒</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set8">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://ryblova.ru/stati/antropologiya-voennogo-goroda/usilie-vospominaniya-ili-detskaya-pamyat-o-10-ti-poslevoennyh-godah-provedennyh-v-stalingrade">玛丽亚·雷布洛娃，战后十年的斯大林格勒儿童记忆 ↗</a><p>《斯大林格勒的孩子，战后十年》，伏尔加格勒，2015年，第5—14页。三段游戏和柴堆分别见原注25至28。属不同的访谈摘录。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://sciup.org/vosstanovlenie-zhilogo-fonda-stalingrada-v-1943-1953-godah-14971447">娜·瓦·库兹涅佐娃，1943—1953年斯大林格勒住宅的恢复 ↗</a><p>《伏尔加格勒国立大学学报》，见表一、二，原注5—49。住宅竣工、人员流量、投资、时点存量分列，五月份额异文见第一节。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://stalingrad-battle.ru/projects/emploee-writes/smi-pubs/2016/3983/">叶夫根尼·利特维年科，战后城市怎样解决住房问题 ↗</a><p>斯大林格勒战役博物馆，原刊《伏尔加格勒真理报》2016年3月19日。查木材、设计图及文末的516千和690.8千。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://cdnivo.ru/node/683">伏尔加格勒州当代史文献中心，共青团员重建斯大林格勒 ↗</a><p>展览说明转引切尔卡索娃回忆和1945年《斯大林格勒真理报》第65号，学校和住宅均为报载成绩。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://sciup.org/socialno-jekonomicheskoe-razvitie-stalingradskoj-oblasti-v-1943-1947-godah-14972463">叶·德·弗拉基米罗娃，1943—1947年斯大林格勒州的社会经济发展 ↗</a><p>2018年第1期，第138—143页。设备部分转引扎戈鲁利科主编《赔偿交付，1945—1947》，逐厂年份比全区概述细。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://nplus1.ru/blog/2025/03/19/big-soviet-economy">阿列克谢·萨夫罗诺夫，《苏联大经济，1917—1991》 ↗</a><p>N+1刊载第四个五年计划节选，2025年。沿用其总产值序列和官方预算口径，见原注4、89、139、155。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/%D0%A3%D0%BA%D0%B0%D0%B7_%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B8%D1%83%D0%BC%D0%B0_%D0%92%D0%A1_%D0%A1%D0%A1%D0%A1%D0%A0_%D0%BE%D1%82_30.06.1945_%D0%BE%D0%B1_%D0%BE%D1%82%D0%BF%D1%83%D1%81%D0%BA%D0%B0%D1%85_%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%BC_%D0%B8_%D1%81%D0%BB%D1%83%D0%B6%D0%B0%D1%89%D0%B8%D0%BC">苏联最高苏维埃主席团，恢复工人职员休假，1945年6月30日 ↗</a><p>《法令汇编》俄文转录，见第一条及延期补偿规定。战后休假与战时积存假款有别。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.prlib.ru/item/2055307">撤销国防委员会，1945年9月4日 ↗</a><p>俄总统图书馆原件目录。核文件题名和日期，经济机关的延续另参萨夫罗诺夫。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/362978-zakon-locale-nil-o-preobrazovanii-soveta-narodnyh-komissarov-sssr-v-sovet-ministrov-sssr-i-sovetov-narodnyh-komissarov-soyuznyh-i-avtonomnyh-respublik-v-sovety-ministrov-soyuznyh-i-avtonomnyh-respublik-locale-nil-15-marta-1946-g">改组苏联、加盟共和国及自治共和国人民委员会的法律，1946年3月15日 ↗</a><p>俄罗斯历史文献电子图书馆。法定名称和时间，同产业部门实际沿革分开。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.marxists.org/russkij/stalin/t16/t16_01.htm">斯大林在莫斯科市斯大林选区选民大会上的演说，1946年2月9日 ↗</a><p>俄文第14—15页，远景指标后紧接三个五年计划的估计。参看第三十五篇的选举。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://e-ecolog.ru/docs/akRn2DrGBa6053l6rRAPM/full">苏联战后第四个五年计划法，1946年3月18日 ↗</a><p>第一章第1、2、4—10项，第二章冶金产量表，并检索72,4 млн. кв. метров核住房分项。引用计划数字。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69041">谢·加·西蒙诺夫致斯大林，1946年7月7日 ↗</a><p>苏俄历史原始文献库，核俄文全文及所列请求第一、二项。信中追记此前几次交涉，未附处理结果。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69048">多罗宁兄弟致斯大林，1946年3月7日 ↗</a><p>苏俄历史原始文献库，获奖谢信中有关家庭、铁路学院实验室和上司意见的自述。对破坏行为的指控未经独立查证。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://www.prof-serovmet.ru/pervyj-poslevoennyj-koldogovor-interesnye-fakty-iz-105-letnej-istorii-profsojuza-zavoda/">俄罗斯矿冶工会谢罗夫组织，战后第一份集体合同 ↗</a><p>工会回顾所摘1947年4月14日合同与16日《钢》报。按原刊保留车间缩写。列出提议、协议与未决事项，未见竣工记录。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/ussr_4633.php">苏联部长会议第二二六号决议，1947年2月4日 ↗</a><p>《关于订立集体合同》，第1—7项。指示信、工资制度、分歧和合同登记分别核读。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/%D0%A3%D0%BA%D0%B0%D0%B7_%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B8%D1%83%D0%BC%D0%B0_%D0%92%D0%A1_%D0%A1%D0%A1%D0%A1%D0%A0_%D0%BE%D1%82_25.04.1956_%D0%BE%D0%B1_%D0%BE%D1%82%D0%BC%D0%B5%D0%BD%D0%B5_%D1%81%D1%83%D0%B4%D0%B5%D0%B1%D0%BD%D0%BE%D0%B9_%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8_%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D1%85_%D0%B8_%D1%81%D0%BB%D1%83%D0%B6%D0%B0%D1%89%D0%B8%D1%85_%D0%B7%D0%B0_%D1%81%D0%B0%D0%BC%D0%BE%D0%B2%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%83%D1%85%D0%BE%D0%B4_%D1%81_%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B8%D0%B9_%D0%B8_%D0%B8%D0%B7_%D1%83%D1%87%D1%80%D0%B5%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B9">撤销工人职员擅自离开企业和机关的司法责任，1956年4月25日 ↗</a><p>后出法律，见首条及废止法规清单中的1940年6月26日法令。不可据此推断各年处罚相同。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/ussr_4336.php">苏联最高苏维埃主席团关于军工企业工人职员的法令，1941年12月26日 ↗</a><p>第一至三条，动员、擅离和军事法庭。不能套用到所有建筑工人。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://hoover-s3-website.s3.us-west-2.amazonaws.com/s3fs-public/uploads/documents/0817939423_23.pdf#page=6">安德烈·索科洛夫，苏联工业中的强制劳动 ↗</a><p>《古拉格经济学》第二章，印刷页27表2.1。用第二列擅离，第一列为迟到旷工。表头将6月写作7月，法令日期从俄文汇编。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://www.cambridge.org/core/books/abs/soviet-workers-and-late-stalinism/labour-discipline-and-criminal-law-the-futility-of-repression/CEA4F149923AD07A085C2BFE1EF6A01E">唐纳德·菲尔策，《苏联工人与晚期斯大林主义》 ↗</a><p>剑桥大学出版社，劳动纪律与刑法一章的公开提要，列建筑、煤炭、钢铁三行业。全苏定罪数另据索科洛夫。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69047">尼·伊·梅利尼科夫致斯大林，1946年1月3日 ↗</a><p>苏俄历史原始文献库，见第四节末明确标作笑话的段落和第五节国营商业。与第三十六篇读同一封信的不同部分。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://stalingrad.vpravda.ru/stati/legendarnomu-cherkasovskomu-dvizheniyu-ispolnyaetsya-80-let-823">《斯大林格勒真理报》，切尔卡索娃运动八十年 ↗</a><p>据文中巴甫洛夫楼一节记1943年6月13日出工与1946年题字。墙上文字据事后报道，未见题字原件。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-62476">财政人民委员兹韦列夫主持的会议速记，1945年3月5日 ↗</a><p>苏俄历史原始文献库。区分季亚琴科报告、清洁工例子前缺名的回答、马列京发言，以及编入同页的后出文献。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://document.wikireading.ru/a4dpNG5Ctl">柳博芙·沙波林娜，《日记》第二卷，1947年 ↗</a><p>十二月五、十五、十六日。邮局、当铺、商店及家庭成员的说法均据她的记录，作者对普遍情绪的判断另论。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/ussr_4666.php">苏联部长会议、联共（布）中央第四〇〇四号决议，1947年12月14日 ↗</a><p>序言、第一部分第1—11条及第二部分。存款分段折算，公债另有日期，不能把现金比率用于工资。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://www.cbr.ru/Content/Document/File/48231/ArchivalFonds_003.pdf#page=11">苏联国家银行关于新旧货币兑换结果的报告，1947年12月31日 ↗</a><p>俄罗斯中央银行档案汇编，印刷第11页，俄罗斯国家经济档案馆全宗2324、目录28、卷2097、页112—113。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/%D0%A3%D0%BA%D0%B0%D0%B7_%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B8%D1%83%D0%BC%D0%B0_%D0%92%D0%A1_%D0%A1%D0%A1%D0%A1%D0%A0_%D0%BE%D1%82_26.08.1948_%D0%BE_%D0%BF%D1%80%D0%B0%D0%B2%D0%B5_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD_%D0%BD%D0%B0_%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D1%83_%D0%B8_%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%BE_%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85_%D0%B6%D0%B8%D0%BB%D1%8B%D1%85_%D0%B4%D0%BE%D0%BC%D0%BE%D0%B2">关于公民购买与建造个人住宅权利的法令，1948年8月26日 ↗</a><p>第一、二条。个人所有的住宅同划给个人无期限使用的土地分列。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/ussr_4719.php">关于为职工建造并出售个人住宅的第三九〇五号决议，1948年10月20日 ↗</a><p>序言及第2、7、8、12、15项，适用地区、基础设施分摊、合同样本及诉讼规定。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔，《法哲学原理》市民社会章 ↗</a><p>第252—255节，公会职能、家庭的保障、救助与成员身份。与苏联工厂及工会作比较，二者的历史性质有别。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://history.state.gov/historicaldocuments/frus1945v05/d776">美国代理国务卿复苏联代办诺维科夫，1945年6月26日 ↗</a><p>美国对外关系文件1945年第五卷第776件。核准项目、余下机器的军事必要性及购买条件分列。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://history.state.gov//historicaldocuments/frus1946v06/d570">科拉多关于苏美经济事项的备忘录，1946年2月4日 ↗</a><p>美国国务院档号861.24/2–446，第一项，转述1945年10月15日的安排和存货清点请求。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://uhe.gov.ua/media_tsentr/novyny/prodovzhuetsya-rekonstrukciya-flagmana-ukrainskoi-gidroenergetiki-dniprovskoi">乌克兰水电公司，第聂伯水电站的三台机组 ↗</a><p>乌克兰文。文末厂史附记提及通用电气和1947年安装，未列付款方式。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-69051">亚·伊·米利恰科夫在诺里尔斯克的申诉，1946年2月22日 ↗</a><p>苏俄历史原始文献库，按网页俄文信件正文。关于定罪经过和表扬均为申诉人自述。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://www.cambridge.org/core/books/abs/soviet-workers-and-destalinization/reform-of-labour-legislation-and-the-reemergence-of-the-labour-market/AC3C681E8DE81C8B56C41A4A6ECD156D">菲尔策，劳动立法的改革和劳动力市场重新出现 ↗</a><p>《苏联工人与晚期斯大林主义》该章公开提要。1956年的对照仅谈厂内劳动立法。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://modernhistory.ru/f/khodjakov_2.pdf#page=8">米·维·霍佳科夫，列宁格勒战争最后阶段的住房政策 ↗</a><p>《俄罗斯现代史》2023年第4期，印刷页892注20前后。区房管机构平均数并非每一户实际得到的房屋面积。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://museum.cbr.ru/articles/prozvishcha-bumazhnykh-deneg-raznoobraznye-i-mnogolikie/">俄罗斯中央银行博物馆，纸币的绰号 ↗</a><p>见1947年一节的百卢布票样。物件尺寸与沙波林娜在商店所用的小面额纸币分开。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/sl/slactual.htm">黑格尔，《小逻辑》第148节 ↗</a><p>《哲学全书》第一部，现实性一节。对共同劳动者是否能保持发言资格的追问是本篇的引申。</p></li></ol></section>
-<section id="series"><small>第八辑　/　1945—1949</small><h2>胜利以后的生活</h2><a href="36.html"><i>36</i><span>复员军人回到故乡</span></a><a href="37.html" aria-current="page"><i>37</i><span>斯大林格勒的第二次建设</span></a><a href="38.html"><i>38</i><span>面包和种粮，1946—1947年的饥荒</span></a><a href="39.html"><i>39</i><span>谁能撤换一个部长，东欧人民民主的几条道路</span></a><a href="40.html"><i>40</i><span>柏林封锁，盟国怎样成了敌手</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="36.html">← 上一篇</a><a href="#bibliography">资料与注释</a><a href="38.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第八辑　/　1945—1949</small><h2>胜利以后的生活</h2><a href="36.html"><i>36</i><span>复员军人回到故乡</span></a><a href="37.html" aria-current="page"><i>37</i><span>斯大林格勒的第二次建设</span></a><a href="38.html"><i>38</i><span>面包和种粮，1946—1947年的饥荒</span></a><a href="39.html"><i>39</i><span>谁能撤换一个部长，东欧人民民主的几条道路</span></a><a href="40.html"><i>40</i><span>柏林封锁，盟国怎样成了敌手</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="36.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="38.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-5.html#chapter/38">回到第38章</a><a href="index.html#issue8">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
 ;(function(){
- const $=q=>document.querySelector(q),root=document.documentElement
+ const $=q=>document.querySelector(q)
  const safeRead=k=>{try{return localStorage.getItem(k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}
  const key='turn-reading-'+document.body.dataset.story
@@ -390,46 +391,6 @@ aside a[aria-current=location] i{color:inherit}
   d.showModal()
   inside.scrollTop=0
  }
- const type=$('#type')
- // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
- const options={
-  layout:['版式',[['book','书页'],['flat','简洁']]],
-  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
-  face:['字体',[['serif','宋体'],['sans','黑体']]],
-  space:['行距',[['normal','标准'],['loose','宽松']]],
-  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
- }
- const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
- for(const key of Object.keys(prefs)){
-  const value=safeRead('turn-'+key)
-  if(options[key][1].some(([id])=>id===value))prefs[key]=value
- }
- function style(){
-  root.style.setProperty('--font',prefs.size+'px')
-  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
- }
- function adjust(key,value){
-  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
-  const line=$('header').getBoundingClientRect().bottom+12
-  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
-   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
-   if(el.checkVisibility?.()===false)return false
-   const box=el.getBoundingClientRect()
-   return box.height&&box.bottom>line&&box.top<innerHeight
-  })
-  const before=node?.getBoundingClientRect()
-  prefs[key]=value
-  save('turn-'+key,value)
-  style()
-  if(before){
-   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
-   const after=node.getBoundingClientRect()
-   window.scrollBy(0,after.top+ratio*after.height-at)
-  }
-  refresh()
- }
- style()
  if(d.showModal){
   // Keep adjacent source anchors intact for readers without dialog support.
   for(const first of document.querySelectorAll('article sup')){
@@ -444,18 +405,9 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
-  type.hidden=false
-  type.setAttribute('aria-label','阅读设置')
-  type.onclick=()=>{
-   const rows=Object.entries(options).map(([k,[label,choices]])=>
-    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
-   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
-   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
-   style()
-  }
+  $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -467,7 +419,7 @@ aside a[aria-current=location] i{color:inherit}
     if(a.dataset.notes){
      show('资料与注释',a.dataset.notes.split(',').map(id=>'<div class="noteItem"><small>注 '+id+'</small>'+$('#n'+id).innerHTML+'</div>').join(''))
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
-   }else if(a.classList.contains('tocLink')){
+   }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
     show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
    }
@@ -538,14 +490,7 @@ aside a[aria-current=location] i{color:inherit}
   for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
+ window.addEventListener('booklayout',refresh)
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})
- window.addEventListener('load',()=>{
-  refresh()
-  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-   navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-    const urls=[location.href.split('#')[0],...Array.from(document.images).filter(i=>i.complete).map(i=>i.src)]
-    r.active.postMessage({type:'reader-seed',urls})
-   }).catch(()=>{})
-  }
- })
+ window.addEventListener('load',refresh)
 })()</script></body></html>

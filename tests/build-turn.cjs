@@ -161,7 +161,25 @@ function graph([title,unit,values,why,ref,section,base=0]){
  }).join('')+
  '<figcaption>'+why+[ref].flat().map(cite).join('')+'</figcaption></figure>'
 }
-module.exports=function build(generate){
+// 独立文档仍可无脚本阅读。共用主线播放器，沿用每篇已经校订的回读章号。
+const companionAssets=[
+ 'data/voices.js','listening.js','data/songs.js','data/songs-civil.js','data/songs-build.js',
+ 'data/songs-late.js','data/songs-vocal.js','music.js','data/companion.js'
+]
+function withReader(file,html){
+ if(!file.startsWith('data/turn/')||!file.endsWith('.html'))return html
+ const chapter=html.match(/<header>[\s\S]*?<\/header>/)?.[0].match(/#chapter\/(\d+)/)?.[1]
+ const page=file.split('/').at(-1).split('.')[0]
+ const mode=/^\d+$/.test(page)?'story':page==='index'?'shelf':page==='archive'?'sources':'guide'
+ const css=['music.css','listening.css','data/companion.css'].map(f=>'<link rel="stylesheet" href="../../'+f+'">')
+ const js=companionAssets.map(f=>'<script defer src="../../'+f+'"></script>')
+ return html.replace('</head>',css.concat(js).join('\n')+'\n</head>')
+  .replace('<body id="top"','<body id="top" data-library="'+mode+'" data-book-root="../../"'+(chapter?' data-chapter="'+chapter+'"':''))
+  .replace('<header>','<header id="header">')
+  .replace('width=device-width,initial-scale=1"','width=device-width,initial-scale=1,viewport-fit=cover"')
+}
+module.exports=function build(output){
+ const generate=(file,contents)=>output(file,withReader(file,contents))
  const stories=[...dates.slice(0,40).map((_,i)=>parse(i+1)),...lateIds.map(parse),...dates.slice(40).map((_,j)=>parse(j+41))]
  const order=stories.filter(b=>b.i!==41).map(b=>b.i)
  const firstIn=sets.map((_,k)=>stories.find(b=>group(b.i)===k).i)
@@ -210,7 +228,7 @@ module.exports=function build(generate){
   const prose=sections.map((s,j)=>'<section id="s'+(j+1)+'"><small>'+pad(j+1)+'　/　'+pad(sections.length)+'　　 约 '+Math.ceil(s.size/300)+' 分钟</small><h2>'+h(s.name)+'</h2>'+s.body+(graphs.get(j)||'')+(j+1===plateSection?photo(image[1],true):'')+(passages.get(i+'.html#s'+(j+1))||'')+'</section>').join('\n')
   const forward=next?next.i+'.html':path(resume.id)
   const forwardText=next?h(next.title):h(resume.title)
-  const nav='<nav class="turn"><a href="'+(i===1?path(14):prev+'.html')+'">← '+(i===1?'第14章':'上一篇')+'</a><a href="#bibliography">资料与注释</a><a href="'+forward+'">'+(next?'下一篇':'全书终章')+' →</a></nav>'
+  const nav='<nav class="turn"><a href="'+(i===1?path(14):prev+'.html')+'">← '+(i===1?'第14章':'上一篇')+'</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="'+forward+'">'+(next?'下一篇':'全书终章')+' →</a></nav>'
   const book=storyLinks(i)
   const summary='<strong>'+partLabel(i)+'</strong><span>'+date+'</span><span>'+words.toLocaleString('en-US')+' 字</span><span>约 '+Math.ceil(words/300)+' 分钟</span>'
   generate('data/turn/'+i+'.html',`<!doctype html>

@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>红军越过国境 · 第七辑导读 · 布尔什维克</title><link rel="icon" href="../../assets/star.svg">
 <style>*{box-sizing:border-box}
 :root{--page:#f5f0e5;--panel:#eae3d3;--ink:#24201c;--dim:#675f54;--red:#aa3021;--rule:#26231d38;--font:19px;--serif:"Songti SC",STSong,SimSun,"Noto Serif CJK SC",serif;--sans:"Microsoft YaHei",system-ui,sans-serif;scroll-padding-top:82px;color-scheme:light}
 :root[data-theme=dark]{--page:#191a19;--panel:#262624;--ink:#f2ecdf;--dim:#bdb5aa;--red:#fc846e;--rule:#e4ddca38;color-scheme:dark}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.62 var(--sans);overflow-wrap:anywhere}
 a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:8px}
+button{background:none;border:none;padding:0}
+button:where(:not(.gram *,.gramMini *)){padding:8px}
 summary{cursor:pointer}
 a:hover,button:hover,summary:hover,[aria-current]{color:var(--red)}
 header{position:sticky;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--rule)}
@@ -98,9 +99,7 @@ dialog::backdrop{background:#100d09a8}
 body:has(dialog[open]){overflow:hidden}
 .panelHead{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--rule);color:var(--red)}
 #panelBody{padding:16px 22px;max-height:calc(85vh - 65px);overflow:auto;overscroll-behavior:contain}
-#panelBody p{color:var(--dim);margin:12px 0}
-#panelBody button{border:1px solid var(--rule);margin:8px 4px 16px 0;padding:8px 12px}
-#panelBody button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+#panelBody p:where(:not(.bookSample p)){color:var(--dim);margin:12px 0}
 @media(max-width:940px){
  .layout{display:block;max-width:690px;margin:auto;padding:10px 0 50px}
  aside{position:static;max-height:none;margin:10px 0}
@@ -175,8 +174,20 @@ li small span,.hero figcaption p a{white-space:nowrap}li i{font-size:24px}li b{f
 .research{font-size:13px}li small{font-size:12px}.front h1{font-size:clamp(32px,9vw,46px)}.intro p{font-size:.9em}}
 
 @media print{section[hidden]{display:block}nav{display:none}}
-</style></head><body id="top">
-<header><div><a class="logo" href="index.html"><b>★</b> 档案长篇</a><a href="../../volume-4.html#chapter/36">主线 · 第36章</a><a href="archive.html#set7">史料</a></div></header>
+</style><link rel="stylesheet" href="../../music.css">
+<link rel="stylesheet" href="../../listening.css">
+<link rel="stylesheet" href="../../data/companion.css">
+<script defer src="../../data/voices.js"></script>
+<script defer src="../../listening.js"></script>
+<script defer src="../../data/songs.js"></script>
+<script defer src="../../data/songs-civil.js"></script>
+<script defer src="../../data/songs-build.js"></script>
+<script defer src="../../data/songs-late.js"></script>
+<script defer src="../../data/songs-vocal.js"></script>
+<script defer src="../../music.js"></script>
+<script defer src="../../data/companion.js"></script>
+</head><body id="top" data-library="guide" data-book-root="../../" data-chapter="36">
+<header id="header"><div><a class="logo" href="index.html"><b>★</b> 档案长篇</a><a href="../../volume-4.html#chapter/36">主线 · 第36章</a><a href="archive.html#set7">史料</a></div></header>
 <main><div class="front"><div><small>第七辑导读　 /　1944 — 1945</small><h1>红军越过国境</h1>
 <p>布达佩斯，德军仍守着一座断桥。四名苏军工兵冒险乘船去察看，带回一句话，坦克过不去，什么装备都过不去。</p>
 <p>红军一路向西，身后的桥梁、铁路和城市该交给谁？这个战场上的问题，后来摆到了雅尔塔的会议桌上。</p></div><figure class="hero"><a href="../../assets/turn/t31b.jpg" target="_blank" rel="noopener"><img src="../../assets/thumbs/480/turn/t31b.webp" alt="从布达城堡望向炸断的链桥和佩斯河岸"></a><figcaption><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Lánchíd_fortepan_30895.jpg">从布达城堡望向炸断的链桥和佩斯河岸　<span class="plateDate">1945 ↗</span></a><p>布达佩斯。Fortepan 30895 / Military Museum of Southern New England，按原比例缩放。 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0 ↗</a></p><p>工兵口述未注明桥名。</p></figcaption></figure></div>
@@ -204,9 +215,4 @@ function focusList(){
 }
 addEventListener('hashchange',()=>{selectReadingPath();focusList()})
 addEventListener('load',focusList)
-if('serviceWorker' in navigator&&location.protocol!=='file:'){
- navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).then(()=>navigator.serviceWorker.ready).then(r=>{
-  r.active.postMessage({type:'reader-seed',urls:[location.href.split('#')[0],document.querySelector('img').src]})
- }).catch(()=>{})
-}
 </script></body></html>
