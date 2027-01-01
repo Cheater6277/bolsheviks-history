@@ -1073,17 +1073,24 @@ function longRead(ch){
  }
  return '<div class="wrap volumeLink"><a href="data/turn/index.html">档案长篇 '+icon('open',21)+'</a><a href="data/turn/index.html#paths">专题选读 '+icon('next',16)+'</a></div>'+card(issues[0])+'<details class="olderIssues"><summary class="wrap">在本页翻阅其他各辑</summary>'+turnLater(groups)+join(issues.slice(1),card)+'</details>'
 }
-// 版本号取自正文终审提交。下载入口和静态读本一起构建，线上与 ZIP 共用同一份文件。
+// 两份附件共用定稿正文的版本标识，分别提供安卓安装和浏览器阅读。
 function offlineEdition(){
   const revision='b967153'
   const releases='https://github.com/Cheater6277/bolsheviks-history/releases/'
   const tag='offline-'+revision
   const file='bolsheviks-history-'+tag+'.zip'
+  const apk='bolsheviks-history-android-'+revision+'.apk'
   return `<aside class="wrap bookDownload" aria-label="全书离线版">
+    <a class="bookApk" href="${releases}download/${tag}/${apk}" download="${apk}">
+      <svg class="icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3m-4 7h2"/></svg>
+      <strong>下载安卓版</strong>
+      <small>APK · 414 MB · 安装即读</small>
+      ${icon('next',18)}
+    </a>
     <a class="bookZip" href="${releases}download/${tag}/${file}" download="${file}">
       <svg class="icon" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
       <strong>下载全书离线版</strong>
-      <span>八卷主线、档案长篇与唱片机</span>
+      <span>解压后用浏览器打开</span>
       <small>定稿 · ZIP · 408 MB · ${revision}</small>
     </a>
     <a class="bookHelp" href="${releases}tag/${tag}" target="_blank" rel="noopener noreferrer">使用说明 ${icon('open',15)}</a>
