@@ -22,7 +22,7 @@ const ICONS={
   copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>'
 }
 const icon=(type,n=20)=>'<svg class="icon" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[type]+'</svg>'
-const numeral=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六','三十七','三十八','三十九','四十','四十一','四十二','四十三','四十四','四十五','四十六','四十七','四十八','四十九','五十','五十一','五十二','五十三','五十四','五十五','五十六','五十七','五十八']
+const numeral=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十','三十一','三十二','三十三','三十四','三十五','三十六','三十七','三十八','三十九','四十','四十一','四十二','四十三','四十四','四十五','四十六','四十七','四十八','四十九','五十','五十一','五十二','五十三','五十四','五十五','五十六','五十七','五十八','五十九','六十','六十一','六十二','六十三','六十四','六十五','六十六']
 const volumes=[
  {no:1,title:'革命与生存',period:'1914 — 1922',file:'index.html',first:1,featured:['war','brest','declass']},
  {no:2,title:'一国与世界',period:'1922 — 1928',file:'volume-2.html',first:9,featured:['v2-letter','v2-first','v2-village']},
@@ -30,7 +30,8 @@ const volumes=[
  {no:4,title:'人民与祖国',period:'1939 — 1945',file:'volume-4.html',first:27,featured:['v4-alert','v4-diary','v4-letter']},
  {no:5,title:'胜利以后',period:'1945 — 1954',file:'volume-5.html',first:37,featured:['v5-37-1','v5-38-1','v5-42-1']},
  {no:6,title:'解冻与权力',period:'1954 — 1964',file:'volume-6.html',first:44,featured:['v6-44-1','v6-47-1','v6-50-1']},
- {no:7,title:'鼎盛与停滞',period:'1964 — 1982',file:'volume-7.html',first:51,featured:['v7-51-1','v7-53-1','v7-57-1']}
+ {no:7,title:'鼎盛与停滞',period:'1964 — 1982',file:'volume-7.html',first:51,featured:['v7-51-1','v7-53-1','v7-57-1']},
+ {no:8,title:'改革与解体',period:'1982 — 1991',file:'volume-8.html',first:59,featured:['v8-59-1','v8-63-1','v8-66-1']}
 ]
 const current=volumes.find(v=>v.first===CHAPTERS[0].id)
 const offset=current.first-1,extended=current.no>1
@@ -314,7 +315,7 @@ function library(page,detail){
   const selected=items.filter(t=>!filter||filter==='全部'||getFilter(t)===filter)
   return `<div class="wrap library"><div class="kicker"><b>${volumeName}</b><i></i><span>${years}</span></div>
     <h1>${pageNames[page]}</h1><p class="sub">${msg[page]}</p>
-    ${page==='people'?'<a class="pairStart" href="people.html">'+icon('people',19)+' 人物传记 · 跨七卷读人物生平 '+icon('next',16)+'</a>':''}
+    ${page==='people'?'<a class="pairStart" href="people.html">'+icon('people',19)+' 人物传记 · 跨八卷读人物生平 '+icon('next',16)+'</a>':''}
     ${page==='archive'?`<div class="archiveLinks">${join([['docs','文献摘译',DOCS.length],['photos','图像档案',PHOTOS.length],['refs','参考资料',Object.keys(REFS).length]],([id,label,n])=>`<a class="${key===id?'selected':''}" href="#archive${id==='docs'?'':'/'+id}">${label} <sub>${n}</sub></a>`)}</div>`:''}
     ${key==='docs'?'<a class="pairStart" href="#archive/compare/'+PAIRS[0].slice(0,2).join('/')+'">'+icon('book',19)+' 文献对读 · '+(extended?'跨卷选读':'任选两篇')+' '+icon('next',16)+'</a>':''}
     ${filters.length?`<div class="filters">${join(filters,v=>`<button data-filter="${v}" aria-pressed="${(filter||'全部')===v}">${v}</button>`)}</div>`:''}
@@ -488,7 +489,7 @@ function show(name){
  case 'menu':showPanel('探索',`<nav><a href="data/turn/index.html">档案长篇 · 独立卷</a>${headNav(activePage)}<a href="people.html">人物传记</a><a href="#society">人间苏联</a></nav><button data-action="intro">卷首导言</button><button data-action="saved">我的收藏</button><button data-action="music">唱片机</button>`,'menuPanel');break
  case 'search':
    searchTerm=''
-   showPanel('搜索',`<div class="filters scope"><button data-scope="local" aria-pressed="true">本卷全文</button><button data-scope="all" aria-pressed="false">七卷索引</button></div><label class="query">${icon('search')}<input aria-label="输入关键词" placeholder="搜索人物、事件、章节或俄文原句" type="search"></label><div id="results"></div>`);results(name);$('input',panel).focus();break
+   showPanel('搜索',`<div class="filters scope"><button data-scope="local" aria-pressed="true">本卷全文</button><button data-scope="all" aria-pressed="false">八卷索引</button></div><label class="query">${icon('search')}<input aria-label="输入关键词" placeholder="搜索人物、事件、章节或俄文原句" type="search"></label><div id="results"></div>`);results(name);$('input',panel).focus();break
  case 'saved': showPanel(volumeName+' · 我的收藏','<div id="results"></div>');results(name);break
  case 'intro':intro();break
  case 'about':about();break

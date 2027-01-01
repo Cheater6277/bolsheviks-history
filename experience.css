@@ -564,7 +564,7 @@ body.inArticle :is(.original,.clue,.pairGrid) blockquote[lang=ru]{font-size:calc
 @media(min-width:721px){.volumeArguments>a:last-child:nth-child(even){grid-column:auto}}
 
 /* 七卷导航 */
-@media(min-width:841px){.stages{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:841px){.stages{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:840px){.stages{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}}
 @media(max-width:440px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1391px) and (max-width:1660px){.top .volumes [data-no]{font-size:0;letter-spacing:0;padding:0;width:36px}.top .volumes [data-no]:after{content:attr(data-no);font-size:15px}}

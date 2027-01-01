@@ -1,0 +1,18 @@
+.eightHero .art{overflow:hidden;isolation:isolate}
+.eightHero .art img{object-position:52% 54%;filter:saturate(.57) contrast(1.07)}
+.eightHero .art>span{position:absolute;top:10%;right:8%;color:#fff6dd;text-shadow:0 2px 15px #17161485;font:700 clamp(38px,6.6vw,90px)/1 var(--roman);letter-spacing:-.045em;border-top:5px solid #e14429;text-align:right;mix-blend-mode:screen}
+.eightHero .art span span{display:block;font:700 11px/1.7 system-ui;letter-spacing:.12em}
+.eightHero .heroText p{max-width:23em}
+.eighth .postRead .readHead>div{background:linear-gradient(0deg,#090908f7,#080808a8 53%,#08080826)}
+@media(max-width:720px){.eighth .postRead .readHead>div{background:linear-gradient(0deg,#090908f7,#080808c2 58%,#08080852)}}
+.eighth .readHead img:is([src*="v8/59."],[src*="gorbachev"]){object-position:center 25%}
+.postRead[data-volume="8"] .extractLink{font:14px/1.6 system-ui;display:block;width:fit-content;min-height:44px;padding:11px 0;color:var(--light);text-underline-offset:5px;text-decoration:underline;text-decoration-thickness:1px}
+.evidence8{border-block:1px solid var(--stroke);padding:24px 0 0;margin:1.6em 0}
+.evidence8 small{font:600 14px/1.7 system-ui;color:var(--light)}
+.evidence8 h3{font:700 clamp(22px,3vw,31px)/1.5 var(--song);margin:.45em 0 .75em}
+.evidence8 div{display:flex;flex-wrap:wrap;gap:6px}
+.evidence8 button{min-height:44px;min-width:55px;border:1px solid var(--stroke);padding:7px 13px;font:600 15px/1.55 system-ui}
+.evidence8 button[aria-pressed=true]{background:#ac3422;color:white;border-color:#ac3422}
+.evidence8 p{font:inherit;line-height:1.82;margin:.75em 0 1.2em;min-height:3.65em}
+@media(prefers-reduced-motion:no-preference){.eightHero .art img{animation:eight-print 1.15s ease-out both}@keyframes eight-print{from{transform:scale(1.035);opacity:.55}to{transform:none;opacity:1}}}
+@media(max-width:720px){.eightHero .art>span{display:none}.eightHero .art img{object-position:55% 73%}.eightHero .art span span{font-size:9px}.evidence8 p{min-height:5.46em}.evidence8 button{font-size:14px;padding-inline:9px}}

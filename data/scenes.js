@@ -489,5 +489,6 @@ window.historySceneData.addChapterScenes=function(chapters){
   window.historySceneData.sheets[c.id]={style:'press',title,guide,stages:steps.map(([date,label,icon,n,p])=>[date,label,icon,'p'+c.id+'n'+n,p])}
  }
 }
+if(window.EIGHTH)window.historySceneData.addChapterScenes(EIGHTH)
 if(window.SEVENTH)window.historySceneData.addChapterScenes(SEVENTH)
 if(window.SIXTH)window.historySceneData.addChapterScenes(SIXTH)

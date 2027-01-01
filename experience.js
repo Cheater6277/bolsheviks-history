@@ -26,7 +26,7 @@ const signatures={
 const motif=m=>`<svg class="motif" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${signatures[m]}</svg>`
 function argumentHome(){
  const a=window.CORE_ARGUMENT,v=window.VOLUME_ARGUMENTS[current.no]
- return `<section class="wrap coreArgument"><div class="coreEyebrow">本卷论题 · ${years}</div><h2>${v.title}</h2><p class="coreThesis">${v.thesis}</p><p>${v.turn}</p><div class="coreActions"><a href="#guide">先读七卷总论 ${icon('next',17)}</a><a href="#chapter/${current.first}">进入本卷第一章 ${icon('next',17)}</a></div></section>`
+ return `<section class="wrap coreArgument"><div class="coreEyebrow">本卷论题 · ${years}</div><h2>${v.title}</h2><p class="coreThesis">${v.thesis}</p><p>${v.turn}</p><div class="coreActions"><a href="#guide">先读八卷总论 ${icon('next',17)}</a><a href="#chapter/${current.first}">进入本卷第一章 ${icon('next',17)}</a></div></section>`
 }
 function secondaryGateways(){
  const faces=['lenin','kollontai','v3-stalin','v4-zhukov'].map(id=>findEntry('person',id))
@@ -52,10 +52,11 @@ function paperTrail(ch,part){
 function coreGuide(){
  const a=window.CORE_ARGUMENT
  const cases=[2,4,7,15,19,31]
- return `<article class="wrap coreGuide">${introTop('七卷总论')}
+ return `<article class="wrap coreGuide">${introTop('八卷总论')}
  <h1>${a.title}</h1><p class="coreDek">${a.dek}</p><p class="coreLead">${a.lead}</p>
- <a href="#research" class="studyLink">史学与文献　·　七组对读 ${icon("next",18)}</a>
- <a href="${dest(7,'chapter/58')}" class="studyLink">全书终章　谁有权代表劳动者？ ${icon("next",18)}</a>
+ <a href="#research" class="studyLink">史学与文献　·　八组对读 ${icon("next",18)}</a>
+ <a href="${dest(7,'chapter/58')}" class="studyLink">哲学回望　谁有权代表劳动者？ ${icon("next",18)}</a>
+ <a href="${dest(8,'chapter/59')}" class="studyLink">第八卷　改革与解体 ${icon("next",18)}</a>
  <div class="propositionList">${join(a.propositions,([title,text],i)=>`<section><span>${pad(i+1)}</span><div><h2>${title}</h2><p>${text}</p>${sceneLink(cases[i])}</div></section>`)}</div>
  <section class="prose reckoning"><h2>革命留下了哪些可以继承的经验</h2>
  <p>早年《火星报》要求一家工厂的通讯员向别处的工人解释本地的斗争。到了 1937 年，织工维诺格拉多娃还能在《真理报》上追究纱线和机修的问题，却抱怨厂里不肯把熟悉故障的工人召集起来。两张报纸之间隔着一次革命。把知识从车间送到全国的能力有了长足进步，组织一次本厂讨论竟成了更困难的事。</p>
@@ -76,7 +77,7 @@ function bibliography(detail){
  const i=Number(detail)-1
  const selected=Number.isInteger(i)&&studies[i]
  const jump=j=>'<a class="studyLink" href="#research/'+(j+1)+'"><small>'+pad(j+1)+'</small><span>'+studies[j].title+'</span>'+icon('next',18)+'</a>'
- return `<article class="wrap coreGuide studyGuide">${introTop('史学与文献')}<h1>${selected?selected.title:'七组史料与研究对读'}</h1>
+ return `<article class="wrap coreGuide studyGuide">${introTop('史学与文献')}<h1>${selected?selected.title:'八组史料与研究对读'}</h1>
  ${selected?`<p class="coreDek">${selected.book}</p><section class="prose">${join(selected.body,p=>'<p>'+p+'</p>')}</section>
  <div class="references"><h3>版本与出处</h3>${join(selected.refs,([label,url])=>ext(url,label))}</div>
  <section class="related">${headLine('回到历史现场')}${join(selected.chapters,sceneLink)}</section>
@@ -84,7 +85,7 @@ function bibliography(detail){
  <p class="coreLead">在工厂里，政治权力表现为谁可以开除谁。在一支溃退的军队里，权力还取决于撤退的命令能否赶在包围圈合拢以前送到。以下六篇短文从统计表、演说、电报和战役地图出发，讨论历史学家怎样处理同一件事留下的不同证据。</p>
  ${join(studies,(_,j)=>jump(j))}
  <aside class="methodNote"><small>关于版本</small><p>书目链接中分别标出出版社简介、摘要、试读与演讲。文中的案例分析由本站撰写，原始文件、研究者的解释与编者的推论分别交代。俄文译文与原文可在各卷的文献档案中对读。</p></aside>`}
- <a class="studyLink" href="#guide">七卷总论 ${icon('next',18)}</a></article><div id="progress"></div>`
+ <a class="studyLink" href="#guide">八卷总论 ${icon('next',18)}</a></article><div id="progress"></div>`
 }
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
@@ -107,11 +108,11 @@ function renderTracks(){
 window.addEventListener('historymusicready',renderTracks)
 window.addEventListener('musiceditionchange',renderTracks)
 function pathCard(t){
- return `<a class="pathCard" href="#path/${t.id}"><span class="stampArt">${motif(t.motif)}</span><div><small>${t.tag}　 /　跨越七卷</small><h3>${t.title}</h3></div>${icon('next',18)}</a>`
+ return `<a class="pathCard" href="#path/${t.id}"><span class="stampArt">${motif(t.motif)}</span><div><small>${t.tag}　 /　跨越八卷</small><h3>${t.title}</h3></div>${icon('next',18)}</a>`
 }
 function tripHome(){
  
- return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img ${bookImage(chapterEntry(n).src)} alt="">`).join("")}</div><div><small>七卷导读　 /　1914 — 1991</small><strong>七次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1991</small><strong>七卷导读</strong><p>七次转折，读懂历史主线</p></div>${icon('next',19)}</a>
+ return `<a class="wrap paperInvite" href="#guide"><div class="fanned">${[2,11,22,31].map(n=>`<img ${bookImage(chapterEntry(n).src)} alt="">`).join("")}</div><div><small>八卷导读　 /　1914 — 1991</small><strong>八次转折，读懂历史主线</strong></div>${icon("next",18)}</a><section class="wrap atlasBar"><a href="#guide"><span class="atlasIcon">${icon('map',25)}</span><div><small>1914 — 1991</small><strong>八卷导读</strong><p>八次转折，读懂历史主线</p></div>${icon('next',19)}</a>
  <a href="#explore"><span class="atlasIcon">${icon('fork',24)}</span><div><small>从兴趣出发</small><strong>探索支线</strong><p>从人物、外交到日常生活</p></div>${icon('next',19)}</a>
  <button data-action="music"><span class="vinylMark"></span><div><small>听见俄罗斯</small><strong>民歌唱片</strong><p>边读边听，了解曲中故事</p></div>${icon('play',19)}</button></section>`
 }
@@ -123,8 +124,8 @@ function introTop(word){
  return `<div class="kicker"><b>${word}</b><i></i><span>1914 — 1991</span></div>`
 }
 function guide(){
- return `<article class="wrap atlasPage">${introTop('七卷导读')}<h1>革命以后，谁做了主人？</h1>
- <p class="atlasSub">从工厂、村庄和战场看七次转折。七卷主线写到 1982 年，接读档案长篇与终章，读到 1991 年。</p>
+ return `<article class="wrap atlasPage">${introTop('八卷导读')}<h1>革命以后，谁做了主人？</h1>
+ <p class="atlasSub">从彼得格勒的工厂读到别洛韦日森林。第八卷写到联盟解体，尾声追到独联体各国怎样承认彼此的工龄。</p>
  <div class="stages" role="group" aria-label="选择时期">${join(volumes,(v,i)=>`<button data-era="${i}" aria-pressed="${!i}"><span>${v.period.slice(0,4)}</span><i></i>${v.title}</button>`)}</div>
  <div id="panorama">${eraBody(0)}</div>
  <section class="more">${headLine('换一条线读')}<div class="pathGrid">${join(trips,pathCard)}</div></section></article>`
@@ -145,7 +146,7 @@ function storyCard(t){
 }
 function explore(){
  return `<article class="wrap atlasPage">${introTop('跨卷探索')}<h1>从一件小事读起</h1>
- <p class="atlasSub">选一件东西，沿着它走过七卷。也可以往下翻，从一场谈判、一段见闻进入历史。</p>
+ <p class="atlasSub">选一件东西，沿着它走过八卷。也可以往下翻，从一场谈判、一段见闻进入历史。</p>
  <div class="pathGrid">${join(trips,pathCard)}</div>
  <div class="twoShelves"><a href="#people">${icon('people')} 本卷人物 ${icon('next',17)}</a><a href="#events">${icon('calendar')} 本卷事件 ${icon('next',17)}</a><button data-action="searchAll">${icon('search')} 搜索四卷</button></div>
  <section class="more">${headLine('时代侧面')}<div class="filters" role="group" aria-label="按兴趣选择">${join(['全部',...new Set(stories.map(t=>t.tag))],(label,i)=>`<button data-genre="${label}" aria-pressed="${!i}">${label}</button>`)}</div>
@@ -353,7 +354,7 @@ function renderBar(page,t){
  dock.innerHTML=isRead?
  btn('return','返回','back')+(page==='chapter'?btn('toc','章节','list'):btn('sections','目录','list'))+btn('typeset','排版','type')+btn('music','听歌','music')+
  (t?`<button data-action="quickSave" aria-pressed="${favorites.includes(page+'/'+t.id)}">${icon('bookmark',21)}收藏</button>`:btn('saved','收藏','bookmark')):
- go('home','本卷','book')+go('guide','七卷导读','map')+go('explore','探索','idea')+btn('music','听歌','music')+btn('saved','收藏','bookmark')
+ go('home','本卷','book')+go('guide','八卷导读','map')+go('explore','探索','idea')+btn('music','听歌','music')+btn('saved','收藏','bookmark')
 }
 let trackHome=false
 function jumpBack(){
@@ -443,7 +444,7 @@ function searchOutside(){
   return terms.every(t=>text.includes(t))
  }).sort(turnCompare)
  const hits=join(long,b=>'<div class="result"><a href="data/turn/'+b.i+'.html"><span>档案长篇<br>'+turnLabel(b)+' · '+turnNumber(b)+'</span><div><b>'+esc(b.title)+'</b><p>'+esc(b.set)+'　·　'+b.date+'　·　'+b.count+' 字</p></div>'+icon('open',16)+'</a></div>')+streetBook.hits(social)+portraitHits(searchTerm)
- $('#results').innerHTML=`<small>七卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第九辑”“第43篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
+ $('#results').innerHTML=`<small>八卷索引、档案长篇与人物册 · ${items.length+social.length+long.length+window.historyCases.matches(searchTerm).length}</small>`+hits+join(items,item=>`<div class="result"><a href="${nodeUrl(item)}"><span>${shortVol(item.vol)}<br>${labels[item.type]}</span><div><b>${item.title}</b><p>${[item.date,item.role||item.author||item.place||item.tag].filter(Boolean).join('　')}</p></div>${icon('open',16)}</a></div>`)+(!hits&&!items.length?'<p class="empty">可检索题名、人名、日期、地点，或用“第九辑”“第43篇”查找档案长篇。检索段落原文请切回本卷全文。</p>':'')
 }
 function discoveryClick(e){
  const b=e.target.closest('button')

@@ -1248,7 +1248,7 @@ body.inArticle :is(.original,.clue,.pairGrid) blockquote[lang=ru]{font-size:calc
 @media(min-width:721px){.volumeArguments>a:last-child:nth-child(even){grid-column:auto}}
 
 /* 七卷导航 */
-@media(min-width:841px){.stages{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:841px){.stages{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:840px){.stages{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}}
 @media(max-width:440px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1391px) and (max-width:1660px){.top .volumes [data-no]{font-size:0;letter-spacing:0;padding:0;width:36px}.top .volumes [data-no]:after{content:attr(data-no);font-size:15px}}
@@ -1908,6 +1908,18 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
  .reading .measure>.prose+.prose h2[data-serial]{margin-top:1.06em}
  .reading .sectionEvidence .ref{display:block}
  .reading .sectionEvidence .ref p{margin-top:.4em}
+}
+
+/* 八卷并列时让卷签随剩余空间等分，保留左右两端的操作区。 */
+@media(max-width:640px){
+ .top .series{flex:1 1 auto;min-width:0;margin-right:4px}
+ .top .brand,.top .tools{flex:none}
+ .top .volumes{display:flex;flex:1 1 auto;min-width:0;max-width:310px}
+ .top .volumes [data-no]{flex:1 1 0;min-width:0;width:auto;min-height:44px}
+}
+@media(max-width:365px){
+ .top .brand strong{font-size:14px;letter-spacing:0}
+ .top .series{gap:4px}
 }
 
 /* 人物册对读、主线插页、国际史人物小节 */
