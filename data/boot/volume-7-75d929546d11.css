@@ -1829,6 +1829,9 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
  .turnLater a:last-child{font-size:13px}
 }
 
+.reading .extractLink{display:block;width:fit-content;max-width:100%;padding:10px 0;color:var(--note-flare);font:500 14px/1.75 system-ui,sans-serif;text-underline-offset:4px}
+.reading .extractLink:hover,.reading .extractLink:focus-visible{text-decoration:underline}
+
 /* 人物册对读、主线插页、国际史人物小节 */
 #meetings{scroll-margin-top:88px}
 .caseDeck,.caseInsert,.caseExtra{--accent:var(--red);--hair:var(--rule);--aside:var(--quiet);min-width:0;overflow-wrap:anywhere;line-height:1.7}

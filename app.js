@@ -343,12 +343,12 @@ function topActions(type,t){
 const fig=(id,label='')=>`<figure><a href="#photo/${id}">${poster(id,'figure')}${icon('expand')}</a><figcaption>${label}${pic(id).title}　·　${pic(id).date}</figcaption>${id==='kalganov'?'<p class="imageProof">馆藏的俄文题名特意注明，右边两位是老卡尔加诺夫的儿子和孙女，都在工厂的车间工作。大战爆发前，乌拉尔的兵工厂已经可以见到几代人接续做工。<a href="#photo/kalganov">查阅原图与题记 ↗</a></p>':''}</figure>`
 const sources=refs=>`<details class="sources"><summary>资料与注释　${refs.split(' ').length} ${icon('down',16)}</summary>${join(refs.split(' '),refLine)}</details>`
 const proseParagraphs=text=>join(text.split('\n'),p=>'<p>'+p+'</p>')
-const figureAfter={1:2,2:6,3:8,4:7,5:13,6:5,8:9,9:8,10:5,11:4,12:2,13:4,14:1,15:5,16:8}
+const figureAfter={1:2,2:6,3:8,4:7,5:13,6:5,8:9,9:8,10:5,11:4,12:2,13:4,14:1,15:5,16:8,17:8,18:5,19:4,20:6,21:4,22:2,23:3,24:5,25:10,26:10}
 function archiveParallel({parallel:t}){
  if(!t)return ''
  return `<a class="archiveParallel" href="${turnRoot}${t.i}.html#s${t.n}"><small>档案对读　/　${t.i>=900?`${turnLabel(t)}第${numeral[t.i%100]}篇`:`第${t.i}篇`} · 第${t.n}节</small><strong>${esc(t.title)}</strong><span>${esc(t.question)}</span>${icon('next',21)}</a>`
 }
-const textSections=([title,a,b,refs],i)=>`<section class="prose"><h2 data-serial="${pad(i+1)}">${title}</h2>${proseParagraphs(a)}${proseParagraphs(b)}${sources(refs)}</section>`
+const textSections=([title,a,b,refs],i,origins=[])=>`<section class="prose"><h2 data-serial="${pad(i+1)}">${title}</h2>${proseParagraphs(a)}${proseParagraphs(b)}${origins.map(([n,s])=>`<a class="extractLink" href="${turnRoot}${n}.html#s${s}">选编自《档案长篇》第${n}篇第${s}节　↗</a>`).join("")}${sources(refs)}</section>`
 function lens(c){
  return `<section class="lens" aria-label="切换视角"><small>不同立场</small><h2>${c.lens[0]}</h2><div class="filters">${join(c.lens.slice(1),([label],i)=>`<button aria-pressed="${!i}" data-lens="${i+1}">${label}</button>`)}</div><p aria-live="polite" id="lensText">${c.lens[1][1]}</p></section>`
 }
@@ -383,7 +383,7 @@ function reading(c,isCh){
  ${isCh?longRead(c.id):''}
  <p class="lead">${c.lead}</p>
  ${isCh?window.battleLinks?.launch(c.id)||'':''}
- ${join(sections,(part,i)=>textSections(part,i)+(isCh?window.battleLinks?.passage(c.id,i+1)||'':'')+(i+1===(figureAfter[c.id]||2)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
+ ${join(sections,(part,i)=>textSections(part,i,c.extracts?.[i])+(isCh?window.battleLinks?.passage(c.id,i+1)||'':'')+(i+1===(figureAfter[c.id]||2)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
  ${isCh?window.historyScenes.render('chapter',c.id):''}
  ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2>${proseParagraphs(words)}${sources(refs)}</section>`:''}
  ${turn}
