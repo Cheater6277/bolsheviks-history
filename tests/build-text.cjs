@@ -8,8 +8,8 @@ const para=s=>s.split('\n').map(p=>'<p>'+esc(p)+'</p>').join('')
 const row=([label,url,note])=>'<li>'+link(url,label)+(note?'<p>'+esc(note)+'</p>':'')+'</li>'
 function article(c,refs){
  const old=new Map()
- // 第五卷的方括号是章内引注。记录每节第一次引用的位置，长注表可以回到原处。
- const annotated=c.id>=37&&c.id<=43
+ // 第五卷以后的方括号是章内引注。记录每节第一次引用的位置，长注表可以回到原处。
+ const annotated=c.id>=37
  const returns=new Map()
  function cited(p,part){
   if(!annotated)return para(p)
@@ -65,7 +65,7 @@ module.exports=function generateText(titles,generate){
  for(const [i,{CHAPTERS,REFS}] of all.entries()){
   const [title,period]=titles[i]
   const name=title+' · 布尔什维克文字版'
-  const nav=pages.map((p,j)=>link(sheet(j+1),'一二三四五六七'[j])).join('')
+  const nav=pages.map((p,j)=>link(sheet(j+1),'一二三四五六七八'[j])).join('')
   const toc=CHAPTERS.map(c=>link(anchor(c.id),c.id+'　'+c.title)).join('\n')
   const articles=CHAPTERS.map(c=>{
    const turn='<nav>'+go(c.id-1,'← 上一章')+link('#top','目录')+go(c.id+1,'下一章 →')+'</nav>'

@@ -61,23 +61,23 @@ const volumes = pages.map(auditVolume)
 const chapters = volumes.flat()
 const total = stats(chapters)
 const before = baseline.flatMap(([ids]) => ids)
-const names = ['一', '二', '三', '四', '五', '六', '七']
+const names = ['一', '二', '三', '四', '五', '六', '七', '八']
 const list = ids => ids.length ? '第 ' + ids.join('、') + ' 章' : '无'
 const marked = condition => list(chapters.filter(condition).map(c => c.id))
 const lines = [
-  '# 七卷主线的两站引注核查',
+  '# 八卷主线的两站引注核查',
   '',
-  `七卷共 ${chapters.length} 章，${total.ids.length} 章的正文直接引用过 IstMat 或 Sorgesu 资料，涉及 ${total.covered}/${total.sections} 节。全书合计 ${total.links.length} 个不同网址，其中 IstMat ${total.counts[0]} 个，Sorgesu ${total.counts[1]} 个。`,
+  `八卷共 ${chapters.length} 章，${total.ids.length} 章的正文直接引用过 IstMat 或 Sorgesu 资料，涉及 ${total.covered}/${total.sections} 节。全书合计 ${total.links.length} 个不同网址，其中 IstMat ${total.counts[0]} 个，Sorgesu ${total.counts[1]} 个。`,
   '',
   '## 逐卷对照',
   '',
-  '箭头左侧为 `c40f847`，右侧为当前工作区。末两栏单列当前各站网址数，跨卷重引只在全书合计时去重。',
+  '箭头左侧为 `c40f847`，右侧为当前工作区。第八卷为新编，旧版无对应章节。末两栏单列当前各站网址数，跨卷重引只在全书合计时去重。',
   '',
   '| 卷 | 有引注的章 / 总章 | 有引注的节 / 总节 | 不同网址 | IstMat | Sorgesu |',
   '|---|---:|---:|---:|---:|---:|'
 ]
 volumes.forEach((volume, i) => {
-  const [ids, n, covered, count, links] = baseline[i]
+  const [ids, n, covered, count, links] = baseline[i] || [[], "—", 0, "—", 0]
   const now = stats(volume)
   lines.push(`| ${names[i]} | ${ids.length}/${n} → ${now.ids.length}/${volume.length} | ${covered}/${count} → ${now.covered}/${now.sections} | ${links} → ${now.links.length} | ${now.counts.join(' | ')} |`)
 })
@@ -125,7 +125,7 @@ lines.push(
   '',
   '## 核查口径',
   '',
-  '第一至四卷按每节的参考资料编号读取网址。第五至七卷按导语和正文中的数字脚注查找出处，导语归入第一节。仅统计 istmat.org、sorgesu.com 及其子域名。按完整网址去重，同一本书的不同 PDF 页码、不同镜像地址会分别计数。',
+  '第一至四卷按每节的参考资料编号读取网址。第五至八卷按导语和正文中的数字脚注查找出处，导语归入第一节。仅统计 istmat.org、sorgesu.com 及其子域名。按完整网址去重，同一本书的不同 PDF 页码、不同镜像地址会分别计数。',
   '',
   '本表不统计全局书目、另附文献、人物介绍、延伸阅读或档案长篇互链。少引或未引两站的章节可优先抽查，仍可能引用其他档案或间接利用两站。挂注只能表明该节列出了出处，不能证明整章依据该材料，更不能替代逐份核验原文、译文与论断。',
   '',
@@ -158,9 +158,9 @@ lines.push(
   '- 第 23 章，`4811223`。依据 IstMat 43102，分清 1934 年 12 月 1 日署名、分别于 4 日和 5 日刊出的两份文件，订正庭前送达的是起诉书。',
   '- 第 58 章，`8410b6f`、`46340e0` 等。改写导语、正文和文献，正文各节的汉字数从 13,805 增至 16,316。基线全书 92 个网址中，IstMat 占 89 个，Sorgesu 的 3 个均在本章。',
   '',
-  '此前第一至四卷在 `730788f` 已有大改，第五至七卷分别在 `3d3d71f`、`404d5ab`、`4660031` 建立。上述比较仅限指定区间。',
+  '此前第一至四卷在 `730788f` 已有大改，第五至八卷分别在 `3d3d71f`、`404d5ab`、`4660031` 建立。上述比较仅限指定区间。',
   '',
-  '在项目根目录运行 `node tests/main-sources.cjs` 可重新生成本表。脚本离线读取工作区的七卷数据，基线无需签出旧版本。',
+  '在项目根目录运行 `node tests/main-sources.cjs` 可重新生成本表。脚本离线读取工作区的八卷数据，基线无需签出旧版本。',
   ''
 )
 for (const [url, key] of keys) {

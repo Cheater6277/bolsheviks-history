@@ -142,3 +142,14 @@ window.RESEARCH_READINGS.push({
  '最后查一查中央机关怎样分配医疗服务。政治传记讲待遇等级，医院沿革讲设备添置。把两个来源相互校验，可以讨论进入不同医疗体系的资格。要知道特权为一个家庭节省多少等待时间，还需要今天这几份材料提供不了的门诊记录。'
  ],chapters:[50,53,57,58],refs:[["苏共二十三大《关于部分修改苏共党章的决议》· 1966 年，第 3 项","https://opentextnn.ru/old/history/rushist/sovigu/libraries/ustavkpss/index.html%40id%3D7228"],["亚历山大·奇斯季科夫《1960 至 1980 年代的苏共列宁格勒州委》","https://hist.spbiiran.ru/wp-content/uploads/2022/10/pizh_2_34_2022_94-100_chistikov.pdf#page=2"],["约拉姆·戈尔利茨基《信任过多？勃列日涅夫时期的地方党委领导人与政治网络》","https://personalpages.manchester.ac.uk/staff/yoram.gorlizki/sovietprovinces/documents/07-Gorlizki.pdf#page=8"],["列昂尼德·姆列钦《勃列日涅夫》· 干部生活的特权","https://litresp.ru/chitat/ru/%D0%9C/mlechin-leonid/brezhnev/64"],["俄罗斯总统事务管理局 · 医疗管理总局机构沿革","https://udprf.ru/content/glavnoe-medicinskoe-upravlenie"]]
 })
+
+window.VOLUME_ARGUMENTS[8]={
+ title:'一个党教会了干部怎样动员群众，还能决定他们替谁动员吗',
+ thesis:'戈尔巴乔夫希望工人敢说厂里耽搁了多少事。退休职工据此追问贮灰场的选址。等到叶利钦被撤了市委职务，选民也能把他送回莫斯科的大会堂。',
+ turn:'当厂长、党委书记和共和国总统都能拿出一份授权，谁来保证一张跨过几道边界的订货单仍然有效？'
+}
+window.RESEARCH_READINGS.push({
+ title:'莫斯科建筑学院的两份名单',book:'《苏共中央消息》1990 年第 12 期，印本第 14 至 15 页',
+ body:['先找人数。参加重新登记的党员有八十人，表决时留在会议厅的也有八十人。这一栏没有附上姓名。人数相等，无法说明登记的人都来投了票。','再看是谁写的。材料要求区委对基层组织负责。把哪些行为列为党组织瓦解的表现，取决于编写者认为一个基层组织本该怎样工作。','最后再读八月的密电。州委书记事后交代为什么不能每天只看上面的命令。合在一处，两份文件讲了一个组织怎样逐渐失去认定成员、代表成员和调度成员的能力。'],
+ chapters:[59,60,63,65,66],refs:[['《苏共中央消息》扫描件','https://imwerden.de/pdf/izvestiya_ck_kpss_1990_12__ocr.pdf#page=15'],['托木斯克州委全会记录','https://cdnito.tomsk.ru/6498-2/']]
+})

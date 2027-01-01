@@ -83,7 +83,7 @@ module.exports=(generate,{photos,images,index,h,issue,sets,periods})=>{
 <link rel="icon" href="../../assets/star.svg"><link rel="preload" href="../../assets/fonts/folio.woff2" as="font" type="font/woff2" crossorigin><style>${read('css')}</style></head>
 <body id="top">
 <header><div class="wrap"><a class="brand" href="../../index.html"><b>★</b>布尔什维克</a><div class="divider"></div><span class="kind">档案卷</span>
-<nav aria-label="卷外与检索"><a href="../../index.html">七卷主线</a><a href="archive.html">史料索引</a><button id="find" aria-label="搜索全卷" hidden>${zoom}<span>搜索</span></button></nav></div></header>
+<nav aria-label="卷外与检索"><a href="../../index.html">八卷主线</a><a href="archive.html">史料索引</a><button id="find" aria-label="搜索全卷" hidden>${zoom}<span>搜索</span></button></nav></div></header>
 <main><div class="cover"><div class="wrap spread">
 <div class="intro"><div class="kicker">苏联史　 /　 独立卷</div>
 <h1>档案长篇</h1><div class="years">1927 <span></span> 1991</div>
@@ -108,7 +108,7 @@ module.exports=(generate,{photos,images,index,h,issue,sets,periods})=>{
 </section>
 <div class="wrap extra"><a href="overview.html">战后五辑通读　/　胜利者的下一代 ${right}</a><a href="archive.html">查阅史料与人物证言 ${right}</a></div>
 </main>
-<footer><div class="wrap"><a href="../../index.html">← 返回七卷主线</a><a href="${h(paper.url)}">封面拼贴　·　《真理报》1953.03.04 ↗</a><a href="#top">页首 ↑</a></div></footer>
+<footer><div class="wrap"><a href="../../index.html">← 返回八卷主线</a><a href="${h(paper.url)}">封面拼贴　·　《真理报》1953.03.04 ↗</a><a href="#top">页首 ↑</a></div></footer>
 <dialog id="viewer"><div class="panel"><div class="bar"><span>历史照片</span><button id="close" aria-label="关闭照片">关闭 ×</button></div>
 <a id="original" target="_blank" rel="noopener"><img id="scan" alt=""></a><h2 id="caption"></h2><p id="story"></p><a id="photoStory"></a><small id="credit"></small></div></dialog>
 <script id="metadata" type="application/json">${JSON.stringify({album,search}).replaceAll('<','\\u003c')}</script>

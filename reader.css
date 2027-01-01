@@ -365,3 +365,15 @@ dialog.fieldNote{padding:0;border:1px solid var(--note-line);border-top:3px soli
  .reading .sectionEvidence .ref{display:block}
  .reading .sectionEvidence .ref p{margin-top:.4em}
 }
+
+/* 八卷并列时让卷签随剩余空间等分，保留左右两端的操作区。 */
+@media(max-width:640px){
+ .top .series{flex:1 1 auto;min-width:0;margin-right:4px}
+ .top .brand,.top .tools{flex:none}
+ .top .volumes{display:flex;flex:1 1 auto;min-width:0;max-width:310px}
+ .top .volumes [data-no]{flex:1 1 0;min-width:0;width:auto;min-height:44px}
+}
+@media(max-width:365px){
+ .top .brand strong{font-size:14px;letter-spacing:0}
+ .top .series{gap:4px}
+}

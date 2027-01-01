@@ -132,13 +132,13 @@
 
 /* 第五卷。正文中的注号可独立点按，原文卡只在首次出现的小节列出。 */
 .postRead .citeTail{white-space:nowrap}
-.postRead[data-volume="5"] .postCite{
+.postRead:is([data-volume="5"],[data-volume="8"]) .postCite{
  color:var(--note-flare);display:inline-flex;align-items:center;justify-content:center;
  min-width:25px;min-height:27px;vertical-align:.22em;
  font:600 clamp(13px,.7em,17px)/1.15 var(--roman);font-variant-numeric:tabular-nums;
  border-radius:4px;margin:0 1px;padding-inline:2px;touch-action:manipulation
 }
-.postRead[data-volume="5"] .postCite:is(:hover,:focus-visible){color:#fff;background:#973823}
+.postRead:is([data-volume="5"],[data-volume="8"]) .postCite:is(:hover,:focus-visible){color:#fff;background:#973823}
 .postRead[data-volume="5"] .postRecords{margin:.2em 0 1.5em;border-left:2px solid var(--note-flare);background:color-mix(in srgb,var(--note-ink) 4%,transparent)}
 .postRead[data-volume="5"] .postRecords a{color:var(--note-ink);font:500 15px/1.65 var(--song);min-height:46px}
 .postRead[data-volume="5"] .postRecords a+a{border-top:1px solid var(--note-line)}
@@ -146,7 +146,7 @@
 .postRead[data-volume="5"] .postRecords svg{color:var(--note-flare);flex:none}
 .postRead[data-volume="5"] .postRecords span{min-width:0;overflow-wrap:anywhere}
 @media(max-width:600px){
- .postRead[data-volume="5"] .postCite{min-width:27px;min-height:29px}
+ .postRead:is([data-volume="5"],[data-volume="8"]) .postCite{min-width:27px;min-height:29px}
  .postRead[data-volume="5"] .sectionEvidence .extractLink{max-width:100%;text-wrap:pretty}
  .postRead[data-volume="5"] .prose>p{font-kerning:normal;text-wrap:pretty}
 }

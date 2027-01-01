@@ -1,4 +1,4 @@
-// 检查七卷的交叉导航及支线数据，不发起网络请求。
+// 检查八卷的交叉导航及支线数据，不发起网络请求。
 const {loadVolume,directory,pages,atlas,worldDirectory}=require('./build-index.cjs')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
@@ -18,7 +18,7 @@ require('../data/people-index.js')
 const portraits=require('./build-index.cjs').portraits()
 assert.deepEqual(LIFE_INDEX,JSON.parse(JSON.stringify(portraits)),'请先运行 npm run index 同步人物册')
 const ids=new Set(LIFE_INDEX.map(p=>p.id))
-assert.equal(ids.size,80)
+assert.equal(ids.size,82)
 for(const id of ['khrushchev','brezhnev','gorbachev'])assert.ok(ids.has(id),id)
 assert.equal(CROSS_PEOPLE.length,ids.size)
 const extraLives=LIFE_INDEX.filter(p=>p.record)
@@ -117,8 +117,8 @@ for(const path of HISTORY_PATHS){
   assert.equal(item(...key.split('/')).vol,i+1)
  })
 }
-for(const [n,postwar] of [[5,books[4]],[6,books[5]],[7,books[6]]]){
-assert.deepEqual(Array.from(postwar.CHAPTERS,c=>c.id),n===5?[37,38,39,40,41,42,43]:n===6?[44,45,46,47,48,49,50]:[51,52,53,54,55,56,57,58])
+for(const [n,postwar] of [[5,books[4]],[6,books[5]],[7,books[6]],[8,books[7]]]){
+assert.deepEqual(Array.from(postwar.CHAPTERS,c=>c.id),n===5?[37,38,39,40,41,42,43]:n===6?[44,45,46,47,48,49,50]:n===7?[51,52,53,54,55,56,57,58]:[59,60,61,62,63,64,65,66])
 for(const c of postwar.CHAPTERS){
  if(n===5){
   const {i,n:part,title}=c.parallel
@@ -140,13 +140,13 @@ for(const c of postwar.CHAPTERS){
  for(const p of [c.lead,...c.sections.flatMap(s=>s.body)]){
   const links=Array.from(p.matchAll(/\[(\d+)\]/g),m=>Number(m[1]))
   // 终章以完整论证为单位，在引述和史实处标注，避免给思想实验逐句附会出处。
-  if(c.id!==58)assert.ok(links.length,c.id+' 缺少段落出处 '+p.slice(0,24))
+  if(c.id<58)assert.ok(links.length,c.id+' 缺少段落出处 '+p.slice(0,24))
   for(const n of links){
    assert.ok(postwar.REFS['p'+c.id+'n'+n],c.id+' 引注 '+n+' 无来源')
    used.add(n)
   }
  }
- if(c.id===58){
+ if(c.id>=58){
   for(const {title,body} of c.sections)assert.ok(body.some(p=>/\[\d+\]/.test(p)),title+' 缺少本节对读依据')
   for(const doc of c.documents)for(const [title,url] of doc.more||[])assert.ok(title&&new URL(url).protocol==='https:')
  }
@@ -227,6 +227,7 @@ for(const v of HISTORY_VOICES){
 require('../data/scenes.js')
 historySceneData.addChapterScenes(books[5].CHAPTERS)
 historySceneData.addChapterScenes(books[6].CHAPTERS)
+historySceneData.addChapterScenes(books[7].CHAPTERS)
 const {sheets,parallels}=historySceneData
 const byPerson=new Map(LIVES.map(b=>[b.id,b.sections]))
 const linked=new Set()
@@ -275,4 +276,4 @@ for(const [id,t] of Object.entries(books[0].PAPER_TRAILS)){
   else check(curr,'events',source)
  }
 }
-console.log(READING_NOTES.length,'条随文注解，七组研究对读、跨卷路线、支线、',tracks.length,'首音乐及',HISTORY_DIRECTORY.length,'条检索数据通过检查')
+console.log(READING_NOTES.length,'条随文注解，八组研究对读、跨卷路线、支线、',tracks.length,'首音乐及',HISTORY_DIRECTORY.length,'条检索数据通过检查')

@@ -1,5 +1,6 @@
 'use strict'
 function volumeHero(last){
+ if(current.no===8)return eighthCover(last)
  if(current.no===7)return seventhCover(last)
  if(current.no===6)return sixthCover(last)
  return `<section class="hero postHero">
@@ -9,10 +10,11 @@ function volumeHero(last){
  <h1>胜利以后</h1><h2>从复员列车到核电站</h2>
  <p>从柏林回来的人，要重新找工作、找房子，找回自己支配一天的权利。国家还在动员。和平从哪一天开始？</p>
  <div class="heroActions"><a class="primary" href="#chapter/${last||37}">${last?'继续阅读':'开始阅读'}${icon('next',21)}</a><button class="outline" data-action="intro">${icon('book',19)}卷首导言</button></div>
- <a class="postLast" href="volume-7.html#chapter/58">全书终章　谁有权代表劳动者 ${icon('next',17)}</a>
+ <a class="postLast" href="volume-7.html#chapter/58">哲学终章　谁有权代表劳动者 ${icon('next',17)}</a>
  </div><a class="credit" href="#photo/v5-plate-37">${icon('photo',16)}莫斯科 · 迎接复员军人，1945 年 ${icon('open',13)}</a></div></section>`
 }
 function volumeIntro(){
+ if(current.no===8)return eighthIntro()
  if(current.no===7)return seventhIntro()
  if(current.no===6)return sixthIntro()
  showPanel('卷首导言',`<div class="prose"><small>第五卷　1945 — 1954</small><h2>今天可以回家了吗</h2>
@@ -20,15 +22,17 @@ function volumeIntro(){
  <p>沿着这些信往下读，庄员能请上级撤换一个主席，工人能把菜地旁的路带进合同谈判。可等他们想再开一次会，看上回的决定到底办了没有，谁有权把人召回来？这个问题在波兰的计票站、朝鲜战场和基辅的实验室，还会有很不同的答案。</p>
  <p>第 43 章的两项工程把正文收在 1954 年。下一卷从苏联复查旧案写到赫鲁晓夫下台。读到不同意的地方，可以点正文的红色注号查出处，再读原件摘译。</p>
  <a class="inlineLink" href="#chapter/37">从那张戏票读起 ${icon('next',17)}</a>
- <a class="inlineLink" href="volume-7.html#chapter/58">直接读全书终章 ${icon('next',17)}</a></div>`)
+ <a class="inlineLink" href="volume-7.html#chapter/58">直接读哲学终章 ${icon('next',17)}</a></div>`)
 }
 function volumeNotes(){
+ if(current.no===8)return eighthNotes()
  if(current.no===7)return seventhNotes()
  if(current.no===6)return sixthNotes()
  showPanel('本卷史料与读法',`<div class="prose"><h2>文件、回忆与判断</h2><p>注号在每章从头起算，点按查阅来源。文献页列出短摘和本站译文。俄文转录、英译本、研究者整理与数据库在题注中分别标明，完整外部原件需联网查看。</p>
  <p>日期按公历。章节循问题展开，时间会有重叠。封面照片拍于 1945 年 8 月，卷末的建设者邮票发行于 1956 年，晚于正文叙述的两项工程。</p><a class="inlineLink" href="#archive">浏览全卷文献 ${icon('next',16)}</a></div>${method()}`)
 }
 function debate(){
+ if(current.no===8)return eighthClosing()
  if(current.no===7)return seventhClosing()
  if(current.no===6)return sixthClosing()
  return `<section class="wrap postTail"><div><small>1954 — 1964　/　第六卷</small><h2>解冻与权力</h2>
@@ -65,7 +69,7 @@ function postCalc(){
 function postText(c,s){
  const buttons=value=>value.replace(/\[(\d+)\]/g,(_,n)=>`<button type="button" class="postCite" aria-label="查阅第 ${n} 条出处" data-source="p${c.id}n${n}"><sup>[${n}]</sup></button>`)
  const safe=esc(s)
- if(current.no!==5)return buttons(safe)
+ if(current.no!==5&&current.no!==8)return buttons(safe)
  // 让句尾与第一条引注同排，下一条引注仍可单独换行。
  const end=safe.match(/([\u3400-\u9fff]{1,3}[。！？][”」]?)(\[\d+\])((?:\[\d+\])*)$/)
  if(!end)return buttons(safe)
@@ -73,7 +77,7 @@ function postText(c,s){
 }
 function postEvidence(s,refs){
  const notes=sources(refs.join(" "))
- if(current.no!==5)return notes
+ if(current.no!==5&&current.no!==8)return notes
  const [n,part]=s.from||[]
  const article=n>=900?turnLabel({i:n})+"第"+(n%100)+"篇":"第"+n+"篇"
  const original=n&&part?`<a class="extractLink" href="${turnRoot}${n}.html#s${part}" aria-label="选编自《档案长篇》${article}第${part}节">档案长篇 · ${article}第${part}节 ↗</a>`:""
@@ -82,7 +86,7 @@ function postEvidence(s,refs){
 function afterReading(c){
  const id=c.id,next=get('chapter',id+1),first=id===current.first
  const prev=first?previousVol.file+'#chapter/'+(id-1):'#chapter/'+(id-1)
- const prevLabel=first?'上一卷':'上一章',nextLabel=next?(next.id===58?'全书终章':'下一章'):followingVol?'下一卷':'回看七卷'
+ const prevLabel=first?'上一卷':'上一章',nextLabel=next?(next.id===58?'哲学终章':'下一章'):followingVol?'下一卷':'回看八卷'
  const nextURL=next?'#chapter/'+next.id:followingVol?followingVol.file+'#chapter/'+followingVol.first:'#guide'
  const minutes=Math.ceil([c.lead,...c.sections.flatMap(s=>s.body)].join('').length/300)
  const topics=ESSAYS.filter(e=>e.chapters.includes(id))
@@ -96,7 +100,7 @@ function afterReading(c){
   })
   return `<section class="prose" data-endpart="${i+1}"><h2 data-serial="${pad(i+1)}">${esc(s.title)}</h2>${join(s.body,p=>'<p>'+postText(c,p)+'</p>')}
   ${id===58?closingTexts(c,i):''}${postEvidence(s,refs)}</section>${records.length?'<div class="postRecords">'+join(records,k=>'<a href="#doc/'+k+'">'+icon('book',17)+'<span>'+esc(get('doc',k).title)+'</span>'+icon('open',15)+'</a>')+'</div>':''}
-  ${s.worktime?postCalc():current.no===7?seventhExercise(c,i):current.no===6?sixthExercise(c,i):''}`
+  ${s.worktime?postCalc():current.no===8?eighthExercise(c,i):current.no===7?seventhExercise(c,i):current.no===6?sixthExercise(c,i):''}`
  }
  return `<article class="reading wrap postRead" data-volume="${current.no}">
  ${topActions('chapter',c)}
@@ -108,7 +112,7 @@ function afterReading(c){
  ${id===58?closingGuide(c):''}
  ${join(c.sections,card)}
  ${c.parallel&&typeof archiveParallel==='function'?archiveParallel(c):''}
- <nav class="endNav" aria-label="接续主线"><a href="${prev}">${icon('prev',18)}${prevLabel}</a><a href="${nextURL}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'从革命到鼎盛与停滞'}</span>${icon('next',22)}</a></nav>
+ <nav class="endNav" aria-label="接续主线"><a href="${prev}">${icon('prev',18)}${prevLabel}</a><a href="${nextURL}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'从革命到联盟解体'}</span>${icon('next',22)}</a></nav>
  ${window.historyScenes.render('chapter',id)}
  <section class="related">${headLine('本章文献','<a class="moreLink" href="#archive/compare/'+c.docs.slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}
  ${join(c.docs.map(k=>get('doc',k)),docRow)}

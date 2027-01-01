@@ -1,8 +1,16 @@
 # 布尔什维克 1914—1991
 
-**[在线阅读](https://cheater6277.github.io/bolsheviks-history/)　·　[七卷导读](https://cheater6277.github.io/bolsheviks-history/#guide)　·　[按兴趣探索](https://cheater6277.github.io/bolsheviks-history/#explore)**
+**[在线阅读](https://cheater6277.github.io/bolsheviks-history/)　·　[八卷导读](https://cheater6277.github.io/bolsheviks-history/#guide)　·　[按兴趣探索](https://cheater6277.github.io/bolsheviks-history/#explore)**
 
-[第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
+[第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[第八卷](https://cheater6277.github.io/bolsheviks-history/volume-8.html)　[哲学终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
+
+## 第八卷《改革与解体》　1982—1991
+
+[卷首](volume-8.html)　[从调试工读起](volume-8.html#chapter/59)　[苏共的三种多数](volume-8.html#chapter/63)　[工龄比国家长](volume-8.html#chapter/66)　[文字版](data/text/book-8.html)
+
+全卷八章九十节。勃列日涅夫死后，安德罗波夫要求干部深入工厂。到戈尔巴乔夫执政，党开始让干部走出机关，接受选民的评判。倘若选民和党给出相反的答复，干部应当向谁负责？最后一章追到 1992 年的养老保障协议和 1993 年的独联体宪章。
+
+[源稿](notes/eight)含两章结构化稿、六章带引注的正文、文献对读和图解。34 节从《档案长篇》第 44、45 篇选编，保留原节链接。沿用第 58 章的书签，正文与档案选段合计约 5.17 万汉字。运行 `npm run index` 生成章节、文字版和离线索引，`npm run test:eight` 检查跨卷、图解和原节入口。
 
 ## 第五卷第二轮重编　1945—1954
 
@@ -42,11 +50,11 @@
 
 ## 档案长篇独立卷
 
-[翻开档案卷](https://cheater6277.github.io/bolsheviks-history/data/turn/index.html)　·　[沿五条线索选读](https://cheater6277.github.io/bolsheviks-history/data/turn/index.html#paths)　·　[检索史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)　·　[七卷主线引注与补订记录](notes/main-sources.md)
+[翻开档案卷](https://cheater6277.github.io/bolsheviks-history/data/turn/index.html)　·　[沿五条线索选读](https://cheater6277.github.io/bolsheviks-history/data/turn/index.html#paths)　·　[检索史料](https://cheater6277.github.io/bolsheviks-history/data/turn/archive.html)　·　[八卷主线引注与补订记录](notes/main-sources.md)
 
 从 1927 年到 1991 年，十三辑共 45 篇长文、5 篇通读。封面照片支持左右滑动、方向键翻页和放大查看出处。正文每节可留书签，回到卷首页可接上次停下的段落。阅读进度和书签保存在当前浏览器。解压后可以从 `data/turn/index.html` 打开，关闭脚本仍能逐辑查找正文。
 
-卷首页由 `tests/turn-volume.cjs` 与同名样式、脚本生成。执行 `npm run index` 更新全站，`npm run test:archive` 测试浏览和篇内跳转，`npm run audit:main` 刷新七卷引注报告。若增改标题，可在已装有 `fonttools[woff]` 的环境用 `python tests/turn-font.py` 更新本地标题字库，之后再运行一次 `npm run index`。常规构建不依赖 Python。
+卷首页由 `tests/turn-volume.cjs` 与同名样式、脚本生成。执行 `npm run index` 更新全站，`npm run test:archive` 测试浏览和篇内跳转，`npm run audit:main` 刷新八卷引注报告。若增改标题，可在已装有 `fonttools[woff]` 的环境用 `python tests/turn-font.py` 更新本地标题字库，之后再运行一次 `npm run index`。常规构建不依赖 Python。
 
 ## 档案长篇第九辑《斯大林的最后几年》
 
@@ -110,7 +118,7 @@
 
 [布拉格之春](volume-7.html#chapter/53)写到比尔森职工委员会选人，[珍宝岛](volume-7.html#chapter/54)一章对照两国的声明、交涉和首脑会谈。[美苏缓和](volume-7.html#chapter/55)把谈判代表争论的计算办法交给读者，[阿富汗战争](volume-7.html#chapter/56)追踪一座省城和一个村庄之间的距离。
 
-[干部的任期与工人的代表](volume-7.html#chapter/57)追问工资之外的待遇、教育机会与候选名单。再从[全书终章](volume-7.html#chapter/58)回到第四六八厂的两张名单，沿着工会争论、矿工大会、最后一年的投票读到苏联解体。章首「读原著」按版本定位原书，节末「对读」附可离线翻阅的短引和上下文。第五、六卷的旧终章链接会自动转入第 58 章。
+[干部的任期与工人的代表](volume-7.html#chapter/57)追问工资之外的待遇、教育机会与候选名单。再从[第八卷](https://cheater6277.github.io/bolsheviks-history/volume-8.html)　[哲学终章](volume-7.html#chapter/58)回到第四六八厂的两张名单，沿着工会争论、矿工大会、最后一年的投票读到苏联解体。章首「读原著」按版本定位原书，节末「对读」附可离线翻阅的短引和上下文。第五、六卷的旧终章链接会自动转入第 58 章。
 
 ## 第六卷《解冻与权力》
 
@@ -159,7 +167,7 @@
 
 ## [时代人物志 · 人物传记](https://cheater6277.github.io/bolsheviks-history/people.html)
 
-人物索引收录 80 人，含十二篇长传。新编的[第二国际与德俄革命比较史](https://cheater6277.github.io/bolsheviks-history/people.html#international)从 1889 年巴黎大会写到 1923 年德国十月行动。可从[德俄两国的战争、生计、代表与军令](https://cheater6277.github.io/bolsheviks-history/people.html#international/compare)出发，或按人选读。
+人物索引收录 82 人，含十二篇长传。新编的[第二国际与德俄革命比较史](https://cheater6277.github.io/bolsheviks-history/people.html#international)从 1889 年巴黎大会写到 1923 年德国十月行动。可从[德俄两国的战争、生计、代表与军令](https://cheater6277.github.io/bolsheviks-history/people.html#international/compare)出发，或按人选读。
 
 | 五人长传 | 主要问题 |
 | --- | --- |
@@ -215,31 +223,31 @@
 
 底图使用 [Natural Earth 公有领域陆地轮廓](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/)，不绘历史国界。地图虚线表示可接读的关联事件，时间轴每格一件。城市或地区的坐标用于定位，精确日期与出处随故事列出。
 
-独立页正文在 `data/atlas-*.js`。修改章名、小标题或关联主线章节后，请运行 `npm run index` 同步七卷简目。封面以荷兰国家档案馆编号 254-2674 的照片制作拼贴，第一、三、四章新增照片的馆藏与授权见各章图注。图录保留原署名，页面按版面显示局部，点开可查看全幅。字号、夜读模式和阅读位置只保存在当前浏览器。
+独立页正文在 `data/atlas-*.js`。修改章名、小标题或关联主线章节后，请运行 `npm run index` 同步八卷简目。封面以荷兰国家档案馆编号 254-2674 的照片制作拼贴，第一、三、四章新增照片的馆藏与授权见各章图注。图录保留原署名，页面按版面显示局部，点开可查看全幅。字号、夜读模式和阅读位置只保存在当前浏览器。
 
 ## 第一次来读
 
-建议先读[七卷总论](index.html#guide)，从沙皇退位读到勃列日涅夫去世。六个历史问题各有主线章节入口，文后讨论工人组织、政策退却和纠错的经验。[史学与文献](index.html#research)收有工厂与统计、斯大林的任命权、两地饥荒、基辅战役、战后复员、解冻年代和地方选举七组对读。文献入口注明可见的版本和材料类型。
+建议先读[八卷总论](index.html#guide)，从沙皇退位读到勃列日涅夫去世。六个历史问题各有主线章节入口，文后讨论工人组织、政策退却和纠错的经验。[史学与文献](index.html#research)收有工厂与统计、斯大林的任命权、两地饥荒、基辅战役、战后复员、解冻年代和地方选举七组对读。文献入口注明可见的版本和材料类型。
 
-- 七卷主线共 58 章、322 节。打开[二月革命与双重政权](index.html#chapter/2)，点人名或术语下的虚线查看说明。翻章条里的「本章注解」可以回查。人物库与另编的 363 条随文注共用弹窗，部分词有别名，已辨明的同名人物分别处理。正文后可直接翻章，人物和文献留在延伸阅读区。
+- 八卷主线共 66 章、800 节。打开[二月革命与双重政权](index.html#chapter/2)，点人名或术语下的虚线查看说明。翻章条里的「本章注解」可以回查。人物库与另编的 364 条随文注共用弹窗，部分词有别名，已辨明的同名人物分别处理。正文后可直接翻章，人物和文献留在延伸阅读区。
 - 第 2、15、24、29 章另有按日、月切换的文件，分别追踪退位、收粮、秘密镇压和对德战争。文件说明以中文转述，点击可查资料来源。
 
 - 在[探索支线](index.html#explore)里按国际、外交、日常、文化筛选 29 篇短文，也可以选一条跨卷路线。[一块面包](index.html#path/loaf)、[谁能召集下一次大会](index.html#path/voice)、[边界两边的家](index.html#path/border)和[纸上的名字](index.html#path/paper)各有四个停靠点。
 - 打开[第二卷的列宁](volume-2.html#person/v2-lenin)，选择「跨卷经历」或「展开线索」。人物、事件、文献和支线都有可以展开的关联内容。同章背景不意味着同一时刻在场。打开一条支线，再用「返回」可以恢复原来的位置和展开项。
 - 从[算一次月薪](index.html#trail/calendar)、[比较两个译词](volume-2.html#trail/oneword)、[查看地铁票的打孔](volume-3.html#trail/ticket)或[对照北极海上的三封电报](volume-4.html#trail/whitepaint)开始。点题图下的注记可展开对应图版。看图时选一个观察点，再选「原图」隐藏标记。照片、画格、海报与示意票据的来源分别标注。
 - 手机底栏提供导读、探索、听歌和收藏。进入正文后，底栏可返回、跳到本页某一节、调整排版、听歌或收藏。支持 16 到 24 像素的五档正文字号、两种行距与字体及深浅底色。动画遵循设备的减少动态效果偏好。
-- 七卷首页新开时默认选中《国际歌》。网络正常且浏览器明确允许自动播放时，以 15% 音量尝试播放。直接打开某章时，唱片机按阅读主题选曲。浏览器限制自动播放时，点页首的播放键。选定曲目后可以跨章续听，开启「跟随章节」即可恢复自动选曲。暂停、静音和关闭在本次会话里保留。
+- 八卷首页新开时默认选中《国际歌》。网络正常且浏览器明确允许自动播放时，以 15% 音量尝试播放。直接打开某章时，唱片机按阅读主题选曲。浏览器限制自动播放时，点页首的播放键。选定曲目后可以跨章续听，开启「跟随章节」即可恢复自动选曲。暂停、静音和关闭在本次会话里保留。
 - [声音档案](index.html#sound)的 49 首曲目均含本地 MP3。可连播 20 首「原声精选」、34 首「MIDI 器乐」或 8 首「手风琴」。手风琴使用按钮手风琴单音采样重新编配，与钢琴、合奏之间切换时保留进度。《夜莺》为开头选段。参见[手风琴采样与八首导听](notes/手风琴.md)。全库有 27 份演唱，14 首可直接切换器乐与人声，34 首可切换合奏与钢琴。带唱针声的《夜莺》《卡林卡》初听默认使用器乐。详见[演唱原声与片源](notes/演唱录音.md)。见[录音与编配](notes/录音与编配.md)、[民歌复核](notes/民歌复核.md)与[旋律复核](notes/旋律复核.md)。联网时在唱片机点「缓存与离线」→「保存完整离线版」，进度完成后可在此浏览器断网重访。电脑也可[下载整站 ZIP](https://github.com/Cheater6277/bolsheviks-history/archive/refs/heads/gh-pages.zip)，解压后打开 `index.html`。进入[列宁的声音](people.html#lenin/recordings)或[斯大林的声音](people.html#stalin/recordings)，展开唱片和广播记录。参见[听歌说明](notes/听歌说明.md)和[原声档案](notes/原声档案.md)。
-- 58 章主线、10 章国际史和 12 篇人物长传共有 80 组图解。例如在[西班牙与反法西斯阵线](world.html#fascism-spain/scene)切换欧洲城市，在[斯大林生平对读](people.html#stalin/parallel)点肖像打开同年事迹。地理示意据 Natural Earth 海岸线与城市点位绘制，文献见每组「图解依据」。
-- 搜索可切换「本卷全文」与「七卷索引」。前者包括当卷正文和支线，后者检索题名、人名、日期、地点等索引项。阅读位置、收藏和设置保存在本机浏览器。手机若仅用文件管理器预览单个 HTML，可能无法执行脚本或读取相邻文件。请使用支持本地网站的浏览器或将完整网站按静态文件方式提供给手机。
+- 66 章主线、10 章国际史和 12 篇人物长传共有 88 组图解。例如在[西班牙与反法西斯阵线](world.html#fascism-spain/scene)切换欧洲城市，在[斯大林生平对读](people.html#stalin/parallel)点肖像打开同年事迹。地理示意据 Natural Earth 海岸线与城市点位绘制，文献见每组「图解依据」。
+- 搜索可切换「本卷全文」与「八卷索引」。前者包括当卷正文和支线，后者检索题名、人名、日期、地点等索引项。阅读位置、收藏和设置保存在本机浏览器。手机若仅用文件管理器预览单个 HTML，可能无法执行脚本或读取相邻文件。请使用支持本地网站的浏览器或将完整网站按静态文件方式提供给手机。
 
 [资料复核记录](notes/四卷资料复核.md)说明人物、文献与事件之间的关系及目前局限。[支线取材说明](notes/支线取材.md)列出支线资料和补图的出处。
 
 ### 手机扫码和预览
 
-用手机相机扫码，可直接进入七卷导读。
+用手机相机扫码，可直接进入八卷导读。
 
-![扫码打开七卷导读](notes/四卷导读二维码.png)
+![扫码打开八卷导读](notes/四卷导读二维码.png)
 
 [第二卷首页](notes/预览/第二卷首页.jpg) · [四卷导读](notes/预览/四卷导读.jpg) · [人物支线](notes/预览/人物支线.jpg) · [地铁票](notes/预览/地铁票.jpg) · [海上护航](notes/预览/海上护航.jpg) · [听歌](notes/预览/听歌.jpg)
 
@@ -251,12 +259,13 @@
 - [第四卷《人民与祖国》](volume-4.html)　1939—1945 年，第二十七至三十六章。
 - [第五卷《胜利以后》](volume-5.html)　1945—1954 年，第三十七至四十三章。
 - [第六卷《解冻与权力》](volume-6.html)　1954—1964 年，第四十四至五十章。
-- [第七卷《鼎盛与停滞》](volume-7.html)　1964—1982 年，第五十一至五十七章。第五十八章为全书终章。
+- [第七卷《鼎盛与停滞》](volume-7.html)　1964—1982 年，第五十一至五十七章。第五十八章为哲学终章，可顺读第八卷。
+- [第八卷《改革与解体》](volume-8.html) 第五十九至六十六章。
 - 顶栏可切换卷次。章末可直接跨卷前进或返回。每卷有独立的检索、收藏和续读记录。
 
 在 Chrome 或 Edge 中直接打开 `index.html`、`volume-2.html`、`volume-3.html`、`volume-4.html`、`volume-5.html`、`volume-6.html` 或 `volume-7.html`。无需启动服务器、安装软件或注册。若拿到的是压缩包，请先完整解压，保留各级目录。正文、俄文节选、自译、照片和字体均为本地资源。查看原始档案网页需要联网。
 
-第一卷从一战开始，加入理解列宁战前组织实践所需的序曲。军事叙事以 1922 年秋远东战事收束，尾声至 12 月成立苏联。第二卷由 1922 年 12 月 30 日接续，止于 1928 年 10 月 1 日第一个五年计划起算。正式批准日期是次年 5 月 28 日。第三卷从计划起算写到 1939 年 9 月 1 日德国入侵波兰。第四卷主线短章从这一天回看八月的谈判，写到莫斯科的 1945 年 5 月 9 日胜利日。这里以欧洲战场为界。中国抗战在本卷开篇前已经开始，收卷时亚洲战事还在继续。第五卷以 1945—1954 年为主，第六卷写到 1964 年 10 月，第七卷止于 1982 年 11 月，终章追到后苏联与当代劳动。
+第一卷从一战开始，加入理解列宁战前组织实践所需的序曲。军事叙事以 1922 年秋远东战事收束，尾声至 12 月成立苏联。第二卷由 1922 年 12 月 30 日接续，止于 1928 年 10 月 1 日第一个五年计划起算。正式批准日期是次年 5 月 28 日。第三卷从计划起算写到 1939 年 9 月 1 日德国入侵波兰。第四卷主线短章从这一天回看八月的谈判，写到莫斯科的 1945 年 5 月 9 日胜利日。这里以欧洲战场为界。中国抗战在本卷开篇前已经开始，收卷时亚洲战事还在继续。第五卷以 1945—1954 年为主，第六卷写到 1964 年 10 月，第七卷止于 1982 年 11 月，哲学终章追到后苏联与当代劳动。第八卷回到 1982 年，写到苏联解体，并追索其后的工龄承认与独联体宪章。
 
 ## 第四卷的读法
 
@@ -319,9 +328,9 @@
 | notes/turn/、data/turn/ | 十三辑档案文章的 Markdown 原稿及生成的独立阅读页和史料索引，详见[编写说明](notes/turn/README.md) |
 | assets/v4/ | 历史图像与 13 幅新增人物影像，另有 5 人沿用前三卷肖像 |
 | volume-5.html、volume-6.html、volume-7.html、data/v5/、data/v6/、data/v7/ | 战后三卷、全书终章、逐段引注与交互史料 |
-| experience.js、experience.css | 七卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
+| experience.js、experience.css | 八卷导读、跨卷路线、线索树、读图观察点、排版和手机底栏 |
 | data/guide.js、data/trails.js | 导读、4 条路线、17 篇支线和补充图像的题录及标记 |
-| data/directory.js | 由七卷生成的跨卷目录，正文仍以原卷数据为准 |
+| data/directory.js | 由八卷生成的跨卷目录，正文仍以原卷数据为准 |
 | people.html、people.js、people.css | 人物索引、传记、关系图与互读 |
 | data/lives-*.js、data/international-history.js、data/international.css | 人物长传、德俄比较史及其对读界面。由 people.html 直接加载 |
 | data/portraits-*.js、data/portrait-images.json | 小传、相互关系、肖像及授权说明，由 npm run index 合入 data/people-index.js |
@@ -333,9 +342,9 @@
 | data/pictures.js、data/previews.js、assets/thumbs/ | 书架小图、正文选图和原片入口 |
 | listening.js、listening.css、data/voices.js、assets/voices/ | 原声档案、章末选听及语音与音乐的切换 |
 | scenes.js、scenes.css、data/scenes.js | 统计、地图、生平与社会生活图解 |
-| reader.js、reader.css | 七卷和两册共用的随文注、正文阅读样式、章节导航 |
+| reader.js、reader.css | 八卷和两册共用的随文注、正文阅读样式、章节导航 |
 | data/notes.js、data/atlas-notes.js、data/war-notes.js | 随文注与跨卷跳转目标，含同名人物的完整词形 |
-| data/core.js | 七卷总论、研究对读与四组档案的日期和出处 |
+| data/core.js | 八卷总论、研究对读与四组档案的日期和出处 |
 | tools/arrange.cjs、tools/ensemble.cjs | 新增器乐曲的编配与合成脚本，录音和谱本的关系见听歌说明 |
 | assets/sides/ | 六件支线补图，单独列入支线取材说明 |
 | assets/fonts | 本地 Noto Serif SC 可变字体，来自 Fontsource 5.3.2，授权见 LICENSE |
@@ -346,7 +355,7 @@
 
 手机遇到旧页面卡住，可联网打开[恢复阅读](https://cheater6277.github.io/bolsheviks-history/data/refresh.html?book=1#chapter/6)。参数 `book` 选择卷号，`#chapter/6` 指全书第六章。恢复页核对这一卷的入口和启动文件，校验通过后自动回到原章，不清除书签、进度或整书缓存。也可先读[纯文字版](data/text/book-1.html#chapter-6)，无须运行脚本。手机默认使用系统字体，阅读设置里可切回思源宋体。
 
-`npm run index` 会从各卷的 `readingFiles` 清单生成带指纹的首屏文件和七卷文字版。修改阅读器时编辑原文件和 `tests/opening.js`、`tests/opening.css`，勿直接改生成的 `data/boot` 或 `data/text`。用 `npm run test:load` 验证弱网下的翻章、跨卷和备用入口。
+`npm run index` 会从各卷的 `readingFiles` 清单生成带指纹的首屏文件和八卷文字版。修改阅读器时编辑原文件和 `tests/opening.js`、`tests/opening.css`，勿直接改生成的 `data/boot` 或 `data/text`。用 `npm run test:load` 验证弱网下的翻章、跨卷和备用入口。
 
 在网页的「排版」或「Aa」里可以选择「自动」或「省流」。浏览器报告慢速连接或已开启节省流量时，自动模式会使用小图和系统字体，并等待点播音乐。手动选择在各册间通用。新打开的文章采用当前图片设置，刷新后切换字体。点图放大仍可查看原片。
 

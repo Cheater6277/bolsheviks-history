@@ -76,7 +76,7 @@ async function run(b,w){
   assert.match(await p.locator('#read').getAttribute('href'),/3\.html#resume$/)
   await p.tap('#read')
   await p.waitForFunction(()=>location.hash.startsWith('#s7p'))
-  if(!process.argv[2])for(let i=1;i<=7;i++){
+  if(!process.argv[2])for(let i=1;i<=8;i++){
    await nav(base+(i===1?'index':'volume-'+i)+'.html')
    await p.waitForSelector('.hero')
    await assertWidth(p)

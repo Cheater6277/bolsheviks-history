@@ -1,10 +1,10 @@
-# 七卷主线的两站引注核查
+# 八卷主线的两站引注核查
 
-七卷共 58 章，50 章的正文直接引用过 IstMat 或 Sorgesu 资料，涉及 331/710 节。全书合计 423 个不同网址，其中 IstMat 288 个，Sorgesu 135 个。
+八卷共 66 章，55 章的正文直接引用过 IstMat 或 Sorgesu 资料，涉及 343/800 节。全书合计 433 个不同网址，其中 IstMat 292 个，Sorgesu 141 个。
 
 ## 逐卷对照
 
-箭头左侧为 `c40f847`，右侧为当前工作区。末两栏单列当前各站网址数，跨卷重引只在全书合计时去重。
+箭头左侧为 `c40f847`，右侧为当前工作区。第八卷为新编，旧版无对应章节。末两栏单列当前各站网址数，跨卷重引只在全书合计时去重。
 
 | 卷 | 有引注的章 / 总章 | 有引注的节 / 总节 | 不同网址 | IstMat | Sorgesu |
 |---|---:|---:|---:|---:|---:|
@@ -15,14 +15,15 @@
 | 五 | 4/7 → 7/7 | 11/42 → 47/121 | 9 → 70 | 49 | 21 |
 | 六 | 1/7 → 3/7 | 5/42 → 7/42 | 11 → 15 | 14 | 1 |
 | 七 | 4/8 → 4/8 | 9/60 → 11/60 | 11 → 13 | 10 | 3 |
-| 合计 | 26/58 → 50/58 | 76/322 → 331/710 | 92 → 423 | 288 | 135 |
+| 八 | 0/— → 5/8 | 0/— → 12/90 | 0 → 10 | 4 | 6 |
+| 合计 | 26/58 → 55/66 | 76/322 → 343/800 | 92 → 433 | 292 | 141 |
 
 | 复查范围 | 章节 |
 |---|---|
-| 基线未见两站引注，当前已有 | 第 1、2、3、4、5、8、9、10、12、14、27、28、29、30、32、33、34、35、36、39、40、43、46、47 章 |
+| 基线未见两站引注，当前已有 | 第 1、2、3、4、5、8、9、10、12、14、27、28、29、30、32、33、34、35、36、39、40、43、46、47、60、62、63、65、66 章 |
 | 基线有两站引注，当前未见 | 无 |
-| 目前未直接引用任一站 | 第 45、48、49、50、53、54、55、56 章 |
-| 目前仅有一节引用任一站 | 第 30、32、46、47、57 章 |
+| 目前未直接引用任一站 | 第 45、48、49、50、53、54、55、56、59、61、64 章 |
+| 目前仅有一节引用任一站 | 第 30、32、46、47、57、60 章 |
 
 ## 第五卷第二轮重编
 
@@ -58,7 +59,7 @@
 
 ## 核查口径
 
-第一至四卷按每节的参考资料编号读取网址。第五至七卷按导语和正文中的数字脚注查找出处，导语归入第一节。仅统计 istmat.org、sorgesu.com 及其子域名。按完整网址去重，同一本书的不同 PDF 页码、不同镜像地址会分别计数。
+第一至四卷按每节的参考资料编号读取网址。第五至八卷按导语和正文中的数字脚注查找出处，导语归入第一节。仅统计 istmat.org、sorgesu.com 及其子域名。按完整网址去重，同一本书的不同 PDF 页码、不同镜像地址会分别计数。
 
 本表不统计全局书目、另附文献、人物介绍、延伸阅读或档案长篇互链。少引或未引两站的章节可优先抽查，仍可能引用其他档案或间接利用两站。挂注只能表明该节列出了出处，不能证明整章依据该材料，更不能替代逐份核验原文、译文与论断。
 
@@ -159,6 +160,19 @@
 | 57 | [干部的任期与工人的代表](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/57) | 1/7 | [勃列日涅夫在苏共二十三大所作的中央报告 · 1966 年 3 月 29 日][src-420]（2） | — |
 | 58 | [谁有权代表劳动者](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58) | 5/17 | [25222][src-127]（5） · [57969][src-421]（11） · [18437][src-422]（16） · [30643][src-345]（16） · [30644][src-423]（16） | [ISTMAT-24393][src-305]（1） · [ISTMAT-30150][src-20]（8） · [ISTMAT-69069][src-381]（11） |
 
+### 第八卷
+
+| 章 | 章题 | 节覆盖 | IstMat | Sorgesu |
+|---:|---|---:|---|---|
+| 59 | [莫斯科机床厂的调试工](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/59) | 0/10 | — | — |
+| 60 | [戈尔巴乔夫和柜台上的价签](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/60) | 1/12 | [69080][src-424]（12） | — |
+| 61 | [切尔诺贝利之后，谁有权知道危险](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/61) | 0/11 | — | — |
+| 62 | [厂长的选票和矿井的交班](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/62) | 2/12 | [IstMat，苏联1989年国民经济统计年鉴，工业合同供货表][src-426]（5） | [ISTMAT-69080][src-425]（1） |
+| 63 | [苏共的三种多数](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/63) | 3/11 | — | [ISTMAT-69082][src-427]（5） · [ISTMAT-69090][src-428]（6、7） · [ISTMAT-69091][src-429]（7） |
+| 64 | [同一天投下的两种赞成票](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/64) | 0/9 | — | — |
+| 65 | [八月政变，中央的密电到了托木斯克](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/65) | 3/12 | [66978][src-430]（1、2） | [ISTMAT-67135][src-431]（1、2） · [ISTMAT-21692][src-432]（6） |
+| 66 | [工龄比国家长](https://cheater6277.github.io/bolsheviks-history/volume-8.html#chapter/66) | 3/13 | [IstMat，俄央行档案文书集第12辑，苏联国家银行1991年12月9日备忘录][src-433]（1、4、7） | — |
+
 ## 基线前的改稿记录
 
 以下为固定的历史比对结果。自档案长篇启动前的 `c8be913` 至 `c40f847`，七卷的 58 章中有 55 章的 CHAPTERS 数据未变。两章局部更正，一章扩写。章节数据之外的参考书目、配图和程序改动不在此项比较内。
@@ -167,9 +181,9 @@
 - 第 23 章，`4811223`。依据 IstMat 43102，分清 1934 年 12 月 1 日署名、分别于 4 日和 5 日刊出的两份文件，订正庭前送达的是起诉书。
 - 第 58 章，`8410b6f`、`46340e0` 等。改写导语、正文和文献，正文各节的汉字数从 13,805 增至 16,316。基线全书 92 个网址中，IstMat 占 89 个，Sorgesu 的 3 个均在本章。
 
-此前第一至四卷在 `730788f` 已有大改，第五至七卷分别在 `3d3d71f`、`404d5ab`、`4660031` 建立。上述比较仅限指定区间。
+此前第一至四卷在 `730788f` 已有大改，第五至八卷分别在 `3d3d71f`、`404d5ab`、`4660031` 建立。上述比较仅限指定区间。
 
-在项目根目录运行 `node tests/main-sources.cjs` 可重新生成本表。脚本离线读取工作区的七卷数据，基线无需签出旧版本。
+在项目根目录运行 `node tests/main-sources.cjs` 可重新生成本表。脚本离线读取工作区的八卷数据，基线无需签出旧版本。
 
 [src-1]: <https://istmat.org/files/uploads/37050/krasnyy_arhiv_57-1933.pdf#page=53> "《中央军事工业委员会工人小组史料》，《红色档案》1933 年总第 57 卷，印本第 48、51—52 页"
 [src-2]: <https://istmat.org/files/uploads/37050/krasnyy_arhiv_57-1933.pdf#page=54> "1916 年 2 月 3 日阿布罗西莫夫在会上的发言及此后交涉"
@@ -594,3 +608,13 @@
 [src-421]: <https://istmat.org/node/57969> "鲁坚科、谢罗夫关于两位将军死后平反的建议"
 [src-422]: <https://sg.istmat.org/node/18437> "伊·维·巴甫洛夫给《劳动报》的信，1945年10月1日"
 [src-423]: <https://sg.istmat.org/node/30644> "中央委员会调查组对巴甫洛夫来信的结论"
+[src-424]: <https://istmat.org/node/69080> "《共产党人》一九八八年，苏共第十九次代表会议决议目录"
+[src-425]: <https://www.sorgesu.com/library.html?id=ISTMAT-69080> "《共产党人》1988年目录"
+[src-426]: <https://istmat.org/files/uploads/17055/narhoz_sssr_1989_promyshlennost.pdf#page=4> "IstMat，苏联1989年国民经济统计年鉴，工业合同供货表"
+[src-427]: <https://www.sorgesu.com/library.html?id=ISTMAT-69082> "Sorgesu，《共产党人》1989年编目，ISTMAT-69082"
+[src-428]: <https://www.sorgesu.com/library.html?id=ISTMAT-69090> "《共产党人》1990年第1期目录"
+[src-429]: <https://www.sorgesu.com/library.html?id=ISTMAT-69091> "Sorgesu，《共产党人》与《自由思想》1991年合订目录"
+[src-430]: <https://istmat.org/node/66978> "苏共中央政治局第П47/97号决定及部长会议草案"
+[src-431]: <https://www.sorgesu.com/library.html?id=ISTMAT-67135> "克留奇科夫致苏共中央关于设保卫苏维埃宪法制度局的报告"
+[src-432]: <https://www.sorgesu.com/library.html?id=ISTMAT-21692> "米·伊·舒卡耶夫游击队日记"
+[src-433]: <https://istmat.org/files/uploads/51230/vypusk_12_denezhnoe_obrashchenie_v_sssr_v_1986-1991_godah_vedomstvennye_materialy.pdf#page=118> "IstMat，俄央行档案文书集第12辑，苏联国家银行1991年12月9日备忘录"

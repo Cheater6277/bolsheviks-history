@@ -11,11 +11,11 @@ const end='<!-- /reader:generated -->'
 const titles=[
  ['革命与生存','1914 — 1922'],['一国与世界','1922 — 1928'],['钢铁与面包','1928 — 1939'],
  ['人民与祖国','1939 — 1945'],['胜利以后','1945 — 1954'],['解冻与权力','1954 — 1964'],['鼎盛与停滞','1964 — 1982'],
- ['世界与苏联','国际史别册'],['时代人物志','人物传记']
+ ['改革与解体','1982 — 1991'],['世界与苏联','国际史别册'],['时代人物志','人物传记']
 ]
 function preview(file,i){
  const [title,period]=titles[i]
- const chapters=i<7?loadVolume(file).CHAPTERS:[]
+ const chapters=i<pages.length?loadVolume(file).CHAPTERS:[]
  const lines=chapters.map(c=>'<template data-intro="'+c.id+'"><b>'+escape(c.title)+'</b><p>'+escape(c.lead||c.question)+'</p></template>').join('\n')
  const question=chapters[0]?.question||read(file).match(/name="description" content="([^"]+)"/)[1]
  return '<div id="readerOpening"><div><small>★　布尔什维克　 /　'+period+'</small><b>'+title+'</b><p>'+escape(question)+'</p></div></div>\n'+lines
@@ -23,7 +23,7 @@ function preview(file,i){
 // 相同顺序的跨卷资料共用一个 URL。图册和分卷正文各自按需加载。
 const starts={
  'data/previews.js':'opening','data/v2/sources.js':'early','data/v4/docs.js':'war',
- 'data/v5/init.js':'after','data/v7/init.js':'seventh','data/directory.js':'catalog',
+ 'data/v5/init.js':'after','data/v7/init.js':'seventh','data/v8/chapters.js':'eighth','data/directory.js':'catalog',
  'data/case-reader.js':'reading','data/guide.js':'guide','data/social-reader.js':'reader',
  'data/coastline.js':'geography','data/lives-revolution.js':'lives'
 }

@@ -7,7 +7,7 @@ const root=resolve(__dirname,'..')
 const url='https://history.test/book/'
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
 const cases=['index.html','volume-2.html#chapter/9','volume-3.html#chapter/18','volume-4.html#chapter/30',
- 'volume-5.html#chapter/37','volume-6.html#chapter/44','volume-7.html#chapter/58','people.html','world.html']
+ 'volume-5.html#chapter/37','volume-6.html#chapter/44','volume-7.html#chapter/58','volume-8.html#chapter/66','people.html','world.html']
 async function test(browser){
  const p=await browser.newPage({viewport:{width:365,height:768},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'})
  p.setDefaultTimeout(9000)
@@ -52,7 +52,7 @@ async function test(browser){
   assert.ok(!requests.some(n=>n.startsWith('assets/fonts/')))
   assert.ok(requests.filter(n=>/\.(js|css)$/.test(n)).length<=12,requests.join(' '))
  }
- console.log('七卷与两册在缺少新版方法、无网络提示的手机环境下均可读')
+ console.log('八卷与两册在缺少新版方法、无网络提示的手机环境下均可读')
  const tap=selector=>p.locator(selector).first().tap()
  const expectChapter=async n=>{
   await p.waitForFunction(n=>!!window.CHAPTERS&&location.hash==='#chapter/'+n&&

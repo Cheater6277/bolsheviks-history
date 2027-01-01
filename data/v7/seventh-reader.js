@@ -1,8 +1,8 @@
 'use strict'
 function seventhClosing(){
- return `<section class="wrap postTail"><div><small>1914 — 1991　/　全书终章</small><h2>谁有权代表劳动者</h2>
+ return `<section class="wrap postTail"><div><small>1914 — 1991　/　哲学终章</small><h2>谁有权代表劳动者</h2>
  <p>1941 年，十一名职工没等到厂车，十三人在控告书上签了名。到了 1989 年，五百多名矿工联名写信，只有五十名工人获邀参加工人大会。谁能把同伴的遭遇说出来，又有权替同伴作决定？</p>
- <a href="#chapter/58">从两张名单读起 ${icon('next',20)}</a></div>${poster('v7-plate-58')}</section>`
+ <a href="#chapter/58">从两张名单读起 ${icon('next',20)}</a><a class="inlineLink" href="volume-8.html">接读第八卷　改革与解体 →</a></div>${poster('v7-plate-58')}</section>`
 }
 function closingLinks(list){
  return `<div class="closingLinks">${join(list,([title,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ${icon('open',13)}</a>`)}</div>`
@@ -23,7 +23,7 @@ function closingGuide(c){
  <details><summary>从哪一节读起</summary>
  <div>${join(paths,([i,name])=>`<button data-hop="[data-endpart='${i}']"><span>${pad(i)}</span>${name}${icon('down',15)}</button>`)}</div>
  </details>
- <p>本章回读十三辑中的档案与口述。要先了解联盟解体的经过，可从<a class="inlineLink" href="data/turn/45.html">第十三辑通读篇《联盟的最后一年》 ${icon('next',14)}</a>读起。</p></aside>
+ <p><a class="inlineLink" href="volume-8.html#chapter/59">接读第八卷　1982—1991 →</a>本章回读十三辑中的档案与口述。要先了解联盟解体的经过，可从<a class="inlineLink" href="data/turn/45.html">第十三辑通读篇《联盟的最后一年》 ${icon('next',14)}</a>读起。</p></aside>
  <details class="closingShelf"><summary>${icon('book',19)} 读原著 <span>版本与章节定位</span>${icon('down',16)}</summary>
  <p>节末的摘译与导读可以离线阅读。以下链接打开原著，部分站点可能要求验证或登录。若电子本未自动跳页，可按所列纸本页码查找。</p>
  ${join(books,([name,desc,links])=>`<section><strong>${name}</strong><p>${desc}</p>${closingLinks(links)}</section>`)}
@@ -49,7 +49,7 @@ function seventhCover(last){
  <h1>鼎盛与停滞</h1><h2>勃列日涅夫的十八年</h2>
  <p>一名苏共中央干部听说，彼尔姆每周只在星期五凭票分肉。他想起了电视里总书记出访的盛况。能和美国平起平坐的国家，为什么越来越难办好一户人家的晚饭？</p>
  <div class="heroActions"><a class="primary" href="#chapter/${last||51}">${last?'继续阅读':'开始阅读'}${icon('next',21)}</a><button class="outline" data-action="intro">${icon('book',19)}卷首导言</button></div>
- <a class="postLast" href="#chapter/58">全书终章　谁有权代表劳动者 ${icon('next',17)}</a>
+ <a class="postLast" href="#chapter/58">哲学终章　谁有权代表劳动者 ${icon('next',17)}</a>
  </div><a class="credit" href="#photo/v7-plate-57">${icon('photo',16)}封面拼贴 · 勃列日涅夫，1973 年 ${icon('open',13)}</a></div></section>`
 }
 function seventhIntro(){
