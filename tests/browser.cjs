@@ -33,6 +33,11 @@ async function check(browser,width) {
   assert.equal(href,release+'download/'+tag+'/bolsheviks-history-'+tag+'.zip')
   assert.equal(await zip.getAttribute('download'),href.split('/').at(-1))
   assert.equal(await p.locator('.bookDownload .bookHelp').getAttribute('href'),release+'tag/'+tag)
+  const android=p.locator('.bookDownload .bookApk')
+  const apk='bolsheviks-history-android-'+tag.slice(8)+'.apk'
+  assert.equal(await android.getAttribute('href'),release+'download/'+tag+'/'+apk)
+  assert.equal(await android.getAttribute('download'),apk)
+  assert.match(await android.innerText(),/下载安卓版/)
   const label=await zip.innerText()
   assert.ok(label.includes(tag.slice(8))&&/\d+ MB/.test(label))
   for(const a of await p.locator('.bookDownload a').all()){
