@@ -7,3 +7,5 @@ Thumbs.db
 .env
 .env.*
 
+# 本机录音与私人唱片目录
+/local-records/

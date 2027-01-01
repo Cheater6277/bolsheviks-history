@@ -107,7 +107,7 @@ async function check(browser,width){
   assert.deepEqual(await ids(),['red-army'])
   await rows.first().tap()
   await playing('red-army')
-  await page.evaluate(()=>historyMusic.open('shchors'))
+  await page.evaluate(()=>historyMusic.open('kalinka'))
   assert.equal(await page.locator('[data-version=accordion]').count(),0)
   assert.deepEqual(errors,[])
   await page.close()

@@ -100,10 +100,10 @@ function bibliography(detail){
 }
 function soundArchive(){
  const classics=[['《神圣的战争》','Священная война','1941年的动员语言怎样把祖国、人民与反法西斯战争接在一起。'],['《喀秋莎》','Катюша','一首抒情歌怎样在战争经验中获得新的公共生命。'],['《草原啊，草原》','Полюшко-поле','工业化年代的群众歌曲如何把速度、土地与军队组合起来。'],['《道路》','Эх, дороги','胜利叙事之外，歌曲怎样保存普通士兵的疲惫和死亡。'],['《斯拉夫女人的告别》','Прощание славянки','帝俄军乐为什么能穿过革命断裂，在卫国战争中重新出现。'],['《伏尔加船夫曲》','Эй, ухнем!','劳动节奏如何从民歌进入合唱团的国家舞台。']]
- return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从 1942 年银幕上的《蓝色的头巾》，听到红旗歌舞团唱意大利语的《啊，朋友再见》。20 首原声精选收录电影和唱片演唱。另有 34 首 MIDI 器乐曲和 8 首手风琴改编。听听《货郎》里跳动的低音，再换到《夜莺》的长句。可以在进度条下方切换同一首歌的不同版本。</p>
+ return `<article class="wrap soundArchive">${introTop('音乐与历史')}<h1>声音档案</h1><p class="coreLead">从 1942 年银幕上的《蓝色的头巾》，听到红旗歌舞团唱意大利语的《啊，朋友再见》。在曲名右侧展开版本，可以比较同一首作品的合唱、器乐与手风琴。八卷正文每章有三首配乐，部分选用后来的录音回望当年的故事。点歌后会保留手选曲目，打开「跟随章节」即可回到本章。</p>
  <div class="soundChoices"><button data-vocal-play>${icon('music',22)} 原声精选</button><button data-vocal-play="MIDI">${icon('music',22)} MIDI 器乐</button><button data-vocal-play="手风琴">${icon('music',22)} 手风琴</button><button class="soundOpen" data-records="演唱">选曲</button></div>
  <div class="chapterRecords"><div class="reelTitle">按主题选听</div>
- ${join([['手风琴','手风琴改编 · 八首'],['内战','苏俄内战与红军'],['建设','社会主义建设'],['卫国战争','卫国战争与胜利纪念'],['国际','国际主义'],['战后','战后传唱的歌曲']],([era,label])=>`<button data-records="${era}"><i aria-hidden="true">♫</i><span>${label}</span><em>选曲 →</em></button>`)}
+ ${join([['革命','革命与工人运动'],['内战','苏俄内战与红军'],['建设','社会主义建设'],['卫国战争','卫国战争与胜利纪念'],['青春','少年与青春'],['战后','战后传唱的歌曲'],['国际','国际主义'],['民歌','民歌与故乡']],([era,label])=>`<button data-records="${era}"><i aria-hidden="true">♫</i><span>${label}</span><em>选曲 →</em></button>`)}
  </div>
  ${window.historyVoices.render('archive')}
  <div id="soundTracks"></div>
@@ -112,9 +112,9 @@ function soundArchive(){
  <aside class="methodNote"><small>亚历山德罗夫红旗歌舞团</small><p>同一首民歌，独唱和男声合唱的气息、重音、速度常有很大区别。听《伏尔加纤夫歌》时，留意领唱与齐唱如何交接。这六则短文介绍相关作品，本站收录的音频和版本信息见上方曲库。</p><a class="ext" href="https://redarmychorus.mil.ru/" target="_blank" rel="noopener noreferrer">亚历山德罗夫歌舞团官网 ${icon('open',15)}</a></aside></article>`
 }
 function renderTracks(){
- const root=document.querySelector('#soundTracks'),tracks=window.historyMusic?.songs.map(window.historyMusic.defaultTrack)
+ const root=document.querySelector('#soundTracks'),tracks=window.historyMusic?.works()
  if(!root||!tracks)return
- root.innerHTML=`<h2 class="soundHeading">站内曲库　·　${tracks.length} 首</h2>`+join(tracks,(t,i)=>`<button class="soundTrack" data-listen="${i}" aria-label="在唱片机打开${esc(t.title)}"><i>${pad(i+1)}</i><span><b>${esc(t.title)}</b><em lang="${t.lang||'ru'}">${esc(t.ru)}</em><span>${t.vocal?esc(t.vocal)+' · ':window.VOCAL_EDITIONS[t.id]?'器乐优先 · 可听原声 · ':''}${esc(t.credit)}</span></span><time>${Math.floor(t.length/60)}:${pad(t.length%60)}</time>${icon('music',19)}</button>`)
+ root.innerHTML=`<h2 class="soundHeading">站内曲库　·　${tracks.length} 首</h2>`+join(tracks,({song:t,index},i)=>`<button class="soundTrack" data-listen="${index}" aria-label="在唱片机打开${esc(t.title)}"><i>${pad(i+1)}</i><span><b>${esc(t.title)}</b><em lang="${t.lang||'ru'}">${esc(t.ru)}</em><span>${t.vocal?esc(t.vocal)+' · ':window.VOCAL_EDITIONS[t.id]?'器乐优先 · 可听原声 · ':''}${esc(t.credit)}</span></span><time>${Math.floor(t.length/60)}:${pad(t.length%60)}</time>${icon('music',19)}</button>`)
 }
 window.addEventListener('historymusicready',renderTracks)
 window.addEventListener('musiceditionchange',renderTracks)
