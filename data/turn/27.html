@@ -145,7 +145,77 @@ aside i, #series i, #panelBody i{white-space:nowrap;flex:none;min-width:1.45em}
 h1{line-break:strict}
 #bibliography>a{color:var(--red)}
 @media(min-width:941px){aside a{padding:7px 0}}
-@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}</style></head><body id="top" data-story="27">
+@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}/* 档案正文沿用主线的版心与段落节奏，保留桌面旁栏。 */
+:root{--desk:#ddd7ca;--fold:#63452622;--edge:#eae3d3;--fiber:#754e1a04;--body-face:var(--serif)}
+:root[data-layout=book]:not([data-theme=dark]){--page:#f8f4e9;--ink:#30291f;--dim:#685d4f}
+:root[data-theme=dark]{--desk:#111210;--fold:#0005;--edge:#33332f;--fiber:#ffffff03}
+:root[data-theme=dark][data-layout=book]{--page:#1d1e1c;--ink:#dedbd2}
+:root[data-face=sans]{--body-face:var(--sans)}
+:root[data-space=loose] article :is(.lead,section[id^=s]:not(#series)){line-height:2.2}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.title h1,.layout h2{line-break:strict;text-wrap:balance}
+.layout article{min-width:0}
+article :is(section[id^=s]:not(#series),.lead){font-family:var(--body-face);line-break:strict}
+article section h2{font-family:var(--serif)}
+article section>p,.lead p{overflow-wrap:anywhere;text-wrap:pretty;hanging-punctuation:allow-end}
+article section figcaption p,article .parallel p{line-height:1.8}
+section .sectionNumber{font-variant-numeric:tabular-nums}
+section .sectionNumber:after{content:"";height:1px;background:var(--rule);flex:1;order:1;margin-inline:1em .6em}
+section .sectionMark{order:2}
+.tocLink,#type:not([hidden]){min-height:44px;display:inline-flex;align-items:center;gap:.26em}
+header a,.tocLink,#type{white-space:nowrap;flex-shrink:0}
+.tocLink[data-place]:after{content:attr(data-place);font:500 .85em var(--sans);color:var(--red);font-variant-numeric:tabular-nums}
+aside a[aria-current=location]{font-weight:650;background:var(--panel);box-shadow:inset 3px 0 var(--red);padding-inline:9px}
+aside a[aria-current=location] i{color:inherit}
+#panelBody .typeRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+#panelBody .typeRow b{font-size:15px;white-space:nowrap;font-weight:500}
+#panelBody .typeRow div{display:flex;gap:6px;flex:1}
+#panelBody .typeRow button{flex:1;margin:0;padding:6px 1px;min-height:44px;font-size:15px}
+#panelBody .typeRow button[aria-pressed=true]{background:var(--panel);color:var(--red);border-color:var(--red);font-weight:600}
+#panelBody .sample{font:var(--font)/1.85 var(--body-face);background:var(--panel);padding:12px 16px;margin:0 0 18px;color:var(--ink)}
+#panelBody .sample p{margin:0;font:inherit;color:inherit;line-break:strict;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(min-height:920px){#panelBody .sample p{-webkit-line-clamp:3}}
+[data-space=loose] #panelBody .sample{line-height:2.2}
+#type{padding-inline:4px}
+#type[hidden]{display:none}
+[data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.62em;letter-spacing:.015em}
+[data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p+p{text-indent:2em}
+[data-layout=book] .layout section[id^=s]:not(#series){margin-top:2.25em}
+[data-layout=book] .layout h2{margin:.28em 0 .8em;line-height:1.5;letter-spacing:.02em;font-size:clamp(23px,1.44em,32px)}
+[data-layout=book] .turn{border-block:1px solid var(--rule);min-height:48px;margin-bottom:1.5em}
+[data-layout=book] .turn a:last-child{font-weight:600;color:var(--red)}
+[data-layout=book] .lead{margin-top:1em;line-height:1.92}
+[data-layout=book] .plate figcaption{font-size:14px;text-wrap:pretty}
+@media screen and (min-width:941px){
+ [data-layout=book] body{background:var(--desk)}
+ [data-layout=book] main{
+  width:min(1190px,94%);padding-inline:clamp(32px,4vw,56px);margin-block:24px 40px;
+  background:linear-gradient(to right,var(--fold),transparent 2.8%,transparent 98%,var(--fiber)),repeating-linear-gradient(171deg,transparent 0 3px,var(--fiber) 4px,transparent 5px),var(--page);
+  box-shadow:0 0 0 1px var(--rule),3px 2px 0 var(--edge),4px 2px 0 var(--rule),6px 4px 0 var(--edge),7px 4px 0 var(--rule),0 10px 30px #2015091c
+ }
+ [data-layout=book] .front{padding:48px 0 34px;border-bottom:1px solid var(--rule)}
+ [data-layout=book] .front h1{font-size:clamp(34px,3.7vw,52px)}
+ [data-layout=book] .layout{grid-template-columns:minmax(180px,22%) minmax(0,1fr);gap:clamp(30px,5vw,76px);padding-top:28px}
+ [data-layout=book] .layout article{width:100%;max-width:min(730px,calc(38 * var(--font)))}
+ [data-layout=book] aside{scrollbar-width:thin;scrollbar-color:var(--rule) transparent;padding-right:8px}
+}
+@media(max-width:670px){
+ header div{gap:clamp(10px,3vw,18px)}
+ .logo{font-size:clamp(15px,4.25vw,18px)}
+ .tocLink{min-width:36px;justify-content:center}
+ #type{min-width:36px;justify-content:center}
+ [data-layout=book] .front{padding-top:24px;gap:20px}
+ [data-layout=book] .layout h2{font-size:clamp(21px,min(6.45vw,1.24em),29px)}
+ [data-layout=book] .layout article>:is(section[id^=s]:not(#series),.lead)>p{margin-block:.72em;letter-spacing:.006em}
+ [data-layout=book] .turn{margin-bottom:1em}
+ [data-layout=book] .layout section[id^=s]:not(#series){margin-top:1.78em}
+ #panelBody{padding:16px}
+}
+@media(max-width:359px){
+ .tocLink[data-place]:after{display:none}
+ header div{gap:6px}
+}
+@media(max-height:630px){#panelBody .sample{display:none}}</style></head><body id="top" data-story="27">
 <header><div><a class="logo" href="../../index.html"><b>★</b> 布尔什维克</a><a href="../../volume-4.html#chapter/35">主线 · 第35章</a>
 <a class="tocLink" href="#contents">目录</a><button id="type" hidden>Aa <span>阅读</span></button></div><i id="progress"></i></header>
 <main><div class="front"><div class="title"><small><a href="index.html#issue6">档案长篇 · 第六辑 ↖</a>　/　从库尔斯克到明斯克</small><h1>从第聂伯河两岸到基辅</h1><p><strong>第 27 篇</strong><span>1943</span><span>18,561 字</span><span>约 62 分钟</span></p>
@@ -288,6 +358,7 @@ h1{line-break:strict}
  const toc=menu.querySelector('details')
  const mobile=matchMedia('(max-width:940px)')
  if(mobile.matches)toc.open=false
+ mobile.addEventListener?.('change',e=>{toc.open=!e.matches})
  const show=(name,html)=>{
   $('.panelHead b').textContent=name
   inside.innerHTML=html
@@ -295,11 +366,43 @@ h1{line-break:strict}
   inside.scrollTop=0
  }
  const type=$('#type')
+ // 选择值也存在内存中，以便禁止本地存储的浏览器仍能调整这一页。
+ const options={
+  layout:['版式',[['book','书页'],['flat','简洁']]],
+  size:['字号',[['17','小'],['19','标准'],['21','大'],['24','特大']]],
+  face:['字体',[['serif','宋体'],['sans','黑体']]],
+  space:['行距',[['normal','标准'],['loose','宽松']]],
+  theme:['底色',[['dark','夜读'],['paper','暖纸']]]
+ }
+ const prefs={layout:'book',size:'19',face:'serif',space:'normal',theme:'paper'}
+ for(const key of Object.keys(prefs)){
+  const value=safeRead('turn-'+key)
+  if(options[key][1].some(([id])=>id===value))prefs[key]=value
+ }
  function style(){
-  const sz=Number(safeRead('turn-size'))||19
-  root.style.setProperty('--font',sz+'px')
-  root.dataset.theme=safeRead('turn-theme')||'paper'
-  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String([String(sz),root.dataset.theme].includes(b.value))))
+  root.style.setProperty('--font',prefs.size+'px')
+  for(const k of ['theme','layout','face','space'])root.dataset[k]=prefs[k]
+  if(d.open)inside.querySelectorAll('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(prefs[b.dataset.pref]===b.value)))
+ }
+ function adjust(key,value){
+  // 记下靠近页眉的那个段落和段内进度，避免长文重排后偏离原处。
+  const line=$('header').getBoundingClientRect().bottom+12
+  const node=Array.from(document.querySelectorAll('article :is(p,h2,li,blockquote,summary,.sectionNumber,.turn,figure)')).find(el=>{
+   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
+   if(el.checkVisibility?.()===false)return false
+   const box=el.getBoundingClientRect()
+   return box.height&&box.bottom>line&&box.top<innerHeight
+  })
+  const before=node?.getBoundingClientRect()
+  prefs[key]=value
+  save('turn-'+key,value)
+  style()
+  if(before){
+   const at=Math.max(line,before.top),ratio=(at-before.top)/before.height
+   const after=node.getBoundingClientRect()
+   window.scrollBy(0,after.top+ratio*after.height-at)
+  }
+  refresh()
  }
  style()
  if(d.showModal){
@@ -317,14 +420,17 @@ h1{line-break:strict}
    run.slice(1).forEach(s=>s.remove())
   }
   type.hidden=false
+  type.setAttribute('aria-label','阅读设置')
   type.onclick=()=>{
-   const choices=(k,opts)=>opts.map(([val,label])=>'<button data-pref="'+k+'" value="'+val+'">'+label+'</button>').join('')
-   show('阅读设置','<h3>正文字号</h3>'+choices('size',[[17,'小'],[19,'标准'],[21,'大'],[24,'特大']])+'<h3>纸色</h3>'+choices('theme',[['paper','纸白'],['dark','夜读']])+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
+   const rows=Object.entries(options).map(([k,[label,choices]])=>
+    '<div class="typeRow"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+choices.map(([val,text])=>'<button data-pref="'+k+'" value="'+val+'">'+text+'</button>').join('')+'</div></div>').join('')
+   show('阅读设置','<div class="sample"><p></p></div>'+rows+'<p>滚动时自动记住当前段落，再次开篇可继续阅读。</p>')
+   inside.querySelector('.sample p').textContent=$('article .lead').textContent.trim().slice(0,56)+'…'
    style()
   }
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
-   if(e.target.dataset.pref){save('turn-'+e.target.dataset.pref,e.target.value);style()}
+   if(e.target.dataset.pref)adjust(e.target.dataset.pref,e.target.value)
    if(e.target===d||e.target.closest('a'))d.close()
   }
   document.addEventListener('click',e=>{
@@ -385,16 +491,26 @@ h1{line-break:strict}
   const length=$('#bibliography').offsetTop-$('#start').offsetTop
   bar.style.width=Math.min(100,Math.max(0,(scrollY-$('#start').offsetTop+100)*100/length))+'%'
   let sec=null
-  for(const s of posts)if(s.getBoundingClientRect().top<135)sec=s
-  if(sec&&sec!==active){
+  const limit=Math.min(200,Math.max(135,innerHeight*.2))
+  for(const s of posts)if(s.getBoundingClientRect().top<limit)sec=s
+  if(sec!==active){
    if(active)menu.querySelector('[href="#'+active.id+'"]').removeAttribute('aria-current')
-   menu.querySelector('[href="#'+sec.id+'"]').setAttribute('aria-current','location')
+   const link=$('.tocLink')
+   if(sec){
+    const entry=menu.querySelector('[href="#'+sec.id+'"]')
+    entry.setAttribute('aria-current','location')
+    link.dataset.place=(posts.indexOf(sec)+1)+'/'+posts.length
+    if(!mobile.matches&&toc.open&&!menu.matches(':hover,:focus-within')){
+     const box=entry.getBoundingClientRect(),view=menu.getBoundingClientRect()
+     if(box.bottom>view.bottom||box.top<view.top)menu.scrollTop+=box.top-view.top-view.height*.35
+    }
+   }else delete link.dataset.place
    active=sec
   }
   if(!sec||$('#bibliography').getBoundingClientRect().top<120)return
   const ps=sec.querySelectorAll(':scope > p')
   let p=ps[0]
-  for(const node of ps)if(node.getBoundingClientRect().top<135)p=node
+  for(const node of ps)if(node.getBoundingClientRect().top<limit)p=node
   if(p&&p!==prev){save(key,p.id);save('turn-last',document.body.dataset.story);prev=p}
  }
  document.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(refresh)}},{passive:true})

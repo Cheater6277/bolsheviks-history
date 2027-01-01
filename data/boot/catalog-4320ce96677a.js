@@ -1759,6 +1759,9 @@ window.READING_NOTES.push(
  // 以离屏幕上沿最近的阅读段落定位，避免大字号把读者送回前几屏。
  function keepPlace(change){
   const item=[...document.querySelectorAll('main :is(p,dt,dd,h2,blockquote,summary)')].find(el=>{
+   // Chromium 仍能返回收合注释的内部坐标，不能拿这些段落定位。
+   if(!el.matches('summary')&&el.closest('details:not([open])'))return false
+   if(el.checkVisibility?.()===false)return false
    const rect=el.getBoundingClientRect()
    return rect.height&&rect.bottom>70&&rect.top<innerHeight
   })

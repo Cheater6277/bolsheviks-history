@@ -471,18 +471,22 @@ function bindIcons(){
   type:'<path d="m2 20 6-16 6 16M4 14h8M17 10q5-1 5 3v7m0-6q-7-1-6 4t6 0"/>'
  })
 }
-const uiPreferences={size:1,sans:false,paper:false,space:false}
+const uiPreferences={size:1,sans:false,paper:null,space:false,plain:false}
 try{Object.assign(uiPreferences,JSON.parse(localStorage.getItem('history-typesetting')||'{}'))}catch{}
+// 新读者以书页打开章节，其余界面保留原有底色。
+const paperTone=()=>uiPreferences.paper??!!document.querySelector('main>.reading')
 function setType(){
  const s=uiPreferences
  document.documentElement.style.setProperty('--body-size',[16,18,20,22,24][s.size]+'px')
  document.documentElement.style.setProperty('--leading',s.space?'2.24':'1.95')
- document.documentElement.classList.toggle('paperReader',s.paper)
+ document.documentElement.classList.toggle('paperReader',paperTone())
+ document.documentElement.classList.toggle('bookReader',!s.plain&&!!document.querySelector('main>.reading'))
  document.documentElement.classList.toggle('sansReader',s.sans)
 }
 function typePanel(){
- const s=uiPreferences
- const switches=[['sans','字体','宋体','黑体'],['space','行距','标准','宽松'],['paper','底色','深色','纸色']]
+ const s={...uiPreferences,paper:paperTone()}
+ const switches=[['sans','字体','宋体','黑体'],['space','行距','标准','宽松'],['paper','底色','夜读','暖纸']]
+ if($('main>.reading'))switches.unshift(['plain','版式','书页','简洁'])
  showPanel('阅读设置',`<div class="typeDemo"><p>${esc($('.lead,.dossier .prose p,.prose p,.waypoint p,.original blockquote')?.textContent.slice(0,58)||'在一张纸上，读出普通人的选择和一个时代的处境。')}</p></div>
  <div class="adjust"><b>字号</b><div>${join([16,18,20,22,24],(n,i)=>`<button data-size="${i}" aria-pressed="${s.size===i}">${n}</button>`)}</div></div>
  ${join(switches,([key,title,a,b])=>`<div class="adjust"><b>${title}</b><div><button data-set="${key}" data-val="0" aria-pressed="${!s[key]}">${a}</button><button data-set="${key}" data-val="1" aria-pressed="${s[key]}">${b}</button></div></div>`)}
@@ -532,6 +536,7 @@ const hop=el=>{
  el.focus({preventScroll:true})
 }
 function renderBar(page,t){
+ setType()
  const dock=$('#readDock'),isRead=document.body.classList.contains('inArticle')
  const btn=(key,label,ic,active=false)=>`<button data-action="${key}" class="${active?'on':''}" aria-label="${label}">${icon(ic,21)}${label}</button>`
  const go=(key,label,ic)=>`<a href="#${key}" ${page===key?'aria-current="page"':''}>${icon(ic,21)}${label}</a>`
@@ -682,7 +687,6 @@ function prepareExperience(){
    history.replaceState({serial:Math.random().toString(36).slice(2),internal:true},'',location.href.slice(0,-9))
  }
  bindIcons()
- setType()
  const dock=document.createElement('nav')
  dock.id='readDock';dock.setAttribute('aria-label','快捷操作')
  document.body.append(dock)

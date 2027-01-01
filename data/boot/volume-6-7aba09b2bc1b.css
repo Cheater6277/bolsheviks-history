@@ -1215,6 +1215,77 @@ body.inArticle :is(.original,.clue,.pairGrid) blockquote[lang=ru]{font-size:calc
 @media(max-width:332px){.top .brand strong{font-size:13px}}
 @media(min-width:721px){.volumeArguments>a:last-child:nth-child(odd){grid-column:1/-1}}
 
+/* 主线书页。装订阴影只占外侧空白，保持图表和浮动工具栏的定位基准。 */
+.inArticle main .reading .readHead small{color:#f9f3e8;text-shadow:0 1px 4px #17120e}
+.inArticle main .reading .readHead small b{color:#ffd0aa}
+.inArticle main .reading .readHead h1{line-break:strict;text-wrap:balance}
+.inArticle main .reading .readCredit{line-height:1.65;text-wrap:pretty}
+.inArticle main .reading .readCredit svg{flex:none}
+.bookReader{
+ --desk:#111210;--leaf:#1d1e1c;--leaf-ink:#dedbd2;--leaf-dim:#bfbab0;
+ --fold:#0005;--edge:#33332f;--sheet-rule:#f2e9d329;--fiber:#ffffff03
+}
+.bookReader.paperReader{
+ --desk:#ddd7ca;--leaf:#f8f4e9;--leaf-ink:#30291f;--leaf-dim:#685d4f;
+ --fold:#63452622;--edge:#eae3d3;--sheet-rule:#62462e38;--fiber:#754e1a04
+}
+.bookReader .inArticle main{background:var(--desk);padding-block:24px 56px}
+.bookReader .reading.wrap{
+ width:min(948px,94%);max-width:none;padding:0 clamp(20px,3vw,38px) 3em;
+ background:linear-gradient(to right,var(--fold),transparent 2.8%,transparent 98%,var(--fiber)),repeating-linear-gradient(171deg,transparent 0 3px,var(--fiber) 4px,transparent 5px),var(--leaf);
+ box-shadow:0 0 0 1px var(--sheet-rule),3px 2px 0 var(--edge),4px 2px 0 var(--sheet-rule),6px 4px 0 var(--edge),7px 4px 0 var(--sheet-rule),0 10px 30px #2015091c
+}
+.bookReader .reading>.actions{padding:12px 0}
+.bookReader .reading .readHead{height:clamp(310px,29vw,380px)}
+.bookReader .reading .readHead h1{font-size:clamp(31px,3.55vw,48px)}
+.bookReader .reading .readHead>div{padding:4.5%;background:linear-gradient(0deg,#070605ed 0%,#0c0b09a8 43%,#09080708 92%)}
+.bookReader .reading .readHead p{font-size:clamp(16px,1.4vw,19px);line-height:1.7}
+.bookReader .inArticle main .reading .readCredit{margin-block:0 14px;min-height:44px;color:var(--leaf-dim)}
+.bookReader .inArticle .reading .measure{max-width:min(730px,calc(38 * var(--body-size)))}
+.bookReader .reading .pageTurns{color:var(--leaf-dim);background:var(--leaf);border-color:var(--sheet-rule)}
+.bookReader .reading .pageTurns .pagePercent{font-variant-numeric:tabular-nums}
+.bookReader .inArticle main .reading .measure>:is(.prose,.analysis)>p{
+ color:var(--leaf-ink);font-weight:450;letter-spacing:.018em;text-align:justify;
+ text-align-last:start;line-break:strict;overflow-wrap:anywhere;hanging-punctuation:allow-end
+}
+.bookReader .inArticle .reading .measure>:is(.prose,.analysis)>p+p{margin-top:.6em;text-indent:2em}
+.bookReader .reading .measure>.prose h2[data-serial]{letter-spacing:.02em;line-height:1.48;text-wrap:balance;margin-block:1.45em .78em}
+.bookReader .reading .measure>.prose h2[data-serial]:before{font-style:normal;color:var(--note-flare);font-size:.8em;line-height:1.85}
+.bookReader .reading .measure>.lead{font-weight:520;line-height:var(--leading);margin-block:1.15em 1.45em}
+.bookReader .reading .measure>.lead:first-letter{color:var(--note-flare);font-weight:750}
+.bookReader .reading .measure>figure figcaption{line-height:1.75;text-wrap:pretty}
+.bookReader .reading .sectionEvidence{border-color:var(--sheet-rule)}
+.bookReader .inArticle #readDock.readerTools{background:var(--leaf);box-shadow:0 -1px 0 var(--sheet-rule),0 2px 14px #18130813;color:var(--leaf-dim);border-color:var(--sheet-rule)}
+.bookReader .inArticle #readDock.readerTools>*{color:inherit;border-color:var(--sheet-rule)}
+.bookReader .inArticle #readDock.readerTools>:is(:hover,:focus-visible,[aria-pressed=true],.playing){color:var(--note-flare)}
+.paperReader .inArticle dialog.typeset,.paperReader .inArticle .typeset .panelTop{background:#f8f4e9;color:#30291f;color-scheme:light;--line:#62462e38}
+.paperReader .inArticle .typeset :is(.adjust,.dataControls) button:not([data-cache-link]){color:#554d42;background:transparent;border-color:var(--line)}
+.paperReader .inArticle .typeset :is(.adjust,.dataControls) button[aria-pressed=true]{color:#982d21;background:#eee5d4;border-color:#a53828}
+.typeset .adjust b{font-size:15px}
+.typeset .adjust button{font-variant-numeric:tabular-nums}
+.inArticle dialog.typeset .typeDemo{height:auto;padding:13px 16px;line-break:strict}
+.typeset .typeDemo p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(min-height:920px){.typeset .typeDemo p{-webkit-line-clamp:3}}
+.bookReader .typeDemo{background:linear-gradient(90deg,var(--fold),transparent 12px),var(--leaf);color:var(--leaf-ink)}
+@media(max-width:940px){
+ .bookReader .inArticle main{padding:0 0 32px;background:var(--leaf)}
+ .bookReader .reading.wrap{width:calc(100% - 2 * var(--gutter));padding:0;box-shadow:none;background:none}
+}
+@media(max-width:640px){
+ .bookReader .reading.wrap>.actions{padding:0 var(--gutter) 13px}
+ .bookReader .reading .readHead{height:auto}
+ .bookReader .reading .readHead>div{padding:64px var(--gutter) 21px;background:linear-gradient(0deg,#090908f7,#080808bc 53%,#08080829)}
+ .bookReader .reading .readHead h1{font-size:clamp(26px,7.1vw,34px)}
+ .bookReader .inArticle main .reading .readCredit{margin:0}
+ .bookReader .inArticle main .reading .measure>:is(.prose,.analysis)>p{letter-spacing:.008em}
+ .bookReader .inArticle .reading .measure>:is(.prose,.analysis)>p+p{margin-top:.72em}
+ .bookReader .inArticle .reading .measure>.prose h2[data-serial]{margin-block:1.25em .66em}
+}
+@media print{
+ .bookReader .inArticle main,.bookReader .reading.wrap{width:auto;max-width:none;padding:0;background:none;box-shadow:none}
+ .reading .pageTurns,#readDock.readerTools,.reading>.actions{display:none}
+}
+
 /* 唱片与曲目札记。播放器独立于每一章的内容区。 */
 .gram,.gramMini{--gram-accent:#f28168;--gram-dim:#bfbab1;--gram-rule:#ffffff22;--gram-bg:#1c1b18;color:#f2eee5}
 dialog.gram{width:474px;max-height:90vh;max-height:90dvh;box-shadow:0 22px 92px #0007;background:var(--gram-bg);scrollbar-color:#615b52 transparent;overflow:auto}
@@ -2732,143 +2803,3 @@ body:has(dialog.eraDialog[open]){overflow:hidden}
 .sixChart em{font-style:normal;text-align:right}
 @media(prefers-reduced-motion:no-preference){.sixChart b{animation:growSix .38s ease-out both}}
 @keyframes growSix{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
-.eightHero .art{overflow:hidden;isolation:isolate}
-.eightHero .art img{object-position:52% 54%;filter:saturate(.57) contrast(1.07)}
-.eightHero .art>span{position:absolute;top:10%;right:8%;color:#fff6dd;text-shadow:0 2px 15px #17161485;font:700 clamp(38px,6.6vw,90px)/1 var(--roman);letter-spacing:-.045em;border-top:5px solid #e14429;text-align:right;mix-blend-mode:screen}
-.eightHero .art span span{display:block;font:700 11px/1.7 system-ui;letter-spacing:.12em}
-.eightHero .heroText p{max-width:23em}
-.eighth .postRead .readHead>div{background:linear-gradient(0deg,#090908f7,#080808a8 53%,#08080826)}
-@media(max-width:720px){.eighth .postRead .readHead>div{background:linear-gradient(0deg,#090908f7,#080808c2 58%,#08080852)}}
-.eighth .readHead img:is([src*="v8/59."],[src*="gorbachev"]){object-position:center 25%}
-.postRead[data-volume="8"] .extractLink{font:14px/1.6 system-ui;display:block;width:fit-content;min-height:44px;padding:11px 0;color:var(--light);text-underline-offset:5px;text-decoration:underline;text-decoration-thickness:1px}
-.evidence8{border-block:1px solid var(--stroke);padding:24px 0 0;margin:1.6em 0}
-.evidence8 small{font:600 14px/1.7 system-ui;color:var(--light)}
-.evidence8 h3{font:700 clamp(22px,3vw,31px)/1.5 var(--song);margin:.45em 0 .75em}
-.evidence8 div{display:flex;flex-wrap:wrap;gap:6px}
-.evidence8 button{min-height:44px;min-width:55px;border:1px solid var(--stroke);padding:7px 13px;font:600 15px/1.55 system-ui}
-.evidence8 button[aria-pressed=true]{background:#ac3422;color:white;border-color:#ac3422}
-.evidence8 p{font:inherit;line-height:1.82;margin:.75em 0 1.2em;min-height:3.65em}
-@media(prefers-reduced-motion:no-preference){.eightHero .art img{animation:eight-print 1.15s ease-out both}@keyframes eight-print{from{transform:scale(1.035);opacity:.55}to{transform:none;opacity:1}}}
-@media(max-width:720px){.eightHero .art>span{display:none}.eightHero .art img{object-position:55% 73%}.eightHero .art span span{font-size:9px}.evidence8 p{min-height:5.46em}.evidence8 button{font-size:14px;padding-inline:9px}}
-
-/* 全书终章 */
-:is(factory-shares,production-plan,labour-ballot){display:block;border-block:1px solid var(--stroke);margin:1.8em 0;font:16px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-:is(factory-shares,production-plan,labour-ballot) summary{padding:.9em 0;cursor:pointer;font-weight:650}
-.prose :is(factory-shares,production-plan,labour-ballot) p{font:inherit;text-indent:0;margin:0 0 1em;color:var(--soft)}
-:is(factory-shares,production-plan,labour-ballot) label{display:block;color:var(--light)}
-:is(factory-shares,production-plan,labour-ballot) input{display:block;box-sizing:border-box;min-height:44px;width:100%;margin:0;accent-color:var(--light);cursor:pointer}
-:is(factory-shares,production-plan,labour-ballot) table{width:100%;text-align:right;font:inherit;border-collapse:collapse}
-:is(factory-shares,production-plan,labour-ballot) :is(td,th){padding:.5em 0;border-bottom:1px solid var(--stroke)}
-:is(factory-shares,production-plan,labour-ballot) :is(td,th):first-child{text-align:left}
-:is(factory-shares,production-plan,labour-ballot) output{display:block;margin:1em 0}
-labour-ballot th[scope=row]{width:62%;font-weight:500}
-labour-ballot th span{display:block;background:var(--stroke);height:5px;margin:.4em 12% 0 0}
-labour-ballot th i{display:block;width:70%;height:100%;background:var(--light)}
-@media(prefers-reduced-motion:no-preference){labour-ballot th i{transition:width .13s ease-out}}
-production-plan [role=group]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}
-production-plan [role=group] button{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:7px 3px;border:1px solid var(--stroke);color:inherit;background:transparent;text-align:center;font:inherit;line-height:1.5;font-size:.94em;cursor:pointer}
-production-plan [role=group] button[aria-pressed=true]{background:#982e21;color:#fff;font-weight:700}
-production-plan tbody th{font-weight:400}
-production-plan output strong{font-size:1.22em}
-.closingGuide,.closingShelf,.closeReading{scroll-margin-top:5rem}
-.closingGuide{border-bottom:0;margin-bottom:0;padding-bottom:.55em}
-.closingGuide :is(.partyPath,.commandPath,.classPath){font-weight:650;padding-top:.85em;padding-bottom:.3em;min-height:44px}
-.closingGuide :is(.partyPath,.commandPath,.classPath) span{font-variant-numeric:tabular-nums}
-.closingGuide :is(.partyPath,.commandPath,.classPath)+p{margin:0 1em .8em 2.4em;line-height:1.65}
-.closingGuide .inlineLink{font:14px/1.6 system-ui,sans-serif;color:var(--soft);padding:.8em 0;min-height:44px;gap:8px}
-.closingGuide .inlineLink:hover,.closingGuide .inlineLink:focus-visible{color:var(--light)}
-.closingShelf{border-block:1px solid var(--stroke);margin-bottom:2.2em;padding:.58em 0;font:16px/1.7 system-ui,sans-serif}
-.closingShelf summary{display:flex;align-items:center;gap:.6em;cursor:pointer;min-height:44px;color:var(--paper)}
-.closingShelf summary::-webkit-details-marker{display:none}
-.closingShelf summary span{font-size:14px;color:var(--soft);margin-left:auto}
-.closingShelf[open] summary svg:last-child{transform:rotate(180deg)}
-.closingShelf section{border-top:1px solid var(--stroke);padding:1em 0 .7em}
-.closingShelf strong{font:700 1.12em/1.6 var(--song)}
-.closingShelf p{font:15px/1.85 system-ui,sans-serif;margin:.55em 0;color:var(--soft)}
-.closingLinks{display:flex;flex-wrap:wrap;gap:0 1.1em}
-.closingLinks a{display:inline-flex;align-items:center;min-height:44px;gap:.4em;font:15px/1.5 system-ui,sans-serif;color:var(--light);text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
-.closingLinks a:hover,.closingShelf summary:hover{color:var(--paper)}
-.closingLinks a:focus-visible,.closingShelf summary:focus-visible{outline:2px solid var(--light);outline-offset:2px}
-@media(max-width:420px){.closingShelf strong{font-size:1em}.closingShelf summary{gap:.4em}.closingShelf summary span{font-size:13px}}
-
-.finaleBack{display:grid;gap:.24em;border-inline-start:3px solid var(--light);padding:4px 16px;margin:1.2em 0 2.6em;font:16px/1.65 var(--song)}
-.finaleBack span{font:14px/1.6 system-ui;color:var(--soft)}
-.finaleBack b{color:var(--light);text-wrap:pretty}
-.finaleBack b svg{vertical-align:middle}
-.finaleBack:hover b{text-decoration:underline;text-underline-offset:.25em}
-/* 第八卷 · 史料旁的可比数字 */
-.postRead[data-volume="8"] .prose[data-endpart] h2{line-height:1.48;scroll-margin-top:5rem}
-.postRead[data-volume="8"] .postRecords{margin:.3em 0 1.6em;border-color:var(--note-flare);background:color-mix(in srgb,var(--note-ink) 4%,transparent)}
-.postRead[data-volume="8"] .postRecords a{color:var(--note-ink,var(--paper));min-height:46px;font:500 15px/1.65 var(--song);overflow-wrap:anywhere}
-.postRead[data-volume="8"] .postRecords svg{color:var(--note-flare,var(--light));flex:none}
-.postRead[data-volume="8"] .postRecords a+a{border-top:1px solid var(--stroke)}
-.postRead[data-volume="8"] .postRecords a:is(:hover,:focus-visible){color:var(--note-flare,var(--light))}
-.table8,.evidence8{font-variant-numeric:tabular-nums}
-.table8{margin:1.6em 0 2.2em;padding:clamp(15px,3vw,28px);background:color-mix(in srgb,currentColor 4%,transparent);border-top:2px solid #b34434;color:inherit;max-width:100%;box-sizing:border-box}
-.table8 figcaption{display:block;margin:0;padding:0;color:inherit;text-align:left}
-.table8 small{display:block;color:inherit;opacity:.85;font:500 14px/1.6 system-ui}
-.table8 h3{color:inherit;font:700 clamp(21px,3vw,29px)/1.45 var(--song);margin:.38em 0 .8em;text-wrap:balance}
-.switch8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.switch8 button,.evidence8 button{color:inherit;min-height:46px;line-height:1.5;touch-action:manipulation}
-.switch8 button{border:1px solid var(--stroke);padding:7px 3px;font:600 15px/1.55 system-ui}
-.switch8 button[aria-pressed=true],.postRead .evidence8 button[aria-pressed=true]{background:#a93525;border-color:#a93525;color:#fff}
-.table8 button:focus-visible,.evidence8 button:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
-.variants8{display:grid;grid-template-columns:minmax(0,1fr)}
-.variants8>.variant8{grid-area:1/1;min-width:0}
-.variants8>.variant8[hidden]{display:block!important;visibility:hidden;pointer-events:none}
-.timeRow8{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:1.25em 0;font:500 15px/1.4 system-ui}
-.timeRow8 strong{font-size:1.15em}
-.measure8{display:block;flex-basis:100%;height:9px;background:var(--stroke)}
-.measure8 i{height:100%;display:block;background:#c4503e}
-.note8{font:400 16px/1.78 var(--song);margin:.7em 0 1.25em}
-@media(max-width:480px){
- .postRead[data-volume="8"] .prose[data-endpart] h2{font-size:clamp(21px,5.8vw,25px);margin-block:1.8em .74em}
- .postRead[data-volume="8"] .prose[data-endpart]>p{line-height:1.93;overflow-wrap:anywhere}
- .table8 small{font-size:13px}
- .switch8 button{font-size:14px}
- .evidence8 div[role="group"]>button{flex:1 0 auto;max-width:100%}
-}
-@media(prefers-reduced-motion:no-preference){
- .variant8:not([hidden]) .measure8 i{transform-origin:left;animation:measureReveal8 .24s ease-out both}
- @keyframes measureReveal8{from{transform:scaleX(.14)}to{transform:scaleX(1)}}
-}
-
-/* 终章 · 劳动者和代表。保留原表口径，切换时预留最长一组的高度。 */
-.closingGuide .workPath{font-weight:650;padding:.85em 0 .3em;min-height:44px}
-.closingGuide .workPath+p{margin:0 1em .8em 2.4em;line-height:1.65}
-.prose .closingStat{margin:1.65em 0 1.2em;border-block:1px solid var(--stroke);padding:1.15em 0 .45em;color:var(--paper);font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.prose .closingStat figcaption{display:block;font:700 1.22em/1.55 var(--song);color:var(--paper);text-align:left;margin:0;padding:0}
-.closingScale,.closingNote{color:var(--soft);font-size:.94em}
-.closingScale{margin:.33em 0 .95em}
-.closingSeries{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr}
-.closingSeries>input{position:absolute;top:1em;inline-size:1px;block-size:1px;opacity:0}
-.closingSeries>label{grid-row:1;display:grid;place-items:center;min-height:46px;font-weight:550;border-bottom:2px solid var(--stroke);color:var(--soft);cursor:pointer}
-.closingSeries>input:checked+label{border-color:currentColor;color:var(--light);font-weight:700}
-.closingSeries>input:focus-visible+label{outline:2px solid var(--light);outline-offset:-3px}
-.closingPanel{grid-area:2/1/3/-1;min-width:0;padding-top:.75em;visibility:hidden}
-.closingSeries>input:checked+label+.closingPanel{visibility:visible}
-.closingBar{display:grid;grid-template-columns:3em minmax(0,1fr) 4.3em;align-items:center;gap:.5em;min-height:2em}
-[data-endpart="40"] .closingBar{grid-template-columns:5.5em minmax(0,1fr) 3.7em}
-.closingBar>b{text-align:right;font-weight:600}
-.closingBar>i{background:var(--stroke);height:.5em}
-.closingBar>i>i{display:block;height:100%;background:var(--light);transform-origin:left}
-.closingNote{margin-top:.8em;line-height:1.75}
-@media(max-width:420px){.prose .closingStat{font-size:15px}}
-@media(prefers-reduced-motion:no-preference){.closingSeries>input:checked+label+.closingPanel .closingBar>i>i{animation:closingBarIn .3s ease-out}}
-@keyframes closingBarIn{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
-
-/* 终章按题跳读，关掉脚本的文字本仍按原有节号排列。 */
-.closingGuide .closingRoutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.45em}
-.closingRoutes section:last-child:nth-child(odd){grid-column:1/-1}
-.closingRoutes section{min-width:0;border-top:1px solid var(--stroke);padding:.48em 0 .58em}
-.closingGuide .closingRoutes button{border:0;min-height:44px;padding:6px 0;line-height:1.55}
-.closingGuide .closingRoutes .routeStart{align-items:baseline;font-weight:650;gap:.58em;text-wrap:balance}
-.closingGuide .closingRoutes .routeStart svg{align-self:center}
-.closingRoutes section>div{display:flex;flex-wrap:wrap;gap:0 15px}
-.closingGuide .closingRoutes section>div button{width:auto;color:var(--soft);font-size:14px;font-weight:400;text-decoration:underline;text-underline-offset:.38em;text-decoration-color:var(--stroke)}
-.closingGuide .closingRoutes button:hover,.closingGuide .closingRoutes button:focus-visible,.closingContinue:hover span,.closingContinue:focus-visible span{color:var(--light);text-decoration-color:currentColor}
-.prose .closingContinue{display:grid;width:100%;text-align:left;gap:.38em;margin:1.8em 0 1em;padding:.3em 0 .3em 1em;border-left:2px solid var(--light);font:16px/1.65 system-ui,sans-serif;color:var(--paper)}
-.closingContinue small{font-size:14px;color:var(--soft)}
-.closingContinue svg{vertical-align:middle}
-@media(max-width:700px){.closingGuide .closingRoutes{grid-template-columns:1fr}.closingGuide .closingRoutes section>div{gap:0 1.1em}}
