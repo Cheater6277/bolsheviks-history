@@ -23,6 +23,23 @@ async function check(browser,width) {
  await p.goto(home)
  await waitFor('.hero')
  assert.equal(await p.textContent('.hero h1'),titles[volume-1])
+ const zip=p.locator('.bookDownload .bookZip')
+ assert.equal(await zip.count(),volume===1?1:0)
+ if(volume===1){
+  const href=await zip.getAttribute('href')
+  const release='https://github.com/Cheater6277/bolsheviks-history/releases/'
+  const tag=href.split('/').at(-2)
+  assert.match(tag,/^offline-[a-f0-9]{7,40}$/)
+  assert.equal(href,release+'download/'+tag+'/bolsheviks-history-'+tag+'.zip')
+  assert.equal(await zip.getAttribute('download'),href.split('/').at(-1))
+  assert.equal(await p.locator('.bookDownload .bookHelp').getAttribute('href'),release+'tag/'+tag)
+  const label=await zip.innerText()
+  assert.ok(label.includes(tag.slice(8))&&/\d+ MB/.test(label))
+  for(const a of await p.locator('.bookDownload a').all()){
+   const box=await a.boundingBox()
+   assert.ok(box&&box.height>=44&&box.x>=0&&box.x+box.width<=width,'离线下载入口超出屏幕或不便触摸')
+  }
+ }
  const switches=await p.locator('#header .switchVolume').evaluateAll(links=>links.map(a=>a.getAttribute('href')))
  assert.deepEqual(switches,files.filter(name=>name!==file))
  assert.equal(await p.locator('#header .volumes [aria-current=true]').count(),1)

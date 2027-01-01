@@ -1064,6 +1064,22 @@ function longRead(ch){
  }
  return '<div class="wrap volumeLink"><a href="data/turn/index.html">档案长篇 '+icon('open',21)+'</a><a href="data/turn/index.html#paths">专题选读 '+icon('next',16)+'</a></div>'+card(issues[0])+'<details class="olderIssues"><summary class="wrap">在本页翻阅其他各辑</summary>'+turnLater(groups)+join(issues.slice(1),card)+'</details>'
 }
+// 始终指向通过离线验收的附件，避免随在线正文更新而漂移。
+function offlineEdition(){
+  const revision='0a3468a'
+  const releases='https://github.com/Cheater6277/bolsheviks-history/releases/'
+  const tag='offline-'+revision
+  const file='bolsheviks-history-'+tag+'.zip'
+  return `<aside class="wrap bookDownload" aria-label="全书离线版">
+    <a class="bookZip" href="${releases}download/${tag}/${file}" download="${file}">
+      <svg class="icon" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      <strong>下载全书离线版</strong>
+      <span>八卷主线、档案长篇与唱片机</span>
+      <small>ZIP · 408 MB · ${revision}</small>
+    </a>
+    <a class="bookHelp" href="${releases}tag/${tag}" target="_blank" rel="noopener noreferrer">使用说明 ${icon('open',15)}</a>
+  </aside>`
+}
 function home(){
   return (extended?volumeHero(last):`<section class="hero">
     <div class="art" aria-hidden="true">
@@ -1081,7 +1097,8 @@ function home(){
         ${turnFront()}
       </div>
       <a class="credit" href="#photo/speech" aria-label="查看封面拼贴的原始照片及说明" title="查看封面拼贴的原始照片及说明">${icon('photo',16)}封面原图 · 莫斯科，1920 年 5 月${icon('open',13)}</a>
-    </div></section>`) + `
+    </div></section>
+    ${offlineEdition()}`) + `
     ${argumentHome()}
     <section class="wrap timeline">
       ${headLine('历史主线',`<button data-action="toc" class="toc">${icon('list',17)}全部章节</button><div class="transit"><button data-action="earlier" aria-label="上一组章节">${icon('prev')}</button><button data-action="later" aria-label="下一组章节">${icon('next')}</button></div>`)}

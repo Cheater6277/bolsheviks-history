@@ -1,0 +1,20 @@
+/* 封面下的离线读本，主链接整行可触，说明另开。 */
+.bookDownload{display:flex;align-items:center;max-width:1040px;border-top:1px solid var(--stroke);margin-top:clamp(10px,2vw,30px)}
+.bookZip,.bookHelp{display:flex;align-items:center;min-height:48px}
+.bookZip{flex:1;gap:12px;padding-block:16px;line-height:1.5}
+.bookZip .icon{color:var(--light)}
+.bookZip strong{font-size:16px;letter-spacing:.035em}
+.bookZip span,.bookHelp{font-size:14px;color:var(--text)}
+.bookZip small{color:var(--soft);letter-spacing:.04em;margin-left:auto;padding-right:20px;font-variant-numeric:tabular-nums}
+.bookHelp{padding-left:18px;gap:5px;white-space:nowrap}
+.bookZip:hover strong,.bookHelp:hover{color:var(--light);text-decoration:underline;text-underline-offset:4px}
+.bookDownload+.coreArgument{margin-top:0}
+@media(max-width:870px){.bookZip span{display:none}}
+@media(max-width:570px){
+ .bookDownload{margin-top:8px}
+ .bookZip{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding-block:10px}
+ .bookZip .icon{grid-row:1/3}
+ .bookZip strong{font-size:15px}
+ .bookZip small{margin-left:0;padding:0;font-size:12px;letter-spacing:.01em}
+ .bookHelp{padding-left:8px;font-size:13px;gap:3px}
+}
