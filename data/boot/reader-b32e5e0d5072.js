@@ -522,7 +522,8 @@ function closestPassage(){
 }
 function jumpPassage(mark){
  const p=$$('.lead,.prose>p,.analysis>p,.waypoint p,.original blockquote,.pairGrid article>p,.pairGrid article>blockquote')[mark?.index]
- if(p)window.scrollBy(0,p.getBoundingClientRect().top-Math.min(innerHeight*.65,mark.y))
+ // 图版和人物卡可能占满一屏，最近的正文段落仍在屏外。旧书签也保留了它的实际偏移。
+ if(p&&Number.isFinite(mark.y))window.scrollBy(0,p.getBoundingClientRect().top-mark.y)
 }
 let resumeTimer
 function markChapter(){
@@ -1091,7 +1092,7 @@ function longRead(ch){
 }
 // 两份附件共用定稿正文的版本标识，分别提供安卓安装和浏览器阅读。
 function offlineEdition(){
-  const revision='b967153'
+  const revision='aa1484b'
   const releases='https://github.com/Cheater6277/bolsheviks-history/releases/'
   const tag='offline-'+revision
   const file='bolsheviks-history-'+tag+'.zip'
@@ -1100,7 +1101,7 @@ function offlineEdition(){
     <a class="bookApk" href="${releases}download/${tag}/${apk}" download="${apk}">
       <svg class="icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3m-4 7h2"/></svg>
       <strong>下载安卓版</strong>
-      <small>APK · 414 MB · 安装即读</small>
+      <small>APK · 414 MB · v1.0.2</small>
       ${icon('next',18)}
     </a>
     <a class="bookZip" href="${releases}download/${tag}/${file}" download="${file}">
