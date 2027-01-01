@@ -1,6 +1,6 @@
 # 七卷主线的两站引注核查
 
-七卷共 58 章，42 章的正文直接引用过 IstMat 或 Sorgesu 资料，涉及 192/455 节。全书合计 191 个不同网址，其中 IstMat 157 个，Sorgesu 34 个。
+七卷共 58 章，42 章的正文直接引用过 IstMat 或 Sorgesu 资料，涉及 268/544 节。全书合计 320 个不同网址，其中 IstMat 223 个，Sorgesu 97 个。
 
 ## 逐卷对照
 
@@ -10,12 +10,12 @@
 |---|---:|---:|---:|---:|---:|
 | 一 | 2/8 → 8/8 | 5/47 → 52/116 | 2 → 52 | 32 | 20 |
 | 二 | 4/8 → 8/8 | 11/39 → 71/100 | 12 → 50 | 39 | 11 |
-| 三 | 10/10 → 10/10 | 33/40 → 33/40 | 46 → 49 | 49 | 0 |
+| 三 | 10/10 → 10/10 | 33/40 → 109/129 | 46 → 182 | 118 | 64 |
 | 四 | 1/10 → 5/10 | 2/52 → 6/55 | 3 → 8 | 7 | 1 |
 | 五 | 4/7 → 4/7 | 11/42 → 12/42 | 9 → 9 | 9 | 0 |
 | 六 | 1/7 → 3/7 | 5/42 → 7/42 | 11 → 15 | 14 | 1 |
 | 七 | 4/8 → 4/8 | 9/60 → 11/60 | 11 → 13 | 10 | 3 |
-| 合计 | 26/58 → 42/58 | 76/322 → 192/455 | 92 → 191 | 157 | 34 |
+| 合计 | 26/58 → 42/58 | 76/322 → 268/544 | 92 → 320 | 223 | 97 |
 
 | 复查范围 | 章节 |
 |---|---|
@@ -23,6 +23,10 @@
 | 基线有两站引注，当前未见 | 无 |
 | 目前未直接引用任一站 | 第 27、28、30、32、36、39、40、43、45、48、49、50、53、54、55、56 章 |
 | 目前仅有一节引用任一站 | 第 29、33、34、35、46、47、57 章 |
+
+## 第三卷第二轮重编
+
+[第三卷逐章校记](volume-three.md)列出十章的工厂、乡村、审讯与申诉材料。选自《档案长篇》的段落在正文中附有返回原节的链接。两库收录同一底本时，不重复计作证词。
 
 ## 第二卷第二轮重编
 
@@ -84,16 +88,16 @@
 
 | 章 | 章题 | 节覆盖 | IstMat | Sorgesu |
 |---:|---|---:|---|---|
-| 17 | [第一个五年计划](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/17) | 2/4 | [29332][src-96]（2） · [28676][src-101]（3） | — |
-| 18 | [强制集体化与富农清算](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/18) | 4/4 | [30797][src-102]（1、2） · [31682][src-103]（2、4） · [30863][src-104]（3） · [55566][src-105]（3、4） · [31102][src-106]（4） · [农业集体化 · 7 月 1 日][src-107]（4） | — |
-| 19 | [工业扩张与纺织工人罢工](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/19) | 4/4 | [综合表 1 续表 · 大工业工人人数][src-108]（1） · [各部门工人和职员年平均人数][src-109]（1） · [大工业女工和女职员人数变化 · 表 37][src-110]（2） · [25113][src-111]（3、4） · [62243][src-112]（4） · [58456][src-113]（4） · [23412][src-114]（4） | — |
-| 20 | [哈萨克草原与乌克兰的饥荒](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/20) | 4/4 | [38006][src-115]（1、2） · [37741][src-116]（3） · [49486][src-117]（3） · [34095][src-118]（3） · [29327][src-119]（3） · [伏尔加河流域等地饥荒期的出生与死亡][src-120]（4） · [30367][src-121]（4） · [29853][src-122]（4） | — |
-| 21 | [征粮封锁与饥荒救济](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/21) | 4/4 | [38247][src-123]（1） · [29327][src-119]（1） · [34041][src-124]（2） · [58395][src-125]（2） · [29853][src-122]（2） · [38629][src-126]（3） · [50311][src-127]（3） · [56231][src-128]（3） · [38833][src-129]（4） · [38692][src-130]（4） · [38903][src-131]（4） | — |
-| 22 | [斯达汉诺夫运动与工人代表权](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/22) | 2/4 | [62243][src-112]（3） · [25113][src-111]（4） | — |
-| 23 | [基洛夫遇刺与莫斯科审判](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/23) | 4/4 | [43102][src-132]（1） · [31280][src-133]（2、3） · [29653][src-134]（3） · [29839][src-135]（3、4） · [30330][src-136]（4） · [布尔什维克的自我批评是党的行动的基础][src-137]（4） | — |
-| 24 | [大清洗的秘密行动](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/24) | 2/4 | [32469][src-138]（3） · [35329][src-139]（3） · [64204][src-140]（4） | — |
-| 25 | [布哈林案与老布尔什维克的覆灭](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/25) | 4/4 | [29839][src-135]（1） · [59108][src-141]（2） · [62004][src-142]（3） · [45708][src-143]（3） · [45783][src-144]（3） · [32883][src-145]（4） · [33206][src-146]（4） | — |
-| 26 | [战前的劳动纪律与外交转向](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/26) | 3/4 | [全苏工业实物产量 · 黑色冶金][src-147]（1） · [大工业女工和女职员人数变化 · 表 37][src-110]（2） · [综合表 1 续表 · 大工业工人人数][src-108]（2） · [22741][src-148]（2） · [23412][src-114]（3） | — |
+| 17 | [第一个五年计划](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/17) | 9/13 | [37739][src-101]（1、2） · [29332][src-96]（4） · [28676][src-103]（5） · [54473][src-104]（6、10） · [综合表 1 续表 · 大工业工人人数][src-106]（7） · [8149][src-107]（8） | [ISTMAT-37739][src-102]（1、2） · [ISTMAT-54473][src-105]（6、10） · [ISTMAT-58579][src-108]（12） |
+| 18 | [强制集体化与富农清算](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/18) | 13/13 | [30797][src-109]（1、3、4） · [31625][src-110]（2、3、6） · [31682][src-111]（4、13） · [30863][src-112]（5） · [55566][src-113]（5、13） · [31102][src-114]（6、7、9、13） · [51474][src-117]（10、11） · [31254][src-119]（11） · [26707][src-120]（12） · [农业集体化 · 7 月 1 日][src-122]（13） | [ISTMAT-54916][src-115]（8、9） · [ISTMAT-51474][src-116]（10、11、12） · [ISTMAT-31254][src-118]（11） · [ISTMAT-26707][src-121]（12） |
+| 19 | [工业扩张与纺织工人罢工](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/19) | 12/12 | [综合表 1 续表 · 大工业工人人数][src-106]（1、3） · [各部门工人和职员年平均人数][src-123]（1） · [瓦因茨魏格《斯大林格勒拖拉机厂的教训》，1931年6月27日][src-124]（2、3、4） · [51742][src-125]（2） · [大工业女工和女职员人数变化 · 表 37][src-126]（5） · [25222][src-127]（6、8） · [25113][src-128]（7、8、9） · [62243][src-129]（9） · [58456][src-130]（9、10） · [23412][src-131]（9） · [25113][src-132]（9） · [36861][src-133]（10） · [30262][src-135]（11） · [37340][src-138]（12） | [ISTMAT-36861][src-134]（10） · [ISTMAT-30262][src-136]（11） · [ISTMAT-58938][src-137]（12） |
+| 20 | [哈萨克草原与乌克兰的饥荒](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/20) | 11/14 | [38006][src-139]（1、6、13） · [55122][src-140]（2、3） · [37753][src-143]（7、10） · [37741][src-146]（11、13） · [49486][src-147]（11） · [34095][src-148]（11） · [29327][src-149]（11） · [25533][src-150]（12、13） · [伏尔加河流域等地饥荒期的出生与死亡][src-151]（14） · [30367][src-152]（14） · [29853][src-153]（14） | [ISTMAT-55122][src-141]（2、3） · [ISTMAT-31722][src-142]（3） · [ISTMAT-37753][src-144]（7、10） · [ISTMAT-25733][src-145]（8） |
+| 21 | [征粮封锁与饥荒救济](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/21) | 13/13 | [37820][src-154]（1、2） · [57232][src-156]（3） · [38247][src-158]（4） · [29327][src-149]（4） · [34041][src-159]（5、7） · [58395][src-160]（5、7） · [29853][src-153]（5、7） · [29326][src-162]（6） · [25533][src-150]（6） · [38629][src-163]（8） · [50311][src-164]（8） · [56231][src-165]（8） · [29627][src-166]（9） · [38686][src-169]（11） · [38833][src-172]（13） · [38692][src-173]（13） · [38903][src-174]（13） · [38904][src-175]（13） | [ISTMAT-37820][src-155]（1、2） · [ISTMAT-38913][src-157]（3） · [ISTMAT-58481][src-161]（6、10） · [ISTMAT-58651][src-167]（10） · [ISTMAT-56213][src-168]（10） · [ISTMAT-38686][src-170]（11） · [ISTMAT-30179][src-171]（12） |
+| 22 | [斯达汉诺夫运动与工人代表权](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/22) | 7/12 | [48588][src-176]（5） · [48603][src-177]（6、7） · [40782][src-180]（8、9） · [62243][src-129]（11） · [25113][src-128]（12） | [ISTMAT-48603][src-178]（6、7） · [ISTMAT-40782][src-179]（8、9） |
+| 23 | [基洛夫遇刺与莫斯科审判](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/23) | 11/13 | [60122][src-181]（1、5、11） · [60692][src-183]（4） · [60107][src-185]（6） · [43102][src-186]（6） · [60630][src-187]（6、7、8、9） · [60643][src-189]（6、8、9、10） · [62589][src-190]（7） · [62592][src-191]（7） · [35985][src-192]（8） · [60309][src-194]（10） · [60328][src-195]（10） · [36057][src-196]（11） · [60657][src-197]（11） · [31280][src-199]（12） · [29653][src-200]（12） · [30330][src-201]（13） · [布尔什维克的自我批评是党的行动的基础][src-202]（13） · [30326][src-203]（13） · [29839][src-204]（13） | [ISTMAT-60121][src-182]（1、5、9） · [ISTMAT-60120][src-184]（5） · [ISTMAT-60701][src-188]（6、8） · [ISTMAT-60603][src-193]（9） · [ISTMAT-36793][src-198]（12） · [ISTMAT-24563][src-205]（13） |
+| 24 | [大清洗的秘密行动](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/24) | 12/14 | [31316][src-207]（1） · [32614][src-209]（1） · [32469][src-210]（1、9） · [32820][src-211]（8） · [50039][src-213]（8） · [35329][src-214]（9） · [35316][src-215]（9） · [49145][src-216]（9） · [31878][src-220]（11、12） · [14958][src-221]（11） · [63777][src-223]（12） · [33125][src-224]（13） · [64204][src-225]（13） · [57800][src-226]（14） · [33206][src-228]（14） · [33209][src-229]（14） | [ISTMAT-32818][src-206]（1、2、3、4、5、8、9、13） · [ISTMAT-14932][src-208]（1、10） · [ISTMAT-50039][src-212]（8） · [ISTMAT-14929][src-217]（10） · [ISTMAT-14934][src-218]（10） · [ISTMAT-14954][src-219]（10） · [ISTMAT-63777][src-222]（12、13） · [ISTMAT-19968][src-227]（14） · [ISTMAT-64208][src-230]（14） · [ISTMAT-64261][src-231]（14） |
+| 25 | [布哈林案与老布尔什维克的覆灭](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/25) | 13/13 | [65757][src-232]（1） · [63604][src-233]（1） · [62004][src-235]（1、10） · [60091][src-240]（2） · [30150][src-12]（4） · [62005][src-245]（5） · [59108][src-248]（6） · [28770][src-254]（8） · [28599][src-255]（8） · [28769][src-256]（8） · [一月全会关于开除党员与申诉工作的决定，1938年][src-260]（9） · [33564][src-261]（9） · [37329][src-263]（11、12） · [45708][src-264]（11） · [45783][src-265]（12） · [40170][src-267]（12） · [45781][src-268]（12） · [30330][src-201]（12） · [32883][src-269]（13） · [33206][src-228]（13） · [65694][src-270]（13） | [ISTMAT-36997][src-234]（1） · [ISTMAT-29975][src-236]（2、10） · [ISTMAT-60078][src-237]（2） · [ISTMAT-60091][src-238]（2） · [ISTMAT-30052][src-239]（2、3、4、10） · [ISTMAT-60093][src-241]（3） · [ISTMAT-30112][src-242]（3、4） · [ISTMAT-30057][src-243]（4） · [ISTMAT-30150][src-20]（4） · [ISTMAT-62005][src-244]（5） · [ISTMAT-28771][src-246]（6、8） · [ISTMAT-22536][src-247]（6） · [ISTMAT-28262][src-249]（7） · [ISTMAT-28392][src-250]（7） · [ISTMAT-27377][src-251]（7） · [ISTMAT-28913][src-252]（8） · [ISTMAT-28769][src-253]（8） · [ISTMAT-24570][src-257]（9） · [ISTMAT-31343][src-258]（9） · [ISTMAT-33564][src-259]（9） · [ISTMAT-32595][src-262]（11） · [ISTMAT-45781][src-266]（12） |
+| 26 | [战前的劳动纪律与外交转向](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/26) | 8/12 | [全苏工业实物产量 · 黑色冶金][src-271]（1、3） · [48679][src-272]（3、4） · [大工业女工和女职员人数变化 · 表 37][src-126]（5） · [综合表 1 续表 · 大工业工人人数][src-106]（5） · [22741][src-274]（5、6） · [23268][src-275]（6、7） · [23412][src-131]（7） · [50054][src-276]（8） · [55566][src-113]（8） · [51653][src-278]（9） | [ISTMAT-48679][src-273]（3、4） · [ISTMAT-50054][src-277]（8、9） · [ISTMAT-51653][src-279]（9） |
 
 ### 第四卷
 
@@ -101,35 +105,35 @@
 |---:|---|---:|---|---|
 | 27 | [苏德互不侵犯条约](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/27) | 0/5 | — | — |
 | 28 | [苏联西部边界的重划](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/28) | 0/5 | — | — |
-| 29 | [巴巴罗萨行动](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/29) | 1/6 | [18822][src-149]（4） | — |
+| 29 | [巴巴罗萨行动](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/29) | 1/6 | [18822][src-280]（4） | — |
 | 30 | [莫斯科保卫战](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/30) | 0/5 | — | — |
-| 31 | [战时工业东迁](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/31) | 2/5 | [352][src-150]（3） · [371][src-151]（4） · [23412][src-114]（4） | — |
+| 31 | [战时工业东迁](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/31) | 2/5 | [352][src-281]（3） · [371][src-282]（4） · [23412][src-131]（4） | — |
 | 32 | [列宁格勒围城](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/32) | 0/5 | — | — |
-| 33 | [德占区的屠杀与抵抗](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/33) | 1/6 | [21685][src-153]（3） | [ISTMAT-21684][src-152]（3） |
-| 34 | [斯大林格勒与库尔斯克](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/34) | 1/7 | [66039][src-154]（5） | — |
-| 35 | [战时苏联的民族政策](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/35) | 1/5 | [18440][src-155]（5） | — |
+| 33 | [德占区的屠杀与抵抗](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/33) | 1/6 | [21685][src-284]（3） | [ISTMAT-21684][src-283]（3） |
+| 34 | [斯大林格勒与库尔斯克](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/34) | 1/7 | [66039][src-285]（5） | — |
+| 35 | [战时苏联的民族政策](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/35) | 1/5 | [18440][src-286]（5） | — |
 | 36 | [从明斯克到柏林](https://cheater6277.github.io/bolsheviks-history/volume-4.html#chapter/36) | 0/6 | — | — |
 
 ### 第五卷
 
 | 章 | 章题 | 节覆盖 | IstMat | Sorgesu |
 |---:|---|---:|---|---|
-| 37 | [复员军人的工作与家庭](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/37) | 3/6 | [18459][src-156]（1） · [苏联中央统计局《1961 年苏联国民经济》 · 工人和职员人数表][src-157]（4） · [69042][src-158]（5） | — |
-| 38 | [第四个五年计划与战后的饥荒](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/38) | 3/7 | [18441][src-159]（1、7） · [苏联《1946—1950 年恢复和发展国民经济五年计划法》 · 1946 年三月][src-160]（1） · [18459][src-156]（2） | — |
+| 37 | [复员军人的工作与家庭](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/37) | 3/6 | [18459][src-287]（1） · [苏联中央统计局《1961 年苏联国民经济》 · 工人和职员人数表][src-288]（4） · [69042][src-289]（5） | — |
+| 38 | [第四个五年计划与战后的饥荒](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/38) | 3/7 | [18441][src-290]（1、7） · [苏联《1946—1950 年恢复和发展国民经济五年计划法》 · 1946 年三月][src-291]（1） · [18459][src-287]（2） | — |
 | 39 | [斯大林的德国问题与东欧盟友的选择](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/39) | 0/6 | — | — |
 | 40 | [从旅顺口到板门店，中苏同盟的第一场战争](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/40) | 0/6 | — | — |
-| 41 | [斯大林晚年的干部政治](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/41) | 3/6 | [57848][src-161]（1、3） · [苏共十九大文件和材料 · 1952 年 10 月 5 至 14 日][src-162]（6） | — |
-| 42 | [斯大林身后的权力交接与罢工潮](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/42) | 3/6 | [57848][src-161]（1、5） · [57853][src-163]（2） · [57849][src-164]（5） | — |
+| 41 | [斯大林晚年的干部政治](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/41) | 3/6 | [57848][src-292]（1、3） · [苏共十九大文件和材料 · 1952 年 10 月 5 至 14 日][src-293]（6） | — |
+| 42 | [斯大林身后的权力交接与罢工潮](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/42) | 3/6 | [57848][src-292]（1、5） · [57853][src-294]（2） · [57849][src-295]（5） | — |
 | 43 | [计算机为什么要上夜班](https://cheater6277.github.io/bolsheviks-history/volume-5.html#chapter/43) | 0/5 | — | — |
 
 ### 第六卷
 
 | 章 | 章题 | 节覆盖 | IstMat | Sorgesu |
 |---:|---|---:|---|---|
-| 44 | [苏共二十大与去斯大林化的界限](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/44) | 5/6 | [57854][src-165]（1） · [57833][src-166]（1） · [33727][src-167]（1、3） · [33728][src-168]（1、3） · [57958][src-169]（2） · [57975][src-170]（2） · [57976][src-171]（2） · [57979][src-172]（2） · [57984][src-173]（3、4、5） · [31316][src-174]（3） · [57965][src-175]（5） · [57934][src-176]（5） | [ISTMAT-57934][src-177]（5） |
+| 44 | [苏共二十大与去斯大林化的界限](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/44) | 5/6 | [57854][src-296]（1） · [57833][src-297]（1） · [33727][src-298]（1、3） · [33728][src-299]（1、3） · [57958][src-300]（2） · [57975][src-301]（2） · [57976][src-302]（2） · [57979][src-303]（2） · [57984][src-304]（3、4、5） · [31316][src-207]（3） · [57965][src-305]（5） · [57934][src-306]（5） | [ISTMAT-57934][src-307]（5） |
 | 45 | [波兰十月与苏军两度进兵布达佩斯](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/45) | 0/6 | — | — |
-| 46 | [从哈萨克草原的垦荒到向加拿大买粮](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/46) | 1/6 | [18418][src-178]（2） | — |
-| 47 | [工业管理下放与新切尔卡斯克工人罢工](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/47) | 1/6 | [苏联四十周年统计集 · 居民生活水平，印本第 332 页][src-179]（3） | — |
+| 46 | [从哈萨克草原的垦荒到向加拿大买粮](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/46) | 1/6 | [18418][src-308]（2） | — |
+| 47 | [工业管理下放与新切尔卡斯克工人罢工](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/47) | 1/6 | [苏联四十周年统计集 · 居民生活水平，印本第 332 页][src-309]（3） | — |
 | 48 | [中苏同盟的裂痕与两党的公开论战](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/48) | 0/6 | — | — |
 | 49 | [古巴导弹危机中的三个首都](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/49) | 0/6 | — | — |
 | 50 | [中央委员会的两次选择](https://cheater6277.github.io/bolsheviks-history/volume-6.html#chapter/50) | 0/6 | — | — |
@@ -138,14 +142,14 @@
 
 | 章 | 章题 | 节覆盖 | IstMat | Sorgesu |
 |---:|---|---:|---|---|
-| 51 | [柯西金改革与企业的自主权](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/51) | 2/6 | [72411][src-180]（5） · [苏联国家统计委员会《1987 年苏联国民经济》· 历次五年计划年均增速][src-181]（6） | — |
-| 52 | [西伯利亚的石油与乌拉尔的肉票](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/52) | 3/6 | [俄罗斯银行档案文献集第七辑《1965—1975 年苏联货币流通》· 1972 年苏联国家银行材料][src-182]（1） · [苏联贸易统计集 · 1988 年卷，食品消费表][src-183]（5） · [苏联国家统计委员会《1987 年苏联国民经济》· 历次五年计划年均增速][src-181]（6） | — |
+| 51 | [柯西金改革与企业的自主权](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/51) | 2/6 | [72411][src-310]（5） · [苏联国家统计委员会《1987 年苏联国民经济》· 历次五年计划年均增速][src-311]（6） | — |
+| 52 | [西伯利亚的石油与乌拉尔的肉票](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/52) | 3/6 | [俄罗斯银行档案文献集第七辑《1965—1975 年苏联货币流通》· 1972 年苏联国家银行材料][src-312]（1） · [苏联贸易统计集 · 1988 年卷，食品消费表][src-313]（5） · [苏联国家统计委员会《1987 年苏联国民经济》· 历次五年计划年均增速][src-311]（6） | — |
 | 53 | [布拉格之春与工厂里的两次表决](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/53) | 0/6 | — | — |
 | 54 | [从珍宝岛交火到北京机场会谈](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/54) | 0/6 | — | — |
 | 55 | [美苏缓和与没有停下的军备竞赛](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/55) | 0/6 | — | — |
 | 56 | [从赫拉特起义到苏军占领喀布尔](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/56) | 0/6 | — | — |
-| 57 | [干部的任期与工人的代表](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/57) | 1/7 | [勃列日涅夫在苏共二十三大所作的中央报告 · 1966 年 3 月 29 日][src-184]（2） | — |
-| 58 | [谁有权代表劳动者](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58) | 5/17 | [25222][src-186]（5） · [57969][src-188]（11） · [18437][src-189]（16） · [30643][src-190]（16） · [30644][src-191]（16） | [ISTMAT-24393][src-185]（1） · [ISTMAT-30150][src-20]（8） · [ISTMAT-69069][src-187]（11） |
+| 57 | [干部的任期与工人的代表](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/57) | 1/7 | [勃列日涅夫在苏共二十三大所作的中央报告 · 1966 年 3 月 29 日][src-314]（2） | — |
+| 58 | [谁有权代表劳动者](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58) | 5/17 | [25222][src-127]（5） · [57969][src-317]（11） · [18437][src-318]（16） · [30643][src-319]（16） · [30644][src-320]（16） | [ISTMAT-24393][src-315]（1） · [ISTMAT-30150][src-20]（8） · [ISTMAT-69069][src-316]（11） |
 
 ## 基线前的改稿记录
 
@@ -259,94 +263,223 @@
 [src-98]: <https://istmat.org/node/61764> "第一电站，汽轮机更换和配电装置的预制"
 [src-99]: <https://istmat.org/node/29637> "中央黑土州收购情况第 28 号汇报"
 [src-100]: <https://istmat.org/node/25716> "联共（布）第十五次代表大会及议程"
-[src-101]: <https://istmat.org/node/28676> "国家计划委员会主席团关于起点方案的报告"
-[src-102]: <https://istmat.org/node/30797> "关于集体化速度和国家帮助集体农庄建设的措施"
-[src-103]: <https://istmat.org/node/31682> "1930 年 1 月至 8 月各地集体化进度表"
-[src-104]: <https://istmat.org/node/30863> "在全盘集体化地区消灭富农经营的措施"
-[src-105]: <https://istmat.org/node/55566> "关于 1930、1931 年驱逐富农数量的第 1 号统计"
-[src-106]: <https://istmat.org/node/31102> "关于被强迫加入集体农庄的申诉"
-[src-107]: <https://istmat.org/files/uploads/17165/narhoz_sssr_1956_sh.pdf#page=4> "农业集体化 · 7 月 1 日"
-[src-108]: <https://istmat.org/files/uploads/22518/sssr_i_kap_strany_svodnyy_razdel.pdf#page=4> "综合表 1 续表 · 大工业工人人数"
-[src-109]: <https://istmat.org/files/uploads/17165/narhoz_sssr_1956_chislennost.pdf#page=5> "各部门工人和职员年平均人数"
-[src-110]: <https://istmat.org/files/uploads/60117/izmeneniya_v_chislennosti_i_sostave_sovetskogo_rabochego_klassa_1961g.pdf#page=55> "大工业女工和女职员人数变化 · 表 37"
-[src-111]: <https://istmat.org/node/25113> "伊万诺沃工业州党委书记论四地罢工"
-[src-112]: <https://istmat.org/node/62243> "维丘加事件侦查结果"
-[src-113]: <https://istmat.org/node/58456> "关于无正当理由旷工者的解雇办法"
-[src-114]: <https://istmat.org/node/23412> "劳动人民委员部与工会中央理事会合并程序"
-[src-115]: <https://istmat.org/node/38006> "给斯大林的哈萨克斯坦畜牧业恢复报告"
-[src-116]: <https://istmat.org/node/37741> "保护国营企业、集体农庄及合作社财产的决议"
-[src-117]: <https://istmat.org/node/49486> "减少乌克兰粮食收购任务的决定"
-[src-118]: <https://www.wki.istmat.org/node/34095> "乌克兰收购任务调减后的地区分配"
-[src-119]: <https://istmat.org/node/29327> "日瓦诺夫致科西奥尔"
-[src-120]: <https://istmat.org/files/uploads/66027/104916-208035-1-pb.pdf#page=10> "伏尔加河流域等地饥荒期的出生与死亡"
-[src-121]: <https://istmat.org/node/30367> "城市的食品困难"
-[src-122]: <https://istmat.org/node/29853> "截至 3 月 5 日的饥荒报告"
-[src-123]: <https://istmat.org/node/38247> "关于列入黑板的村庄"
-[src-124]: <https://istmat.org/node/34041> "乌克兰的局势"
-[src-125]: <https://istmat.org/node/58395> "乌克兰、北高加索和西部州粮食收购决议"
-[src-126]: <https://istmat.org/node/38629> "制止农民大批外出的指令"
-[src-127]: <https://istmat.org/node/50311> "1933 年 3 月 1 日所收决议"
-[src-128]: <https://istmat.org/node/56231> "第 50125 号报告及附表"
-[src-129]: <https://istmat.org/node/38833> "给予北高加索和乌克兰农庄、农场种子和食粮援助"
-[src-130]: <https://istmat.org/node/38692> "基辅州食品救助安排"
-[src-131]: <https://istmat.org/node/38903> "维申斯克区征购、救济与答复"
-[src-132]: <https://istmat.org/node/43102> "修订各加盟共和国刑事诉讼法"
-[src-133]: <https://istmat.org/node/31280> "托洛茨基—季诺维也夫恐怖中心案"
-[src-134]: <https://istmat.org/node/29653> "关于皮达可夫、拉狄克等人案件审判的决议"
-[src-135]: <https://istmat.org/node/29839> "二三月中央全会上的报告"
-[src-136]: <https://istmat.org/node/30330> "联共（布）中央全会发言节录 · 量具厂女工的申诉"
-[src-137]: <https://istmat.org/files/uploads/68411/bolshevik_8_1937.pdf#page=65> "布尔什维克的自我批评是党的行动的基础"
-[src-138]: <https://istmat.org/node/32469> "请求追加第一类限额一千人的密电"
-[src-139]: <https://istmat.org/node/35329> "第 00447 号命令的追加申请及编者注 20"
-[src-140]: <https://istmat.org/node/64204> "关于修改第 00486 号命令"
-[src-141]: <https://istmat.org/node/59108> "图哈切夫斯基等人案件庭审记录"
-[src-142]: <https://istmat.org/node/62004> "狱中私人信件"
-[src-143]: <https://istmat.org/node/45708> "晚间庭审 · 布哈林最后陈述"
-[src-144]: <https://istmat.org/node/45783> "请求赦免的申诉书"
-[src-145]: <https://istmat.org/node/32883> "送交最高法院军事审判庭的名单 · 139 个名字与 138 人的批示"
-[src-146]: <https://istmat.org/node/33206> "关于逮捕、检察监督和侦查工作"
-[src-147]: <https://istmat.org/files/uploads/17165/narhoz_sssr_1956_promyshlennost.pdf#page=16> "全苏工业实物产量 · 黑色冶金"
-[src-148]: <https://istmat.org/node/22741> "关于实行劳动手册"
-[src-149]: <https://istmat.org/node/18822> "城乡青年征集办法及首批名额"
-[src-150]: <https://istmat.org/node/352> "实物产量及乌拉尔以东地区的占比"
-[src-151]: <https://istmat.org/node/371> "各部门工人、职员和专业人员"
-[src-152]: <https://www.sorgesu.com/library.html?id=ISTMAT-21684> "尼·尼·波普德连科日记 · 中文转录"
-[src-153]: <https://istmat.org/node/21685> "三名村民与卡姆卡村附近的桥"
-[src-154]: <https://istmat.org/node/66039> "关于战俘死亡和调整给养的呈文"
-[src-155]: <https://istmat.org/node/18440> "被迁居民听到自治共和国撤销消息后的反应"
-[src-156]: <https://istmat.org/node/18459> "关于降价后高价商业的党内情况汇报 · 1946 年 3 月 8 日"
-[src-157]: <https://istmat.org/files/uploads/22547/narhoz_sssr_1961_chislennost.pdf#page=6> "苏联中央统计局《1961 年苏联国民经济》 · 工人和职员人数表"
-[src-158]: <https://www.istmat.org/node/69042> "莫斯科伤残军人致斯大林 · 1945 年 6 月 27 日"
-[src-159]: <https://istmat.org/node/18441> "联共（布）中央检查党组织管理局选举准备情况汇报 · 1947 年 1 月 15 日"
-[src-160]: <https://istmat.org/files/uploads/52096/zakon_o_pyatiletnem_plane_vosstanovleniya.pdf#page=14> "苏联《1946—1950 年恢复和发展国民经济五年计划法》 · 1946 年三月"
-[src-161]: <https://istmat.org/node/57848> "苏共中央主席团关于列宁格勒案的决议 · 1954 年 5 月 3 日"
-[src-162]: <https://istmat.org/files/uploads/52189/19_sezd_.pdf> "苏共十九大文件和材料 · 1952 年 10 月 5 至 14 日"
-[src-163]: <https://www.istmat.org/node/57853> "克鲁格洛夫关于劳动营和劳动教养区状况的报告 · 1954 年 5 月 26 日"
-[src-164]: <https://www.istmat.org/node/57849> "关于设立中央和地方复查委员会的决议 · 1954 年 5 月 4 日"
-[src-165]: <https://istmat.org/node/57854> "鲁坚科致苏共中央 · 1954 年 6 月 1 日"
-[src-166]: <https://istmat.org/node/57833> "鲁坚科、克鲁格洛夫、谢罗夫、戈尔舍宁关于成立复查委员会的建议 · 1954 年 3 月 19 日"
-[src-167]: <https://istmat.org/node/33727> "莫斯科党委书记赫鲁晓夫致斯大林 · 1937 年 7 月 10 日"
-[src-168]: <https://istmat.org/node/33728> "政治局批准各地三人小组及名额的会议记录 · 1937 年 7 月 10 日"
-[src-169]: <https://istmat.org/node/57958> "苏共中央主席团工作记录 · 1955 年 12 月 31 日"
-[src-170]: <https://istmat.org/node/57975> "波斯佩洛夫委员会报告 · 1956 年 2 月 9 日"
-[src-171]: <https://istmat.org/node/57976> "主席团听取波斯佩洛夫委员会汇报的工作记录 · 1956 年 2 月 9 日"
-[src-172]: <https://istmat.org/node/57979> "主席团决定举行闭门会议并指定报告人 · 1956 年 2 月 9 日"
-[src-173]: <https://istmat.org/node/57984> "苏共二十大闭门会议记录、决议及编者校注 · 1956 年 2 月 25 日"
-[src-174]: <https://istmat.org/node/31316> "联共（布）中央政治局关于西西伯利亚的决定 · 1937 年 6 月 28 日"
-[src-175]: <https://istmat.org/node/57965> "苏共中央主席团关于派委员会到营地复查的决定 · 1956 年 1 月 30 日"
-[src-176]: <https://istmat.org/node/57934> "苏共中央主席团第 147 号记录第 4 项及所附决议 · 1955 年 9 月 8 日"
-[src-177]: <https://www.sorgesu.com/library.html?id=ISTMAT-57934> "苏俄历史原始文献库 · ISTMAT-57934 俄文全文"
-[src-178]: <https://istmat.org/node/18418> "苏联中央统计局致马林科夫 · 1953 年工薪家庭与庄户收支调查，1954 年 3 月 5 日"
-[src-179]: <https://istmat.org/files/uploads/17161/dostizhenie_sssr_za_40_let_blagosostoyanie.pdf#page=7> "苏联四十周年统计集 · 居民生活水平，印本第 332 页"
-[src-180]: <https://www.istmat.org/node/72411> "苏联科学院经济研究所 · 雅·克龙罗德等《关于实施经济改革的迫切措施的科学报告》，1968 年"
-[src-181]: <https://istmat.org/files/uploads/17728/narhoz_sssr_1987_obshchie_pokazteli.pdf#page=3> "苏联国家统计委员会《1987 年苏联国民经济》· 历次五年计划年均增速"
-[src-182]: <https://istmat.org/files/uploads/51225/vypusk_7_denezhnoe_obrashchenie_v_sssr_v_dokumentah_1965-1975_gody.pdf#page=100> "俄罗斯银行档案文献集第七辑《1965—1975 年苏联货币流通》· 1972 年苏联国家银行材料"
-[src-183]: <https://istmat.org/files/uploads/30999/torgovlya_sssr_1988.pdf#page=12> "苏联贸易统计集 · 1988 年卷，食品消费表"
-[src-184]: <https://istmat.org/files/uploads/52748/23_sezd._chast_1._1966.pdf#page=99> "勃列日涅夫在苏共二十三大所作的中央报告 · 1966 年 3 月 29 日"
-[src-185]: <https://www.sorgesu.com/library.html?id=ISTMAT-24393> "司法人民委员部和苏联检察长1942年1月14日联名函"
-[src-186]: <https://istmat.org/node/25222> "白俄罗斯军区政治部致红军政治部关于鲍里索夫事件后情绪的报告，1932年4月19日"
-[src-187]: <https://www.sorgesu.com/library.html?id=ISTMAT-69069> "米罗诺夫致斯大林，1952年11月11日"
-[src-188]: <https://istmat.org/node/57969> "鲁坚科、谢罗夫关于两位将军死后平反的建议"
-[src-189]: <https://sg.istmat.org/node/18437> "伊·维·巴甫洛夫给《劳动报》的信，1945年10月1日"
-[src-190]: <https://istmat.org/node/30643> "联共（布）中央书记处关于巴甫洛夫来信的决议"
-[src-191]: <https://sg.istmat.org/node/30644> "中央委员会调查组对巴甫洛夫来信的结论"
+[src-101]: <https://istmat.org/node/37739> "一九三二年八月五日，中央执行委员会主席秘书处核查申诉综述"
+[src-102]: <https://www.sorgesu.com/library.html?id=ISTMAT-37739> "一九三二年八月五日，中央执行委员会主席秘书处核查申诉综述"
+[src-103]: <https://istmat.org/node/28676> "国家计划委员会主席团关于起点方案的报告"
+[src-104]: <https://istmat.org/node/54473> "一九三一年国民经济计划控制数字"
+[src-105]: <https://www.sorgesu.com/library.html?id=ISTMAT-54473> "一九三一年国民经济计划控制数字"
+[src-106]: <https://istmat.org/files/uploads/22518/sssr_i_kap_strany_svodnyy_razdel.pdf#page=4> "综合表 1 续表 · 大工业工人人数"
+[src-107]: <https://istmat.org/node/8149> "一九三二年国家预算执行情况"
+[src-108]: <https://www.sorgesu.com/library.html?id=ISTMAT-58579> "一九三三年一月二十九日关于拖拉机零件的指示"
+[src-109]: <https://istmat.org/node/30797> "关于集体化速度和国家帮助集体农庄建设的措施"
+[src-110]: <https://sg.istmat.org/node/31625> "1930年7月12日俄罗斯联邦司法人民委员扬松关于收购的指示"
+[src-111]: <https://istmat.org/node/31682> "1930 年 1 月至 8 月各地集体化进度表"
+[src-112]: <https://istmat.org/node/30863> "在全盘集体化地区消灭富农经营的措施"
+[src-113]: <https://istmat.org/node/55566> "关于 1930、1931 年驱逐富农数量的第 1 号统计"
+[src-114]: <https://istmat.org/node/31102> "关于被强迫加入集体农庄的申诉"
+[src-115]: <https://www.sorgesu.com/library.html?id=ISTMAT-54916> "1930年4月16日中央黑土州关于卡缅区武装行动的报告"
+[src-116]: <https://www.sorgesu.com/library.html?id=ISTMAT-51474> "1930年6月4日奥斯特林关于北方流放者逃离的报告"
+[src-117]: <https://istmat.org/node/51474> "一九三〇年六月四日，奥斯特林报告北方边疆区逃离情况"
+[src-118]: <https://www.sorgesu.com/library.html?id=ISTMAT-31254> "1930年5月12日国家政治保卫总局致北方代表处关于流放复查的指令"
+[src-119]: <https://istmat.org/node/31254> "一九三〇年五月十二日，政治保卫总局关于误逐户的指令"
+[src-120]: <https://istmat.org/node/26707> "十月六日，摘报九月寄往莫斯科驻军的乡村书信"
+[src-121]: <https://www.sorgesu.com/library.html?id=ISTMAT-26707> "十月六日，摘报九月寄往莫斯科驻军的乡村书信"
+[src-122]: <https://istmat.org/files/uploads/17165/narhoz_sssr_1956_sh.pdf#page=4> "农业集体化 · 7 月 1 日"
+[src-123]: <https://istmat.org/files/uploads/17165/narhoz_sssr_1956_chislennost.pdf#page=5> "各部门工人和职员年平均人数"
+[src-124]: <https://istmat.org/files/uploads/59743/vestnik_kommunisticheskoy_akademii._1931._no_7.pdf#page=46> "瓦因茨魏格《斯大林格勒拖拉机厂的教训》，1931年6月27日"
+[src-125]: <https://istmat.org/node/51742> "苏联最高国民经济委员会关于斯大林格勒拖拉机厂的命令，1931年5月6日获政治局批准"
+[src-126]: <https://istmat.org/files/uploads/60117/izmeneniya_v_chislennosti_i_sostave_sovetskogo_rabochego_klassa_1961g.pdf#page=55> "大工业女工和女职员人数变化 · 表 37"
+[src-127]: <https://istmat.org/node/25222> "白俄罗斯军区政治部致红军政治部关于鲍里索夫事件后情绪的报告，1932年4月19日"
+[src-128]: <https://istmat.org/node/25113> "伊万诺沃工业州党委书记论四地罢工"
+[src-129]: <https://istmat.org/node/62243> "维丘加事件侦查结果"
+[src-130]: <https://istmat.org/node/58456> "关于无正当理由旷工者的解雇办法"
+[src-131]: <https://istmat.org/node/23412> "劳动人民委员部与工会中央理事会合并程序"
+[src-132]: <https://www.istmat.org/node/25113> "伊万诺沃工业州党委书记诺索夫关于四地罢工的报告，不早于1932年4月20日"
+[src-133]: <https://istmat.org/node/36861> "一九三三年六月二十七日，关于旷工解雇决议第二条的补充"
+[src-134]: <https://www.sorgesu.com/library.html?id=ISTMAT-36861> "一九三三年六月二十七日，关于旷工解雇决议第二条的补充"
+[src-135]: <https://istmat.org/node/30262> "一九三三年四月五日，秘密政治处报告工人家庭缺粮情况"
+[src-136]: <https://www.sorgesu.com/library.html?id=ISTMAT-30262> "一九三三年四月五日，秘密政治处报告工人家庭缺粮情况"
+[src-137]: <https://www.sorgesu.com/library.html?id=ISTMAT-58938> "关于劳动人民委员部和全苏工会中央理事会合并，政治局1933年6月20日批准"
+[src-138]: <https://istmat.org/node/37340> "政府和工会中央理事会关于合并程序的决定，1933年9月10日"
+[src-139]: <https://istmat.org/node/38006> "给斯大林的哈萨克斯坦畜牧业恢复报告"
+[src-140]: <https://istmat.org/node/55122> "阿尔尚斯基从阿拉木图给总局的直通电讯第11792号"
+[src-141]: <https://www.sorgesu.com/library.html?id=ISTMAT-55122> "阿尔尚斯基从阿拉木图给总局的直通电讯第11792号"
+[src-142]: <https://www.sorgesu.com/library.html?id=ISTMAT-31722> "哈萨克斯坦全权代表处自阿拉木图发往国家政治保卫总局的第1771号直通电报，1930年9月11日"
+[src-143]: <https://istmat.org/node/37753> "一九三二年八月八日，关于西西伯利亚哈萨克迁出者的特别调查"
+[src-144]: <https://www.sorgesu.com/library.html?id=ISTMAT-37753> "一九三二年八月八日，关于西西伯利亚哈萨克迁出者的特别调查"
+[src-145]: <https://www.sorgesu.com/library.html?id=ISTMAT-25733> "全俄中央执行委员会儿童委员会工作组关于中伏尔加边疆区哈萨克儿童处境的报告，1932年4月14日"
+[src-146]: <https://istmat.org/node/37741> "保护国营企业、集体农庄及合作社财产的决议"
+[src-147]: <https://istmat.org/node/49486> "减少乌克兰粮食收购任务的决定"
+[src-148]: <https://www.wki.istmat.org/node/34095> "乌克兰收购任务调减后的地区分配"
+[src-149]: <https://istmat.org/node/29327> "日瓦诺夫致科西奥尔"
+[src-150]: <https://istmat.org/node/25533> "丘巴尔致莫洛托夫和斯大林论乌克兰播种形势，1932年6月10日"
+[src-151]: <https://istmat.org/files/uploads/66027/104916-208035-1-pb.pdf#page=10> "伏尔加河流域等地饥荒期的出生与死亡"
+[src-152]: <https://istmat.org/node/30367> "城市的食品困难"
+[src-153]: <https://istmat.org/node/29853> "截至 3 月 5 日的饥荒报告"
+[src-154]: <https://istmat.org/node/37820> "一九三二年九月二十二日，北高加索边疆区征购情况特别综述"
+[src-155]: <https://www.sorgesu.com/library.html?id=ISTMAT-37820> "一九三二年九月二十二日，北高加索边疆区征购情况特别综述"
+[src-156]: <https://istmat.org/node/57232> "苏联中央执行委员会、人民委员会关于保护公有财产的决议，1932年8月7日"
+[src-157]: <https://www.sorgesu.com/library.html?id=ISTMAT-38913> "维辛斯基关于司法机关执行八月七日法令的报告，1933年3月23日"
+[src-158]: <https://istmat.org/node/38247> "关于列入黑板的村庄"
+[src-159]: <https://istmat.org/node/34041> "乌克兰的局势"
+[src-160]: <https://istmat.org/node/58395> "乌克兰、北高加索和西部州粮食收购决议"
+[src-161]: <https://www.sorgesu.com/library.html?id=ISTMAT-58481> "关于乌克兰粮食征购的决定，1932年12月19日"
+[src-162]: <https://istmat.org/node/29326> "第聂伯罗彼得罗夫斯克州委局关于四区粮食征购的决定，1932年12月23日"
+[src-163]: <https://istmat.org/node/38629> "制止农民大批外出的指令"
+[src-164]: <https://istmat.org/node/50311> "1933 年 3 月 1 日所收决议"
+[src-165]: <https://istmat.org/node/56231> "第 50125 号报告及附表"
+[src-166]: <https://istmat.org/node/29627> "国家政治保卫总局报斯大林制止外出的首批结果，1933年1月26日"
+[src-167]: <https://www.sorgesu.com/library.html?id=ISTMAT-58651> "关于乌克兰农庄和国营农场种子与口粮援助的决定，1933年2月18日"
+[src-168]: <https://www.sorgesu.com/library.html?id=ISTMAT-56213> "北高加索寄往红军部队的通信摘录汇编，1933年3月1日"
+[src-169]: <https://istmat.org/node/38686> "基辅州政治保卫局致卡尔松，区级饥饿与援助表"
+[src-170]: <https://www.sorgesu.com/library.html?id=ISTMAT-38686> "基辅州政治保卫局致卡尔松，区级饥饿与援助表"
+[src-171]: <https://www.sorgesu.com/library.html?id=ISTMAT-30179> "拉林致加里宁关于北高加索流浪儿童的报告，1933年5月23日"
+[src-172]: <https://istmat.org/node/38833> "给予北高加索和乌克兰农庄、农场种子和食粮援助"
+[src-173]: <https://istmat.org/node/38692> "基辅州食品救助安排"
+[src-174]: <https://istmat.org/node/38903> "维申斯克区征购、救济与答复"
+[src-175]: <https://istmat.org/node/38904> "政治局关于维申斯克区征购情况的决定，1933年7月4日"
+[src-176]: <https://istmat.org/node/48588> "重工业副人民委员鲁希莫维奇的海船制造业会议报告，1936年3月11日"
+[src-177]: <https://istmat.org/node/48603> "中央工业部关于航空工业工作的报告"
+[src-178]: <https://www.sorgesu.com/library.html?id=ISTMAT-48603> "中央工业部关于航空工业工作的报告"
+[src-179]: <https://www.sorgesu.com/library.html?id=ISTMAT-40782> "伊万诺沃州检察长卡拉西克报州委，农业中阻挠运动的案件，不早于1936年6月1日"
+[src-180]: <https://istmat.org/node/40782> "伊万诺沃州检察长卡拉西克关于农业先进工作者的报告"
+[src-181]: <https://istmat.org/node/60122> "米尔达·德劳列讯问笔录，1934年12月1日"
+[src-182]: <https://www.sorgesu.com/library.html?id=ISTMAT-60121> "列昂尼德·尼古拉耶夫讯问笔录，1934年12月1日"
+[src-183]: <https://istmat.org/node/60692> "苏共中央党监察委员会《关于鲍里索夫被杀》，1961年2月10日"
+[src-184]: <https://www.sorgesu.com/library.html?id=ISTMAT-60120> "尼古拉耶夫履历讯问表，未署日期"
+[src-185]: <https://istmat.org/node/60107> "关于恐怖行为案件诉讼程序的决定，署1934年12月1日"
+[src-186]: <https://istmat.org/node/43102> "修订各加盟共和国刑事诉讼法"
+[src-187]: <https://istmat.org/node/60630> "苏联检察院关于基洛夫遇刺案的起诉书，1934年12月25日"
+[src-188]: <https://www.sorgesu.com/library.html?id=ISTMAT-60701> "原检察院要案侦查员舍伊宁就尼古拉耶夫等人受审致谢罗夫的说明，1956年"
+[src-189]: <https://istmat.org/node/60643> "苏联最高法院军事审判庭关于尼古拉耶夫等十四人的判决，1934年12月29日"
+[src-190]: <https://istmat.org/node/62589> "亚速海－黑海边疆区内务局第四号特报，1934年12月16日"
+[src-191]: <https://istmat.org/node/62592> "莫斯科州内务局关于基洛夫遇害后反应的报告，1934年12月23日"
+[src-192]: <https://www.istmat.org/node/35985> "向斯大林和雅戈达报告尼古拉耶夫案，1934年12月5日至29日"
+[src-193]: <https://www.sorgesu.com/library.html?id=ISTMAT-60603> "外交副人民委员斯托莫尼亚科夫接见拉脱维亚公使的日记，1934年12月29日"
+[src-194]: <https://istmat.org/node/60309> "季诺维也夫讯问笔录，1934年12月22日"
+[src-195]: <https://istmat.org/node/60328> "联共（布）中央关于基洛夫遇害教训的党内密信，1935年1月18日"
+[src-196]: <https://istmat.org/node/36057> "列宁格勒迁出“旧人”工作总结，1935年3月31日"
+[src-197]: <https://www.istmat.org/node/60657> "尼古拉耶夫亲属案军事审判庭闭门记录，1935年3月9日"
+[src-198]: <https://www.sorgesu.com/library.html?id=ISTMAT-36793> "叶若夫、卡冈诺维奇致斯大林密电，1936年8月17日"
+[src-199]: <https://istmat.org/node/31280> "托洛茨基—季诺维也夫恐怖中心案"
+[src-200]: <https://istmat.org/node/29653> "关于皮达可夫、拉狄克等人案件审判的决议"
+[src-201]: <https://istmat.org/node/30330> "联共（布）中央全会发言节录 · 量具厂女工的申诉"
+[src-202]: <https://istmat.org/files/uploads/68411/bolshevik_8_1937.pdf#page=65> "布尔什维克的自我批评是党的行动的基础"
+[src-203]: <https://www.istmat.org/node/30326> "波斯特舍夫谈哈尔科夫绳索厂长，1937年3月4日"
+[src-204]: <https://istmat.org/node/29839> "二三月中央全会上的报告"
+[src-205]: <https://www.sorgesu.com/library.html?id=ISTMAT-24563> "叶若夫给斯大林的党证检查进展报告，1935年7月"
+[src-206]: <https://www.sorgesu.com/library.html?id=ISTMAT-32818> "第00447号行动命令，1937年7月30日"
+[src-207]: <https://istmat.org/node/31316> "政治局关于西西伯利亚被流放者的决定，1937年6月28日"
+[src-208]: <https://www.sorgesu.com/library.html?id=ISTMAT-14932> "国家安全总局第11号汇报，截至1937年9月30日"
+[src-209]: <https://istmat.org/node/32614> "政治局第51号记录摘录，1937年7月2日"
+[src-210]: <https://istmat.org/node/32469> "请求追加第一类限额一千人的密电"
+[src-211]: <https://www.istmat.org/node/32820> "关于就地印制并分发侦查表格的信，1937年7月31日"
+[src-212]: <https://www.sorgesu.com/library.html?id=ISTMAT-50039> "乌克兰内务机关各州判处人数统计，1938年2月2日"
+[src-213]: <https://istmat.org/node/50039> "乌克兰各州三人小组判处人数统计表，1938年2月2日"
+[src-214]: <https://istmat.org/node/35329> "第 00447 号命令的追加申请及编者注 20"
+[src-215]: <https://istmat.org/node/35316> "关于追加第00447号行动限额的决定，1938年1月31日"
+[src-216]: <https://istmat.org/node/49145> "乌斯片斯基致摩尔达维亚自治共和国内务机关"
+[src-217]: <https://www.sorgesu.com/library.html?id=ISTMAT-14929> "国家安全总局汇报，截至1937年8月15日"
+[src-218]: <https://www.sorgesu.com/library.html?id=ISTMAT-14934> "国家安全总局第29号汇报，截至1938年1月1日"
+[src-219]: <https://www.sorgesu.com/library.html?id=ISTMAT-14954> "国家安全总局第33号汇报，截至1938年3月1日"
+[src-220]: <https://istmat.org/node/31878> "叶若夫第00485号命令，1937年8月11日"
+[src-221]: <https://istmat.org/node/14958> "内务部办案统计附注，第00606号命令"
+[src-222]: <https://www.sorgesu.com/library.html?id=ISTMAT-63777> "列维娜为丈夫列文向维辛斯基申诉，1938年10月2日"
+[src-223]: <https://istmat.org/node/63777> "向苏联检察长维辛斯基申诉，1938年10月2日"
+[src-224]: <https://istmat.org/node/33125> "叶若夫、贝利亚就逮捕妻子向斯大林的专报，1938年10月15日"
+[src-225]: <https://istmat.org/node/64204> "关于修改第 00486 号命令"
+[src-226]: <https://istmat.org/node/57800> "苏联内务部特别处汇总，1953年12月11日"
+[src-227]: <https://www.sorgesu.com/library.html?id=ISTMAT-19968> "泽姆斯科夫《论苏联政治镇压的规模》"
+[src-228]: <https://istmat.org/node/33206> "关于逮捕、检察监督和侦查工作"
+[src-229]: <https://istmat.org/node/33209> "内务人民委员部关于施行十一月十七日决定的第〇〇七六二号命令，一九三八年十一月二十六日"
+[src-230]: <https://www.sorgesu.com/library.html?id=ISTMAT-64208> "贝利亚、维辛斯基关于复查三人小组决定的指令，1938年12月28日"
+[src-231]: <https://www.sorgesu.com/library.html?id=ISTMAT-64261> "内务部及检察机关关于申诉和减刑的指令，1939年10月10日"
+[src-232]: <https://istmat.org/node/65757> "停止侦查布哈林和李可夫的决定草案，1936年9月17日"
+[src-233]: <https://istmat.org/node/63604> "停止侦查李可夫和布哈林的决定，1936年9月23日"
+[src-234]: <https://www.sorgesu.com/library.html?id=ISTMAT-36997> "斯大林、日丹诺夫致卡冈诺维奇、莫洛托夫等，1936年9月25日"
+[src-235]: <https://istmat.org/node/62004> "狱中私人信件"
+[src-236]: <https://www.sorgesu.com/library.html?id=ISTMAT-29975> "布哈林在十二月全会的发言节录，1936年12月4日"
+[src-237]: <https://www.sorgesu.com/library.html?id=ISTMAT-60078> "布哈林与库利科夫对质笔录，1936年12月7日"
+[src-238]: <https://www.sorgesu.com/library.html?id=ISTMAT-60091> "布哈林与皮亚塔科夫对质笔录，1936年12月7日"
+[src-239]: <https://www.sorgesu.com/library.html?id=ISTMAT-30052> "布哈林给政治局的信与向全会的声明，1937年2月11日"
+[src-240]: <https://istmat.org/node/60091> "布哈林与皮达可夫的对质，1936年12月7日"
+[src-241]: <https://www.sorgesu.com/library.html?id=ISTMAT-60093> "布哈林的信及斯大林给梅赫利斯的批语，1936年12月15日"
+[src-242]: <https://www.sorgesu.com/library.html?id=ISTMAT-30112> "布哈林二月二十六日发言，1937年"
+[src-243]: <https://www.sorgesu.com/library.html?id=ISTMAT-30057> "布哈林二月二十三日发言，1937年"
+[src-244]: <https://www.sorgesu.com/library.html?id=ISTMAT-62005> "布哈林亲笔供词，1937年6月"
+[src-245]: <https://istmat.org/node/62005> "1937年6月羁押中的亲笔供词"
+[src-246]: <https://www.sorgesu.com/library.html?id=ISTMAT-28771> "苏联国家安全委员会、总检察院关于红军镇压案件的复查说明，1988年2月24日"
+[src-247]: <https://www.sorgesu.com/library.html?id=ISTMAT-22536> "布琼尼给伏罗希洛夫的信，1937年6月26日"
+[src-248]: <https://istmat.org/node/59108> "图哈切夫斯基等人案件庭审记录"
+[src-249]: <https://www.sorgesu.com/library.html?id=ISTMAT-28262> "国防人民委员所属军事委员会会议速记，1937年6月4日上午"
+[src-250]: <https://www.sorgesu.com/library.html?id=ISTMAT-28392> "国防人民委员部中央机关积极分子会议，1937年6月9日"
+[src-251]: <https://www.sorgesu.com/library.html?id=ISTMAT-27377> "国防人民委员所属军事委员会会议速记，1937年6月2日上午"
+[src-252]: <https://www.sorgesu.com/library.html?id=ISTMAT-28913> "军事委员会会议速记，1937年11月22日上午"
+[src-253]: <https://www.sorgesu.com/library.html?id=ISTMAT-28769> "夏坚科关于红军干部状况的报告，1938年3月11日"
+[src-254]: <https://istmat.org/node/28770> "关于1935至1939年军队指挥、领导和政治人员离队人数的统计，1940年3月24至25日"
+[src-255]: <https://istmat.org/node/28599> "一级集团军级指挥员亚基尔给叶若夫的信，1937年6月10日"
+[src-256]: <https://istmat.org/node/28769> "夏坚科报告，1938年3月11日"
+[src-257]: <https://www.sorgesu.com/library.html?id=ISTMAT-24570> "叶若夫六月全会报告提纲，1937年"
+[src-258]: <https://www.sorgesu.com/library.html?id=ISTMAT-31343> "关于清除中央领导机构成员的决议摘录，1937年7月1日"
+[src-259]: <https://www.sorgesu.com/library.html?id=ISTMAT-33564> "斯涅日诺耶区党委关于选举的决定摘录，1937年9月28日"
+[src-260]: <https://istmat.org/files/uploads/68413/bolshevik_3_1938.pdf#page=11> "一月全会关于开除党员与申诉工作的决定，1938年"
+[src-261]: <https://istmat.org/node/33564> "最高苏维埃选举准备工作，1937年9月28日"
+[src-262]: <https://www.sorgesu.com/library.html?id=ISTMAT-32595> "政治局关于公开起诉书的规定，1938年2月28日"
+[src-263]: <https://istmat.org/node/37329> "军事审判庭判决，1938年3月"
+[src-264]: <https://istmat.org/node/45708> "晚间庭审 · 布哈林最后陈述"
+[src-265]: <https://istmat.org/node/45783> "请求赦免的申诉书"
+[src-266]: <https://www.sorgesu.com/library.html?id=ISTMAT-45781> "布哈林的求赦书，1938年3月14日"
+[src-267]: <https://istmat.org/node/40170> "布哈林案文献集，1938年审判和处置文件"
+[src-268]: <https://istmat.org/node/45781> "给最高苏维埃主席团的求赦书，手稿署1938年3月14日"
+[src-269]: <https://istmat.org/node/32883> "送交最高法院军事审判庭的名单 · 139 个名字与 138 人的批示"
+[src-270]: <https://istmat.org/node/65694> "联共中央关于对被捕者使用身体强制的密电，一九三九年一月十日"
+[src-271]: <https://istmat.org/files/uploads/17165/narhoz_sssr_1956_promyshlennost.pdf#page=16> "全苏工业实物产量 · 黑色冶金"
+[src-272]: <https://istmat.org/node/48679> "一九三七年七月十七日，党监察委员会军事组的坦克工业报告"
+[src-273]: <https://www.sorgesu.com/library.html?id=ISTMAT-48679> "一九三七年七月十七日，党监察委员会军事组的坦克工业报告"
+[src-274]: <https://istmat.org/node/22741> "关于实行劳动手册"
+[src-275]: <https://istmat.org/node/23268> "《消息报》一九三九年一月九日，关于迟到处分的解释"
+[src-276]: <https://istmat.org/node/50054> "一九三六年七月十日，准许伊加尔卡市苏维埃给予特定移民优待"
+[src-277]: <https://www.sorgesu.com/library.html?id=ISTMAT-50054> "一九三六年七月十日，准许伊加尔卡市苏维埃给予特定移民优待"
+[src-278]: <https://istmat.org/node/51653> "一九三九年六月一日，贝利亚致莫洛托夫"
+[src-279]: <https://www.sorgesu.com/library.html?id=ISTMAT-51653> "一九三九年六月一日，贝利亚致莫洛托夫"
+[src-280]: <https://istmat.org/node/18822> "城乡青年征集办法及首批名额"
+[src-281]: <https://istmat.org/node/352> "实物产量及乌拉尔以东地区的占比"
+[src-282]: <https://istmat.org/node/371> "各部门工人、职员和专业人员"
+[src-283]: <https://www.sorgesu.com/library.html?id=ISTMAT-21684> "尼·尼·波普德连科日记 · 中文转录"
+[src-284]: <https://istmat.org/node/21685> "三名村民与卡姆卡村附近的桥"
+[src-285]: <https://istmat.org/node/66039> "关于战俘死亡和调整给养的呈文"
+[src-286]: <https://istmat.org/node/18440> "被迁居民听到自治共和国撤销消息后的反应"
+[src-287]: <https://istmat.org/node/18459> "关于降价后高价商业的党内情况汇报 · 1946 年 3 月 8 日"
+[src-288]: <https://istmat.org/files/uploads/22547/narhoz_sssr_1961_chislennost.pdf#page=6> "苏联中央统计局《1961 年苏联国民经济》 · 工人和职员人数表"
+[src-289]: <https://www.istmat.org/node/69042> "莫斯科伤残军人致斯大林 · 1945 年 6 月 27 日"
+[src-290]: <https://istmat.org/node/18441> "联共（布）中央检查党组织管理局选举准备情况汇报 · 1947 年 1 月 15 日"
+[src-291]: <https://istmat.org/files/uploads/52096/zakon_o_pyatiletnem_plane_vosstanovleniya.pdf#page=14> "苏联《1946—1950 年恢复和发展国民经济五年计划法》 · 1946 年三月"
+[src-292]: <https://istmat.org/node/57848> "苏共中央主席团关于列宁格勒案的决议 · 1954 年 5 月 3 日"
+[src-293]: <https://istmat.org/files/uploads/52189/19_sezd_.pdf> "苏共十九大文件和材料 · 1952 年 10 月 5 至 14 日"
+[src-294]: <https://www.istmat.org/node/57853> "克鲁格洛夫关于劳动营和劳动教养区状况的报告 · 1954 年 5 月 26 日"
+[src-295]: <https://www.istmat.org/node/57849> "关于设立中央和地方复查委员会的决议 · 1954 年 5 月 4 日"
+[src-296]: <https://istmat.org/node/57854> "鲁坚科致苏共中央 · 1954 年 6 月 1 日"
+[src-297]: <https://istmat.org/node/57833> "鲁坚科、克鲁格洛夫、谢罗夫、戈尔舍宁关于成立复查委员会的建议 · 1954 年 3 月 19 日"
+[src-298]: <https://istmat.org/node/33727> "莫斯科党委书记赫鲁晓夫致斯大林 · 1937 年 7 月 10 日"
+[src-299]: <https://istmat.org/node/33728> "政治局批准各地三人小组及名额的会议记录 · 1937 年 7 月 10 日"
+[src-300]: <https://istmat.org/node/57958> "苏共中央主席团工作记录 · 1955 年 12 月 31 日"
+[src-301]: <https://istmat.org/node/57975> "波斯佩洛夫委员会报告 · 1956 年 2 月 9 日"
+[src-302]: <https://istmat.org/node/57976> "主席团听取波斯佩洛夫委员会汇报的工作记录 · 1956 年 2 月 9 日"
+[src-303]: <https://istmat.org/node/57979> "主席团决定举行闭门会议并指定报告人 · 1956 年 2 月 9 日"
+[src-304]: <https://istmat.org/node/57984> "苏共二十大闭门会议记录、决议及编者校注 · 1956 年 2 月 25 日"
+[src-305]: <https://istmat.org/node/57965> "苏共中央主席团关于派委员会到营地复查的决定 · 1956 年 1 月 30 日"
+[src-306]: <https://istmat.org/node/57934> "苏共中央主席团第 147 号记录第 4 项及所附决议 · 1955 年 9 月 8 日"
+[src-307]: <https://www.sorgesu.com/library.html?id=ISTMAT-57934> "苏俄历史原始文献库 · ISTMAT-57934 俄文全文"
+[src-308]: <https://istmat.org/node/18418> "苏联中央统计局致马林科夫 · 1953 年工薪家庭与庄户收支调查，1954 年 3 月 5 日"
+[src-309]: <https://istmat.org/files/uploads/17161/dostizhenie_sssr_za_40_let_blagosostoyanie.pdf#page=7> "苏联四十周年统计集 · 居民生活水平，印本第 332 页"
+[src-310]: <https://www.istmat.org/node/72411> "苏联科学院经济研究所 · 雅·克龙罗德等《关于实施经济改革的迫切措施的科学报告》，1968 年"
+[src-311]: <https://istmat.org/files/uploads/17728/narhoz_sssr_1987_obshchie_pokazteli.pdf#page=3> "苏联国家统计委员会《1987 年苏联国民经济》· 历次五年计划年均增速"
+[src-312]: <https://istmat.org/files/uploads/51225/vypusk_7_denezhnoe_obrashchenie_v_sssr_v_dokumentah_1965-1975_gody.pdf#page=100> "俄罗斯银行档案文献集第七辑《1965—1975 年苏联货币流通》· 1972 年苏联国家银行材料"
+[src-313]: <https://istmat.org/files/uploads/30999/torgovlya_sssr_1988.pdf#page=12> "苏联贸易统计集 · 1988 年卷，食品消费表"
+[src-314]: <https://istmat.org/files/uploads/52748/23_sezd._chast_1._1966.pdf#page=99> "勃列日涅夫在苏共二十三大所作的中央报告 · 1966 年 3 月 29 日"
+[src-315]: <https://www.sorgesu.com/library.html?id=ISTMAT-24393> "司法人民委员部和苏联检察长1942年1月14日联名函"
+[src-316]: <https://www.sorgesu.com/library.html?id=ISTMAT-69069> "米罗诺夫致斯大林，1952年11月11日"
+[src-317]: <https://istmat.org/node/57969> "鲁坚科、谢罗夫关于两位将军死后平反的建议"
+[src-318]: <https://sg.istmat.org/node/18437> "伊·维·巴甫洛夫给《劳动报》的信，1945年10月1日"
+[src-319]: <https://istmat.org/node/30643> "联共（布）中央书记处关于巴甫洛夫来信的决议"
+[src-320]: <https://sg.istmat.org/node/30644> "中央委员会调查组对巴甫洛夫来信的结论"

@@ -16,9 +16,10 @@ function article(c,refs){
    return link('#note-'+c.id+'-'+n,'['+n+']')
   }).join(' ')
  }
- const sections=c.sections.map(s=>{
+ const sections=c.sections.map((s,i)=>{
+  const from=(c.extracts?.[i]||[]).map(([n,j])=>link('../turn/'+n+'.html#s'+j,'选编自《档案长篇》第'+n+'篇第'+j+'节 ↗')+' · ').join('')
   if(s.body)return '<h3>'+esc(s.title)+'</h3>'+s.body.map(para).join('')
-  return '<h3>'+esc(s[0])+'</h3>'+para(s[1])+para(s[2])+'<small>'+citations(s[3])+'</small>'
+  return '<h3>'+esc(s[0])+'</h3>'+para(s[1])+para(s[2])+'<small>'+from+citations(s[3])+'</small>'
  }).join('\n')
  const lens=c.reading?'<h3>'+esc(c.reading[1])+'</h3>'+para(c.reading[2])+'<small>'+citations(c.reading[3])+'</small>':''
  const parallel=c.parallel?link('../turn/'+c.parallel.i+'.html#s'+c.parallel.n,'档案长篇对读 · '+c.parallel.title+' →'):''

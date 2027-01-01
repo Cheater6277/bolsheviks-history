@@ -4,6 +4,14 @@
 
 [第一卷](https://cheater6277.github.io/bolsheviks-history/index.html)　[第二卷](https://cheater6277.github.io/bolsheviks-history/volume-2.html)　[第三卷](https://cheater6277.github.io/bolsheviks-history/volume-3.html)　[第四卷](https://cheater6277.github.io/bolsheviks-history/volume-4.html)　[第五卷](https://cheater6277.github.io/bolsheviks-history/volume-5.html)　[第六卷](https://cheater6277.github.io/bolsheviks-history/volume-6.html)　[第七卷](https://cheater6277.github.io/bolsheviks-history/volume-7.html)　[全书终章](https://cheater6277.github.io/bolsheviks-history/volume-7.html#chapter/58)　[时代人物志](https://cheater6277.github.io/bolsheviks-history/people.html)　[国际史别册](https://cheater6277.github.io/bolsheviks-history/world.html)
 
+## 第三卷第二轮重编　1928—1939
+
+[从第 17 章读起](https://cheater6277.github.io/bolsheviks-history/volume-3.html#chapter/17)　[完整文字版](https://cheater6277.github.io/bolsheviks-history/data/text/book-3.html)　[逐章校记](notes/volume-three.md)
+
+乌拉尔的木工班领到奖金时，班长的妻子在家卖掉了马厩。第 17 至 26 章沿着这户人家的两笔账追到工厂、农庄和审讯室。工人既能带徒弟，也能带着工友的意见改电报。为什么国家越来越需要前一种本领，后一种本领却越来越难留给下一班人？
+
+全卷 129 节，导语、正文与章末阐释共 62,039 个汉字，含 61 节选用《档案长篇》材料的文字。交互版和文字版均可从选文回读原节。按节列明 IstMat 与索尔格文献库的引注，同一文件的两处收录按一份证据处理。
+
 ## 第二卷第二轮重编　1922—1928
 
 [列宁病中的值班记录](https://cheater6277.github.io/bolsheviks-history/volume-2.html#chapter/9)　·　[一国社会主义的提出](https://cheater6277.github.io/bolsheviks-history/volume-2.html#chapter/12)　·　[新经济政策的退场](https://cheater6277.github.io/bolsheviks-history/volume-2.html#chapter/16)　·　[八章校记](notes/volume-two.md)

@@ -13,7 +13,7 @@ const page=volume===1?'index.html':'volume-'+volume+'.html'
 const html=fs.readFileSync(page,'utf8')
 for(const [,file] of html.matchAll(/<script\s+src=["'](data\/(?:v\d+\/)?[a-z]+\.js)["']/g))require('../'+file)
 assert.equal(CHAPTERS[0].id,first,page+' 卷次不符')
-if(volume===1||volume===2){
+if(volume>=1&&volume<=3){
  const text=fs.readFileSync('data/text/book-'+volume+'.html','utf8')
  for(const c of CHAPTERS){
   const {i,n,title}=c.parallel
@@ -22,6 +22,13 @@ if(volume===1||volume===2){
   assert(section?.includes('<h2>'+title+'</h2>'),'第 '+c.id+' 章对读小节失配')
   const article=text.split('<article id="chapter-'+c.id+'">')[1]?.split('</article>')[0]
   assert(article?.includes('../turn/'+i+'.html#s'+n+'"'),'文字版缺少对读链接')
+  for(const [pos,origins] of Object.entries(c.extracts||{})){
+   assert(c.sections[pos]&&origins.length,'选编小节失配')
+   for(const [num,part] of origins){
+    assert(fs.readFileSync('data/turn/'+num+'.html','utf8').includes('<section id="s'+part+'">'),'档案选编原文失配')
+    assert(article.includes('../turn/'+num+'.html#s'+part+'"'),'文字版缺少选编链接')
+   }
+  }
   const hosts=new Set()
   for(const s of c.sections){
    for(const key of s[3].split(' '))hosts.add(new URL(REFS[key][2]).hostname.replace(/^www\./,''))
