@@ -2371,25 +2371,25 @@ body:has(dialog.eraDialog[open]){overflow:hidden}
  @keyframes postArrival{from{opacity:.68;transform:scale(1.022)}to{opacity:1;transform:none}}
 }
 
-/* 第五、六卷原文卡只在首次引用的小节列出。第八卷沿用随文引注的字号。 */
+/* 第五至七卷原文卡只在首次引用的小节列出。第八卷沿用随文引注的字号。 */
 .postRead .citeTail{white-space:nowrap}
-.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="8"]) .postCite{
+.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"],[data-volume="8"]) .postCite{
  color:var(--note-flare);display:inline-flex;align-items:center;justify-content:center;
  min-width:25px;min-height:27px;vertical-align:.22em;
  font:600 clamp(13px,.7em,17px)/1.15 var(--roman);font-variant-numeric:tabular-nums;
  border-radius:4px;margin:0 1px;padding-inline:2px;touch-action:manipulation
 }
-.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="8"]) .postCite:is(:hover,:focus-visible){color:#fff;background:#973823}
-.postRead:is([data-volume="5"],[data-volume="6"]) .postRecords{margin:.2em 0 1.5em;border-left:2px solid var(--note-flare);background:color-mix(in srgb,var(--note-ink) 4%,transparent)}
-.postRead:is([data-volume="5"],[data-volume="6"]) .postRecords a{color:var(--note-ink);font:500 15px/1.65 var(--song);min-height:46px}
-.postRead:is([data-volume="5"],[data-volume="6"]) .postRecords a+a{border-top:1px solid var(--note-line)}
-.postRead:is([data-volume="5"],[data-volume="6"]) .postRecords a:is(:hover,:focus-visible){color:var(--note-flare)}
-.postRead:is([data-volume="5"],[data-volume="6"]) .postRecords svg{color:var(--note-flare);flex:none}
-.postRead:is([data-volume="5"],[data-volume="6"]) .postRecords span{min-width:0;overflow-wrap:anywhere}
+.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"],[data-volume="8"]) .postCite:is(:hover,:focus-visible){color:#fff;background:#973823}
+.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"]) .postRecords{margin:.2em 0 1.5em;border-left:2px solid var(--note-flare);background:color-mix(in srgb,var(--note-ink) 4%,transparent)}
+.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"]) .postRecords a{color:var(--note-ink);font:500 15px/1.65 var(--song);min-height:46px}
+.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"]) .postRecords a+a{border-top:1px solid var(--note-line)}
+.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"]) .postRecords a:is(:hover,:focus-visible){color:var(--note-flare)}
+.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"]) .postRecords svg{color:var(--note-flare);flex:none}
+.postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"]) .postRecords span{min-width:0;overflow-wrap:anywhere}
 @media(max-width:600px){
- .postRead:is([data-volume="5"],[data-volume="6"],[data-volume="8"]) .postCite{min-width:27px;min-height:29px}
- .postRead:is([data-volume="5"],[data-volume="6"]) .sectionEvidence .extractLink{max-width:100%;text-wrap:pretty}
- .postRead:is([data-volume="5"],[data-volume="6"]) .prose>p{font-kerning:normal;text-wrap:pretty}
+ .postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"],[data-volume="8"]) .postCite{min-width:27px;min-height:29px}
+ .postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"]) .sectionEvidence .extractLink{max-width:100%;text-wrap:pretty}
+ .postRead:is([data-volume="5"],[data-volume="6"],[data-volume="7"]) .prose>p{font-kerning:normal;text-wrap:pretty}
 }
 
 .sixHero .art{inset:0 0 0 33%;background:#191919}
@@ -2473,49 +2473,66 @@ body:has(dialog.eraDialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.sixChart b{animation:growSix .38s ease-out both}}
 @keyframes growSix{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-.eightHero .art{overflow:hidden;isolation:isolate}
-.eightHero .art img{object-position:52% 54%;filter:saturate(.57) contrast(1.07)}
-.eightHero .art>span{position:absolute;top:10%;right:8%;color:#fff6dd;text-shadow:0 2px 15px #17161485;font:700 clamp(38px,6.6vw,90px)/1 var(--roman);letter-spacing:-.045em;border-top:5px solid #e14429;text-align:right;mix-blend-mode:screen}
-.eightHero .art span span{display:block;font:700 11px/1.7 system-ui;letter-spacing:.12em}
-.eightHero .heroText p{max-width:23em}
-.eighth .postRead .readHead>div{background:linear-gradient(0deg,#090908f7,#080808a8 53%,#08080826)}
-@media(max-width:720px){.eighth .postRead .readHead>div{background:linear-gradient(0deg,#090908f7,#080808c2 58%,#08080852)}}
-.eighth .readHead img:is([src*="v8/59."],[src*="gorbachev"]){object-position:center 25%}
-.postRead[data-volume="8"] .extractLink{font:14px/1.6 system-ui;display:block;width:fit-content;min-height:44px;padding:11px 0;color:var(--light);text-underline-offset:5px;text-decoration:underline;text-decoration-thickness:1px}
-.evidence8{border-block:1px solid var(--stroke);padding:24px 0 0;margin:1.6em 0}
-.evidence8 small{font:600 14px/1.7 system-ui;color:var(--light)}
-.evidence8 h3{font:700 clamp(22px,3vw,31px)/1.5 var(--song);margin:.45em 0 .75em}
-.evidence8 div{display:flex;flex-wrap:wrap;gap:6px}
-.evidence8 button{min-height:44px;min-width:55px;border:1px solid var(--stroke);padding:7px 13px;font:600 15px/1.55 system-ui}
-.evidence8 button[aria-pressed=true]{background:#ac3422;color:white;border-color:#ac3422}
-.evidence8 p{font:inherit;line-height:1.82;margin:.75em 0 1.2em;min-height:3.65em}
-@media(prefers-reduced-motion:no-preference){.eightHero .art img{animation:eight-print 1.15s ease-out both}@keyframes eight-print{from{transform:scale(1.035);opacity:.55}to{transform:none;opacity:1}}}
-@media(max-width:720px){.eightHero .art>span{display:none}.eightHero .art img{object-position:55% 73%}.eightHero .art span span{font-size:9px}.evidence8 p{min-height:5.46em}.evidence8 button{font-size:14px;padding-inline:9px}}
+.sevenHero .art{inset:0 0 0 34%;background:#231e1b;overflow:hidden;isolation:isolate}
+.sevenHero .art .sevenFace{width:60%;left:40%;position:absolute;top:0;object-position:center 30%;filter:saturate(.72) sepia(.1)}
+.sevenHero .art:after{z-index:3;background:linear-gradient(90deg,#171614 0%,#171614c9 12%,transparent 50%),linear-gradient(0deg,#171614b8 0%,transparent 25%)}
+.sevenHero .art i{position:absolute;left:40%;top:0;width:5px;bottom:0;background:#ba4029;z-index:2}
+.sevenHero .sevenStrip{position:absolute;inset:0 60% 0 0;display:grid;grid-template-rows:40% 60%;filter:sepia(.25) brightness(.75)}
+.sevenHero .sevenStrip img{position:static;object-position:center 52%;min-height:0}
+.sevenHero .sevenStrip img:first-child{border-bottom:5px solid #171614;object-position:25% 55%}
+.sevenHero h1{font-size:clamp(60px,6vw,110px);letter-spacing:.04em}
+.sevenHero .heroText p{max-width:23em}
+.seventh .readHead img:is([src$="/51.jpg"],[src$="/57.jpg"],[src$="/56.jpg"]){object-position:50% 25%}
+.seventh .readHead img[src$="/54.png"]{object-fit:contain;background:#1d221a}
+.sevenDesk{border-color:#c74937}
+.sevenDesk label{display:block;color:#ffe6ca;font-size:17px;margin-top:1em}
+.sevenDesk label output{float:right;font-weight:bold}
+.sevenDesk input{display:block;width:100%;height:44px;margin:0;accent-color:#e66b47;cursor:pointer}
+.sevenDesk>p,.sevenDesk .inlineLink{line-height:1.85;font-size:16px}
+.sevenDesk .deskResult strong{color:#f8e8d0}
+.sevenDesk .deskResult p{margin-bottom:0}
+.sevenGauge{height:14px;background:#49443d;margin:.75em 0 1em;display:flex}
+.sevenGauge i,.sevenGauge b{display:block;height:100%;background:#cb5532;transform-origin:left}
+.sevenGauge b{background:repeating-linear-gradient(120deg,#eabb7b,#eabb7b 4px,#996b38 4px,#996b38 6px)}
+@media(prefers-reduced-motion:no-preference){
+ .sevenDesk:not([data-case="51"]) .deskResult strong{animation:leafIn .28s ease-out}
+ .sevenDesk:not([data-case="51"]) .sevenGauge i{animation:barIn .38s ease-out}
+ @keyframes leafIn{from{opacity:.35;transform:translateY(6px)}}
+ @keyframes barIn{from{transform:scaleX(.02)}}
+}
+@media(max-width:900px){.sevenHero .art{left:24%}.sevenHero .art:after{background:linear-gradient(90deg,#171614,rgba(23,22,20,.65) 33%,transparent 80%)}}
+@media(max-width:680px){
+ .sevenHero .art{left:0;height:clamp(270px,78vw,400px)}
+ .sevenHero .art .sevenFace{object-position:center 24%}
+ .sevenHero .art:after{background:linear-gradient(0deg,#171614 0%,#171614cf 24%,transparent 53%)}
+ .sevenHero h1{font-size:clamp(46px,13.2vw,75px)}
+ .sevenHero .credit{left:0;right:auto}
+ .sevenDesk .deskTabs button{font-size:15px;padding-inline:10px}
+}
 
-/* 全书终章 */
-.closingGuide,.closingShelf,.closeReading{scroll-margin-top:5rem}
-.closingGuide{border-bottom:0;margin-bottom:0;padding-bottom:.55em}
-.closingGuide .partyPath{font-weight:650;padding-top:.85em;padding-bottom:.3em;min-height:44px}
-.closingGuide .partyPath span{font-variant-numeric:tabular-nums}
-.closingGuide .partyPath+p{margin:0 1em .8em 2.4em;line-height:1.65}
-.closingGuide .inlineLink{font:14px/1.6 system-ui,sans-serif;color:var(--soft);padding:.8em 0;min-height:44px;gap:8px}
-.closingGuide .inlineLink:hover,.closingGuide .inlineLink:focus-visible{color:var(--light)}
-.closingShelf{border-block:1px solid var(--stroke);margin-bottom:2.2em;padding:.58em 0;font:16px/1.7 system-ui,sans-serif}
-.closingShelf summary{display:flex;align-items:center;gap:.6em;cursor:pointer;min-height:44px;color:var(--paper)}
-.closingShelf summary::-webkit-details-marker{display:none}
-.closingShelf summary span{font-size:14px;color:var(--soft);margin-left:auto}
-.closingShelf[open] summary svg:last-child{transform:rotate(180deg)}
-.closingShelf section{border-top:1px solid var(--stroke);padding:1em 0 .7em}
-.closingShelf strong{font:700 1.12em/1.6 var(--song)}
-.closingShelf p{font:15px/1.85 system-ui,sans-serif;margin:.55em 0;color:var(--soft)}
-.closingLinks{display:flex;flex-wrap:wrap;gap:0 1.1em}
-.closingLinks a{display:inline-flex;align-items:center;min-height:44px;gap:.4em;font:15px/1.5 system-ui,sans-serif;color:var(--light);text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
-.closingLinks a:hover,.closingShelf summary:hover{color:var(--paper)}
-.closingLinks a:focus-visible,.closingShelf summary:focus-visible{outline:2px solid var(--light);outline-offset:2px}
-@media(max-width:420px){.closingShelf strong{font-size:1em}.closingShelf summary{gap:.4em}.closingShelf summary span{font-size:13px}}
-
-.finaleBack{display:grid;gap:.24em;border-inline-start:3px solid var(--light);padding:4px 16px;margin:1.2em 0 2.6em;font:16px/1.65 var(--song)}
-.finaleBack span{font:14px/1.6 system-ui;color:var(--soft)}
-.finaleBack b{color:var(--light);text-wrap:pretty}
-.finaleBack b svg{vertical-align:middle}
-.finaleBack:hover b{text-decoration:underline;text-underline-offset:.25em}
+/* 第七卷的史料与正文跟随读者的纸色和字号。 */
+.postRead .sevenDesk{background:var(--note-paper);color:var(--note-ink);border-color:#c74937}
+.postRead .sevenDesk label,.postRead .sevenDesk .deskResult strong{color:var(--note-ink)}
+.postRead .sevenDesk .deskTabs button,.postRead .farmLedger button{min-height:44px}
+.postRead .sevenDesk [type=range]{box-sizing:border-box}
+.postRead .sevenDesk .deskResult p{font-size:clamp(16px,var(--body-size,19px),22px)}
+.postRead .sevenDesk .sevenGauge{background:color-mix(in srgb,var(--note-ink) 15%,var(--note-paper))}
+.postRead .farmLedger{margin:1.6em 0 2em;border-block:1px solid var(--note-line);padding:1.15em 0;font:16px/1.7 var(--song);text-align:left;text-indent:0;letter-spacing:normal;color:var(--note-ink)}
+.postRead .farmLedger small{color:var(--note-flare);font:600 14px/1.5 var(--roman),var(--song)}
+.postRead .farmLedger h3{margin:8px 0 .7em;font:700 clamp(21px,1.22em,29px)/1.5 var(--song);color:inherit}
+.postRead .farmLedger button{font-size:15px;padding-inline:13px}
+.postRead .farmSeries strong{display:block;font:600 15px/1.65 var(--song);margin:1em 0 .65em;color:inherit}
+.postRead .farmSeries ol{list-style:none;margin:0;padding:0}
+.postRead .farmSeries li{display:grid;align-items:center;grid-template-columns:3.3em minmax(1em,1fr) 3.65em;gap:.5em;margin:0;padding:3px 0;color:inherit;font:500 17px/1.65 var(--roman),var(--song);font-variant-numeric:tabular-nums}
+.postRead .farmSeries b{text-align:right}
+.postRead .farmRule{height:12px;background:color-mix(in srgb,var(--note-ink) 10%,transparent)}
+.postRead .farmRule i{display:block;height:100%;background:var(--note-flare);transform-origin:left}
+.postRead .farmSeries p{font:clamp(16px,.93em,20px)/1.8 var(--song);margin:.85em 0 .65em;text-indent:0;color:inherit}
+.postRead .farmLedger footer{display:block;color:var(--note-ink);font:14px/1.7 var(--song);border:0;margin:0;padding:0;text-align:left}
+@media (max-width:520px){
+ .postRead .farmLedger .deskTabs{display:grid;grid-template-columns:1fr 1fr}
+ .postRead .farmLedger .deskTabs button{padding:6px}
+ .postRead .sevenDesk{margin:1.35em 0 2em;padding:16px}
+ .postRead .sevenDesk .deskTabs button{font-size:15px}
+}
+@media (prefers-reduced-motion:no-preference){.farmRule i{animation:barIn .24s ease-out}}
