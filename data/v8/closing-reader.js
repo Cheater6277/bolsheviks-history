@@ -2,8 +2,15 @@
 function closingLinks(list){
  return `<div class="closingLinks">${join(list,([title,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ${icon('open',13)}</a>`)}</div>`
 }
+// 每条路径的第一站沿用既有导读入口，节号也是文字版的永久锚点。
+const closingRoutes=[
+ ['workPath','工人怎样成为历史主体？',[[5,'矿上的学徒'],[2,'传单的来路'],[3,'查厂里的旧账'],[41,'八小时与阶级意识'],[49,'先锋党']]],
+ ['commandPath','受托者怎样替工人作了主？',[[31,'内战中的一个团'],[4,'托洛茨基的两次回答'],[6,'工会与午休时间'],[12,'会场上的追问'],[40,'指挥权的归还']]],
+ ['partyPath','苏共失去的权力到了谁手里？',[[24,'接收机关的人'],[25,'矿工的委托'],[27,'共和国与银行'],[28,'以谁的名义相信']]],
+ ['legacyPath','列宁主义的哪些经验值得继承？',[[14,'战友的联署'],[17,'谈判的资格'],[37,'两厂怎样议事'],[45,'合作社的账'],[50,'留给下一班的时间']]]
+]
 function closingGuide(c){
- const paths=[[1,'从五十二个签名开始'],[5,'谁来重建工人阶级'],[6,'列宁与下一次代表大会'],[9,'工业化、饥荒与清洗'],[13,'战争和胜利后的权利'],[16,'庄员大会与实验室的表决'],[18,'计划、自治与党的改革'],[20,'州委书记和工人的两种联系'],[23,'基层党费与区委的预算'],[24,'掘墓人继承了什么'],[26,'卡拉干达的车间书记'],[27,'党、共和国与联盟'],[28,'以谁的名义相信'],[30,'维堡纸厂和共产党的明天'],[31,'内战中一个团听谁的'],[32,'铁路和水运的争执'],[33,'工业化能等农民同意吗'],[34,'赶在战前造出飞机'],[35,'斯大林格勒的异议'],[36,'工会同意解雇以后'],[37,'两座工厂怎样会面'],[38,'罢工中的城市生活'],[39,'怎样执行自己反对的决定'],[40,'倘若指挥部不肯交权'],[41,'八小时工作日与工联主义'],[42,'巴布什金和传单'],[43,'工人表决之后的停工'],[44,'星期六的六个小时'],[45,'农家的时间和合作社'],[46,'铁路工人家属的口粮'],[47,'宣布复工以后'],[48,'从党费推算工资的矿工'],[49,'先锋党为什么要站在前面'],[50,'留给列宁主义者的二十四小时']]
+ const paths=c.sections.map((s,i)=>[i+1,s.title])
  const ref=n=>c.sources[c.bookRefs[n]-1][1],mp=n=>ref(10).split('#')[0]+'#page='+n
  const books=[
   ['从自在阶级到自为阶级','马克思和列宁怎样界定政治斗争？跟着巴布什金试写一份传单，再读列宁答坦纳、黑格尔论同业团体和齐泽克论党的必要。',[['马克思 · 法文',ref('marxFR')],['致博尔特',ref('bolte')],['《怎么办？》俄文',ref('len02')],['巴布什金回忆录',ref('bab99')],['论党的改组',ref('reorg05')],['列宁答坦纳',ref('tan20')],['法哲学 §256',ref(60)],['法哲学 §260',ref(55)],['齐泽克《重复列宁》',ref('rZ')],['神圣家族',ref('abolish')]]],
@@ -19,17 +26,15 @@ function closingGuide(c){
   ['拉康第十六研讨班与齐泽克《剩余享乐》','拉康的两次授课分别讲放弃享乐与阶级意识。齐泽克的英文试读本在序曲第 5—6 页讨论克制带来的满足。',[['1968 年 11 月 13 日',ref(17)],['1969 年 2 月 12 日',ref(14)],['《剩余享乐》试读',ref(18)]]]
  ]
  return `<aside class="closingGuide" aria-label="终章阅读路径">
- <details><summary>从哪一节读起</summary>
+ <details><summary>全部五十节</summary>
  <div>${join(paths,([i,name])=>`<button data-hop="[data-endpart='${i}']"><span>${pad(i)}</span>${name}${icon('down',15)}</button>`)}</div>
  </details>
- <button class="workPath" data-hop="[data-endpart='5']"><span>05</span>工人阶级怎样重新组织起来？${icon('down',15)}</button>
- <p>从工厂点名册读起。谁教徒弟做工，谁能替师徒二人去谈计件单价？</p>
- <button class="partyPath" data-hop="[data-endpart='24']"><span>24</span>党为何培养出自己的掘墓人？${icon('down',15)}</button>
- <p>沿着矿工的罢工和基层书记的去留，追到共和国接管矿井的那一年。</p>
- <button class="commandPath" data-hop="[data-endpart='31']"><span>31</span>集中了权力，谁能把它收回？${icon('down',15)}</button>
- <p>从喀山的危局读到矿工罢工。一个党员应当怎样执行他反对的决定？</p>
- <button class="classPath" data-hop="[data-endpart='41']"><span>41</span>工人怎样成为自为阶级？${icon('down',15)}</button>
- <p>从八小时工作日和《怎么办？》读到矿工罢工，追问先锋党为什么必要。</p>
+ <nav class="closingRoutes" aria-label="按问题跳读">
+ ${join(closingRoutes,([key,question,steps])=>`<section>
+ <button class="routeStart ${key}" data-hop="[data-endpart='${steps[0][0]}']"><span>${pad(steps[0][0])}</span>${esc(question)}${icon('down',15)}</button>
+ <div>${join(steps,([n,text])=>`<button ${n===41?'class="classPath" ':''}data-hop="[data-endpart='${n}']" aria-label="第${n}节 · ${esc(c.sections[n-1].title)}">${esc(text)}</button>`)}</div>
+ </section>`)}
+ </nav>
  <a class="inlineLink" href="data/turn/45.html">档案长篇《联盟的最后一年》 ${icon('open',15)}</a></aside>
  <details class="closingShelf"><summary>${icon('book',19)} 读原著 <span>版本与章节定位</span>${icon('down',16)}</summary>
  <p>节末的摘译与导读可以离线阅读。以下链接打开原著，部分站点可能要求验证或登录。若电子本未自动跳页，可按所列纸本页码查找。</p>
@@ -73,14 +78,14 @@ function closingChart(c,part){
 
 function closingTexts(c,i){
  const docs=c.documents.map((d,j)=>({...d,key:c.docs[j]})).filter(d=>d.part===i+1)
- const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','英文':'en','德文':'de'}
+ const lang={'法文':'fr','俄文':'ru','俄文转引':'ru','英文':'en','英译本':'en','访谈英译':'en','德文':'de'}
  return closingChart(c,i+1)+(docs.length?`<div class="closingTexts">${join(docs,d=>`
  <details class="closeReading"><summary><b>对读</b><span>${esc(d.name)}</span>${icon('down',16)}</summary>
  <div><small>${esc(d.lang)}摘录</small><blockquote lang="${lang[d.lang]||'und'}">${esc(d.text)}</blockquote>
  <small>中文摘译</small><blockquote>${esc(d.zh)}</blockquote><p>${esc(d.note)}</p>
  ${closingLinks([[d.ref===18?'英文试读':'打开所据文本',c.sources[d.ref-1][1]],...(d.more||[])])}
  <a href="#doc/${d.key}">在文献册中对读 ${icon('book',14)}</a></div>
- </details>`)}</div>`:'')
+ </details>`)}</div>`:'')+closingContinue(c,i+1)
 }
 
 function closingReturn(i){
@@ -98,4 +103,14 @@ function closingReturn(i){
  if(!row)return ''
  const [vol,n,label,title]=row
  return '<a class="finaleBack" href="'+nodeUrl(chapterEntry(n))+'"><span>回读第'+numeral[vol]+'卷　·　'+title+'</span><b>'+label+' '+icon('open',16)+'</b></a>'
+}
+
+function closingContinue(c,part){
+ for(const [,question,steps] of closingRoutes){
+  const i=steps.findIndex(([n])=>n===part)
+  if(i<0||i===steps.length-1)continue
+  const next=steps[i+1][0]
+  return `<button class="closingContinue" data-hop="[data-endpart='${next}']"><small>沿题跳读　${esc(question)}</small><span>${pad(next)}　${esc(c.sections[next-1].title)} ${icon('arrow',16)}</span></button>`
+ }
+ return ''
 }

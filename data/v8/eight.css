@@ -104,3 +104,17 @@
 @media(max-width:420px){.prose .closingStat{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){.closingSeries>input:checked+label+.closingPanel .closingBar>i>i{animation:closingBarIn .3s ease-out}}
 @keyframes closingBarIn{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+
+/* 终章按题跳读，关掉脚本的文字本仍按原有节号排列。 */
+.closingGuide .closingRoutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.45em}
+.closingRoutes section{min-width:0;border-top:1px solid var(--stroke);padding:.48em 0 .58em}
+.closingGuide .closingRoutes button{border:0;min-height:44px;padding:6px 0;line-height:1.55}
+.closingGuide .closingRoutes .routeStart{align-items:baseline;font-weight:650;gap:.58em;text-wrap:balance}
+.closingGuide .closingRoutes .routeStart svg{align-self:center}
+.closingRoutes section>div{display:flex;flex-wrap:wrap;gap:0 15px}
+.closingGuide .closingRoutes section>div button{width:auto;color:var(--soft);font-size:14px;font-weight:400;text-decoration:underline;text-underline-offset:.38em;text-decoration-color:var(--stroke)}
+.closingGuide .closingRoutes button:hover,.closingGuide .closingRoutes button:focus-visible,.closingContinue:hover span,.closingContinue:focus-visible span{color:var(--light);text-decoration-color:currentColor}
+.prose .closingContinue{display:grid;width:100%;text-align:left;gap:.38em;margin:1.8em 0 1em;padding:.3em 0 .3em 1em;border-left:2px solid var(--light);font:16px/1.65 system-ui,sans-serif;color:var(--paper)}
+.closingContinue small{font-size:14px;color:var(--soft)}
+.closingContinue svg{vertical-align:middle}
+@media(max-width:700px){.closingGuide .closingRoutes{grid-template-columns:1fr}.closingGuide .closingRoutes section>div{gap:0 1.1em}}
