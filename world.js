@@ -175,13 +175,12 @@ function search(value){
  $('#results').innerHTML=hits.join('')
 }
 function menu(){
- openPanel('阅读目录',`${active?`<h3>${esc(active.title)}</h3>${sectionsNav(active)}`:''}
- <div class="menuList"><a href="#countries">国别史 · 十二章</a>
- ${countryReader.menu(active)}
- <a href="#routes">外交与革命地图</a><a href="#contents">专题史 · 十章</a>
- ${list(books,(c,i)=>`<a href="#${c.id}" ${c===active?'aria-current="page"':''}>${pad(i+1)}　${esc(c.title)}</a>`)}
- <a href="people.html">时代人物志 ↗</a><a href="index.html#guide">返回八卷主线 ↗</a></div>`)
- window.readerLayout.markMenu(panel,$('.margin .here'))
+ openPanel('阅读目录','')
+ const topics='<a href="#contents">专题史 · 十章</a>'+list(books,(c,i)=>`<a href="#${c.id}" ${c===active?'aria-current="page"':''}>${pad(i+1)}　${esc(c.title)}</a>`)
+ const countries='<a href="#countries">国别史 · 十二章</a>'+countryReader.menu(active)+'<a href="#routes">外交与革命地图</a>'
+ window.readerLayout.companionMenu(panel,$('.margin .here'),active?sectionsNav(active):'','本章小节',
+  [['topics','专题史',topics],['countries','国别史',countries]],
+  '<a href="people.html">时代人物志 ↗</a><a href="index.html#guide">八卷主线 ↗</a>')
 }
 function explainPhoto(){
  const img=picture(active)

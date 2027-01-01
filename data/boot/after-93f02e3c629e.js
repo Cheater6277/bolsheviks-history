@@ -6400,12 +6400,12 @@ function afterReading(c){
  <div class="readHead">${poster(c.photo,'hero')}<div><small><b>${id===58?'全书终章':'第'+id+'章'}</b><i>${c.range}</i><span>约 ${minutes} 分钟</span></small><h1>${c.title}</h1><p>${c.question}</p></div></div>
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
  <div class="measure"><nav class="pageTurns" aria-label="翻章"><a href="${prev}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="本章小节目录"><span>${id===58?'终章':'第 '+id+' 章'} · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextURL}">${nextLabel}${icon('next',16)}</a></nav>
- ${longRead(c.id)}
  <p class="lead">${postText(c,c.lead)}</p>
  ${id===58?closingGuide(c):id===50&&current.no===6?sixthGuide(c):''}
  ${join(c.sections,card)}
  ${c.parallel&&typeof archiveParallel==='function'?archiveParallel(c):''}
  <nav class="endNav" aria-label="接续主线"><a href="${prev}">${icon('prev',18)}${prevLabel}</a><a href="${nextURL}"><span><small>${nextLabel}</small>${next?.title||followingVol?.title||'从革命到联盟解体'}</span>${icon('next',22)}</a></nav>
+ ${longRead(c.id)}
  ${window.historyScenes.render('chapter',id)}
  <section class="related">${headLine('本章文献','<a class="moreLink" href="#archive/compare/'+c.docs.slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}
  ${join(c.docs.map(k=>get('doc',k)),docRow)}
