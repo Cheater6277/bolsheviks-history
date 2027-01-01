@@ -1066,7 +1066,7 @@ function longRead(ch){
 }
 // 始终指向通过离线验收的附件，避免随在线正文更新而漂移。
 function offlineEdition(){
-  const revision='0a3468a'
+  const revision='92ffd51'
   const releases='https://github.com/Cheater6277/bolsheviks-history/releases/'
   const tag='offline-'+revision
   const file='bolsheviks-history-'+tag+'.zip'
