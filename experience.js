@@ -377,9 +377,9 @@ function renderBar(page,t){
  dock.dataset.return=base||'home'
  dock.className=isRead?'readerTools':'landingTools'
  dock.innerHTML=isRead?
- btn('return','返回','back')+(page==='chapter'?btn('toc','章节','list'):btn('sections','目录','list'))+btn('typeset','排版','type')+btn('music','听歌','music')+
+ btn('return','返回','back')+(page==='chapter'?btn('toc','目录','list'):btn('sections','目录','list'))+btn('typeset','排版','type')+btn('music','听歌','music')+
  (t?`<button data-action="quickSave" aria-pressed="${favorites.includes(page+'/'+t.id)}">${icon('bookmark',21)}收藏</button>`:btn('saved','收藏','bookmark')):
- go('home','本卷','book')+go('guide','八卷导读','map')+go('explore','探索','idea')+btn('music','听歌','music')+btn('saved','收藏','bookmark')
+ go('home','本卷','book')+(page==='home'?btn('toc','选章','list'):go('guide','八卷导读','map'))+go('explore','探索','idea')+btn('music','听歌','music')+btn('saved','收藏','bookmark')
 }
 let trackHome=false
 function jumpBack(){
@@ -510,7 +510,7 @@ function rememberScreen(){
  const count=$('[data-count][aria-pressed=true]')?.dataset.count
  const details=$$('main details').map(d=>d.open)
  const extra=extended?currentChoices():null
- const state={y:scrollY,filter,rail,lens,count,details,extra,custom:customState(),turnSelection:Number($('.turnShelf')?.dataset.issue)||undefined}
+ const state={y:scrollY,filter,rail,lens,count,details,extra,custom:customState(),turnOpen:$('#turnDrawer')?.hidden===false,turnSelection:Number($('.turnShelf')?.dataset.issue)||undefined}
  positions.set(activeKey,state)
  return state
 }
@@ -530,7 +530,7 @@ function prepareExperience(){
   const href=a.getAttribute('href')||''
   if(href.startsWith('#')&&a.hash!==location.hash){
    trackHome=true;markChapter()
-  }else if(/^(index|volume-[234567])\.html(#|$)/.test(href)&&!e.defaultPrevented){
+  }else if(/^(index|volume-[2-8])\.html(#|$)/.test(href)&&!e.defaultPrevented){
    markChapter()
    e.preventDefault()
    location.assign(href+(href.includes('#')?'':'#home')+'?via=book')

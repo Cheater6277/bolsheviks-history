@@ -3946,8 +3946,12 @@ window.SONGBOOK.push({
   modal('阅读设置',window.companionReader.settings())
  }
  function contents(){
-  modal('人物目录',(active?toc(active):'')+`<div class="menuList"><a href="#international">第二国际的分裂 · 德俄革命比较史</a><a href="#meetings">同时代的人　·　事件对读</a><a href="#index">全部人物 · ${people.size}</a>${list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)}<a href="index.html#guide">八卷主线 ↗</a><a href="world.html">国际史别册 ↗</a></div>`)
-  window.readerLayout.markMenu(panel,root.querySelector('.chapternav .current'))
+  modal('人物目录','')
+  const bios=`<a href="#index">全部人物 · ${people.size}</a>`+list(stories,b=>`<a href="#${b.id}">${people.get(b.id).name}　·　${esc(b.title)}</a>`)
+  const essays='<a href="#international">第二国际的分裂 · 德俄革命比较史</a><a href="#meetings">同时代的人　·　事件对读</a>'
+  window.readerLayout.companionMenu(panel,root.querySelector('.chapternav .current'),active?toc(active):'','本篇小节',
+   [['bios','人物传记',bios],['compare','对读',essays]],
+   '<a href="index.html#guide">八卷主线 ↗</a><a href="world.html">国际史别册 ↗</a>')
  }
  function select(i){
   document.querySelectorAll('[data-tie]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.tie)===i))

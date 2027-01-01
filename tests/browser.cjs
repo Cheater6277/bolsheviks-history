@@ -81,12 +81,17 @@ async function check(browser,width) {
    if(second)assert.ok(await p.locator('.debate details[open]').count())
    const previous=files[volume-2]
    const first=[1,9,17,27][volume-1]
-   await click('#header .switchVolume[href="'+previous+'"]');await waitFor('.hero')
+   const switchBook=async file=>{
+    if(await p.locator('.volumePicker').isVisible()){
+     await click('.volumePicker');await click('.dirVolumes a[href="'+file+'"]')
+    }else await click('#header .switchVolume[href="'+file+'"]')
+   }
+   await switchBook(previous);await waitFor('.hero')
    assert.equal(await p.textContent('.hero h1'),titles[volume-2])
    await jump('chapter/'+(first-1));await waitFor('.endNav')
    await click('.endNav a:last-child');await waitFor('button[data-key="chapter/'+first+'"]')
    await click('.endNav a:first-child');await waitFor('button[data-key="chapter/'+(first-1)+'"]')
-   await click('#header .switchVolume[href="'+file+'"]');await waitFor('.hero')
+   await switchBook(file);await waitFor('.hero')
    assert.equal(await p.locator('.heroActions a').getAttribute('href'),'#chapter/'+first)
  }
  await click('.heroActions a');await waitFor('.reading')

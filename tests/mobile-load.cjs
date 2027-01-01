@@ -73,7 +73,8 @@ async function test(browser){
  await tap('.endNav a[href="#chapter/6"]')
  await expectChapter(6)
  const volume=async file=>{
-  await Promise.all([p.waitForURL('**/'+file+'.html**',{waitUntil:'domcontentloaded'}),tap('#header .switchVolume[href="'+file+'.html"]')])
+  await tap('.volumePicker')
+  await Promise.all([p.waitForURL('**/'+file+'.html**',{waitUntil:'domcontentloaded'}),tap('.dirVolumes a[href="'+file+'.html"]')])
   await ready()
   await p.waitForSelector('main .hero h1')
  }

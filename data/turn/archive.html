@@ -93,6 +93,7 @@ li a,#panelBody a[target]{text-decoration:underline;text-underline-offset:4px;te
 li:target{background:var(--panel)}
 #bibliography p{margin:4px 0}
 #series{margin-bottom:36px}
+.storyVolumes summary{border-top:1px solid var(--rule);color:var(--red);padding:13px 0;min-height:48px}
 footer{border-top:1px solid var(--rule)}
 dialog{background:var(--page);color:var(--ink);width:min(510px,94vw);border:1px solid var(--rule);padding:0;max-height:85vh}
 dialog::backdrop{background:#100d09a8}
@@ -145,6 +146,21 @@ h1{line-break:strict}
 #bibliography>a{color:var(--red)}
 @media(min-width:941px){aside a{padding:7px 0}}
 @media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}
+
+#panelBody:has(.storyTabs){display:flex;flex-direction:column;padding-block:0;overflow:hidden;height:68vh;height:min(68dvh,640px)}
+.storyTabs{display:flex;flex:none;gap:8px;border-bottom:1px solid var(--rule)}
+.storyTabs button{flex:1;padding:0;min-height:49px;font-size:15px;line-height:1.4;border-bottom:2px solid transparent;color:var(--dim)}
+.storyTabs [aria-pressed=true]{color:var(--red);font-weight:700;border-color:currentColor}
+.storyList{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1}
+#panelBody .storyList a{align-items:baseline;min-height:48px;font:600 16px/1.55 var(--serif);padding-block:14px}
+#panelBody .storyList a:first-child{border:0}
+#panelBody .storyList i{font:500 15px/1.45 var(--sans);color:var(--red)}
+#panelBody .storyMarks{color:var(--red);font:500 14px/1.6 var(--sans);align-items:center;min-height:46px;flex:none}
+@media(max-width:640px){
+ #panel:has(.storyTabs){width:100%;max-width:none;margin:auto 0 0;border-inline:none;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);max-height:90vh;max-height:90dvh}
+ #panelBody:has(.storyTabs){padding-inline:17px}
+ .storyTabs button{font-size:14px}
+}
 main{max-width:880px;padding:44px 0}h1{margin:8px 0 20px}
 form{display:grid;gap:12px;grid-template-columns:minmax(0,1.5fr) 1fr;align-items:center;margin-block:30px 8px}
 input,select{max-width:100%;min-width:0;font:inherit;padding:10px;background:var(--panel);color:var(--ink);border:1px solid var(--rule)}

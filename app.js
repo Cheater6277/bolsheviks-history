@@ -84,7 +84,7 @@ const available=Object.entries(groups).flatMap(([type,items])=>items.map(item=>(
 prepareExperience()
 const headNav=active=>join(Object.entries(nav),([key,label])=>`<a href="${key==='world'?'world.html':'#'+key}" ${active===key?'class="active" aria-current="page"':''}>${label}</a>`)
 function refreshHeader(active){
-  $('#header').innerHTML=`<div class="wrap top"><div class="series">${brand}${otherVolume}</div><nav aria-label="主导航">${headNav(active)}<a class="archiveVolume" href="data/turn/index.html">档案卷</a></nav><div class="tools"><button data-action="music" aria-label="听歌" title="声音档案与唱片机">${icon("music",21)}</button><button data-action="search" aria-label="搜索" title="搜索 ( / )">${icon('search',22)}</button><i></i><button data-action="saved" title="我的收藏" aria-label="我的收藏">${icon('bookmark',21)}<span>我的收藏</span></button><button class="mobile" data-action="menu" aria-label="菜单">${icon('menu',23)}</button></div></div>`
+  $('#header').innerHTML=`<div class="wrap top"><div class="series">${brand}${otherVolume}<button class="volumePicker" data-action="volumes" aria-label="切换卷次，当前${volumeName}">${volumeName}${icon('down',15)}</button></div><nav aria-label="主导航">${headNav(active)}<a class="archiveVolume" href="data/turn/index.html">档案卷</a></nav><div class="tools"><button data-action="music" aria-label="听歌" title="声音档案与唱片机">${icon("music",21)}</button><button data-action="search" aria-label="搜索" title="搜索 ( / )">${icon('search',22)}</button><i></i><button data-action="saved" title="我的收藏" aria-label="我的收藏">${icon('bookmark',21)}<span>我的收藏</span></button><button class="mobile" data-action="menu" aria-label="菜单">${icon('menu',23)}</button></div></div>`
 }
 $('#footer').innerHTML=`<div class="wrap foot">${brand}<span>${volumeName} · ${volumeTitle}</span>${otherVolume}<button data-action="intro">卷首导言</button><a href="#archive/refs">参考资料</a><button data-action="about">编写说明</button></div>`
 function headLine(title,right=''){
@@ -162,9 +162,7 @@ function turnGuide(part){
  return part>=7&&part<=turnIssues.length?turnRoot+'guide'+part+'.html':''
 }
 function turnFront(){
- const groups=turnCatalogue()
- const item=groups.find(g=>g.part===9)||groups.find(g=>turnGuide(g.part))
- return '<div class="turnFront"><a href="'+turnRoot+'index.html">档案长篇 '+icon('open',15)+'</a>'+(item?'<a href="'+turnGuide(item.part)+'">'+turnLabel(item.entries[0])+' · '+esc(item.set)+'</a>':'')+'</div>'
+ return '<div class="turnFront"><a href="'+turnRoot+'index.html">档案长篇 '+icon('open',15)+'</a><a href="'+turnRoot+'index.html#paths">专题选读 '+icon('open',15)+'</a></div>'
 }
 function turnReading({entries}){
  const start=entries[0]
@@ -186,26 +184,56 @@ function turnCoverInfo(group){
  const cover=issue?'<a class="turnCover" href="'+link+'"><img '+bookImage('assets/'+issue.photo+'.jpg')+' alt="'+issue.alt+'"><span>'+issue.years+'</span></a>':''
  return {link,action,guide,testimony,sources,credit,cover,description:issue?.description||''}
 }
+// 从本卷抵达档案卷。正文题号不等于永久网址，换辑时只替换一份预览。
+const turnPrompts=[
+ '从过冬粮到收购站账上的余粮，一家人的口粮是怎样算出来的？',
+ '从库班的求粮家书到维丘加的罢工，工厂里的人能替谁说话？',
+ '一个采煤班打破了纪录，第二天轮班的矿工该完成多少？',
+ '从布列斯特没拉出要塞的炮，到莫斯科没赶上疏散列车的司机。',
+ '列宁格勒的尤拉还想念海军中学。围城中的孩子怎样度过这个冬天？',
+ '铁路兵抢通了归途，有人却要躲进车厢长凳底下，才能回到家。',
+ '波兰人向坦克上的步兵献花。华沙人过河回家时，谁在桥头查验证件？',
+ '通信兵利莫娃下了复员列车，想躲在门后给母亲一个惊喜。',
+ '农庄有八十匹马，挽具只够五匹用。米罗诺夫为此写信给斯大林。',
+ '一名军官的遗孀要为丈夫讨回名誉。承认冤案之后，谁能把日子还给她？',
+ '钻井工人从别处的无线电听到了自己井里的压力读数。',
+ '库兹巴斯的矿工停了工，又接手了城里的供煤。',
+ '从春天的联盟公投到冬天的独立公投，选民的选择发生了什么变化？'
+]
 function turnPreview(group){
- const {entries,set}=group
+ const {entries,set,part}=group
  const {link,action,guide,testimony,sources,credit,cover,description}=turnCoverInfo(group)
- const intro='<div class="turnIntro">'+cover+'<div><small>'+turnLabel(entries[0])+'</small><h3><a href="'+link+'">'+esc(set)+'</a></h3></div><p>'+description+'</p><div class="turnPrimary"><a href="'+link+'">'+action+' '+icon('next',18)+'</a>'+guide+'</div></div>'
+ const context=current.no===1&&part===1?'内战结束后，余粮征集改为粮食税。几年后，村里的粮食怎样又成了一场危机？':turnPrompts[part-1]||description
  const articles=join(entries,b=>{
   const related=b.chapters?.some(c=>get('chapter',c))
   return '<a href="'+turnRoot+b.i+'.html"><small>'+turnNumber(b)+'</small><span>'+esc(b.title)+'</span>'+(related?'<i>本卷</i>':'')+icon('next',16)+'</a>'
  })
- return intro+'<div class="turnContents"><nav aria-label="'+esc(set)+' · 全文">'+articles+'</nav><div class="turnRefs">'+testimony+sources+credit+'</div></div>'
+ return {
+   intro:'<div class="turnIntro">'+cover+'<div class="turnCaption"><small><a href="'+turnRoot+'index.html">档案长篇 '+icon('open',14)+'</a><i></i>'+turnLabel(entries[0])+'</small><h3><a href="'+link+'">'+esc(set)+'</a></h3><p>'+esc(context)+'</p></div></div>'+
+      '<div class="turnPrimary"><a href="'+link+'">'+action+icon('next',17)+'</a><button type="button" aria-controls="turnDrawer" aria-expanded="false">篇目与换辑 '+icon('down',16)+'</button></div>',
+   body:'<nav aria-label="'+esc(set)+' · 全文">'+articles+'</nav><div class="turnRefs">'+guide+testimony+sources+credit+'</div>'
+ }
 }
 let turnSelection
 function turnShelf(groups){
- const active=groups.find(g=>g.part===turnSelection)||groups.find(g=>g.part===(current.no+4))||groups[0]
- const menu=join(groups,g=>'<button type="button" data-turn-issue="'+g.part+'" aria-label="'+turnLabel(g.entries[0])+' · '+esc(g.set)+'" aria-pressed="'+(g===active)+'" aria-controls="turnPreview"><small>'+pad(g.part)+'</small><span>'+esc(g.set)+'</span></button>')
- const options=join(groups,g=>'<option value="'+g.part+'"'+(g===active?' selected':'')+'>'+turnLabel(g.entries[0])+'　'+esc(g.set)+'</option>')
- const years=turnMeta(groups[0])?.years.split(' — ').pop()
- const count=groups.reduce((s,g)=>s+g.entries.length,0),surveys=groups.reduce((s,g)=>s+g.entries.filter(b=>turnNo(b)==null).length,0)
- return '<section class="wrap turnShelf" data-issue="'+active.part+'" aria-labelledby="turnHeading"><header><h2 id="turnHeading"><a href="data/turn/index.html">档案长篇 '+icon('open',22)+'</a></h2><span>'+(years?'1927 — '+years+'　':'')+numeral[groups.length]+'辑 · '+(count-surveys)+' 篇'+(surveys?' · '+surveys+' 篇通读':'')+'</span></header>'+
- '<div class="turnLayout"><div class="turnMenu" role="group" aria-label="切换辑次">'+menu+'</div><label class="turnSelect"><span>换辑</span><select aria-controls="turnPreview">'+options+'</select>'+icon('down',17)+'</label>'+
- '<div id="turnPreview" aria-live="polite" aria-atomic="true">'+turnPreview(active)+'</div></div></section>'
+ const order=groups.slice().reverse()
+ const active=order.find(g=>g.part===turnSelection)||order.find(g=>g.part===[1,1,2,4,9,10,11,12][current.no-1])||order[0]
+ const menu=join(order,g=>'<button type="button" data-turn-issue="'+g.part+'" aria-pressed="'+(g===active)+'" aria-controls="turnPreview"><small>'+pad(g.part)+'</small><span>'+esc(g.set)+'</span></button>')
+ const options=join(order,g=>'<option value="'+g.part+'"'+(g===active?' selected':'')+'>'+turnLabel(g.entries[0])+'　'+esc(g.set)+'</option>')
+ const view=turnPreview(active)
+ return '<section class="wrap turnShelf" data-issue="'+active.part+'" aria-label="档案长篇">'+
+ '<div id="turnPreview"><div class="turnStrip">'+view.intro+'</div>'+
+ '<div id="turnDrawer" hidden><div class="turnLayout"><div class="turnMenu" role="group" aria-label="切换辑次">'+menu+'</div><label class="turnSelect"><select aria-label="切换辑次" aria-controls="turnEntries">'+options+'</select>'+icon('down',17)+'</label>'+
+ '<div class="turnContents" id="turnEntries" aria-live="polite">'+view.body+'</div></div>'+
+ '<div class="turnEnd"><a href="'+turnRoot+'index.html">档案全卷 · '+numeral[order.length]+'辑 '+icon('open',16)+'</a><a href="'+turnRoot+'index.html#paths">专题选读 '+icon('next',16)+'</a><button type="button" data-fold-turn>收起 '+icon('down',16)+'</button></div></div></div></section>'
+}
+function foldTurn(open,focus=false){
+ const drawer=$('#turnDrawer')
+ if(!drawer)return
+ const trigger=$('[aria-controls="turnDrawer"]',main)
+ drawer.hidden=!open
+ trigger.setAttribute('aria-expanded',String(open))
+ if(focus)trigger.focus()
 }
 function selectTurnIssue(part){
  const shelf=$('.turnShelf'),group=turnCatalogue().find(g=>g.part===part)
@@ -213,19 +241,19 @@ function selectTurnIssue(part){
  shelf.dataset.issue=part
  for(const b of $$('[data-turn-issue]',shelf))b.setAttribute('aria-pressed',+b.dataset.turnIssue===part)
  $('.turnSelect select',shelf).value=part
- $('#turnPreview',shelf).innerHTML=turnPreview(group)
+ const view=turnPreview(group)
+ $('.turnStrip',shelf).innerHTML=view.intro
+ $('#turnEntries',shelf).innerHTML=view.body
+ foldTurn(true)
 }
 main.addEventListener('change',e=>{
  if(e.target.matches('.turnSelect select'))selectTurnIssue(+e.target.value)
 })
-function turnLater(groups){
- const later=groups.filter(g=>g.part>9).reverse()
- if(!later.length)return ''
- return '<nav class="wrap turnLater" aria-label="战后五辑通读"><a href="'+turnRoot+'overview.html">战后五辑通读　/　胜利者的下一代 '+icon('open',16)+'</a>'+join(later,g=>{
-  const {link,action}=turnReading(g),b=g.entries[0]
-  return '<div data-part="'+g.part+'"><small>'+turnLabel(b)+'　'+turnMeta(g).years+'</small><a href="'+turnGuide(g.part)+'">'+esc(g.set)+' '+icon('open',16)+'</a><a href="'+link+'">'+action+' '+icon('next',15)+'</a></div>'
- })+'</nav>'
-}
+main.addEventListener('click',e=>{
+ const trigger=e.target.closest('[aria-controls="turnDrawer"]')
+ if(trigger)foldTurn(trigger.getAttribute('aria-expanded')!=='true')
+ if(e.target.closest('[data-fold-turn]'))foldTurn(false,true)
+})
 function longRead(ch){
  const groups=turnCatalogue()
  if(!groups.length)return ch?'':'<nav class="wrap turnIn"><a href="'+turnRoot+'index.html">档案长篇 · 史料与目录 '+icon('open',16)+'</a></nav>'
@@ -242,19 +270,7 @@ function longRead(ch){
    return heading+'<a href="'+turnRoot+b.i+'.html"><small>'+turnNumber(b)+'</small><span>'+esc(b.title)+'</span>'+icon('next',16)+'</a>'
   })+'</nav>'
  }
- if(current.no>=5)return turnShelf(groups)
- const issues=groups.filter(g=>g.part<=9)
- if(!issues.length)return turnShelf(groups)
- const card=group=>{
-  const {entries,set,part}=group
-  const {link,action,guide,testimony,sources,credit,cover,description}=turnCoverInfo(group)
-  const label=turnLabel(entries[0]),summary=entries.some(b=>turnNo(b)==null)?'本辑五篇与通读':'本辑五篇'
-  return '<section class="wrap turnHome">'+cover+'<div><small>档案长篇　/　'+label+'</small><h2><a href="'+link+'">'+esc(set)+'</a></h2><p>'+description+'</p>'+
-   '<div><a href="'+link+'">'+action+'　→</a>'+(part>=8?guide:'')+'<details><summary aria-label="'+label+' · '+esc(set)+' · '+summary+'">'+summary+'</summary>'+
-   join(entries,b=>'<a href="'+turnRoot+b.i+'.html"><small>'+turnNumber(b)+'</small>'+esc(b.title)+'</a>')+
-   (part===7?guide:'')+testimony+sources+credit+'</details></div></div></section>'
- }
- return '<div class="wrap volumeLink"><a href="data/turn/index.html">档案长篇 '+icon('open',21)+'</a><a href="data/turn/index.html#paths">专题选读 '+icon('next',16)+'</a></div>'+card(issues[0])+'<details class="olderIssues"><summary class="wrap">在本页翻阅其他各辑</summary>'+turnLater(groups)+join(issues.slice(1),card)+'</details>'
+ return turnShelf(groups)
 }
 // 两份附件共用定稿正文的版本标识，分别提供安卓安装和浏览器阅读。
 function offlineEdition(){
@@ -412,14 +428,13 @@ function reading(c,isCh){
  <a class="readCredit" href="#photo/${c.photo}">${icon('photo',14)}配图 · ${pic(c.photo).title}　${pic(c.photo).date}</a>
  <div class="measure">
  ${isCh?`<nav class="pageTurns" aria-label="翻章"><a href="${prevUrl}">${icon('prev',16)}${prevLabel}</a><button data-action="sections" aria-label="第 ${pad(c.id)} 章小节目录"><span>第 ${pad(c.id)} 章 · </span>小节目录<small class="pagePercent" aria-hidden="true"></small></button><button data-annotations hidden>本章注解</button><a href="${nextUrl}">${nextLabel}${icon('next',16)}</a></nav>`:''}
- ${isCh?longRead(c.id):''}
  <p class="lead">${c.lead}</p>
  ${isCh?window.battleLinks?.launch(c.id)||'':''}
  ${join(sections,(part,i)=>textSections(part,i,c.extracts?.[i])+(isCh?window.battleLinks?.passage(c.id,i+1)||'':'')+(i+1===(figureAfter[c.id]||2)?((c.id===7||c.id==='class')?chart():isCh?fig(c.other):docExcerpt(c.docs[0])):'')+(isCh?streetBook.insert(c,i)+paperTrail(c.id,i)+window.historyCases.insert(c.id,i):''))}
  ${isCh?window.historyScenes.render('chapter',c.id):''}
  ${isCh?`<section class="analysis"><small>历史阐释　/　${theory}</small><h2>${title}</h2>${proseParagraphs(words)}${sources(refs)}</section>`:''}
  ${turn}
- ${isCh?`<div class="afterword"><b>延伸阅读</b><span>第 ${pad(c.id)} 章</span></div>`+archiveParallel(c)+streetBook.insert(c,'afterword')+lens(c)+(extended?join(sections,(_,i)=>chapterTool(c.id,i)):''):c.id==='class'?docExcerpt(c.docs[0]):''}
+ ${isCh?`<div class="afterword"><b>延伸阅读</b><span>第 ${pad(c.id)} 章</span></div>`+longRead(c.id)+archiveParallel(c)+streetBook.insert(c,'afterword')+lens(c)+(extended?join(sections,(_,i)=>chapterTool(c.id,i)):''):c.id==='class'?docExcerpt(c.docs[0]):''}
  ${isCh?window.historyVoices.render('chapter',c.id,window.historyCases.audioIds(c.id)):''}
  <section class="related">${headLine('文献对读', '<a class="moreLink" href="#archive/compare/'+(isCh?PAIRS[c.id-1-offset]:c.docs).slice(0,2).join('/')+'">并排阅读 '+icon('book',17)+'</a>')}${join(c.docs.map(id=>get('doc',id)),docRow)}${join(bridges.filter(b=>b[4]===c.id),([a,b,q])=>`<a class="inlineLink across" href="#archive/compare/${a}/${b}"><span>跨卷对读</span>${q}${icon('next',17)}</a>`)}</section>
  ${isCh?`<section class="related">${headLine('关联人物')}<div class="miniPeople">${join(c.people.map(id=>get('person',id)),p=>`<a href="#person/${p.id}"><img ${bookImage(p.src)} alt="">${p.name}</a>`)}</div></section>
@@ -508,15 +523,96 @@ function renderResults(mode){
  const relatedPeople=saved?[]:window.historyCases.matches(q)
  $('#results').innerHTML=`<small>${saved?'本地收藏':q?'匹配结果':'全部条目'} · ${records.length+relatedPeople.length+social.length}</small>`+streetBook.hits(social)+(relatedPeople.length?portraitHits(q):'')+join(records,({type,item:t,key})=>`<div class="result"><a href="${type==='world'?'world.html#'+t.id:'#'+key}"><span>${type==='chapter'&&chapterEntry(t.id)?.label||labels[type]}</span><div><b>${t.title||t.name}</b><p>${[t.date||t.years,t.role||t.author||t.place||t.sub||t.topic].filter(Boolean).join('　')}</p></div>${!saved?icon('open',16):''}</a>${saved?saveButton(type,t):''}</div>`)+(!social.length&&!relatedPeople.length&&!records.length?`<p class="empty">${saved?'还没有收藏。打开章节、人物或史料，点击书签即可收录。':'没有找到相关条目，请试试更短的词。'}</p>`:'')
 }
+// 每一次只导航一个层级。章节正文由两代模板生成，共用实际可见的小节标题。
+function bookDirectory(view){
+ const reading=$('.reading .pageTurns',main)
+ const chapter=reading&&get('chapter',location.hash.split('/')[1])
+ const inside=!!chapter
+ const tabs=[['volumes','全书分卷'],['toc','本卷章节'],...(inside?[['sections','本章小节']]:[]),['materials',inside?'本章资料':'本卷资料']]
+ if(!tabs.some(([key])=>view===key))view='toc'
+ const tabsHtml='<div class="dirTabs" role="group" aria-label="切换目录">'+join(tabs,([key,label])=>'<button data-directory="'+key+'" aria-pressed="'+(key===view)+'">'+label+'</button>')+'</div>'
+ const label=chapter?.id===58?'全书终章':'第 '+pad(chapter?.id)+' 章'
+ const scope=view==='volumes'?'八卷主线　1914 — 1991':view==='toc'||!inside?volumeName+'　'+volumeTitle:label+'　'+chapter.title
+ const jumps=[]
+ function item(el,title,number,here=false){
+   const i=jumps.push(el)-1
+   return '<button data-dir="'+i+'"'+(here?' aria-current="true"':'')+'><small>'+esc(number)+'</small><span>'+esc(title)+'</span>'+icon('forward',16)+'</button>'
+ }
+ function group(name,html){
+   return html?'<h3>'+name+'</h3>'+html:''
+ }
+ const link=(href,name,detail='')=>'<a href="'+esc(href)+'"><span>'+esc(name)+'</span>'+(detail?'<small>'+esc(detail)+'</small>':'')+icon('forward',16)+'</a>'
+ let contents=''
+ if(view==='volumes'){
+  contents='<div class="dirVolumes">'+join(volumes,v=>'<a href="'+(v===current?'#home':v.file)+'"'+(v===current?' aria-current="page"':'')+'><em>'+pad(v.no)+'</em><b>'+v.title+'</b><small>'+v.period+'</small>'+icon('forward',16)+'</a>')+'</div>'
+ }else if(view==='toc'){
+  contents='<div class="tocList">'+join(CHAPTERS,t=>'<a href="#chapter/'+t.id+'"'+(chapter?.id===t.id?' aria-current="page"':'')+'><span>'+chapterMarker(t.id)+'</span><div><b>'+esc(t.title)+'</b><p>'+esc(t.range)+'</p></div>'+icon('forward',16)+'</a>')+'</div>'
+ }else if(view==='sections'){
+  const targets=$$('.reading .measure > :is(.lead,.prose,.analysis)',main)
+  let here=0
+  targets.forEach((el,i)=>{if(el.getBoundingClientRect().top<=innerHeight*.32)here=i})
+  const search=targets.length>22?'<input type="search" class="dirSearch" aria-label="查找小节" placeholder="按序号或标题查找小节">':''
+  contents=search+'<div class="jumpList">'+join(targets,(el,i)=>{
+   const heading=$('h2',el)
+   return item(el,heading?.textContent||'开篇',heading?.dataset.serial||(el.matches('.analysis')?'阐释':'序'),i===here)
+  })+'<p hidden class="dirEmpty">没有匹配的小节</p></div>'
+ }else{
+  let extras=''
+  if(inside){
+   const parts=$$('.reading .measure > *',main)
+   const long=$$('.reading .turnIn a',main)
+   const topic=el=>el.querySelector('h2,h3,.scn-title,.reelTitle,summary,strong')?.textContent.trim()
+   const collect=sel=>join(parts.filter(el=>el.matches(sel)),el=>{
+    const title=topic(el)
+    return title?item(el,title,el.matches('.battleInvite')?'地图':el.matches('.recordCabinet,.chapterRecords')?'声音':''):''})
+   extras=group('文献与线索',collect('.related,.archiveParallel,.paperTrail,.closingShelf'))+
+    group('档案长篇',join(long,a=>link(a.getAttribute('href'),$('span',a).textContent,(/^\d+$/.test($('small',a).textContent)?'第 '+$('small',a).textContent+' 篇':'通读'))))+
+    group('随章阅读',collect('.battleInvite,.scn-block,.recordCabinet,.chapterRecords,.caseInsert,.streetNote,.lens,.chart,.chapterFork,.postCalc,.partyDebate,.sources'))
+  }
+  contents='<div class="dirMaterials">'+extras+group('查阅本卷',link('#archive','原始文献')+link('#archive/photos','图像档案')+link('#archive/refs','参考资料')+link('#people','历史人物')+link('#events','关键事件')+link('#essays','思想专题'))+'</div>'
+ }
+ showPanel('阅读目录',tabsHtml+'<div class="dirScroll"><div class="dirScope">'+esc(scope)+'</div>'+contents+'</div>','bookDirectory')
+ const scroller=$('.dirScroll',panel)
+ $$('[data-directory]',panel).forEach(btn=>btn.onclick=()=>{
+   bookDirectory(btn.dataset.directory)
+   $('[data-directory][aria-pressed=true]',panel).focus({preventScroll:true})
+ })
+ $$('[data-dir]',panel).forEach(btn=>btn.onclick=()=>{
+   const el=jumps[btn.dataset.dir]
+   panel.close()
+   if(el.tagName==='DETAILS')el.open=true
+   hop(el)
+ })
+ const active=$('[aria-current]',scroller)
+ if(active&&active.getBoundingClientRect().bottom>scroller.getBoundingClientRect().bottom){
+   scroller.scrollTop=active.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientHeight*.4
+ }
+ const input=$('.dirSearch',panel)
+ if(input)input.oninput=()=>{
+   const q=input.value.trim().toLowerCase()
+   const rows=$$('[data-dir]',scroller)
+   for(const btn of rows)btn.hidden=!btn.textContent.toLowerCase().includes(q)
+   $('.dirEmpty',panel).hidden=rows.some(btn=>!btn.hidden)
+ }
+}
+function siteMenu(){
+ const action=(id,label)=>'<button data-action="'+id+'">'+label+'</button>'
+ const link=(id,label)=>'<a href="'+id+'">'+label+'</a>'
+ const section=(label,html)=>'<section><h3>'+label+'</h3><nav>'+html+'</nav></section>'
+ showPanel('全书导航',
+   section(volumeName+' · '+volumeTitle,link('#home','本卷首页')+action('toc','本卷章节')+action('intro','卷首导言')+action('volumes','切换卷次'))+
+   section('全书与别册',link('#guide','八卷导读')+link('data/turn/index.html','档案长篇')+link('people.html','人物传记')+link('world.html','世界与苏联')+link('#society','人间苏联')+link('data/field.html','战地地图'))+
+   section('查阅与收藏',link('#people','本卷人物')+link('#archive','史料档案')+link('#sound','声音档案')+action('music','唱片机')+action('saved','我的收藏')+action('searchAll','全书搜索')),'siteMenu')
+}
 function show(name){
  switch(name){
  case 'music':if(panel.open)panel.close();window.historyMusic?.open();break
  case 'quickSave':$('.actions .save')?.click();break
  case 'return':jumpBack();break
- case 'sections':dossierJump();break
+ case 'sections':if($('.reading .pageTurns',main))bookDirectory(name);else dossierJump();break
  case 'typeset':typePanel();break
  case 'searchAll':show('search');$('[data-scope=all]',panel).click();break
- case 'menu':showPanel('探索',`<nav><a href="data/turn/index.html">档案长篇 · 独立卷</a>${headNav(activePage)}<a href="people.html">人物传记</a><a href="#society">人间苏联</a></nav><button data-action="intro">卷首导言</button><button data-action="saved">我的收藏</button><button data-action="music">唱片机</button>`,'menuPanel');break
+ case 'menu':siteMenu();break
  case 'search':
    searchTerm=''
    showPanel('搜索',`<div class="filters scope"><button data-scope="local" aria-pressed="true">本卷全文</button><button data-scope="all" aria-pressed="false">八卷索引</button></div><label class="query">${icon('search')}<input aria-label="输入关键词" placeholder="搜索人物、事件、章节或俄文原句" type="search"></label><div id="results"></div>`);results(name);$('input',panel).focus();break
@@ -526,12 +622,7 @@ function show(name){
  case 'zoom':showPanel('查看图像',`<button data-action="toggleZoom" aria-label="切换原始大小"><img ${bookImage($('.fullPhoto img').src,'original')} alt="${esc($('.fullPhoto img').alt)}"></button>`,'zoom');break
  case 'toggleZoom':$('.zoom [data-action="toggleZoom"]').classList.toggle('enlarged');break
  case 'close':panel.close();break
- case 'toc':{
-  const [,chapter]=location.hash.match(/^#chapter\/(\d+)/)||[]
-  showPanel('全部章节','<div class="tocList">'+join(CHAPTERS,t=>`<a href="#chapter/${t.id}" ${t.id===Number(chapter)?'aria-current="page"':''}><span>${chapterMarker(t.id)}</span><div><b>${t.title}</b><p>${t.topic?t.topic+'<br>':''}${t.range}</p></div>${icon('next',18)}</a>`)+'</div>')
-  $('.tocList [aria-current=page]',panel)?.scrollIntoView({block:'nearest'})
-  break
- }
+ case 'volumes':case 'toc':bookDirectory(name);break
  case 'earlier':case 'later':{
   const el=$('.rail'),dist=$('.chapterTile').getBoundingClientRect().width+parseFloat(getComputedStyle(el).columnGap)
   el.scrollBy({left:dist*Math.max(1,Math.floor((el.clientWidth+24)/dist))*(name==='later'?1:-1),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -618,6 +709,7 @@ function renderRoute(){
  }
  if(restore?.custom)useCustom(restore.custom)
  if(page==='home'){
+   if(restore?.turnOpen)foldTurn(true)
    $('.rail').scrollLeft=restore?.rail||0;updateRail()
    $('.rail').addEventListener('scroll',updateRail,{passive:true})
  }
@@ -671,7 +763,7 @@ document.addEventListener('click',e=>{
     $('[data-filter][aria-pressed=true]').focus({preventScroll:true})
  }
 })
-panel.addEventListener('input',e=>{searchTerm=e.target.value; results('search')})
+panel.addEventListener('input',e=>{if(!e.target.closest('.query'))return;searchTerm=e.target.value; results('search')})
 document.addEventListener('keydown',e=>{
  if(($('dialog[open]')&&!panel.open)||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea'))return
  if(e.key==='/'&&!panel.open){e.preventDefault();show('search')}

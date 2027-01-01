@@ -29,6 +29,30 @@
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
+  function openContents(){
+   // 侧栏保留文档锚点及无脚本回退，移动目录每次只列一种内容。
+   const links=Array.from(toc.querySelectorAll('a'))
+   const copy=items=>items.map(a=>a.outerHTML).join('')
+   const parts=copy(links.filter(a=>/^#s\d+$/.test(a.hash)))
+   const stories=copy([...document.querySelectorAll('#series > a')].filter(a=>/^\d+\.html$/.test(a.getAttribute('href'))))
+   const guides=copy(links.filter(a=>/^(?:index|guide\d+)\.html/.test(a.getAttribute('href'))))
+   const records=copy(links.filter(a=>a.hash==='#bibliography'||a.getAttribute('href').startsWith('archive.html')))
+   const views={sections:parts,stories:stories+guides,records}
+   show('档案目录','<div class="storyTabs" role="group" aria-label="切换目录"><button data-story-view="sections">本篇小节</button><button data-story-view="stories">本辑篇目</button><button data-story-view="records">资料与注释</button></div><div class="storyList"></div><a class="storyMarks" href="index.html#marks">我的档案书签 ↗</a>')
+   const list=inside.querySelector('.storyList')
+   const buttons=Array.from(inside.querySelectorAll('[data-story-view]'))
+   function select(view){
+    buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.storyView===view)))
+    list.innerHTML=views[view]
+    const current=list.querySelector('[aria-current]')
+    list.scrollTop=0
+    if(current&&current.getBoundingClientRect().bottom>list.getBoundingClientRect().bottom){
+     list.scrollTop=current.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.4
+    }
+   }
+   buttons.forEach(btn=>btn.onclick=()=>select(btn.dataset.storyView))
+   select('sections')
+  }
   $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
@@ -45,7 +69,7 @@
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
-    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+    openContents()
    }
   })
  }

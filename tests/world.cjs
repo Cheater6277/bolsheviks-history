@@ -42,6 +42,7 @@ async function check(browser,width){
   if(i!==chapters.length-1)await tap('.turn a:last-child')
  }
  await tap('[data-action=contents]')
+ await tap('#panel [data-directory=topics]')
  await tap('#body a[href="#rapallo"]')
  await p.waitForSelector('.plate img[src$="rapallo.jpg"]')
  await tap('.plate button')
@@ -74,6 +75,7 @@ async function check(browser,width){
  assert.equal(await p.locator('.gramNow h3').innerText(),'长城谣')
  await tap('[data-tune=hide]')
  await tap('[data-action=contents]')
+ await tap('#panel [data-directory=sources]')
  await tap('#panel a[href="#china-japan/sources"]')
  await p.waitForSelector('.more .refs[open]')
  await tap('.more details:last-child summary')

@@ -243,7 +243,7 @@ module.exports=function build(output){
 <article id="start">${nav}<div class="lead">${lead}</div>${prose}
 <a class="next" href="${forward}"><small>${next?(group(next.i)!==part?'进入'+issue(group(next.i)):'下一篇')+'　/　'+next.date:'接读　/　全书终章'} →</small><b>${forwardText}</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set${part+1}">按人物、机构或文献检索全辑 →</a><ol>${refs}</ol></section>
-<section id="series"><small>${issue(part)}　/　${periods[part]}</small><h2>${name}</h2>${book}${sets.map((s,k)=>k===part?'':'<a href="'+firstIn[k]+'.html#series">'+issue(k)+'　'+h(s)+' →</a>').join('')}</section>${nav}</article></div></main>
+<section id="series"><small>${issue(part)}　/　${periods[part]}</small><h2>${name}</h2>${book}<details class="storyVolumes"><summary>浏览其他各辑</summary>${sets.map((s,k)=>k===part?'':'<a href="'+firstIn[k]+'.html#series">'+issue(k)+'　'+h(s)+' →</a>').join('')}</details></section>${nav}</article></div></main>
 <footer><a href="${path(back)}">回到${back===58?'全书终章':`第${back}章`}</a><a href="index.html#issue${part+1}">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>${js}</script></body></html>\n`)

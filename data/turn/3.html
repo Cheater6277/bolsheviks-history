@@ -93,6 +93,7 @@ li a,#panelBody a[target]{text-decoration:underline;text-underline-offset:4px;te
 li:target{background:var(--panel)}
 #bibliography p{margin:4px 0}
 #series{margin-bottom:36px}
+.storyVolumes summary{border-top:1px solid var(--rule);color:var(--red);padding:13px 0;min-height:48px}
 footer{border-top:1px solid var(--rule)}
 dialog{background:var(--page);color:var(--ink);width:min(510px,94vw);border:1px solid var(--rule);padding:0;max-height:85vh}
 dialog::backdrop{background:#100d09a8}
@@ -144,7 +145,22 @@ aside i, #series i, #panelBody i{white-space:nowrap;flex:none;min-width:1.45em}
 h1{line-break:strict}
 #bibliography>a{color:var(--red)}
 @media(min-width:941px){aside a{padding:7px 0}}
-@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}/* 档案正文沿用主线的版心与段落节奏，保留桌面旁栏。 */
+@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}
+
+#panelBody:has(.storyTabs){display:flex;flex-direction:column;padding-block:0;overflow:hidden;height:68vh;height:min(68dvh,640px)}
+.storyTabs{display:flex;flex:none;gap:8px;border-bottom:1px solid var(--rule)}
+.storyTabs button{flex:1;padding:0;min-height:49px;font-size:15px;line-height:1.4;border-bottom:2px solid transparent;color:var(--dim)}
+.storyTabs [aria-pressed=true]{color:var(--red);font-weight:700;border-color:currentColor}
+.storyList{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1}
+#panelBody .storyList a{align-items:baseline;min-height:48px;font:600 16px/1.55 var(--serif);padding-block:14px}
+#panelBody .storyList a:first-child{border:0}
+#panelBody .storyList i{font:500 15px/1.45 var(--sans);color:var(--red)}
+#panelBody .storyMarks{color:var(--red);font:500 14px/1.6 var(--sans);align-items:center;min-height:46px;flex:none}
+@media(max-width:640px){
+ #panel:has(.storyTabs){width:100%;max-width:none;margin:auto 0 0;border-inline:none;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);max-height:90vh;max-height:90dvh}
+ #panelBody:has(.storyTabs){padding-inline:17px}
+ .storyTabs button{font-size:14px}
+}/* 档案正文沿用主线的版心与段落节奏，保留桌面旁栏。 */
 :root{--desk:#ddd7ca;--fold:#63452622;--edge:#eae3d3;--fiber:#754e1a04;--body-face:var(--serif)}
 :root[data-layout=book]:not([data-theme=dark]){--page:#f8f4e9;--ink:#30291f;--dim:#685d4f}
 :root[data-theme=dark]{--desk:#111210;--fold:#0005;--edge:#33332f;--fiber:#ffffff03}
@@ -344,7 +360,7 @@ aside a[aria-current=location] i{color:inherit}
 </section>
 <a class="next" href="4.html"><small>下一篇　/　1928—1929 →</small><b>布哈林的失败与工业化道路的选择</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set1">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28843">全俄中央执行委员会个别赦免事务委员会呈报，1928年3月15日以后 ↗</a><p>俄文第77号文件。第一部分统计截至3月15日，末附十一例，当事人自述、判决书摘要与委员会意见分别对待。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/stalin/works/1928/01/x01.htm">斯大林《粮食收购和农业发展的前途》，1928年1月 ↗</a><p>《斯大林全集》第十一卷英译本，西伯利亚多地谈话简记，出差日期见编注。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28581">国家政治保卫总局第8033号电报，1927年12月29日 ↗</a><p>俄文第28号文件。收报地区、工业品调拨和半月汇报制度。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28728">亚戈达关于逮捕私人收购商的指令，1928年1月4日 ↗</a><p>第31号文件，特别会议沿革见编者注42。附注涉及的后来制度与正文日期有别。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28733">国家政治保卫总局第6743号电报，1928年1月10日 ↗</a><p>第34号文件，末段要求三日一报。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-53975">奥廖尔省分局关于私人收购商的急电，1928年1月18日 ↗</a><p>《契卡、国家政治保卫总局和内务人民委员部眼中的苏联农村》第二卷第661页。第107条据编者注140，所附法典为1929年版。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://istmat.org/node/29226">俄罗斯联邦司法人民委员部关于制止收购违法的通令，1928年6月5日 ↗</a><p>第107号文件。说明封闭集市对区内交易和国家供应的影响。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/28748">扎古缅内致斯大林和瑟尔佐夫的信，1928年1月19日 ↗</a><p>《苏联农村的悲剧》第一卷。所述1月18日会议见开头，地方反对意见据来信。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-29298">赦免委员会关于4月20日至6月30日来信的综述，1928年7月1日 ↗</a><p>俄文第115号文件。来信1029份、社会成分资料650人、审议549份是不同口径。附注97、98追溯公开报告。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28982">国家政治保卫总局秘密行动管理部门第93号通令，1928年3月31日 ↗</a><p>第83号文件。末段涉及红军家属，并非个别申诉的处理结果。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-28812">米罗诺夫要求报告市场行动统计的电报，1928年2月4日 ↗</a><p>第62号文件。包括多种市场，不应用其指标推算粮食案件总数。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_01.htm">马克思《资本论》第二卷第二十章，简单再生产 ↗</a><p>对生产资料补偿的分析。文中把问题引入农户层面，不把家庭经济等同于整个社会。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://www.istmat.org/node/29331">俄罗斯联邦司法人民委员部第26号通令，1928年8月7日 ↗</a><p>俄联邦国家档案馆全宗353，目录16，卷6，页53—54。《苏联农村的悲剧》第一卷第362—363页。释放指令不能代替个案执行记录。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔《法哲学原理》市民社会，第211—215节 ↗</a><p>关于法律的规定性和公布，本文据此讨论农民能否事先知道自己的义务。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://plato.stanford.edu/entries/lacan/">斯坦福哲学百科《雅克·拉康》 ↗</a><p>参考象征秩序与大他者的阐释。分析的是信件的诉求结构，不推测写信者的精神状况。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:И.В.Сталин_в_Рубцовске._1928.jpg">鲁布佐夫斯克集体照，1928年1月22日 ↗</a><p>新西伯利亚州国家档案馆，全宗П-11796，目录1，卷19。仅作行程与人物参照。</p></li></ol></section>
-<section id="series"><small>第一辑　/　1927—1930</small><h2>新经济政策的终局</h2><a href="1.html"><i>01</i><span>1927年的战争恐慌与社会主义建设的时间压力</span></a><a href="2.html"><i>02</i><span>粮食危机与新经济政策的政治边界</span></a><a href="3.html" aria-current="page"><i>03</i><span>斯大林的西伯利亚之行与刑法第107条</span></a><a href="4.html"><i>04</i><span>布哈林的失败与工业化道路的选择</span></a><a href="5.html"><i>05</i><span>村庄里的阶级斗争，1929—1930</span></a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="2.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="4.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第一辑　/　1927—1930</small><h2>新经济政策的终局</h2><a href="1.html"><i>01</i><span>1927年的战争恐慌与社会主义建设的时间压力</span></a><a href="2.html"><i>02</i><span>粮食危机与新经济政策的政治边界</span></a><a href="3.html" aria-current="page"><i>03</i><span>斯大林的西伯利亚之行与刑法第107条</span></a><a href="4.html"><i>04</i><span>布哈林的失败与工业化道路的选择</span></a><a href="5.html"><i>05</i><span>村庄里的阶级斗争，1929—1930</span></a><details class="storyVolumes"><summary>浏览其他各辑</summary><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="42.html#series">第十辑　赫鲁晓夫改革 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></details></section><nav class="turn"><a href="2.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="4.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-2.html#chapter/15">回到第15章</a><a href="index.html#issue1">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
@@ -378,6 +394,30 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
+  function openContents(){
+   // 侧栏保留文档锚点及无脚本回退，移动目录每次只列一种内容。
+   const links=Array.from(toc.querySelectorAll('a'))
+   const copy=items=>items.map(a=>a.outerHTML).join('')
+   const parts=copy(links.filter(a=>/^#s\d+$/.test(a.hash)))
+   const stories=copy([...document.querySelectorAll('#series > a')].filter(a=>/^\d+\.html$/.test(a.getAttribute('href'))))
+   const guides=copy(links.filter(a=>/^(?:index|guide\d+)\.html/.test(a.getAttribute('href'))))
+   const records=copy(links.filter(a=>a.hash==='#bibliography'||a.getAttribute('href').startsWith('archive.html')))
+   const views={sections:parts,stories:stories+guides,records}
+   show('档案目录','<div class="storyTabs" role="group" aria-label="切换目录"><button data-story-view="sections">本篇小节</button><button data-story-view="stories">本辑篇目</button><button data-story-view="records">资料与注释</button></div><div class="storyList"></div><a class="storyMarks" href="index.html#marks">我的档案书签 ↗</a>')
+   const list=inside.querySelector('.storyList')
+   const buttons=Array.from(inside.querySelectorAll('[data-story-view]'))
+   function select(view){
+    buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.storyView===view)))
+    list.innerHTML=views[view]
+    const current=list.querySelector('[aria-current]')
+    list.scrollTop=0
+    if(current&&current.getBoundingClientRect().bottom>list.getBoundingClientRect().bottom){
+     list.scrollTop=current.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.4
+    }
+   }
+   buttons.forEach(btn=>btn.onclick=()=>select(btn.dataset.storyView))
+   select('sections')
+  }
   $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
@@ -394,7 +434,7 @@ aside a[aria-current=location] i{color:inherit}
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
-    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+    openContents()
    }
   })
  }

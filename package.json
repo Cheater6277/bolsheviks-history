@@ -15,6 +15,7 @@
     "test:performance": "node tests/performance.cjs && node tests/performance.cjs --3g",
     "test:offline": "node tests/offline.cjs",
     "test:audio": "node tests/audio.cjs",
+    "test:directory": "node tests/directory.cjs",
     "test:mobile": "node tests/walk.cjs && node tests/world.cjs && node tests/people.cjs",
     "test:listening": "node tests/listening.cjs",
     "test:people": "node tests/people.cjs",

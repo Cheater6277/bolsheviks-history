@@ -93,6 +93,7 @@ li a,#panelBody a[target]{text-decoration:underline;text-underline-offset:4px;te
 li:target{background:var(--panel)}
 #bibliography p{margin:4px 0}
 #series{margin-bottom:36px}
+.storyVolumes summary{border-top:1px solid var(--rule);color:var(--red);padding:13px 0;min-height:48px}
 footer{border-top:1px solid var(--rule)}
 dialog{background:var(--page);color:var(--ink);width:min(510px,94vw);border:1px solid var(--rule);padding:0;max-height:85vh}
 dialog::backdrop{background:#100d09a8}
@@ -144,7 +145,22 @@ aside i, #series i, #panelBody i{white-space:nowrap;flex:none;min-width:1.45em}
 h1{line-break:strict}
 #bibliography>a{color:var(--red)}
 @media(min-width:941px){aside a{padding:7px 0}}
-@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}/* 档案正文沿用主线的版心与段落节奏，保留桌面旁栏。 */
+@media(max-width:670px){.lead{font-size:calc(var(--font) + 1px)}}
+
+#panelBody:has(.storyTabs){display:flex;flex-direction:column;padding-block:0;overflow:hidden;height:68vh;height:min(68dvh,640px)}
+.storyTabs{display:flex;flex:none;gap:8px;border-bottom:1px solid var(--rule)}
+.storyTabs button{flex:1;padding:0;min-height:49px;font-size:15px;line-height:1.4;border-bottom:2px solid transparent;color:var(--dim)}
+.storyTabs [aria-pressed=true]{color:var(--red);font-weight:700;border-color:currentColor}
+.storyList{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1}
+#panelBody .storyList a{align-items:baseline;min-height:48px;font:600 16px/1.55 var(--serif);padding-block:14px}
+#panelBody .storyList a:first-child{border:0}
+#panelBody .storyList i{font:500 15px/1.45 var(--sans);color:var(--red)}
+#panelBody .storyMarks{color:var(--red);font:500 14px/1.6 var(--sans);align-items:center;min-height:46px;flex:none}
+@media(max-width:640px){
+ #panel:has(.storyTabs){width:100%;max-width:none;margin:auto 0 0;border-inline:none;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);max-height:90vh;max-height:90dvh}
+ #panelBody:has(.storyTabs){padding-inline:17px}
+ .storyTabs button{font-size:14px}
+}/* 档案正文沿用主线的版心与段落节奏，保留桌面旁栏。 */
 :root{--desk:#ddd7ca;--fold:#63452622;--edge:#eae3d3;--fiber:#754e1a04;--body-face:var(--serif)}
 :root[data-layout=book]:not([data-theme=dark]){--page:#f8f4e9;--ink:#30291f;--dim:#685d4f}
 :root[data-theme=dark]{--desk:#111210;--fold:#0005;--edge:#33332f;--fiber:#ffffff03}
@@ -336,7 +352,7 @@ aside a[aria-current=location] i{color:inherit}
 <details class="pathway"><summary>选读　莫斯科在保护谁　·　3 / 3</summary><a href="guide10.html#border">返回第十辑导读 ↗</a></details></section>
 <a class="next" href="43.html"><small>进入第十一辑　/　1964—1982 →</small><b>一个班能不能停工</b></a>
 <section id="bibliography"><h2>资料与注释</h2><a href="archive.html#set10">按人物、机构或文献检索全辑 →</a><ol><li value="1" id="n1"><a target="_blank" rel="noopener" href="https://istprof.cc/1331.html">马卡罗娃《诺里尔斯克起义》与科斯京斯基回忆 ↗</a><p>查Б.С.Костинского及26 мая。第二营区及女营关门出自不同叙述。</p></li><li value="2" id="n2"><a target="_blank" rel="noopener" href="https://www.memorial.krsk.ru/memuar/B/Belyaev/1/Blok.pdf#page=121">别利亚耶夫《在诺里尔斯克决定命运的两年》 ↗</a><p>回忆录印页119起，第3/6矿附近的两区。</p></li><li value="3" id="n3"><a target="_blank" rel="noopener" href="https://nkvd.tomsk.ru/content/editor/DOCUMENTS/Statyi/Makarova-A-Norilskoe-vosstanie-1953g.pdf#page=5">不同营区的委员会、巡逻和交涉条件 ↗</a><p>马卡罗娃同文另一载本。查только просить、письмами、комитетами。作者对群体性格的归因有待检验。</p></li><li value="4" id="n4"><a target="_blank" rel="noopener" href="https://istprof.cc/1331.html">诺里尔斯克罢工的结束 ↗</a><p>同注1末部，参第三营区与1954年特别营撤销。</p></li><li value="5" id="n5"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-22400">内务部记录莫斯科居民谈贝利亚 ↗</a><p>1953年7月13日第190/К号，苏俄历史原始文献库。首段阿基莫夫与末段纳巴托夫。</p></li><li value="6" id="n6"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-22399">乌克兰内务部转报基辅等地的议论 ↗</a><p>7月11日基辅报告，7月13日转呈。系内务部所录，不作自由访谈。</p></li><li value="7" id="n7"><a target="_blank" rel="noopener" href="https://istmat.org/node/26502">苏共中央七月全会速记记录 ↗</a><p>1953年7月2日至7日。参各人议论安全机关同党的关系。</p></li><li value="8" id="n8"><a target="_blank" rel="noopener" href="https://www.sorgesu.com/library.html?id=ISTMAT-57969">波涅杰林娜的申诉与两位将军的判决 ↗</a><p>1956年2月2日第12件。依复查报告追述1941及1950年判决。</p></li><li value="9" id="n9"><a target="_blank" rel="noopener" href="https://istmat.org/node/57969">鲁坚科、谢罗夫关于两位将军死后平反的建议 ↗</a><p>同件后段暨编者注14，1956年2月15日中央主席团决议。</p></li><li value="10" id="n10"><a target="_blank" rel="noopener" href="https://www.great-country.ru/content/library/knigi/mels/stalin_sobr/16-19.htm">赫鲁晓夫《关于个人崇拜及其后果》 ↗</a><p>1956年2月25日。搜139及1966，均为报告者当时引数，中央委员数字另有后续研究。</p></li><li value="11" id="n11"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/ussr_4903.php">苏联农业税法，1953年8月8日 ↗</a><p>取序言有关1953年7月1日起的课税原则。本页有后续修订，不借其税额复原当年某户税单。十五单位是演算例。</p></li><li value="12" id="n12"><a target="_blank" rel="noopener" href="https://static.iea.ras.ru/news/Vestnik_1_2019.pdf#page=82">别洛夫、雷宾《垦荒者的日常生活》 ↗</a><p>《人类学通报》2019年第1期，印刷页81—82。住房部分及地质工作者回忆据论文注6—10。</p></li><li value="13" id="n13"><a target="_blank" rel="noopener" href="https://static.iea.ras.ru/news/Vestnik_1_2019.pdf#page=83">阿尔泰、哈萨克斯坦垦荒者的来信与回忆 ↗</a><p>同文注9、16—17。有关通心粉的罢工为作者引一人回忆。</p></li><li value="14" id="n14"><a target="_blank" rel="noopener" href="https://www.bundesstiftung-aufarbeitung.de/sites/default/files/shop/BStA_Broschuuere_Volksaufstand.pdf#page=85">德国基金会《一九五三年六月十七日人民起义》 ↗</a><p>萨克森安哈尔特比特费尔德一节，查Othma、Fiebelkorn及电文。</p></li><li value="15" id="n15"><a target="_blank" rel="noopener" href="https://magyarmuseum.org/1956/1956-chronology/">匈牙利一九五六年大事年表 ↗</a><p>美国匈牙利博物馆。按十月二十三日、十一月一日、四日读。</p></li><li value="16" id="n16"><a target="_blank" rel="noopener" href="https://seventeenmoments.web.illinois.edu/1956-2/hungarian-crisis/hungarian-crisis-texts/soviet-statement-on-hungary/">苏联政府关于匈牙利的声明，十月三十日 ↗</a><p>莫斯科广播，见《苏联历史十七个瞬间》英译，区分首都和全国。</p></li><li value="17" id="n17"><a target="_blank" rel="noopener" href="https://nsarchive2.gwu.edu/NSAEBB/NSAEBB76/doc6.pdf#page=1">苏共中央主席团十月三十一日会议工作笔记 ↗</a><p>马林笔记英译，查Egypt，参编者说明。关于埃及的联系是赫鲁晓夫提出的判断。</p></li><li value="18" id="n18"><a target="_blank" rel="noopener" href="https://rubitnet.ru/USSR/Normative-legal-acts-of-the-USSR/ussr_5077.php">苏联最高苏维埃主席团关于撤销擅自离职等司法责任的法令 ↗</a><p>1956年4月25日，第一至六条。疾病津贴和连续工龄有列举例外。</p></li><li value="19" id="n19"><a target="_blank" rel="noopener" href="https://arzamas.academy/materials/595">《住房问题简史》 ↗</a><p>参1957年7月31日关于住宅建设决定。</p></li><li value="20" id="n20"><a target="_blank" rel="noopener" href="https://www.darwinmuseum.ru/section/moi-rajony-gagarinskij-akademicheskij">莫斯科达尔文博物馆稠李村街区展览 ↗</a><p>奥斯特曼和第九街区布局。关于生活安排和排队的讨论是据此提出的情形。</p></li><li value="21" id="n21"><a target="_blank" rel="noopener" href="https://ru.wikisource.org/wiki/Постановление_Пленума_ЦК_КПСС_«Об_антипартийной_группе_Маленкова_Г._М.,_Кагановича_Л._М.,_Молотова_В._М.»_(1957)">苏共中央六月全会关于反党集团的决议 ↗</a><p>1957年，国民经济委员会一段。按经济区设厂的利害采取假设例，非决议原话。</p></li><li value="22" id="n22"><a target="_blank" rel="noopener" href="https://m.bigenc.ru/vault/11807bb15905388d0c46b088e41a59b5.pdf#page=4">苏联关于改组机器拖拉机站的法律 ↗</a><p>1958年3月31日，参改组与维修技术站业务部分。</p></li><li value="23" id="n23"><a target="_blank" rel="noopener" href="https://www.marxists.org/russkij/stalin/t16/t16_33.htm">斯大林对萨宁娜和温热尔的答复 ↗</a><p>1952年9月28日，见上一篇。</p></li><li value="24" id="n24"><a target="_blank" rel="noopener" href="https://meganorm.ru/mega_doc/dop_fire/postanovlenie_pravitelstva_rf_ot_03_02_2020_N_80_o_priznanii/0/postanovlenie_sovmina_sssr_ot_17_05_1962_N_456_o_povyshenii.html">部长会议关于畜禽收购价与肉品等零售价的决定 ↗</a><p>1962年5月17日第456号，第一、五项。</p></li><li value="25" id="n25"><a target="_blank" rel="noopener" href="https://www.rummuseum.ru/portal/node/2580">伊万诺娃论苏联现代化中的社会风险 ↗</a><p>查Новочеркасский及注27至30。计件收入降低限于部分工种。</p></li><li value="26" id="n26"><a target="_blank" rel="noopener" href="https://www.rummuseum.ru/portal/node/2580">赫鲁晓夫讲区委书记在铁匠铺的见闻 ↗</a><p>同文注21所引1962年9月20日发言。不是对新切尔卡斯克工人的实地调查。</p></li><li value="27" id="n27"><a target="_blank" rel="noopener" href="https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm">黑格尔《法哲学原理》市民社会和同业团体 ↗</a><p>第250—253节。这里借对同业利益的讨论提出关于国营工厂的疑问。</p></li><li value="28" id="n28"><a target="_blank" rel="noopener" href="https://www.vokrugsveta.ru/vs/article/7740/">《环球》杂志重访新切尔卡斯克事件 ↗</a><p>厂长言论、铁轨标语、休达与化名图林的口述材料。区分口头传述与公文。</p></li><li value="29" id="n29"><a target="_blank" rel="noopener" href="https://istprof.cc/1063.html">新切尔卡斯克事件的工人组织及人物辨认 ↗</a><p>搜Дементьева、Сиуда。另参该文所引伊瓦舒京6月7日材料，检索кузовосборочного。对证人辨认可能有误仅作保留。</p></li><li value="30" id="n30"><a target="_blank" rel="noopener" href="https://www.vokrugsveta.ru/vs/article/7740/">彼得·休达回忆被拘留时的答话 ↗</a><p>同注28，搜большинство рабочих。保留刊本的俄语语法。</p></li><li value="31" id="n31"><a target="_blank" rel="noopener" href="https://www.vokrugsveta.ru/vs/article/7740/">司机朱可夫与孔德拉绍夫的经历 ↗</a><p>同文6月2日部分，搜Шофер Анатолий Жуков。未据记者对具体射手的推测复原命令。</p></li><li value="32" id="n32"><a target="_blank" rel="noopener" href="https://imwerden.de/pdf/istorichesky_arkhiv_1993_1__ocr.pdf#page=132">谢米恰斯内报告新切尔卡斯克局势，1962年6月12日 ↗</a><p>《历史档案》1993年第1期，第1455-С号。从工作恢复到无线电防范、死伤数。</p></li><li value="33" id="n33"><a target="_blank" rel="noopener" href="https://imwerden.de/pdf/istorichesky_arkhiv_1993_1__ocr.pdf#page=133">国家安全委员会致赫鲁晓夫，1962年6月14日 ↗</a><p>同刊第1475-С号，死者名单、阅签、莫克罗乌索夫及车间会议。两份阶段性报告均不作最终死亡数。</p></li><li value="34" id="n34"><a target="_blank" rel="noopener" href="https://www.cbs-novoch.ru/list_item/stsenarii-meropriiatiy/istoriia-goroda-v-istorii-strany-sobytiia-v-novocherkasske-v-1962-g">新切尔卡斯克图书馆地方史材料 ↗</a><p>8月20日的审判和索特尼科夫，另见注29。</p></li><li value="35" id="n35"><a target="_blank" rel="noopener" href="https://www.consultant.ru/document/cons_doc_LAW_10669/">俄联邦总统第858号令，1996年6月8日 ↗</a><p>有关新切尔卡斯克事件中受镇压者的追加平反措施。</p></li><li value="36" id="n36"><a target="_blank" rel="noopener" href="https://history.state.gov/milestones/1961-1968/cuban-missile-crisis">美国国务院史学办公室《古巴导弹危机》 ↗</a><p>依据美方公开外交史梳理十月交涉及土耳其导弹问题，不将各方的承诺混为同一公开协议。</p></li><li value="37" id="n37"><a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/487219">苏共中央十月全会未经校订的速记稿 ↗</a><p>俄罗斯历史文献电子图书馆，1964年10月14日，题录。</p></li><li value="38" id="n38"><a target="_blank" rel="noopener" href="https://djvu.online/file/se7tFLyxLjGva">《尼基塔·赫鲁晓夫，1964》中央全会速记录及其他文件 ↗</a><p>据所收退休文件、主席团会议记录。正式理由与会上批评须分别理解。</p></li><li value="39" id="n39"><a target="_blank" rel="noopener" href="https://upload.wikimedia.org/wikipedia/commons/e/e7/%D0%92%D0%B5%D0%B4%D0%BE%D0%BC%D0%BE%D1%81%D1%82%D0%B8_%D0%92%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D0%B0_%D0%A1%D0%A1%D0%A1%D0%A0._1957._%E2%84%96_4.pdf#page=4">1957年1月31日《劳动争议处理条例》原刊 ↗</a><p>《苏联最高苏维埃公报》1957年第4期，第58项。见条例第2、5、10—14、19、22条。车工的例子用于说明管辖范围，并非涉事工厂的实录。</p></li><li value="40" id="n40"><a target="_blank" rel="noopener" href="https://e-ecolog.ru/docs/J1tEbE_LDNa3uqMCrOIZP">苏联部长会议与全苏工会中央理事会第740号决议所附常设生产会议条例 ↗</a><p>1958年7月9日。参看成员选举、计划范围、议事与撤换条文。条文不足以认定本厂具体执行情况。</p></li><li value="41" id="n41"><a target="_blank" rel="noopener" href="https://meganorm.ru/mega_doc/dop1/65/ukaz_prezidiuma_vs_sssr_ot_27_09_1971_N_2151-VIII_red_ot_04/0/ukaz_prezidiuma_vs_sssr_ot_15_07_1958_ob_utverzhdenii.html">苏联最高苏维埃主席团批准《工厂、企业和地方工会委员会权利条例》 ↗</a><p>1958年7月15日，第6、7条。生产会议讨论、工会委员会同意、工人授权代表参加交涉，须分别查证。</p></li></ol></section>
-<section id="series"><small>第十辑　/　1953—1964</small><h2>赫鲁晓夫改革</h2><a href="42.html" aria-current="page"><i>通读</i><span>平反以后，谁能改变厂里的决定</span></a><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></section><nav class="turn"><a href="905.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="43.html">下一篇 →</a></nav></article></div></main>
+<section id="series"><small>第十辑　/　1953—1964</small><h2>赫鲁晓夫改革</h2><a href="42.html" aria-current="page"><i>通读</i><span>平反以后，谁能改变厂里的决定</span></a><details class="storyVolumes"><summary>浏览其他各辑</summary><a href="1.html#series">第一辑　新经济政策的终局 →</a><a href="6.html#series">第二辑　集体化、饥荒与新工人阶级 →</a><a href="11.html#series">第三辑　工业化、战争威胁与大清洗 →</a><a href="16.html#series">第四辑　从边境到莫斯科 →</a><a href="21.html#series">第五辑　工厂、围城与斯大林格勒 →</a><a href="26.html#series">第六辑　从库尔斯克到明斯克 →</a><a href="31.html#series">第七辑　红军越过国境 →</a><a href="36.html#series">第八辑　胜利以后的生活 →</a><a href="901.html#series">第九辑　斯大林的最后几年 →</a><a href="43.html#series">第十一辑　勃列日涅夫时期 →</a><a href="44.html#series">第十二辑　戈尔巴乔夫改革 →</a><a href="45.html#series">第十三辑　苏联解体 →</a></details></section><nav class="turn"><a href="905.html">← 上一篇</a><a class="paperToc" href="#contents">小节目录</a><a href="#bibliography" aria-label="资料与注释">注释</a><a href="43.html">下一篇 →</a></nav></article></div></main>
 <footer><a href="../../volume-6.html#chapter/47">回到第47章</a><a href="index.html#issue10">档案卷目录</a><a href="#top">页首 ↑</a></footer>
 <dialog id="panel"><div class="panelHead"><b></b><button id="close">关闭 ×</button></div><div id="panelBody"></div></dialog>
 <script>// Navigation and citations also work without scripts.
@@ -370,6 +386,30 @@ aside a[aria-current=location] i{color:inherit}
    a.dataset.notes=ids.join(',')
    run.slice(1).forEach(s=>s.remove())
   }
+  function openContents(){
+   // 侧栏保留文档锚点及无脚本回退，移动目录每次只列一种内容。
+   const links=Array.from(toc.querySelectorAll('a'))
+   const copy=items=>items.map(a=>a.outerHTML).join('')
+   const parts=copy(links.filter(a=>/^#s\d+$/.test(a.hash)))
+   const stories=copy([...document.querySelectorAll('#series > a')].filter(a=>/^\d+\.html$/.test(a.getAttribute('href'))))
+   const guides=copy(links.filter(a=>/^(?:index|guide\d+)\.html/.test(a.getAttribute('href'))))
+   const records=copy(links.filter(a=>a.hash==='#bibliography'||a.getAttribute('href').startsWith('archive.html')))
+   const views={sections:parts,stories:stories+guides,records}
+   show('档案目录','<div class="storyTabs" role="group" aria-label="切换目录"><button data-story-view="sections">本篇小节</button><button data-story-view="stories">本辑篇目</button><button data-story-view="records">资料与注释</button></div><div class="storyList"></div><a class="storyMarks" href="index.html#marks">我的档案书签 ↗</a>')
+   const list=inside.querySelector('.storyList')
+   const buttons=Array.from(inside.querySelectorAll('[data-story-view]'))
+   function select(view){
+    buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.storyView===view)))
+    list.innerHTML=views[view]
+    const current=list.querySelector('[aria-current]')
+    list.scrollTop=0
+    if(current&&current.getBoundingClientRect().bottom>list.getBoundingClientRect().bottom){
+     list.scrollTop=current.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.4
+    }
+   }
+   buttons.forEach(btn=>btn.onclick=()=>select(btn.dataset.storyView))
+   select('sections')
+  }
   $('#type').onclick=()=>show('阅读设置',window.companionReader.settings())
   $('#close').onclick=()=>d.close()
   d.onclick=e=>{
@@ -386,7 +426,7 @@ aside a[aria-current=location] i{color:inherit}
     }else show('资料与注释　'+n,$('#n'+n).innerHTML)
    }else if(a.matches('.tocLink,.paperToc')){
     e.preventDefault()
-    show('篇内目录',menu.querySelector('details').innerHTML.replace(/<summary>.*?<\/summary>/,'')+'<a href="index.html#marks">我的档案书签 ↗</a><h3>本辑目录</h3>'+$('#series').innerHTML.split('</h2>')[1])
+    openContents()
    }
   })
  }

@@ -1781,6 +1781,36 @@ window.READING_NOTES.push(
   const after=item.getBoundingClientRect()
   window.scrollBy(0,after.top+fraction*after.height-top)
  }
+ // 分册沿用正文锚点，避免手工维护第二份目录。
+ function companionMenu(panel,source,chapterMarkup,label,groups,footer){
+  const body=panel.querySelector('#body')
+  if(chapterMarkup){
+   const entry=document.createElement('template')
+   entry.innerHTML=chapterMarkup
+   const links=Array.from(entry.content.querySelectorAll('a'))
+   const core=a=>/\/(?:\d+|top|origins)$/.test(a.hash)
+   const rows=nodes=>nodes.map(a=>a.outerHTML).join('')
+   const other=links.filter(a=>!core(a))
+   groups.unshift(['parts',label,rows(links.filter(core))])
+   if(other.length)groups.push(['sources','相关资料',rows(other)])
+  }
+  body.innerHTML='<div class="bookTabs" role="group" aria-label="切换目录"></div><div class="bookList"></div><div class="bookLinks">'+footer+'</div>'
+  const tabs=body.querySelector('.bookTabs'),list=body.querySelector('.bookList')
+  function activate(key){
+   for(const btn of tabs.children)btn.setAttribute('aria-pressed',String(btn.dataset.directory===key))
+   list.innerHTML='<nav class="menuList">'+groups.find(g=>g[0]===key)[2]+'</nav>'
+   list.scrollTop=0
+   markMenu(panel,source)
+  }
+  for(const [key,name] of groups){
+   const btn=document.createElement('button')
+   btn.dataset.directory=key
+   btn.textContent=name
+   btn.onclick=()=>activate(key)
+   tabs.appendChild(btn)
+  }
+  activate(groups[0][0])
+ }
  function markMenu(panel,source){
   if(!source)return
   const entry=[...panel.querySelectorAll('nav a')].find(a=>a.hash===source.hash)
@@ -1838,7 +1868,7 @@ window.READING_NOTES.push(
   for(const b of panel.querySelectorAll('[data-light]'))b.setAttribute('aria-pressed',String(b===btn))
   panel.querySelector('p').textContent=(stored?'设置已保存。':'仅本页生效。')+'下一篇使用新的图片设置，重新打开页面后切换字体。'
  })
- window.readerLayout={keepPlace,markMenu,mastProgress,networkOptions}
+ window.readerLayout={keepPlace,markMenu,companionMenu,mastProgress,networkOptions}
 })()
 
 ;
