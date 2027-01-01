@@ -15,7 +15,24 @@ const {sr,keys,clamp}=require('./studio.cjs')
 // separate cadence. R V T = root, fifth and third bass buttons. c = chord,
 // + = bass and chord together, _ = hold, . = lift. The original harmonies
 // move under these rhythms, including mid-bar dominant changes.
+// Additional registrations use ONLY existing local score events. The paired
+// numbers control the lower reed and the bellows for each existing section.
+const register=(title,score,style,...layers)=>({title,score,style,
+  parts:layers.map(([low,gain])=>['',0,low,gain])})
 const settings={
+  minka:register('哥萨克与姑娘','minka','slow',[0,.9],[.16,1],[.42,.96]),
+  guard:register('青年近卫军','reader-songs','pickup',[.09,.86],[.31,1],[0,.81],[.51,1.03]),
+  warsaw:register('华沙歌','arrange','march',[0,.87],[.35,.98],[.12,.92],[.52,1.02]),
+  shchors:register('肖尔斯之歌','civil-offline','march',[.03,.88],[.38,1]),
+  victory:register('胜利日','war-offline','lift',[.12,.96],[.32,1.06]),
+  tachanka:register('搭枪卡','civil-offline','run',[0,.9],[.37,1]),
+  boat:register('伏尔加纤夫歌','arrange','slow',[.43,.81],[.03,.99],[.46,1.05]),
+  comrades:register('同志们勇敢地前进','civil','march',[0,.86],[.23,.94],[.07,.98],[.46,1.05]),
+  smiths:register('我们是铁匠','civil','run',[.14,.84],[.31,.94],[0,.96],[.19,1],[.44,1.02]),
+  tsar:register('天佑沙皇','arrange','slow',[.09,.86],[.35,1]),
+  front:register('统一战线之歌','reader-songs','pickup',[0,.9],[.36,1]),
+  moscow:register('莫斯科保卫者之歌','reader-songs','march',[.16,.94],[.42,1.02]),
+  legend:register('无敌与传奇','civil','march',[.32,.96],[0,.83],[.24,.94],[.11,.9],[.38,1],[.02,.87],[.5,1.03]),
   birch:{
     title:'田野里有一棵白桦树',score:'arrange',
     parts:[
@@ -87,6 +104,21 @@ const settings={
   }
 }
 
+// Each entry addresses one eighth of the original bar. Short upbeats
+// are left exposed. In slower pieces the chord can carry past a bass attack.
+function registration(style,p,i,final,chords){
+  const size=chords.length
+  if(!i&&size===4&&['pickup','lift'].includes(style))return '....'
+  let row=style==='slow'?['R___c___','R_c_V___','R___c_c_','R_c_R_c.'][(i+p)%4]:
+    style==='run'?['R_c_V_c.','R_c_R_c.','R_c_V_c_','R_c_+_..'][(i+p)%4]:
+    style==='lift'?['R_c_V_c.','R_c_R_c_','R___c_c.','R_c_+_..'][i%4]:
+    ['R_c_V_c_','R_c_R_c.','R___c_c_','R_c_V_c.','R_c_V_c_','R_c_R_c.','R_c_V_c_','R_c_+_..'][(i+2*p)%8]
+  if(p===0&&i%4===0&&style!=='run')row='R___c_..'
+  if(final)row='+_______'
+  return [...row.slice(0,size)].map((key,j)=>
+    j&&chords[j]!==chords[j-1]?(key==='_'||key==='.'?'c':key==='V'?'R':key):key).join('')
+}
+
 function pattern(id,p,i,last,final){
   const part=settings[id].parts[p], row=part[0].split(' ')
   if(id==='birch')return row[i]
@@ -152,7 +184,7 @@ function countermelody(id,p,i,n){
     case 'red-army':if(i<8||p===1&&i<16||p===0&&i<16)return;i=8+i%8;break
     case 'nightingales':if(!p)return;gain=.34;break
   }
-  const pitch=harmony[id][i]?.split(' ')[n]
+  const pitch=harmony[id]?.[i]?.split(' ')[n]
   if(pitch&&pitch!=='.')return {midi:keys(pitch),gain}
 }
 
@@ -180,7 +212,14 @@ function parse(row){
   const changes=head.split(','), chords=[]
   for(const item of changes){
     const [name,count]=item.split(':'),m=name.match(/^([A-G][b#]?)(m6|m|dim|7)?$/)
-    assert(m,'Unsupported chord '+item)
+    if(!m){
+      const shape=require('./ensemble.cjs').chord[name]
+      assert(shape,'Unsupported chord '+item)
+      const [root,fifth,...pitches]=shape.split(' ').map(keys)
+      const chord={root,fifth,third:pitches[1],pitches}
+      for(let j=0;j<(+count||size/changes.length);j++)chords.push(chord)
+      continue
+    }
     const root=keys(m[1]+'2'), third=root+(['m','dim','m6'].includes(m[2])?3:4)
     const fifth=root+(m[2]==='dim'?6:7)
     const pitches=m[2]==='7'?[root,third,root+10]:m[2]==='m6'?[root,third,root+9]:[root,third,fifth]
@@ -192,13 +231,13 @@ function parse(row){
 }
 
 function arrange(id){
-  const {sections,parts}=settings[id]
+  const {sections,parts,style}=settings[id]
   assert.equal(sections.length,parts.length)
   const melody=[],events=[],swells=[]
   let time=.21
   for(const [p,{bars,bpm}] of sections.entries()){
     const [,octave,low,gain]=parts[p]
-    const lyric=['eyes','river','nightingales'].includes(id)||id==='pedlars'&&p===2
+    const lyric=style==='slow'||['eyes','river','nightingales'].includes(id)||id==='pedlars'&&p===2
     const dance=!lyric&&p>0&&!(id==='bella'&&p===4)
     for(const [i,row] of bars.entries()){
       const {size,notes,chords}=parse(row)
@@ -206,7 +245,7 @@ function arrange(id){
       // Match the small tempo arch and final ritardando in ensemble.cjs.
       const arch=Math.sin(Math.PI*(i+.35)/bars.length)
       const step=30/bpm*(1-.008*arch+.008*Math.cos(i*.82)+(last?(final?.105:.017):0))
-      const grid=pattern(id,p,i,last,final)
+      const grid=style?registration(style,p,i,final,chords):pattern(id,p,i,last,final)
       assert.equal(grid.length,size,id+' '+row+' / '+grid)
       const level=gain*(.9+.14*arch)
       swells.push({time,end:time+size*step,bar:i,level,lyric,last,final})

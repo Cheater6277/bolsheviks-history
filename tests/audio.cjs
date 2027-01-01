@@ -4,9 +4,9 @@ const {execFileSync}=require('node:child_process')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const results=[]
-for(const dir of ['music','piano','vocals']){
+for(const dir of ['music','piano','vocals','accordion']){
   const files=fs.readdirSync('assets/'+dir).filter(name=>name.endsWith('.mp3'))
-  assert.equal(files.length,{music:49,piano:34,vocals:14}[dir])
+  assert.equal(files.length,{music:50,piano:35,vocals:14,accordion:21}[dir])
   for(const file of files){
     const path=`assets/${dir}/${file}`
     const duration=Number(execFileSync('ffprobe',['-v','error','-of','csv=p=0','-show_entries','format=duration',path]))
@@ -17,7 +17,7 @@ for(const dir of ['music','piano','vocals']){
     const peak=Number(info.stderr.match(/Peak:\s*([-\d.]+) dBFS/)?.[1])
     const silence=[...info.stderr.matchAll(/silence_end: ([\d.]+) \| silence_duration: ([\d.]+)/g)]
     for(const [,end,len] of silence)if(duration-end>.12)console.log(path,'quiet passage ending at',end,'for',len)
-    if(dir==='piano')assert.ok(Math.abs(duration-results.find(r=>r.file===file).duration)<.09,'Version timing mismatch '+file)
+    if(dir==='piano'||dir==='accordion')assert.ok(Math.abs(duration-results.find(r=>r.file===file).duration)<.09,'Version timing mismatch '+file)
     results.push({file,duration,loudness,peak})
   }
 }

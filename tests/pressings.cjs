@@ -1,0 +1,72 @@
+const {chromium}=require('playwright-core'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict')
+;(async()=>{const b=await chromium.launch({channel:'chrome'})
+try{for(const [width,height] of [[320,568],[390,844],[1280,850]]){
+ const p=await b.newPage({viewport:{width,height},isMobile:width<600,hasTouch:true,reducedMotion:'reduce'})
+ await p.context().setOffline(true)
+ const errors=[]; p.on('pageerror',e=>errors.push(e.message)); p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('network')})
+ p.setDefaultTimeout(4500)
+ await p.goto(pathToFileURL(process.cwd()+'/index.html').href+'?gram=pressings#sound')
+ await p.waitForSelector('.grTrack')
+ const tap=selector=>p.locator(selector).first().tap()
+ const topic=key=>tap('[data-topic="'+key+'"]')
+ const over=async()=>assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('dialog.gram,.gramHead,.gramFilter,.gramTopics,.gramPanel,.gramShelf,.gramList,.gramFooter,.gramSettings,.gramTransport,.grAlternates,.grLine,.gramNow')].filter(x=>x.scrollWidth>x.clientWidth+3).map(x=>x.className)),[])
+ const play=async(id,v,sec=0)=>{try{await p.waitForFunction(([id,v,n])=>historyMusic.state.intent==='playing'&&historyMusic.state.id===id&&historyMusic.state.edition===v&&historyMusic.state.position>n+.03,[id,v,sec])}catch(e){console.error('waiting for',id,v,sec,await p.evaluate(()=>[historyMusic.state,document.querySelector('.gramError').textContent]));throw e}}
+ const now=()=>p.evaluate(()=>historyMusic.state)
+ const keys=()=>p.locator('.grRow').evaluateAll(nodes=>nodes.map(n=>n.dataset.work))
+ const versions=await p.evaluate(()=>[...document.querySelectorAll('.grRow')].reduce((n,r)=>n+(parseInt(r.querySelector('.grVariants')?.innerText)||1),0))
+ assert.equal(versions,137)
+ const all=await keys();assert.equal(all.length,54);assert.equal(new Set(all).size,54)
+ let seen=[]
+ for(const t of ['革命','内战','建设','卫国战争','青春','战后','国际','民歌']){await topic(t);seen.push(...await keys())}
+ assert.deepEqual(seen,all);await topic('新入藏');assert.equal((await keys()).length,10)
+ assert.equal(await p.locator('.gram h3').evaluate(el=>el.offsetWidth>50),true)
+ await over()
+ console.log(width,all.length,versions,'versions, collections ok')
+ const records=[["victory","assets/records/kobzon.mp3"],["legend","assets/records/army-song.mp3"],["stalin-march","assets/records/stalin-choir.mp3"],["youth","assets/records/youth-choir.mp3"],["pioneer-squads","assets/records/pioneer-march.mp3"],["press-fire","assets/records/fire.mp3"],["eh","assets/records/good.mp3"],["press-mama","assets/records/mama.mp3"],["press-roads","assets/records/roads.mp3"],["press-road","assets/records/road.mp3"]]
+ await tap('[data-play-all]')
+ for(const [i,[id,file]] of records.entries()){
+  const url=await p.locator('.gramDownload').getAttribute('href')
+  assert.equal(url,file)
+  await play(id==='eh'?'press-good':id,id.startsWith('press')||id==='eh'?'local':'vocal')
+  await over()
+  if(i+1<records.length)await tap('[data-tune=next]')
+ }
+ await tap('[data-tune=next]');await play('victory','vocal')
+ await tap('[data-reveal=victory]')
+ await tap('.grAlternates [data-mix=piano]');await play('victory','piano')
+ await tap('[data-tune=next]');await play('legend','vocal')
+ if(width<600&&!(await p.locator('.gram').evaluate(e=>e.classList.contains('grRoomy'))))await tap('[data-room]')
+ await topic('革命')
+ await tap('[data-reveal=comrades]')
+ for(const [id,m] of [['press-comrades','local'],['comrades','mix'],['comrades','accordion'],['comrades','piano'],['comrades','vocal']]){
+  await tap('.grAlternates [data-disc="'+id+'"][data-mix="'+m+'"]');await play(id,m);await over()
+ }
+ await topic('内战');await tap('[data-root="press-kirichek"]');await play('press-kirichek','local')
+ await topic('战后');await tap('[data-root="press-road"]');await play('press-road','local')
+ const select=p.locator('.gramFilter select')
+ await topic('')
+ for(const v of ['vocal','piano','accordion','mix']){
+   await select.selectOption(v)
+   const n=(await keys()).length;assert.ok(n>10,v)
+   await tap('[data-play-all]')
+   const s=await now()
+   if(v==='vocal')assert.ok(['local','vocal'].includes(s.edition));else assert.equal(s.edition,v)
+ }
+ await select.selectOption('')
+ for(const [q,id,md] of [["Russian Partisan's Song",'valleys','vocal'],['科布宗','victory','vocal'],['Песня о Советской Армии','legend','vocal'],['哎多么好','press-good','local'],['Oleg Pogudin','press-roads','local'],['Гимн демократической молодежи','youth','vocal'],["Do svidan’ja mama, ne gorjuj",'press-mama','local'],['同志们勇敢的前进','comrades','vocal']]){
+    await p.locator('.gramFilter input').fill(q)
+    assert.ok((await keys()).length,q)
+    await tap('.grTrack')
+    await play(id,md)
+ }
+ await p.locator('.gramFilter input').fill('Gardová píseň');await tap('[data-find-disc]')
+ assert.equal(await p.locator('[data-entry=guard-song]').count(),1)
+ await tap('[data-discs]');await tap('[data-discs]')
+ await tap('[data-entry=cossack] [data-disc=press-kirichek]');await play('press-kirichek','local')
+ for(const key of ['mama','fire','good','road','kobzon'])assert.equal(await p.locator('[data-entry='+key+'] [data-import]').count(),0)
+ await tap('[data-discs]');await tap('[data-tune=voices]')
+ assert.ok(await p.locator('.recordCabinet').count());await tap('[data-tune=voices]')
+ await over();assert.deepEqual(errors,[])
+ console.log(width,'offline playback OK')
+ await p.close()
+}}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

@@ -17,8 +17,10 @@ async function check(browser,width){
  const tap=selector=>page.locator(selector).first().tap()
  const noOverflow=()=>page.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],.gramList,.recordCabinet,.scn-block,.chapterRecords')].filter(a=>a.scrollWidth>a.clientWidth+2).map(a=>a.className))
  await goto('index.html#chapter/5')
- await waitState('red-army','blocked')
- await tap('.gramMini [data-tune=resume]')
+ // Chrome may exempt a trusted file: origin from autoplay blocking.
+ await page.waitForFunction(()=>historyMusic.state.id==='red-army'&&
+   (historyMusic.state.intent==='blocked'||document.querySelector('.gramMini.isPlaying')))
+ if(await page.evaluate(()=>historyMusic.state.intent==='blocked'))await tap('.gramMini [data-tune=resume]')
  await page.waitForSelector('.gramMini.isPlaying')
  await tap('.scn-block [data-scn-action=next]')
  assert.equal(await page.getAttribute('.scn-block','data-scn-state'),'1')
@@ -125,7 +127,7 @@ async function check(browser,width){
  await tap('[data-tune=hide]')
  await goto('index.html#sound')
  await tap('[data-vocal-play="MIDI"]')
- assert.equal(await page.locator('.gramList [data-song]').count(),34)
+ assert.equal(await page.locator('.gramList [data-song]').count(),35)
  assert.ok(await page.evaluate(()=>!historyMusic.state.vocal&&historyMusic.state.station==='MIDI'))
  await page.fill('.gramFilter input','红军最强大')
  await tap('.gramList [data-song]')

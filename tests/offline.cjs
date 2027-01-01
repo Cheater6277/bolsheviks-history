@@ -257,8 +257,8 @@ async function check(browser,base,width,server){
  await page.locator('.gramFilter select').selectOption('')
  const rows=page.locator('.gramList [data-song]')
  const ids=await rows.evaluateAll(items=>items.map(b=>historyMusic.songs[Number(b.dataset.song)].id))
- assert.equal(ids.length,49,'全曲库数量')
- assert.equal(new Set(ids).size,49,'全曲库曲目重复')
+ assert.equal(ids.length,50,'全曲库数量')
+ assert.equal(new Set(ids).size,50,'全曲库曲目重复')
  const playUntil=async(id,start)=>page.waitForFunction(([id,start])=>{
   const s=historyMusic.state
   return s.id===id&&s.intent==='playing'&&s.position>start+.1
@@ -327,7 +327,7 @@ async function check(browser,base,width,server){
  }
  assert.deepEqual(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open],.gramList')]
    .filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className)),[],'页面横向溢出')
- assert.equal(accordionCount,8,'手风琴曲数')
+ assert.equal(accordionCount,21,'手风琴曲数')
  const map=await page.goto(base+'world.html#routes/harbin')
  if(server)assert.ok(map.fromServiceWorker(),'地图未从离线缓存加载')
  await tap('#atlasRoot [data-geo=follow]')
@@ -352,10 +352,10 @@ async function check(browser,base,width,server){
  await page.waitForSelector('main .evidence8[data-eighth="66"]')
  assert.equal(await page.innerText('main h1'),'工龄比国家长')
  assert.deepEqual(errors,[])
- assert.equal(pianoCount,34,'独奏切换')
+ assert.equal(pianoCount,35,'独奏切换')
  assert.equal(recordingCount,22,'人声默认播放')
  assert.equal(alternateCount,14,'实录和器乐切换')
- console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、49 首主曲、14 份选配演唱录音、34 首钢琴独奏、8 首手风琴、战役与事件地图、切换进度及选段跳转通过')
+ console.log(width+'px · '+(server?'子目录站点':'本机文件')+'断网刷新、跨卷、50 首主曲、14 份选配演唱录音、35 首钢琴独奏、21 首手风琴、战役与事件地图、切换进度及选段跳转通过')
 }
 
 ;(async()=>{
